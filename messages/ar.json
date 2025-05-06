@@ -1,0 +1,3012 @@
+{
+  "locale": "ar",
+  "welcome": "مرحباً",
+  "sideLinks": {
+    "BookSolutions":"حل الكتب المدرسية",
+    "AddBookSolution":"اضافة حل للكتب المدرسية",
+    "PreviousExams":"الاختبارات السابقة",
+    "AddPreviousExam":"اضافة اختبار سابق",
+    "ExamBanks":"بنوك الاختبارات",
+    "ShowAgentsStorage": "عرض مخزون المناديب",
+    "Agents": "المناديب",
+    "ShowAgents": "عرض المناديب",
+    "AddAgent": "اضافة مندوب",
+    "Cities": "المحافظات",
+    "ShowCities": "عرض المحافظات",
+    "AddCity": "اضافة محافظة",
+    "BookTeachers": "معلمين المذكرات",
+    "ShowBookTeachers": "عرض معلمين المذكرات",
+    "AddBookTeacher": "اضافة معلم مذكرات",
+    "Material": "المواد",
+    "Banks": "بنوك الاختبارات",
+    "Note": "المذكرات",
+    "Package": "الباقات",
+    "Teacher": "المدرسين",
+    "Users": "المستخدمين",
+    "Packages": "الباقات الماسية",
+    "ShowPackages": "عرض الباقات الماسية",
+    "AddPackage": "اضافة باقة ماسية",
+    "Books": "المذكرات",
+    "ShowBooks": "عرض المذكرات",
+    "AddBook": "اضافة مذكرة",
+    "Exams": "الاختبارات القصيرة",
+    "ShowExams": "عرض الاختبارات القصيرة",
+    "AddExam": "اضافة اختبار قصير",
+    "ExamBank": "بنك الاختبارات",
+    "ShowExamBanks": "عرض البنوك",
+    "AddExamBank": "اضافة بنك",
+    "Students": "الطلاب",
+    "ShowStudents": "عرض الطلاب",
+    "AddStudent": "اضافة طالب",
+    "Statistics": "الإحصائيات",
+    "PlatformForm": "التحكم في المنصة",
+    "PlatFormControl": "التحكم في المنصة",
+    "Teachers": "المعلمين",
+    "OnlineTeachers": "المعلمين الاونلاين",
+    "ShowTeachers": "عرض المعلمين",
+    "AddTeacher": "اضافة معلم",
+    "SuperTeachers": "المعلمين المتميزين",
+    "ShowSuperTeachers": "عرض المعلمين المتميزين",
+    "AddSuperTeacher": "اضافة معلم متميز",
+    "PrivateTeachers": "المعلمين الحضوري",
+    "ShowPrivateTeachers": "عرض المعلمين الحضوري",
+    "AddPrivateTeacher": "اضافة معلم حضوري",
+    "Content": "المحتوى",
+    "grades": "المواد",
+    "Rent": "صفحة الايجار",
+    "Sale": "صفحة البيع",
+    "RealEstateManagement": "ادارة العقارات",
+    "MarketingSteps": "خطوات التسويق",
+    "ShowMarketingSteps": "عرض خطوات التسويق",
+    "ChooseUs": "لماذا تختارنا",
+    "ShowChooseUs": "عرض الشرائح",
+    "AddChooseUs": "تعديل الشرائح",
+    "HomeTitle": "عنوان الصفحة الرئيسية",
+    "BlockedNumbers": "الارقام المحظورة",
+    "ShowBlockedNumbers": "عرض الارقام المحظورة",
+    "AddBlockedNumber": "حظر رقم",
+    "Reservations": "الحجوزات",
+    "ShowReservation": "عرض الحجوزات",
+    "ShowReservationHistory": "عرض تاريخ الحجوزات",
+    "Inspections": "طلب معاينة",
+    "ShowInspection": "عرض المعاينات",
+    "ShowInspectionHistory": "عرض تاريخ المعاينات",
+    "RealEstateCategory": "فئات العقارات",
+    "ShowRealEstateCategories": "عرض فئات العقارات",
+    "AddRealEstateCategory": "اضافة فئة",
+    "RealEstate": "العقارات",
+    "ShowRealEstate": "عرض العقارات",
+    "AddRealEstate": "اضافة عقار",
+    "Reviews": "تقييم",
+    "ShowReviews": "عرض التقييمات",
+    "AddReview": "اضافة تقييم",
+    "Banner": "عنوان الصفحة",
+    "AboutUsSection": "قسم نبذة عنا",
+    "ProjectDetails": " صفحة المشاريع",
+    "ShowProjects": "عرض المشاريع",
+    "AddProject": "إضافة مشروع",
+    "ShowServices": "عرض الخدمات",
+    "AddService": "إضافة خدمة",
+    "AccountsManagment": "إدارة الحسابات",
+    "HomeSections": "أقسام الصفحة الرئيسية",
+    "Sliders": "الشرائح",
+    "StatisticsSection": "الإحصائيات",
+    "ProjectsSection": "أهم مشاريعنا",
+    "Sections": "الأقسام",
+    "Services": "الخدمات",
+    "Dashboard": "لوحة التحكم",
+    "Roles": "الأدوار",
+    "ShowRoles": "عرض الأدوار",
+    "CreateRole": "إضافة دور",
+    "Admins": "المديرين",
+    "ShowAdmins": "عرض المديرين",
+    "AddAdmin": "إضافة مدير",
+    "OurProducts": "منتجاتنا",
+    "Categories": "الأصناف",
+    "ShowCategories": "عرض الأصناف",
+    "AddCategory": "إضافة صنف",
+    "Brands": "العلامات التجارية",
+    "ShowBrands": "عرض العلامات التجارية",
+    "AddBrand": "إضافة علامة تجارية",
+    "Products": "المنتجات",
+    "ShowProducts": "عرض المنتجات",
+    "AddProduct": "إضافة منتج",
+    "SubCategories": "الفئات الفرعية",
+    "ShowSubCategories": "عرض الفئات الفرعية",
+    "AddSubCategory": "إضافة فئة فرعية",
+    "Providers": "مقدمين الخدمات",
+    "ShowProviders": "عرض مقدمين الخدمات",
+    "AddProvider": "إضافة مقدم خدمة",
+    "Orders": "الطلبات",
+    "Notifications": "الاشعارات",
+    "ShowNotifications": "عرض الاشعارات",
+    "SendNotification": "ارسال اشعار",
+    "Articles": "المقالات",
+    "ShowArticles": "عرض المقالات",
+    "AddArticle": "إضافة مقال",
+
+    "OurSupporters": "شركاء النجاح",
+    "ShowOurSupporters": "عرض شراكائنا",
+    "AddSupporter": "إضافة شريك",
+    "Comments": "التعليقات",
+    "ShowComments": "عرض التعليقات",
+    "AddComment": "إضافة تعليق",
+
+    "SEOManagement": "إدارة تحسين محرك البحث",
+    "Home": "الرئيسية",
+    "About": "من نحن",
+    "Projects": "تفاصيل المشاريع",
+    "Contact": "تواصل معنا",
+    "coupons": "كوبونات",
+    "ShowCoupons": "عرض كوبونات",
+    "AddCoupons": "اضافه كوبون",
+    "Slider": "الشرائح",
+    "ShowSliders": "عرض الشرائح",
+    "AddSlider": "إضافة شريحة",
+    "ShowCoursesPackages": "عرض باقات المواد",
+    "AddCoursesPackage": "اضافة باقة",
+    "ShowBooksPackages": "عرض باقات المذكرات",
+    "NewOrders": "الطلبات الجديدة",
+    "CurrnetOrders": "الطلبات الحالية",
+    "CompletedOrders": "الطلبات المكتملة",
+    "CollectedOrders": "الطلبات المحصلة"
+  },
+  "card": {
+    "eidt": "تعديل",
+    "delete": "حذف"
+  },
+  "Services": {
+    "title": "الخدمات",
+    "table": {
+      "image": "الصورة",
+      "title": "الإسم",
+      "Desc": "الوصف",
+      "action": "العملية",
+      "ActionCenter": {
+        "title": "العمليات",
+        "edit": "تعديل",
+        "preview": "عرض",
+        "delete": "حذف"
+      },
+      "toast": {
+        "create": "تم انشاء الخدمة بنجاح",
+        "update": "تم تحديث الخدمة بنجاح",
+        "delete": "تم حذف الخدمة بنجاح!",
+        "error": "حدث خطأ ما!"
+      }
+    },
+    "StoreServices": {
+      "title": "إضافة خدمة",
+      "titleEn": "الإسم (الإنجليزية)",
+      "titleAr": "الإسم (العربية)",
+      "descEn": "الوصف (الإنجليزية)",
+      "descAr": "الوصف (العربية)",
+      "image": "صورة الخدمة",
+      "placeholders": {
+        "titleEn": "إسم الخدمة (الإنجليزية)",
+        "titleAr": "إسم الخدمة (العربية)",
+        "descEn": "وصف الخدمة (الإنجليزية)",
+        "descAr": "وصف الخدمة (العربية)"
+      },
+      "formErrors": {
+        "titleMinL": "الإسم يجب ان يكون 3 احرف علي الأقل",
+        "descMinL": "الوصف يجب ان يكون 3 احرف علي الأقل"
+      }
+    },
+    "EditServices": {
+      "title": "تعديل الخدمة"
+    },
+    "toast": {
+      "create": "تم إنشاء الخدمة بنجاح",
+      "update": "تم تحديث الخدمة بنجاح",
+      "delete": "تم حذف الخدمة بنجاح",
+      "error": "حدث خطأ ما"
+    }
+  },
+  "Roles": {
+    "title": "الأدوار",
+    "table": {
+      "title": "الإسم",
+      "d_name": "إسم العرض",
+      "Desc": "الوصف",
+      "permissions": "الصلاحيات",
+      "show_permissions": "عرض الصلاحيات",
+      "action": "العملية",
+      "roles": "الأدوار",
+      "ActionCenter": {
+        "title": "العمليات",
+        "edit": "تعديل",
+        "delete": "حذف"
+      }
+    },
+    "toast": {
+      "create": "تم اضافة الدور بنجاح!",
+      "update": "تم تعديل الدور بنجاح!",
+      "delete": "تم حذف الدور بنجاح!",
+      "error": "حدث خطأ ما!"
+    },
+    "StoreRoles": {
+      "title": "إضافة دور",
+      "titleEn": "الإسم",
+      "d_name": "الاسم المعروض (الإنجليزية)",
+      "d_name_ar": "الاسم المعروض (العربية)",
+      "descEn": "الوصف",
+      "permissions": "الصلاحيات",
+      "placeholders": {
+        "titleEn": "إسم الدور",
+        "d_name": "الاسم المعروض (الإنجليزية)",
+        "d_name_ar": "الاسم المعروض (العربية)",
+        "descEn": "وصف الدور",
+        "permissions": "صلاحيات الدور"
+      },
+      "formErrors": {
+        "titleMinL": "الإسم يجب ان يكون 3 احرف علي الأقل",
+        "dNameMinL": "إسم العرض يجب ان يكون 3 احرف علي الأقل",
+        "descMinL": "الوصف يجب ان يكون 3 احرف علي الأقل"
+      }
+    },
+    "EditRoles": {
+      "title": "تعديل الدور"
+    }
+  },
+  "Admins": {
+    "image": "الصورة",
+    "title": "المديرين",
+    "table": {
+      "image": "الصورة",
+      "avatar": "الصورة",
+      "name": "الإسم",
+      "email": "البريد الإلكتروني",
+      "phone": "رقم الهاتف",
+      "roles": "الأدوار",
+      "show_roles": "عرض الأدوار",
+      "action": "العملية",
+      "ActionCenter": {
+        "title": "العمليات",
+        "edit": "تعديل",
+        "personalData": "تغيير البيانات الشخصية",
+        "changePassword": "تغيير كلمة المرور",
+        "changeAvatar": "تغيير الصورة",
+        "delete": "حذف"
+      }
+    },
+    "toast": {
+      "update": "تم تعديل الدور بنجاح!",
+      "delete": "تم حذف الدور بنجاح!",
+      "avatar": "تم تغيير الصورة بنجاح!",
+      "password": "تم تغيير كلمة المرور بنجاح!",
+      "error": "حدث خطأ ما!"
+    },
+    "StoreAdmins": {
+      "title": "إضافة مدير",
+      "avatar": "الصورة",
+      "name": "الإسم",
+      "email": "البريد الإلكتروني",
+      "phone": "رقم الهاتف",
+      "password": "كلمة المرور",
+      "password_confirmation": "تأكيد كلمة المرور",
+      "roles": "الأدوار",
+      "placeholders": {
+        "name": "أدخل الإسم...",
+        "email": "أدخل البريد الإلكتروني...",
+        "phone": "أدخل رقم الهاتف...",
+        "password": "أدخل كلمة المرور...",
+        "password_confirmation": "أدخل تأكيد كلمة المرور...",
+        "roles": "الأدوار"
+      },
+      "formErrors": {
+        "nameMinL": "الإسم يجب ان يكون 3 احرف علي الأقل",
+        "phoneMinL": "رقم الهاتف يجب ان يكون 10 أرقام علي الأقل",
+        "password": "يجب أن تحتوي كلمة المرور على أحرف كبيرة وصغيرة وأرقام ورموز!"
+      }
+    },
+    "EditAdmins": {
+      "title": "تعديل المدير"
+    }
+  },
+  "Categories": {
+    "title": "الأصناف",
+    "table": {
+      "image": "الصورة",
+      "name": "الإسم",
+      "desc": "البريد الإلكتروني",
+      "status": "الحالة",
+      "action": "العملية",
+      "ActionCenter": {
+        "title": "العمليات",
+        "edit": "تعديل",
+        "delete": "حذف",
+        "deleteConfirmation": {
+          "title": "حذف الصنف",
+          "confirm": "هل انت متأكد من حذف هذا الصنف ؟",
+          "deleteProducts": "هل تريد حذف المنتجات الخاصة بهذا الصنف ؟",
+          "yes": "نعم",
+          "no": "لا"
+        }
+      }
+    },
+    "toast": {
+      "update": "تم تعديل الصنف بنجاح!",
+      "delete": "تم حذف الصنف بنجاح!",
+      "error": "حدث خطأ ما!"
+    },
+    "StoreCategories": {
+      "title": "إضافة صنف",
+      "image": "الصورة",
+      "name_en": "الإسم (الإنجليزية)",
+      "name_ar": "الإسم (العربية)",
+      "description_en": "الوصف (الإنجليزية)",
+      "description_ar": "الوصف (العربية)",
+      "status": "مفعل",
+      "placeholders": {
+        "name_en": "أدخل الإسم بالإنجليزية...",
+        "name_ar": "أدخل الإسم بالعربية...",
+        "description_en": "أدخل الوصف بالإنجليزية...",
+        "description_ar": "أدخل الوصف بالعربية..."
+      },
+      "formErrors": {
+        "nameMinL": "الإسم يجب ان يكون 3 احرف علي الأقل",
+        "descMinL": "الوصف يجب ان يكون 3 احرف علي الأقل"
+      }
+    },
+    "EditCategories": {
+      "title": "تعديل الصنف"
+    }
+  },
+  "Products": {
+    "title": "المنتجات",
+    "table": {
+      "title": "الاسم",
+      "image": "الصورة",
+      "name": "الإسم",
+      "desc": "الوصف",
+      "category": "الصنف",
+      "brand": "العلامة التجارية",
+      "providers": "مقدمين الخدمات",
+      "reviews": "آراء العملاء",
+      "stock": "كمية المخزون",
+      "status": "الحالة",
+      "important": "هل مهم ؟",
+      "popular": "هل الأكثر مبيعاً ؟",
+      "show_providers": "عرض مقدمين الخدمات",
+      "show_reviews": "عرض آراء العملاء",
+      "action": "العملية",
+      "ActionCenter": {
+        "title": "العمليات",
+        "edit": "تعديل",
+        "delete": "حذف",
+        "deleteConfirmation": {
+          "title": "حذف المنتج",
+          "confirm": "هل انت متأكد من حذف هذا المنتج ؟",
+          "deleteProducts": "هل تريد حذف المنتجات الخاصة بهذا الصنف ؟",
+          "yes": "نعم",
+          "no": "لا"
+        }
+      }
+    },
+    "toast": {
+      "update": "تم تعديل المنتج بنجاح!",
+      "delete": "تم حذف المنتج بنجاح!",
+      "error": "حدث خطا ما!"
+    },
+    "StoreProducts": {
+      "selectKey": "اختر النوع",
+
+      "title": "إضافة منتج",
+      "image": "الصورة",
+      "name_en": "الإسم (الإنجليزية)",
+      "name_ar": "الإسم (العربية)",
+      "description_en": "الوصف (الإنجليزية)",
+      "description_ar": "الوصف (العربية)",
+      "stock_quantity": "كمية المخزون",
+      "category": "الصنف",
+      "brand": "العلامة التجارية",
+      "subcategory": "الصنف الفرعي",
+      "providers": "مقدمين الخدمات",
+      "main_image": "الصورة الرئيسية",
+      "gallery": "معرض الصور",
+      "price": "سعر",
+      "status": "متاح",
+      "important": "هل مهم ؟",
+      "popular": "هل الأكثر مبيعاً ؟",
+      "placeholders": {
+        "name_en": "أدخل الإسم بالإنجليزية...",
+        "name_ar": "أدخل الإسم بالعربية...",
+        "description_en": "أدخل الوصف بالإنجليزية...",
+        "description_ar": "أدخل الوصف بالعربية...",
+        "stock_quantity": "أدخل كمية المخزون...",
+        "enter": "أدخل سعر",
+        "price": "'s Price..."
+      },
+      "formErrors": {
+        "nameMinL": "الإسم يجب ان يكون 3 احرف علي الأقل",
+        "descMinL": "الوصف يجب ان يكون 3 احرف علي الأقل",
+        "priceMin": "السعر يجب ان يكون وحدة واحدة علي الأقل",
+        "stock_quantity": "كمية المخزون يجب ان تكون وحدة واحدة علي الأقل"
+      }
+    },
+    "EditProducts": {
+      "title": "تعديل المنتج"
+    }
+  },
+
+  "Orders": {
+    "booksTotalPrice": "اجمالي سعر الكتب",
+    "resetData": "تصفية الحساب",
+    "student": {
+      "searchPlaceholder": "ابحث عن الطلب",
+      "searchLabel": "ابحث عن الطلب"
+    },
+    "agents": { "searchPlaceholder": "ابحث عن الطلب  ..." },
+    "customFrom": {
+      "unknown": "غير معروف",
+      "admin": "مدير",
+      "mandub": "مندوب",
+      "guest": "ضيف",
+      "student": "طالب"
+    },
+    "source": {
+      "book": "مذكرة",
+      "bookpackage": "باقة مذكرات",
+      "diamondpackage": "باقة ماسية"
+    },
+    "details": {
+      "source": "المصدر",
+      "city": "المدينة",
+      "phone": "رقم الهاتف",
+      "studentName": "اسم الطالب",
+      "time": "الوقت",
+      "date": "التاريخ",
+      "totalPrice": "اجمالي السعر",
+      "noDetails": "لا يوجد تفاصيل",
+      "address": "العنوان",
+      "close": "اغلاق",
+      "quantity": "الكمية",
+      "price": "السعر"
+    },
+    "table": {
+      "cancel": "الغاء الطلب",
+      "name": "الاسم",
+      "city": "المدينة",
+      "address": "العنوان",
+      "phone": "رقم الهاتف",
+      "total_price": "السعر الإجمالي",
+      "action": "الإجراء",
+      "no-data-available": "لا توجد طلبات متاحة.",
+      "ActionCenter": {
+        "title": "الإجراءات",
+        "cancel": "إلغاء الطلب"
+      },
+      "modal": {
+        "title": "إلغاء الطلب",
+        "message": "هل أنت متأكد أنك تريد إلغاء هذا الطلب؟",
+        "yes": "نعم، إلغاء",
+        "no": "لا، الاحتفاظ به"
+      }
+    },
+    "pagination": {
+      "previous": "السابق",
+      "next": "التالي"
+    },
+
+    "new": {
+      "title": "الطلبات الجديدة",
+      "loading": "جارٍ تحميل الطلبات",
+      "statusSelect": {
+        "title": "تغيير الحالة",
+        "delivered": "تم التوصيل",
+        "shipped": "تم الشحن"
+      },
+      "cancel": "إلغاء",
+      "modal": {
+        "title": "تأكيد الإلغاء",
+        "message": "هل تريد إلغاء هذا الطلب؟",
+        "yes": "نعم",
+        "no": "لا"
+      },
+      "phone": "الهاتف",
+      "total_price": "السعر الإجمالي",
+      "price": "السعر",
+      "address": "العنوان",
+      "city": "المحافظة",
+      "details": "تفاصيل الطلب",
+      "no-data-available": "لا توجد طلبات متاحة.",
+      "pagination": {
+        "prev": "السابق",
+        "next": "التالي"
+      }
+    },
+    "current": {
+      "title": "الطلبات الحالية",
+      "table": {
+        "selectAgentFirst": "اختر مندوب اولا",
+        "orderType": "صاحب الطلب",
+        "mandubName": "اسم المندوب",
+        "date": "التاريخ",
+        "time": "الوقت",
+        "name": "اسم الطالب",
+        "city": "المدينة",
+        "address": "العنوان",
+        "phone": "رقم الهاتف",
+        "total_price": "السعر الإجمالي",
+        "action": "الإجراء",
+        "no-data-available": "لا توجد طلبات متاحة.",
+        "ActionCenter": {
+          "title": "الإجراءات",
+          "cancel": "إلغاء الطلب"
+        },
+        "modal": {
+          "title": "إلغاء الطلب",
+          "message": "هل أنت متأكد أنك تريد إلغاء هذا الطلب؟",
+          "yes": "نعم، إلغاء",
+          "no": "لا، الاحتفاظ به"
+        }
+      },
+      "pagination": {
+        "previous": "السابق",
+        "next": "التالي"
+      }
+    },
+    "complete": {
+      "title": "الطلبات المكتملة",
+      "loading": "جارٍ تحميل الطلبات",
+      "statusSelect": {
+        "title": "تغيير الحالة",
+        "delivered": "تم التوصيل",
+        "shipped": "تم الشحن"
+      },
+      "cancel": "إلغاء",
+      "modal": {
+        "title": "تأكيد الإلغاء",
+        "message": "هل تريد إلغاء هذا الطلب؟",
+        "yes": "نعم",
+        "no": "لا"
+      },
+      "phone": "الهاتف",
+      "paymentStatus": "حالة الدفع",
+      "paymentMethod": "طريقة الدفع",
+      "price": "السعر",
+      "address": "العنوان",
+      "products": "المنتجات",
+      "status": "الحالة",
+      "no-data-available": "لا توجد طلبات متاحة.",
+      "pagination": {
+        "prev": "السابق",
+        "next": "التالي"
+      }
+    },
+    "collected": {
+      "title": "الطلبات المحصلة",
+      "loading": "جارٍ تحميل الطلبات",
+      "statusSelect": {
+        "title": "تغيير الحالة",
+        "delivered": "تم التوصيل",
+        "shipped": "تم الشحن"
+      },
+      "cancel": "إلغاء",
+      "modal": {
+        "title": "تأكيد الإلغاء",
+        "message": "هل تريد إلغاء هذا الطلب؟",
+        "yes": "نعم",
+        "no": "لا"
+      },
+      "phone": "الهاتف",
+      "paymentStatus": "حالة الدفع",
+      "paymentMethod": "طريقة الدفع",
+      "price": "السعر",
+      "address": "العنوان",
+      "products": "المنتجات",
+      "status": "الحالة",
+      "no-data-available": "لا توجد طلبات متاحة.",
+      "pagination": {
+        "prev": "السابق",
+        "next": "التالي"
+      }
+    }
+  },
+  "Notifications": {
+    "title": "الإشعارات",
+    "loading-notifications": "جارٍ تحميل الإشعارات",
+    "no-contacts-available": "لا توجد إشعارات متاحة",
+    "table": {
+      "title": "العنوان",
+      "message": "الرسالة",
+      "product": "المنتج",
+      "type": "النوع",
+      "users": "المستخدمون",
+      "status": "الحالة",
+      "action": "الإجراء",
+      "ActionCenter": {
+        "title": "مركز الإجراءات",
+        "edit": "تعديل",
+        "delete": "حذف"
+      }
+    },
+    "toast": {
+      "create": "تم إنشاء الإشعار بنجاح",
+      "update": "تم تحديث الإشعار بنجاح!",
+      "delete": "تم حذف الإشعار بنجاح!",
+      "error": "حدث خطأ ما!"
+    },
+    "form": {
+      "title_en": "عنوان الإشعار (بالإنجليزية)",
+      "title_ar": "عنوان الإشعار (بالعربية)",
+      "message_en": "رسالة الإشعار (بالإنجليزية)",
+      "message_ar": "رسالة الإشعار (بالعربية)",
+      "product": "اختر المنتج",
+      "type": "اختر النوع",
+      "users": "اختر المستخدمين",
+      "submit": "إرسال",
+      "placeholders": {
+        "title_en": "أدخل عنوان الإشعار بالإنجليزية",
+        "title_ar": "أدخل عنوان الإشعار بالعربية",
+        "message_en": "أدخل رسالة الإشعار بالإنجليزية",
+        "message_ar": "أدخل رسالة الإشعار بالعربية"
+      },
+      "formErrors": {
+        "nameMinL": "يجب أن يكون عنوان الإشعار على الأقل 3 أحرف.",
+        "descMinL": "يجب أن تكون رسالة الإشعار على الأقل 3 أحرف."
+      }
+    },
+    "StoreNotifications": {
+      "users": "اشعار المستخدم",
+      "title": "إشعارات المتجر",
+      "title_en": "العنوان بالإنجليزية",
+      "title_ar": "العنوان بالعربية",
+      "message_en": "الرسالة بالإنجليزية",
+      "message_ar": "الرسالة بالعربية",
+      "product": "المنتج",
+      "type": "النوع",
+      "typeoptions": {
+        "general": "إشعار عام",
+        "user": "إشعار للمستخدم"
+      },
+      "placeholders": {
+        "title_en": "أدخل عنوان الإشعار بالإنجليزية",
+        "title_ar": "أدخل عنوان الإشعار بالعربية",
+        "message_en": "أدخل رسالة الإشعار بالإنجليزية",
+        "message_ar": "أدخل رسالة الإشعار بالعربية"
+      },
+      "formErrors": {
+        "nameMinL": "يجب أن يكون العنوان على الأقل 3 أحرف",
+        "descMinL": "يجب أن تكون الرسالة على الأقل 3 أحرف."
+      },
+      "form": { "send": "إرسال الإشعار" }
+    },
+    "EditNotifications": {
+      "title": "تعديل الإشعار"
+    },
+    "ShowNotifications": {
+      "title": "عرض الإشعارات",
+      "product": "المنتج",
+      "type": "النوع",
+      "ActionCenter": {
+        "delete": "حذف"
+      }
+    },
+    "modal": {
+      "title": "تأكيد الحذف",
+      "message": "هل أنت متأكد أنك تريد حذف هذا الإشعار؟",
+      "no": "لا",
+      "yes": "نعم"
+    },
+    "pagination": {
+      "previous": "السابق",
+      "next": "التالي"
+    }
+  },
+  "userSettings": {
+    "changePass": {
+      "currentPassword": "كلمة المرور الحالية",
+      "newPassword": "كلمة المرور الجديدة",
+      "confirmPassword": "تأكيد كلمة المرور",
+      "passwordRequirements": "متطلبات كلمة المرور",
+      "cancel": "إلغاء",
+      "changePassword": "تغيير كلمة المرور",
+      "success": "تم تغيير كلمة المرور بنجاح!",
+      "failed": "حدث خطأ ما!",
+      "validation": {
+        "minimum": "الحد الأدنى 8 أحرف - كلما كانت أطول كان ذلك أفضل.",
+        "lowercase": "على الأقل حرف صغير واحد.",
+        "symbol": "على الأقل رقم، رمز أو مسافة بيضاء.",
+        "incorrectPassword": "كلمة المرور الحالية التي أدخلتها غير صحيحة. يرجى المحاولة مرة أخرى.",
+        "curentRequired": "كلمة المرور الحالية مطلوبة",
+        "newPassRequired": "كلمة المرور الجديدة مطلوبة",
+        "confirmPassRequired": "يرجى تأكيد كلمة المرور",
+        "matchPass": "كلمات المرور غير متطابقة"
+      }
+    },
+    "userPersonalDetails": {
+      "name": "الاسم",
+      "phone": "رقم الهاتف",
+      "mail": "البريد الإلكتروني",
+      "cancel": "إلغاء",
+      "save": "حفظ",
+      "success": "تم تغيير البيانات الشخصية بنجاح !",
+      "failed": "حدث خطأ ما!",
+      "validation": {
+        "nameReq": "الاسم مطلوب",
+        "nameMin": "يجب أن يكون الاسم مكونًا من 3 أحرف على الأقل",
+        "phoneReq": "رقم الهاتف مطلوب",
+        "phoneMin": "يجب أن يتكون رقم الهاتف من 10 أرقام على الأقل",
+        "mailReq": "البريد الإلكتروني مطلوب",
+        "mailValid": "أدخل عنوان بريد إلكتروني صالح"
+      }
+    }
+  },
+  "Coupons": {
+    "title": "قسائم",
+    "table": {
+      "status": "الحالة:",
+      "type": "النوع:",
+      "discountamount": "مقدار الخصم:",
+      "discounttype": "نوع الخصم:",
+      "delete": "حذف"
+    },
+    "toast": {
+      "create": "تم إنشاء القسيمة بنجاح",
+      "update": "تم تحديث المنتج بنجاح!",
+      "delete": "تم حذف المنتج بنجاح!",
+      "error": "حدث خطأ ما!"
+    },
+    "StoreCoupons": {
+      "title": "إضافة قسيمة",
+      "code": "الكود",
+      "discountamount": "مقدار الخصم",
+      "status": "الحالة",
+      "type": "النوع",
+      "discounttype": "نوع الخصم",
+      "maxuses": "الحد الأقصى للاستخدامات",
+      "minamount": "الحد الأدنى للمبلغ",
+      "maxdiscount": "الحد الأقصى للخصم",
+      "startsat": "يبدأ في",
+      "expiresat": "تنتهي في",
+      "submit": "تثبيت",
+      "required": "حقل مطلوب",
+      "placeholders": {
+        "entercode": "أدخل الكود",
+        "enterdiscountamount": "أدخل مقدار الخصم",
+        "selectstatus": "اختر الحالة",
+        "selectdiscounttype": "اختر نوع الخصم",
+        "entermaxuses": "أدخل الحد الأقصى للاستخدامات",
+        "enterminamount": "أدخل الحد الأدنى للمبلغ",
+        "entermaxamount": "أدخل الحد الأقصى للمبلغ",
+        "selectstartdate": "اختر تاريخ البدء",
+        "selectenddate": "اختر تاريخ الانتهاء",
+        "percentage": "نسبة مئوية",
+        "fixed": "ثابت",
+        "general": "عام",
+        "category": "فئة",
+        "subcategory": "فئة فرعية",
+        "provider": "مقدم خدمة",
+        "product": "منتج",
+        "required": "الحد الأقصى للخصم مطلوب.",
+        "startdate": "تاريخ البدء",
+        "deactivate": "تعطيل",
+        "activate": "تفعيل"
+      },
+      "formErrors": {
+        "requiredfield": "حقل مطلوب"
+      }
+    }
+  },
+  "Sliders": {
+    "title": "الشرائح",
+    "table": {
+      "image": "الصورة",
+      "productId": "معرف المنتج",
+      "title": "العنوان",
+      "Desc": "الوصف",
+      "status": "الحالة",
+      "statuses": {
+        "active": "نشط",
+        "inactive": "غير نشط"
+      },
+      "action": "الإجراء",
+      "ActionCenter": {
+        "title": "مركز الإجراءات",
+        "edit": "تعديل",
+        "delete": "حذف"
+      }
+    },
+    "toast": {
+      "create": "تم إنشاء الشريحة بنجاح",
+      "update": "تم تحديث الشريحة بنجاح",
+      "delete": "تم حذف الشريحة بنجاح",
+      "error": "حدث خطأ ما!"
+    },
+    "StoreSliders": {
+      "title": "إضافة شريحة",
+      "product_id": "معرف المنتج",
+      "titleEn": "العنوان (بالإنجليزية)",
+      "titleAr": "العنوان (بالعربية)",
+      "descEn": "الوصف (بالإنجليزية)",
+      "descAr": "الوصف (بالعربية)",
+      "image": "الصورة",
+      "status": "الحالة",
+      "submit": "إرسال",
+      "placeholders": {
+        "titleEn": "أدخل العنوان باللغة الإنجليزية",
+        "titleAr": "أدخل العنوان باللغة العربية",
+        "descEn": "أدخل الوصف باللغة الإنجليزية",
+        "descAr": "أدخل الوصف باللغة العربية",
+        "product_id": "أدخل معرف المنتج",
+        "image": "رفع الصورة"
+      },
+      "formErrors": {
+        "titleMinL": "يجب أن يكون العنوان على الأقل 3 أحرف",
+        "descMinL": "يجب أن يكون الوصف على الأقل 3 أحرف",
+        "productIdRequired": "معرف المنتج مطلوب",
+        "imageRequired": "الصورة مطلوبة"
+      }
+    },
+    "EditSliders": {
+      "title": "تعديل الشريحة",
+      "product_id": "معرف المنتج",
+      "titleEn": "العنوان (بالإنجليزية)",
+      "titleAr": "العنوان (بالعربية)",
+      "descEn": "الوصف (بالإنجليزية)",
+      "descAr": "الوصف (بالعربية)",
+      "image": "تحديث الصورة (اختياري)",
+      "status": "نشط",
+      "submit": "حفظ التغييرات"
+    },
+    "modal": {
+      "title": "تأكيد الحذف",
+      "message": "هل أنت متأكد أنك تريد حذف هذه الشريحة؟",
+      "no": "لا",
+      "yes": "نعم"
+    }
+  },
+
+  "Brands": {
+    "title": "العلامات التجارية",
+    "StoreBrands": {
+      "title": "إضافة علامة تجارية",
+      "titleEn": "اسم العلامة التجارية (بالإنجليزية)",
+      "titleAr": "اسم العلامة التجارية (بالعربية)",
+      "placeholders": {
+        "titleEn": "أدخل اسم العلامة التجارية بالإنجليزية",
+        "titleAr": "أدخل اسم العلامة التجارية بالعربية"
+      },
+      "formErrors": {
+        "titleMinL": "يجب أن يكون اسم العلامة التجارية مكونًا من 3 أحرف على الأقل.",
+        "descMinL": "يجب أن يكون وصف العلامة التجارية مكونًا من 3 أحرف على الأقل."
+      },
+      "image": "صورة العلامة التجارية",
+      "submit": "إرسال",
+      "success": "تم إضافة العلامة التجارية بنجاح!",
+      "error": "حدث خطأ ما!"
+    },
+    "EditBrands": {
+      "title": "تعديل العلامة التجارية",
+      "titleEn": "اسم العلامة التجارية (بالإنجليزية)",
+      "titleAr": "اسم العلامة التجارية (بالعربية)",
+      "placeholders": {
+        "titleEn": "أدخل اسم العلامة التجارية بالإنجليزية",
+        "titleAr": "أدخل اسم العلامة التجارية بالعربية"
+      },
+      "formErrors": {
+        "titleMinL": "يجب أن يكون اسم العلامة التجارية مكونًا من 3 أحرف على الأقل."
+      },
+      "submit": "حفظ التغييرات"
+    },
+    "table": {
+      "image": "الصورة",
+      "title": "اسم العلامة التجارية",
+      "action": "الإجراء",
+      "ActionCenter": {
+        "title": "مركز الإجراءات",
+        "edit": "تعديل",
+        "delete": "حذف"
+      }
+    },
+    "toast": {
+      "create": "تم إنشاء العلامة التجارية بنجاح",
+      "update": "تم تحديث العلامة التجارية بنجاح!",
+      "delete": "تم حذف العلامة التجارية بنجاح!",
+      "error": "حدث خطأ ما!"
+    },
+    "modal": {
+      "title": "تأكيد الحذف",
+      "message": "هل أنت متأكد أنك تريد حذف هذه العلامة التجارية؟",
+      "no": "لا",
+      "yes": "نعم"
+    }
+  },
+  "SubCategories": {
+    "title": "الفئات الفرعية",
+    "table": {
+      "image": "صورة",
+      "name": "اسم الفئة الفرعية",
+      "desc": "الوصف",
+      "action": "الإجراء",
+      "ActionCenter": {
+        "title": "مركز الإجراءات",
+        "edit": "تعديل",
+        "delete": "حذف"
+      }
+    },
+    "toast": {
+      "create": "تم إنشاء الفئة الفرعية بنجاح",
+      "update": "تم تحديث الفئة الفرعية بنجاح!",
+      "delete": "تم حذف الفئة الفرعية بنجاح!",
+      "error": "حدث خطأ ما!"
+    },
+    "form": {
+      "name": "اسم الفئة الفرعية",
+      "description": "الوصف",
+      "submit": "اضافة",
+      "placeholders": {
+        "name": "أدخل اسم الفئة الفرعية",
+        "description": "أدخل الوصف"
+      },
+      "formErrors": {
+        "nameRequired": "اسم الفئة الفرعية مطلوب",
+        "descriptionRequired": "الوصف مطلوب"
+      }
+    },
+    "StoreSubCategories": {
+      "title": "فئات المتجر الفرعية",
+      "name_en": "اسم الفئة الفرعية (بالإنجليزية)",
+      "name_ar": "اسم الفئة الفرعية (بالعربية)",
+      "placeholders": {
+        "name_en": "أدخل اسم الفئة الفرعية باللغة الإنجليزية",
+        "name_ar": "أدخل اسم الفئة الفرعية باللغة العربية",
+        "description_en": "أدخل وصف الفئة الفرعية باللغة الإنجليزية",
+        "description_ar": "أدخل وصف الفئة الفرعية باللغة العربية"
+      },
+      "description_en": "وصف الفئة الفرعية (بالإنجليزية)",
+      "description_ar": "وصف الفئة الفرعية (بالعربية)",
+      "formErrors": {
+        "titleMinL": "يجب أن يتكون اسم الفئة الفرعية من 3 أحرف على الأقل.",
+        "descMinL": "يجب أن يتكون وصف الفئة الفرعية من 3 أحرف على الأقل."
+      },
+      "image": "صورة الفئة الفرعية"
+    },
+    "EditSubCategories": {
+      "title": "تعديل الفئة الفرعية"
+    },
+    "modal": {
+      "title": "تأكيد الحذف",
+      "message": "هل أنت متأكد من حذف هذه الفئة الفرعية؟",
+      "productmessage": "هل تريد حذف منتجات هذه الفئة الفرعية؟",
+      "no": "لا",
+      "yes": "نعم"
+    }
+  },
+  "Providers": {
+    "title": "مقدمين الخدمات",
+    "table": {
+      "image": "صورة",
+      "name": "اسم",
+      "desc": "وصف",
+      "action": "إجراء",
+      "ActionCenter": {
+        "title": "مركز الإجراءات",
+        "edit": "تعديل",
+        "delete": "حذف"
+      }
+    },
+    "EditProviders": {
+      "title": "تعديل مقدم الخدمة",
+      "name_en": "الاسم (بالإنجليزية)",
+      "name_ar": "الاسم (بالعربية)",
+      "description_en": "الوصف (بالإنجليزية)",
+      "description_ar": "الوصف (بالعربية)",
+      "rating": "التقييم",
+      "formErrors": {
+        "titleMinL": "يجب أن يتكون الاسم من 3 أحرف على الأقل.",
+        "descMinL": "يجب أن يتكون الوصف من 3 أحرف على الأقل.",
+        "minRating": "يجب أن يكون التقييم على الأقل 1.",
+        "maxRating": "لا يمكن أن يتجاوز التقييم 5."
+      },
+      "placeholders": {
+        "name_en": "أدخل اسم مقدم الخدمة باللغة الإنجليزية",
+        "name_ar": "أدخل اسم مقدم الخدمة باللغة العربية",
+        "description_en": "أدخل الوصف باللغة الإنجليزية",
+        "description_ar": "أدخل الوصف باللغة العربية",
+        "rating": "أدخل التقييم بين 1 و 5"
+      }
+    },
+    "StoreProviders": {
+      "title": "إضافة مقدم خدمة",
+      "name_en": "اسم مقدم الخدمة (بالإنجليزية)",
+      "name_ar": "اسم مقدم الخدمة (بالعربية)",
+      "description_en": "وصف مقدم الخدمة (بالإنجليزية)",
+      "description_ar": "وصف مقدم الخدمة (بالعربية)",
+      "rating": "التقييم",
+      "image": "الصورة",
+      "placeholders": {
+        "name_en": "أدخل الاسم الإنجليزي لمقدم الخدمة",
+        "name_ar": "أدخل الاسم العربي لمقدم الخدمة",
+        "description_en": "أدخل الوصف الإنجليزي لمقدم الخدمة",
+        "description_ar": "أدخل الوصف العربي لمقدم الخدمة",
+        "rating": "أدخل تقييم مقدم الخدمة",
+        "ratingvalue": "يجب ان يكون التقييم من 1 الى 5"
+      },
+      "formErrors": {
+        "titleMinL": "يجب أن يتكون اسم مقدم الخدمة من 3 أحرف على الأقل.",
+        "descMinL": "يجب أن يتكون وصف مقدم الخدمة من 3 أحرف على الأقل.",
+        "minRating": "لا يمكن أن يقل التقييم عن 1.",
+        "maxRating": "لا يمكن أن يتجاوز التقييم 5."
+      }
+    },
+    "modal": {
+      "title": "تأكيد الحذف",
+      "message": "هل أنت متأكد أنك تريد حذف مقدم الخدمة؟",
+      "productmessage": "هل تريد حذف منتجات مقدم الخدمة؟",
+      "no": "لا",
+      "yes": "نعم"
+    }
+  },
+  "toast": {
+    "create": "تم إنشاء مقدم الخدمة بنجاح",
+    "update": "تم تحديث مقدم الخدمة بنجاح!",
+    "delete": "تم حذف مقدم الخدمة بنجاح!",
+    "error": "حدث خطأ ما!"
+  },
+  "Projects": {
+    "title": "المشاريع",
+    "toast": {
+      "create": "تم إنشاء المشروع بنجاح",
+      "update": "تم تحديث المشروع بنجاح",
+      "delete": "تم حذف المشروع بنجاح",
+      "error": "حدث خطأ ما"
+    },
+    "table": {
+      "image": "الصورة",
+      "title": "العنوان",
+      "Desc": "الوصف",
+      "action": "الإجراء",
+      "status": "الحالة",
+      "type": "النوع",
+      "ActionCenter": {
+        "title": "مركز الإجراءات",
+        "edit": "تعديل",
+        "preview": "معاينة",
+        "delete": "حذف"
+      },
+      "toast": {
+        "create": "تم إنشاء المشروع بنجاح",
+        "update": "تم تحديث المشروع بنجاح",
+        "delete": "تم حذف المشروع بنجاح",
+        "error": "حدث خطأ ما"
+      }
+    },
+    "StoreProjects": {
+      "image_one": "الصورة الاولى",
+      "image_two": "الصورة الثانية",
+      "image_three": "الصورة الثالثة",
+      "image_four": "الصورة الرابعة",
+      "detailed_description_en": "الوصف التفصيلي (بالإنجليزية)",
+      "detailed_description_ar": "الوصف التفصيلي (بالعربية)",
+      "title": "إضافة مشروع",
+      "title_en": "العنوان (بالإنجليزية)",
+      "title_ar": "العنوان (بالعربية)",
+      "description_en": "الوصف (بالإنجليزية)",
+      "description_ar": "الوصف (بالعربية)",
+      "image": "صورة المشروع",
+      "period_ar": "الفترة (بالعربية)",
+      "period_en": "الفترة (بالإنجليزية)",
+      "typeEn": "نوع المشروع (بالإنجليزية)",
+      "typeAr": "نوع المشروع (بالعربية)",
+      "location_en": "موقع المشروع (بالإنجليزية)",
+      "location_ar": "موقع المشروع (بالعربية)",
+      "project_stages_en": "مراحل المشروع (بالإنجليزية)",
+      "project_stages_ar": "مراحل المشروع (بالعربية)",
+      "services_en": "الخدمات (بالإنجليزية)",
+      "services_ar": "الخدمات (بالعربية)",
+      "licenses_en": "الرخص (بالإنجليزية)",
+      "licenses_ar": "الرخص (بالعربية)",
+      "status": "الحالة",
+      "main_image": "الصورة الرئيسية",
+      "images": "الصور",
+
+      "placeholders": {
+        "detailed_description_en": "الوصف التفصيلي (بالإنجليزية)",
+        "detailed_description_ar": "الوصف التفصيلي (بالعربية)",
+        "description_en": "الوصف (بالإنجليزية)",
+        "description_ar": "الوصف (بالعربية)",
+        "typeEn": "نوع المشروع (بالإنجليزية)",
+        "typeAr": "نوع المشروع (بالعربية)",
+        "title_en": "عنوان المشروع (بالإنجليزية)",
+        "title_ar": "عنوان المشروع (بالعربية)",
+        "desc_en": "وصف المشروع (بالإنجليزية)",
+        "desc_ar": "وصف المشروع (بالعربية)",
+        "period_en": "فترة المشروع (بالإنجليزية)",
+        "period_ar": "فترة المشروع (بالعربية)",
+        "type_en": "نوع المشروع (بالإنجليزية)",
+        "type_ar": "نوع المشروع (بالعربية)",
+        "location_en": "موقع المشروع (بالإنجليزية)",
+        "location_ar": "موقع المشروع (بالعربية)",
+        "project_stages_en": "مراحل المشروع (بالإنجليزية)",
+        "project_stages_ar": "مراحل المشروع (بالعربية)",
+        "services_en": "الخدمات (بالإنجليزية)",
+        "services_ar": "الخدمات (بالعربية)",
+        "licenses_en": "الرخص (بالإنجليزية)",
+        "licenses_ar": "الرخص (بالعربية)"
+      },
+      "formErrors": {
+        "titleMinL": "يجب أن يكون العنوان على الأقل 3 أحرف",
+        "descMinL": "يجب أن يكون الوصف على الأقل 3 أحرف"
+      }
+    },
+    "EditProjects": {
+      "title": "تعديل المشروع",
+      "form": {
+        "labels": {
+          "title_en": "العنوان (بالإنجليزية)",
+          "title_ar": "العنوان (بالعربية)",
+          "description_en": "الوصف (بالإنجليزية)",
+          "description_ar": "الوصف (بالعربية)",
+          "period_en": "الفترة (بالإنجليزية)",
+          "period_ar": "الفترة (بالعربية)",
+          "type_en": "النوع (بالإنجليزية)",
+          "type_ar": "النوع (بالعربية)",
+          "location_en": "الموقع (بالإنجليزية)",
+          "location_ar": "الموقع (بالعربية)",
+          "project_stages_en": "مراحل المشروع (بالإنجليزية)",
+          "project_stages_ar": "مراحل المشروع (بالعربية)",
+          "services_en": "الخدمات (بالإنجليزية)",
+          "services_ar": "الخدمات (بالعربية)",
+          "licenses_en": "الرخص (بالإنجليزية)",
+          "licenses_ar": "الرخص (بالعربية)",
+          "status": "الحالة",
+          "main_image": "الصورة الرئيسية",
+          "images": "صور المعرض"
+        },
+        "placeholders": {
+          "title_en": "أدخل العنوان (بالإنجليزية)",
+          "title_ar": "أدخل العنوان (بالعربية)",
+          "description_en": "أدخل الوصف (بالإنجليزية)",
+          "description_ar": "أدخل الوصف (بالعربية)",
+          "period_en": "أدخل الفترة (بالإنجليزية)",
+          "period_ar": "أدخل الفترة (بالعربية)",
+          "type_en": "أدخل النوع (بالإنجليزية)",
+          "type_ar": "أدخل النوع (بالعربية)",
+          "location_en": "أدخل الموقع (بالإنجليزية)",
+          "location_ar": "أدخل الموقع (بالعربية)",
+          "project_stages_en": "أدخل مراحل المشروع (بالإنجليزية)",
+          "project_stages_ar": "أدخل مراحل المشروع (بالعربية)",
+          "services_en": "أدخل الخدمات (بالإنجليزية)",
+          "services_ar": "أدخل الخدمات (بالعربية)",
+          "licenses_en": "أدخل الرخص (بالإنجليزية)",
+          "licenses_ar": "أدخل الرخص (بالعربية)"
+        },
+        "formErrors": {
+          "titleMinL": "يجب أن يكون العنوان على الأقل 3 أحرف",
+          "descMinL": "يجب أن يكون الوصف على الأقل 3 أحرف"
+        },
+        "submit": {
+          "update": "تحديث المشروع",
+          "loading": "يتم التحديث..."
+        }
+      }
+    },
+    "Pagination": {
+      "previous": "السابق",
+      "next": "التالي",
+      "page": "الصفحة",
+      "of": "من"
+    },
+    "Table": {
+      "loading": "جارٍ التحميل...",
+      "noData": "لا توجد بيانات متاحة",
+      "placeholderImage": "/images/placeholder.jpg",
+      "Type": "النوع",
+      "Status": "الحالة"
+    }
+  },
+  "SEO": {
+    "material": "المادة",
+    "banks": "بنوك الاختبارات",
+    "notes": "المذكرات",
+    "package": "الباقات",
+    "teachers": "المعلمون",
+    "Projects": { "title": "المشاريع" },
+    "About": { "title": " نبذة عنا" },
+    "Contact": { "title": " تواصل معنا" },
+    "Services": { "title": "خدماتنا" },
+    "Products": { "title": "منتجاتنا" },
+    "Rent": { "title": "صفحة الايجار" },
+    "Sale": { "title": " صفحة البيع" },
+
+    "Home": {
+      "title": "الرئيسية",
+      "form": {
+        "toast": { "update": "تم تحديث معلومات محرك البحث بنجاح" },
+        "nameEn": "اسم الموقع (بالإنجليزية)",
+        "nameAr": "اسم الموقع (بالعربية)",
+        "titleEn": "العنوان (بالإنجليزية)",
+        "titleAr": "العنوان (بالعربية)",
+        "descEn": "الوصف (بالإنجليزية)",
+        "descAr": "الوصف (بالعربية)",
+        "keywordsEn": "الكلمات المفتاحية (بالإنجليزية)",
+        "keywordsAr": "الكلمات المفتاحية (بالعربية)",
+        "image": "صورة Open Graph",
+        "placeholders": {
+          "nameEn": "أدخل اسم الموقع باللغة الإنجليزية...",
+          "nameAr": "أدخل اسم الموقع باللغة العربية...",
+          "titleEn": "أدخل العنوان باللغة الإنجليزية...",
+          "titleAr": "أدخل العنوان باللغة العربية...",
+          "descEn": "أدخل الوصف باللغة الإنجليزية...",
+          "descAr": "أدخل الوصف باللغة العربية...",
+          "keywordsEn": "أدخل الكلمات المفتاحية باللغة الإنجليزية...",
+          "keywordsAr": "أدخل الكلمات المفتاحية باللغة العربية..."
+        },
+        "formErrors": {
+          "nameMinL": "يجب أن يكون اسم الموقع مكونًا من 3 أحرف على الأقل!",
+          "titleMinL": "يجب أن يكون العنوان مكونًا من 3 أحرف على الأقل!",
+          "descMinL": "يجب أن يكون الوصف مكونًا من 3 أحرف على الأقل!",
+          "keywordsMinL": "يجب أن تكون الكلمات المفتاحية مكونة من 3 أحرف على الأقل!"
+        },
+        "warning": "يرجى التأكد من أن الكلمات المفتاحية ذات صلة بمحتواك.",
+        "SEOEdit": "حفظ التغييرات"
+      }
+    }
+  },
+  "Settings": {
+    "title": "الإعدادات",
+    "form": {
+      "light_logo": "اللوجو الفاتح",
+      "dark_logo": "اللوجو الداكن",
+      "primary_phone": "رقم التليفون الاول",
+      "secondary_phone": "رقم التليفون الثاني",
+
+      "site_name_en": "(الإنجليزية) إسم موقع الويب",
+      "site_name_ar": "(العربية) إسم موقع الويب",
+      "phone": "رقم الهاتف",
+      "email": "البريد الإلكتروني",
+      "address": "العنوان (الإنجليزية)",
+      "address_ar": "العنوان (العربية)",
+      "facebook": "رابط فيسبوك",
+      "instagram": "رابط انستاجرام",
+      "linkedin": "رابط لينكد إن",
+      "youtube": "رابط يوتيوب",
+      "x": "رابط إكس",
+      "whatsapp": "رقم الواتس اب",
+      "footer_description": "الوصف (الإنجليزية)",
+      "footer_description_ar": "الوصف (العربية)",
+      "logo": "الشعار",
+      "logo_mobile": "شعار الهاتف",
+      "placeholders": {
+        "primary_phone": "رقم التليفون الاول",
+        "secondary_phone": "رقم التليفون الثاني",
+        "site_name_en": "(الإنجليزية) أدخل إسم الموقع...",
+        "site_name_ar": "(العربية) أدخل إسم الموقع...",
+        "phone": "أدخل رقم الهاتف...",
+        "email": "أدخل البريد الإلكتروني...",
+        "address": "أدخل العنوان بالإنجليزية...",
+        "address_ar": "أدخل العنوان بالعربية...",
+        "facebook": "أدخل رابط فيسبوك...",
+        "instagram": "أدخل رابط انستاجرام...",
+        "linkedin": "أدخل رابط لينكد إن...",
+        "youtube": "أدخل رابط يوتيوب...",
+        "x": "أدخل رابط إكس...",
+        "whatsapp": "أدخل رقم الواتس اب...",
+        "footer_description": "أدخل الوصف بالإنجليزية...",
+        "footer_description_ar": "أدخل الوصف بالعربية..."
+      }
+    },
+    "toast": {
+      "update": "تم تعديل الإعدادات بنجاح!"
+    },
+    "errors": {
+      "site_name": "الإسم يجب ان يكون 3 احرف علي الأقل",
+      "email": "البريد الإلكتروني يجب ان يكون صالح للإستخدام",
+      "footer_description": "الوصف يجب ان يكون 3 احرف علي الأقل",
+      "facebook": "رابط فيسبوك يجب ان يكون صالح للإستخدام",
+      "instagram": "رابط انستاجرام يجب ان يكون صالح للإستخدام",
+      "youtube": "رابط يوتيوب يجب ان يكون صالح للإستخدام",
+      "x": "رابط إكس يجب ان يكون صالح للإستخدام",
+      "linkedin": "رابط لينكد إن يجب ان يكون صالح للإستخدام",
+      "whatsapp": "رقم الواتس اب يجب ان يكون صالح للإستخدام",
+      "address": "العنوان يجب ان يكون 3 احرف علي الأقل"
+    },
+    "update": {
+      "title": "تعديل الإعدادات"
+    }
+  },
+  "Statistics": {
+    "title": "الإحصائيات",
+    "toast": {
+      "create": "تم إنشاء الإحصائيات بنجاح",
+      "update": "تم تحديث الإحصائيات بنجاح",
+      "delete": "تم حذف الإحصائيات بنجاح",
+      "error": "حدث خطأ ما"
+    },
+    "StoreStatistics": {
+      "description_en": "الوصف (بالإنجليزية)",
+      "description_ar": "الوصف (بالعربية)",
+      "title": "إضافة إحصائيات",
+      "titleOneEn": "العنوان  (بالإنجليزية)",
+      "titleOneAr": "العنوان  (بالعربية)",
+      "titleTwoEn": "العنوان الثاني (بالإنجليزية)",
+      "titleTwoAr": "العنوان الثاني (بالعربية)",
+      "titleThreeEn": "العنوان الثالث (بالإنجليزية)",
+      "titleThreeAr": "العنوان الثالث (بالعربية)",
+      "counterOne": "عميل سعيد",
+      "counterTwo": "عقار مباع",
+      "counterThree": "عقار تم ايجاره",
+      "counterFour": "تقييم العملاء",
+      "placeholders": {
+        "primary_phone": "رقم التليفون الاول",
+        "secondary_phone": "رقم التليفون الثاني",
+
+        "description_en": "أدخل الوصف باللغة الإنجليزية",
+        "description_ar": "أدخل الوصف باللغة العربية",
+        "titleOneEn": "عنوان الإحصائيات  (بالإنجليزية)",
+        "titleOneAr": "عنوان الإحصائيات  (بالعربية)",
+        "titleTwoEn": "عنوان الإحصائيات الثاني (بالإنجليزية)",
+        "titleTwoAr": "عنوان الإحصائيات الثاني (بالعربية)",
+        "titleThreeEn": "عنوان الإحصائيات الثالث (بالإنجليزية)",
+        "titleThreeAr": "عنوان الإحصائيات الثالث (بالعربية)",
+        "counterOne": "عميل سعيد",
+        "counterTwo": "عقار مباع",
+        "counterThree": "عقار تم ايجاره",
+        "counterFour": "تقييم العملاء"
+      },
+      "formErrors": {
+        "descMinL": "يجب أن يحتوي الوصف على 3 أحرف على الأقل",
+        "titleMinL": "يجب أن يكون العنوان على الأقل 3 أحرف",
+        "counterMinL": "يجب أن يكون العداد أكبر من 0"
+      }
+    },
+    "EditStatistics": {
+      "title": "تعديل الإحصائيات"
+    }
+  },
+  "ProjectsSection": {
+    "title": "المشاريع",
+    "toast": {
+      "create": "تم إنشاء المشروع بنجاح",
+      "update": "تم تحديث المشروع بنجاح",
+      "delete": "تم حذف المشروع بنجاح",
+      "error": "حدث خطأ ما"
+    },
+    "StoreProjects": {
+      "title": "إضافة مشروع",
+      "titleOneEn": "عنوان المشروع (بالإنجليزية)",
+      "titleOneAr": "عنوان المشروع (بالعربية)",
+      "descriptionEn": "وصف المشروع (بالإنجليزية)",
+      "descriptionAr": "وصف المشروع (بالعربية)",
+      "image": "صورة المشروع",
+      "placeholders": {
+        "detailed_description_en": "الوصف التفصيلي (بالإنجليزية)",
+        "detailed_description_ar": "الوصف التفصيلي (بالعربية)",
+        "titleOneEn": "أدخل عنوان المشروع (بالإنجليزية)",
+        "titleOneAr": "أدخل عنوان المشروع (بالعربية)",
+        "descriptionEn": "أدخل وصف المشروع (بالإنجليزية)",
+        "descriptionAr": "أدخل وصف المشروع (بالعربية)",
+        "image": "رفع صورة المشروع"
+      },
+      "formErrors": {
+        "titleMinL": "يجب أن يكون العنوان على الأقل 3 أحرف",
+        "descriptionMinL": "يجب أن يكون الوصف على الأقل 10 أحرف"
+      }
+    },
+    "EditProjects": {
+      "title": "تعديل المشروع"
+    },
+    "table": {
+      "image": "الصورة",
+      "action": "الإجراء",
+      "ActionCenter": {
+        "title": "الإجراءات",
+        "edit": "تعديل",
+        "delete": "حذف"
+      }
+    }
+  },
+  "Team": {
+    "title": "الفريق",
+    "toast": {
+      "create": "تم إنشاء عضو الفريق بنجاح",
+      "update": "تم تحديث عضو الفريق بنجاح",
+      "delete": "تم حذف عضو الفريق بنجاح",
+      "error": "حدث خطأ ما"
+    },
+    "StoreMember": {
+      "title": "إضافة عضو",
+      "nameEn": "اسم عضو الفريق (بالإنجليزية)",
+      "nameAr": "اسم عضو الفريق (بالعربية)",
+      "titleEn": "لقب عضو الفريق (بالإنجليزية)",
+      "titleAr": "لقب عضو الفريق (بالعربية)",
+      "image": "صورة عضو الفريق",
+      "placeholders": {
+        "nameEn": "أدخل اسم عضو الفريق (بالإنجليزية)",
+        "nameAr": "أدخل اسم عضو الفريق (بالعربية)",
+        "titleEn": "أدخل لقب عضو الفريق (بالإنجليزية)",
+        "titleAr": "أدخل لقب عضو الفريق (بالعربية)",
+        "image": "رفع صورة عضو الفريق"
+      },
+      "formErrors": {
+        "nameMinL": "يجب أن يكون الاسم على الأقل 3 أحرف",
+        "titleMinL": "يجب أن يكون اللقب على الأقل 3 أحرف"
+      }
+    },
+    "EditMember": {
+      "title": "تعديل عضو الفريق"
+    },
+    "table": {
+      "name": "الاسم",
+      "title": "اللقب",
+      "image": "الصورة",
+      "action": "الإجراء",
+      "ActionCenter": {
+        "title": "الإجراءات",
+        "edit": "تعديل",
+        "delete": "حذف"
+      }
+    }
+  },
+
+  "ContactUs": {
+    "title": "اتصل بنا",
+    "name": "الاسم",
+    "email": "البريد الإلكتروني",
+    "msg": "الرسالة",
+    "action": "الإجراء",
+    "delete": "حذف",
+    "loading": "جاري تحميل الطلبات",
+    "contactUsMsg": {
+      "contacts": "طلبات الاتصال",
+      "noContactsAvailable": "لا توجد طلبات اتصال",
+      "loadingContacts": "جاري تحميل الطلبات",
+      "confirmDelete": "تأكيد الحذف",
+      "areYouSureDelete": "هل أنت متأكد أنك تريد حذف هذا الطلب؟",
+      "yes": "نعم",
+      "no": "لا"
+    },
+    "pagination": {
+      "previous": "السابق",
+      "next": "التالي",
+      "page": "الصفحة"
+    },
+    "toast": {
+      "create": "تم اضافة الطلب بنجاح",
+      "update": "تم تحديث الطلب بنجاح",
+      "delete": "تم حذف الطلب بنجاح",
+      "error": "حدث خطأ ما"
+    }
+  },
+  "ProjectDetails": {
+    "title": "تفاصيل المشروع",
+    "toast": {
+      "create": "تم إنشاء المشروع بنجاح",
+      "update": "تم تحديث المشروع بنجاح",
+      "delete": "تم حذف المشروع بنجاح",
+      "error": "حدث خطأ ما"
+    },
+    "form": {
+      "counterOne": "المشاريع المنفذة",
+      "counterTwo": "المشاريع قيد التنفيذ",
+      "description_en": "وصف المشروع (بالإنجليزية)",
+      "description_ar": "وصف المشروع (بالعربية)",
+      "placeholders": {
+        "counterOne": "أدخل عدد المشاريع المنفذة",
+        "counterTwo": "أدخل عدد المشاريع قيد التنفيذ",
+        "description_en": "أدخل وصف المشروع (بالإنجليزية)",
+        "description_ar": "أدخل وصف المشروع (بالعربية)"
+      },
+      "formErrors": {
+        "counterMinL": "يجب أن تكون القيمة على الأقل 1",
+        "descriptionMinL": "يجب أن يكون الوصف على الأقل 3 أحرف"
+      }
+    },
+    "update": {
+      "title": "تحديث المشروع"
+    },
+    "errors": {
+      "description_en": "يجب أن يكون الوصف الإنجليزي على الأقل 3 أحرف",
+      "description_ar": "يجب أن يكون الوصف العربي على الأقل 3 أحرف"
+    }
+  },
+
+  "About": {
+    "StoreAbout": {
+      "title_en": "العنوان (بالإنجليزية)",
+      "title_ar": "العنوان (بالعربية)",
+      "placeholders": {
+        "title_en": "أدخل العنوان باللغة الإنجليزية",
+        "title_ar": "أدخل العنوان باللغة العربية",
+        "description_en": "أدخل الوصف باللغة الإنجليزية",
+        "description_ar": "أدخل الوصف باللغة العربية"
+      },
+      "formErrors": {
+        "titleMinL": "يجب أن يكون العنوان 3 أحرف على الأقل",
+        "descMinL": "يجب أن يكون الوصف 3 أحرف على الأقل"
+      }
+    },
+    "title": "معلومات عنا",
+    "toast": {
+      "update": "تم تحديث قسم المعلومات بنجاح",
+      "error": "حدث خطأ ما"
+    },
+    "form": {
+      "about_us_desc_en": "حولنا (بالإنجليزية)",
+      "about_us_desc_ar": "حولنا (بالعربية)",
+      "description_en": "وصف عن الشركة (بالإنجليزية)",
+      "description_ar": "وصف عن الشركة (بالعربية)",
+      "mission_en": "المهمة (بالإنجليزية)",
+      "mission_ar": "المهمة (بالعربية)",
+      "vision_en": "الرؤية (بالإنجليزية)",
+      "vision_ar": "الرؤية (بالعربية)",
+      "footer_description": "وصف التذييل",
+      "projects_desc_ar": "وصف المشاريع (بالعربية)",
+      "projects_desc_en": "وصف المشاريع (بالإنجليزية)",
+      "ceo_description_ar": "وصف رئيس مجلس الادارة (بالعربية)",
+      "ceo_description_en": "وصف رئيس مجلس الادارة (بالإنجليزية)",
+      "ceo_name_ar": "اسم رئيس مجلس الادارة (بالعربية)",
+      "ceo_name_en": "اسم رئيس مجلس الادارة (بالإنجليزية)",
+      "description_one_ar": "الوصف الأول (بالعربية)",
+      "description_one_en": "الوصف الأول (بالإنجليزية)",
+      "description_two_ar": "الوصف الثاني (بالعربية)",
+      "description_two_en": "الوصف الثاني (بالإنجليزية)",
+      "description_three_ar": "الوصف الثالث (بالعربية)",
+      "description_three_en": "الوصف الثالث (بالإنجليزية)",
+      "description_four_ar": "الوصف الرابع (بالعربية)",
+      "description_four_en": "الوصف الرابع (بالإنجليزية)",
+      "placeholders": {
+        "about_us_desc_en": "حولنا (بالإنجليزية)",
+        "about_us_desc_ar": "حولنا (بالعربية)",
+        "description_en": "أدخل وصف عن الشركة (بالإنجليزية)",
+        "description_ar": "أدخل وصف عن الشركة (بالعربية)",
+        "mission_en": "أدخل المهمة (بالإنجليزية)",
+        "mission_ar": "أدخل المهمة (بالعربية)",
+        "vision_en": "أدخل الرؤية (بالإنجليزية)",
+        "vision_ar": "أدخل الرؤية (بالعربية)",
+        "projects_desc_ar": "أدخل وصف المشاريع (بالعربية)",
+        "projects_desc_en": "أدخل وصف المشاريع (بالإنجليزية)",
+        "ceo_description_ar": "أدخل وصف رئيس مجلس الادارة (بالعربية)",
+        "ceo_description_en": "أدخل وصف رئيس مجلس الادارة (بالإنجليزية)",
+        "ceo_name_ar": "أدخل اسم رئيس مجلس الادارة (بالعربية)",
+        "ceo_name_en": "أدخل اسم رئيس مجلس الادارة (بالإنجليزية)",
+        "description_one_ar": "أدخل الوصف الأول (بالعربية)",
+        "description_one_en": "أدخل الوصف الأول (بالإنجليزية)",
+        "description_two_ar": "أدخل الوصف الثاني (بالعربية)",
+        "description_two_en": "أدخل الوصف الثاني (بالإنجليزية)",
+        "description_three_ar": "أدخل الوصف الثالث (بالعربية)",
+        "description_three_en": "أدخل الوصف الثالث (بالإنجليزية)",
+        "description_four_ar": "أدخل الوصف الرابع (بالعربية)",
+        "description_four_en": "أدخل الوصف الرابع (بالإنجليزية)"
+      },
+      "formErrors": {
+        "descriptionMinL": "يجب أن يكون الوصف مكونًا من 3 أحرف على الأقل",
+        "missionMinL": "يجب أن تكون المهمة مكونة من 3 أحرف على الأقل",
+        "visionMinL": "يجب أن تكون الرؤية مكونة من 3 أحرف على الأقل",
+        "projects_desc_ar_minL": "يجب أن يكون وصف المشاريع بالعربية مكونًا من 3 أحرف على الأقل",
+        "projects_desc_en_minL": "يجب أن يكون وصف المشاريع بالإنجليزية مكونًا من 3 أحرف على الأقل",
+        "ceo_description_ar_minL": "يجب أن يكون وصف رئيس مجلس الادارة بالعربية مكونًا من 3 أحرف على الأقل",
+        "ceo_description_en_minL": "يجب أن يكون وصف رئيس مجلس الادارة بالإنجليزية مكونًا من 3 أحرف على الأقل",
+        "ceo_name_ar_minL": "يجب أن يكون اسم رئيس مجلس الادارة بالعربية مكونًا من 3 أحرف على الأقل",
+        "ceo_name_en_minL": "يجب أن يكون اسم رئيس مجلس الادارة بالإنجليزية مكونًا من 3 أحرف على الأقل",
+        "description_one_ar_minL": "يجب أن يكون الوصف الأول بالعربية مكونًا من 3 أحرف على الأقل",
+        "description_one_en_minL": "يجب أن يكون الوصف الأول بالإنجليزية مكونًا من 3 أحرف على الأقل",
+        "description_two_ar_minL": "يجب أن يكون الوصف الثاني بالعربية مكونًا من 3 أحرف على الأقل",
+        "description_two_en_minL": "يجب أن يكون الوصف الثاني بالإنجليزية مكونًا من 3 أحرف على الأقل",
+        "description_three_ar_minL": "يجب أن يكون الوصف الثالث بالعربية مكونًا من 3 أحرف على الأقل",
+        "description_three_en_minL": "يجب أن يكون الوصف الثالث بالإنجليزية مكونًا من 3 أحرف على الأقل",
+        "description_four_ar_minL": "يجب أن يكون الوصف الرابع بالعربية مكونًا من 3 أحرف على الأقل",
+        "description_four_en_minL": "يجب أن يكون الوصف الرابع بالإنجليزية مكونًا من 3 أحرف على الأقل"
+      }
+    },
+    "update": {
+      "title": "تحديث معلومات عنا"
+    },
+    "errors": {
+      "description_en": "يجب أن يكون الوصف بالإنجليزية مكونًا من 3 أحرف على الأقل",
+      "description_ar": "يجب أن يكون الوصف بالعربية مكونًا من 3 أحرف على الأقل",
+      "mission_en": "يجب أن تكون المهمة بالإنجليزية مكونة من 3 أحرف على الأقل",
+      "mission_ar": "يجب أن تكون المهمة بالعربية مكونة من 3 أحرف على الأقل",
+      "vision_en": "يجب أن تكون الرؤية بالإنجليزية مكونة من 3 أحرف على الأقل",
+      "vision_ar": "يجب أن تكون الرؤية بالعربية مكونة من 3 أحرف على الأقل",
+      "projects_desc_ar": "يجب أن يكون وصف المشاريع بالعربية مكونًا من 3 أحرف على الأقل",
+      "projects_desc_en": "يجب أن يكون وصف المشاريع بالإنجليزية مكونًا من 3 أحرف على الأقل",
+      "ceo_description_ar": "يجب أن يكون وصف رئيس مجلس الادارة بالعربية مكونًا من 3 أحرف على الأقل",
+      "ceo_description_en": "يجب أن يكون وصف رئيس مجلس الادارة بالإنجليزية مكونًا من 3 أحرف على الأقل",
+      "ceo_name_ar": "يجب أن يكون اسم رئيس مجلس الادارة بالعربية مكونًا من 3 أحرف على الأقل",
+      "ceo_name_en": "يجب أن يكون اسم رئيس مجلس الادارة بالإنجليزية مكونًا من 3 أحرف على الأقل",
+      "description_one_ar": "يجب أن يكون الوصف الأول بالعربية مكونًا من 3 أحرف على الأقل",
+      "description_one_en": "يجب أن يكون الوصف الأول بالإنجليزية مكونًا من 3 أحرف على الأقل",
+      "description_two_ar": "يجب أن يكون الوصف الثاني بالعربية مكونًا من 3 أحرف على الأقل",
+      "description_two_en": "يجب أن يكون الوصف الثاني بالإنجليزية مكونًا من 3 أحرف على الأقل",
+      "description_three_ar": "يجب أن يكون الوصف الثالث بالعربية مكونًا من 3 أحرف على الأقل",
+      "description_three_en": "يجب أن يكون الوصف الثالث بالإنجليزية مكونًا من 3 أحرف على الأقل",
+      "description_four_ar": "يجب أن يكون الوصف الرابع بالعربية مكونًا من 3 أحرف على الأقل",
+      "description_four_en": "يجب أن يكون الوصف الرابع بالإنجليزية مكونًا من 3 أحرف على الأقل"
+    }
+  },
+  "Clients": {
+    "title": "عملائنا",
+    "table": {
+      "image": "الصورة",
+      "title": "الإسم",
+      "Desc": "الوصف",
+      "web": "رابط موقع الويب",
+      "mob": "رابط تطبيق الأندرويد",
+      "ios": "رابط تطبيق أبل",
+      "action": "العملية",
+      "ActionCenter": {
+        "title": "العمليات",
+        "edit": "تعديل",
+        "delete": "حذف"
+      }
+    },
+    "toast": {
+      "update": "تم تعديل العميل بنجاح!",
+      "delete": "تم حذف العميل بنجاح!"
+    },
+    "StoreClients": {
+      "title": "إضافة عميل",
+      "titleEn": "الإسم (الإنجليزية)",
+      "titleAr": "الإسم (العربية)",
+      "descEn": "الوصف (الإنجليزية)",
+      "descAr": "الوصف (العربية)",
+      "client_web_link": "رابط موقع الويب",
+      "client_mop_link": "رابط تطبيق الأندرويد",
+      "client_ios_link": "رابط تطبيق أبل",
+      "image": "صورة العميل",
+      "placeholders": {
+        "titleEn": "إسم العميل (الإنجليزية)",
+        "titleAr": "إسم العميل (العربية)",
+        "descEn": "وصف العميل (الإنجليزية)",
+        "descAr": "وصف العميل (العربية)",
+        "client_web_link": "رابط موقع الويب",
+        "client_mop_link": "رابط تطبيق الأندرويد",
+        "client_ios_link": "رابط تطبيق أبل"
+      },
+      "formErrors": {
+        "titleMinL": "الإسم يجب ان يكون 3 احرف علي الأقل",
+        "descMinL": "الوصف يجب ان يكون 3 احرف علي الأقل",
+        "webLinkMinL": "رابط موقع الويب يجب ان يكون صالح للإستخدام",
+        "mobLinkMinL": "رابط تطبيق الأندرويد يجب ان يكون صالح للإستخدام",
+        "iosLinkMinL": "رابط تطبيق أبل يجب ان يكون صالح للإستخدام"
+      }
+    },
+    "EditServices": {
+      "title": "تعديل العميل"
+    }
+  },
+
+  "Banner": {
+    "title": "إدارة عنوان الصفحة",
+    "StoreBanner": {
+      "about_us_title_en": "عنوان من نحن (بالإنجليزية)",
+      "about_us_title_ar": "عنوان من نحن (بالعربية)",
+      "contact_us_title_en": "عنوان تواصل معنا (بالإنجليزية)",
+      "contact_us_title_ar": "عنوان تواصل معنا (بالعربية)",
+      "placeholders": {
+        "about_us_title_en": "أدخل عنوان من نحن بالإنجليزية",
+        "about_us_title_ar": "أدخل عنوان من نحن بالعربية",
+        "contact_us_title_en": "أدخل عنوان تواصل معنا بالإنجليزية",
+        "contact_us_title_ar": "أدخل عنوان تواصل معنا بالعربية"
+      },
+      "formErrors": {
+        "titleMinL": "يجب أن يتكون العنوان من 3 أحرف على الأقل"
+      }
+    },
+    "form": {
+      "about_us_desc_ar": "وصف من نحن (بالعربية)",
+      "about_us_desc_en": "وصف من نحن (بالإنجليزية)",
+      "contact_us_desc_ar": "وصف تواصل معنا (بالعربية)",
+      "contact_us_desc_en": "وصف تواصل معنا (بالإنجليزية)",
+      "placeholders": {
+        "about_us_desc_ar": "أدخل وصف من نحن بالعربية",
+        "about_us_desc_en": "أدخل وصف من نحن بالإنجليزية",
+        "contact_us_desc_ar": "أدخل وصف تواصل معنا بالعربية",
+        "contact_us_desc_en": "أدخل وصف تواصل معنا بالإنجليزية"
+      }
+    },
+    "errors": {
+      "about_us_desc_ar": "يجب أن يكون الوصف مكونًا من 3 أحرف على الأقل",
+      "about_us_desc_en": "يجب أن يكون الوصف مكونًا من 3 أحرف على الأقل",
+      "contact_us_desc_ar": "يجب أن يكون الوصف مكونًا من 3 أحرف على الأقل",
+      "contact_us_desc_en": "يجب أن يكون الوصف مكونًا من 3 أحرف على الأقل"
+    },
+    "update": {
+      "title": "تحديث عنوان الصفحة"
+    },
+    "toast": {
+      "update": "تم تحديث عنوان الصفحة بنجاح!"
+    }
+  },
+  "Reviews": {
+    "approve": "الموافقة",
+    "disapprove": "إلغاء الموافقة",
+    "title": "مراجعات العملاء",
+    "toast": {
+      "error": "حدث خطأ. يرجى المحاولة مرة أخرى.",
+      "approved": "تمت الموافقة على المراجعة.",
+      "disapproved": "تم إلغاء الموافقة على المراجعة.",
+      "delete": "تم حذف المراجعة بنجاح."
+    },
+    "StoreReviews": {
+      "title": "إضافة مراجعة",
+      "name_en": "الاسم (بالإنجليزية)",
+      "name_ar": "الاسم (بالعربية)",
+      "rating": "التقييم",
+      "review": "المراجعة",
+      "image": "الصورة",
+      "placeholders": {
+        "name_en": "أدخل الاسم باللغة الإنجليزية",
+        "name_ar": "أدخل الاسم باللغة العربية",
+        "rating": "أدخل تقييمًا بين 1 و 5",
+        "review": "أدخل مراجعتك"
+      },
+      "formErrors": {
+        "name_en": "يجب أن يكون الاسم باللغة الإنجليزية مكونًا من 3 أحرف على الأقل",
+        "name_ar": "يجب أن يكون الاسم باللغة العربية مكونًا من 3 أحرف على الأقل",
+        "rating": "يجب أن يكون التقييم بين 1 و 5",
+        "review": "يجب أن تكون المراجعة مكونة من 3 أحرف على الأقل"
+      }
+    },
+    "loading-reviews": "جارٍ تحميل المراجعات",
+    "no-contacts-available": "لا توجد مراجعات متاحة",
+    "modal": {
+      "title": "تأكيد الحذف",
+      "message": "هل أنت متأكد أنك تريد حذف هذه المراجعة؟",
+      "yes": "نعم",
+      "no": "لا"
+    },
+    "review": "المراجعة",
+    "delete": "حذف"
+  },
+
+  "Supporters": {
+    "title": "شركاؤنا",
+    "table": {
+      "image": "الصورة",
+      "title": "الاسم",
+      "Desc": "الوصف",
+      "web": "رابط الويب",
+      "mob": "رابط أندرويد",
+      "ios": "رابط iOS",
+      "action": "الإجراء",
+      "ActionCenter": {
+        "title": "مركز الإجراءات",
+        "edit": "تعديل",
+        "delete": "حذف"
+      }
+    },
+    "toast": {
+      "update": "تم تحديث الشريك بنجاح!",
+      "delete": "تم حذف الشريك بنجاح!"
+    },
+    "StoreSupporters": {
+      "title": "إضافة شريك",
+      "titleEn": "الاسم (بالإنجليزية)",
+      "titleAr": "الاسم (بالعربية)",
+      "descEn": "الوصف (بالإنجليزية)",
+      "descAr": "الوصف (بالعربية)",
+      "client_web_link": "رابط الويب",
+      "client_mop_link": "رابط أندرويد",
+      "client_ios_link": "رابط iOS",
+      "image": "صورة الشريك",
+      "placeholders": {
+        "titleEn": "اسم الشريك (بالإنجليزية)",
+        "titleAr": "اسم الشريك (بالعربية)",
+        "descEn": "وصف الشريك (بالإنجليزية)",
+        "descAr": "وصف الشريك (بالعربية)",
+        "client_web_link": "رابط الويب",
+        "client_mop_link": "رابط أندرويد",
+        "client_ios_link": "رابط iOS"
+      },
+      "formErrors": {
+        "titleMinL": "يجب أن يكون العنوان مكونًا من 3 أحرف على الأقل",
+        "descMinL": "يجب أن يكون الوصف مكونًا من 3 أحرف على الأقل",
+        "webLinkMinL": "يجب أن يكون رابط الويب رابطًا صالحًا",
+        "mobLinkMinL": "يجب أن يكون رابط أندرويد رابطًا صالحًا",
+        "iosLinkMinL": "يجب أن يكون رابط iOS رابطًا صالحًا"
+      }
+    },
+    "EditSupporters": {
+      "title": "تعديل الشريك"
+    }
+  },
+  "Property": {
+    "title": "العقارات",
+
+    "options": {
+      "sale": "بيع",
+      "rent": "إيجار"
+    },
+    "toast": {
+      "update": "تم تحديث العقار بنجاح",
+      "delete": "تم حذف العقار بنجاح"
+    },
+    "StoreProperty": {
+      "link": "عنوان العقار",
+      "isinhome": "هل توجد في الرئيسية ؟",
+      "isavailable": "هل متاح ؟",
+      "title": "إضافة عقار",
+      "title_en": "عنوان العقار (إنجليزي)",
+      "title_ar": "عنوان العقار (عربي)",
+      "description_en": "وصف العقار (إنجليزي)",
+      "description_ar": "وصف العقار (عربي)",
+      "price": "السعر",
+      "area": "المساحة",
+      "rooms": "الغرف",
+      "bathrooms": "الحمامات",
+      "floor_en": "الطابق (إنجليزي)",
+      "floor_ar": "الطابق (عربي)",
+      "address_en": "العنوان (إنجليزي)",
+      "address_ar": "العنوان (عربي)",
+      "furnishing_en": "الأثاث (إنجليزي)",
+      "furnishing_ar": "الأثاث (عربي)",
+      "finishing_en": "التشطيب (إنجليزي)",
+      "finishing_ar": "التشطيب (عربي)",
+      "main_image": "الصورة الرئيسية",
+      "gallery": "المعرض",
+      "selectKey": "اختر نوع العرض",
+      "detailed_description_en": "الوصف التفصيلي (إنجليزي)",
+      "detailed_description_ar": "الوصف التفصيلي (عربي)",
+      "formErrors": {
+        "offerTypeRequired": "النوع مطلوب",
+        "required": "هذا الحقل مطلوب",
+        "titleMinL": "يجب أن يكون العنوان على الأقل 3 أحرف",
+        "descMinL": "يجب أن يكون الوصف على الأقل 3 أحرف",
+        "productIdRequired": "معرف المنتج مطلوب"
+      },
+      "placeholders": {
+        "link": "أدخل رابط العنوان",
+        "title_en": "أدخل العنوان بالإنجليزية",
+        "title_ar": "أدخل العنوان بالعربية",
+        "description_en": "أدخل الوصف بالإنجليزية",
+        "description_ar": "أدخل الوصف بالعربية",
+        "price": "أدخل السعر",
+        "area": "أدخل المساحة",
+        "rooms": "أدخل عدد الغرف",
+        "bathrooms": "أدخل عدد الحمامات",
+        "floor_en": "أدخل الطابق بالإنجليزية",
+        "floor_ar": "أدخل الطابق بالعربية",
+        "address_en": "أدخل العنوان بالإنجليزية",
+        "address_ar": "أدخل العنوان بالعربية",
+        "furnishing_en": "أدخل تفاصيل الأثاث بالإنجليزية",
+        "furnishing_ar": "أدخل تفاصيل الأثاث بالعربية",
+        "finishing_en": "أدخل تفاصيل التشطيب بالإنجليزية",
+        "finishing_ar": "أدخل تفاصيل التشطيب بالعربية",
+        "detailed_description_en": "أدخل الوصف التفصيلي بالإنجليزية",
+        "detailed_description_ar": "أدخل الوصف التفصيلي بالعربية"
+      }
+    },
+    "EditProperty": {
+      "title": "تعديل العقار",
+      "selectKey": "اختر نوع العقار"
+    },
+    "table": {
+      "image": "الصورة",
+      "title": "العنوان",
+      "Desc": "الوصف",
+      "type": "نوع العقار",
+      "action": "الإجراء",
+      "ActionCenter": {
+        "title": "مركز الإجراءات",
+        "edit": "تعديل",
+        "delete": "حذف"
+      }
+    }
+  },
+
+  "RealEstateCategory": {
+    "title": "فئات العقارات",
+    "toast": {
+      "delete": "تم حذف الفئة بنجاح"
+    },
+    "EditRealEstateCategory": {
+      "title": "تعديل فئة العقارات"
+    },
+    "StoreRealEstateCategory": {
+      "title": "إضافة فئة عقارات",
+      "titleEn": "عنوان الفئة (إنجليزي)",
+      "titleAr": "عنوان الفئة (عربي)",
+      "formErrors": {
+        "titleMinL": "يجب أن يكون العنوان على الأقل 3 أحرف"
+      },
+      "placeholders": {
+        "titleEn": "أدخل عنوان الفئة بالإنجليزية",
+        "titleAr": "أدخل عنوان الفئة بالعربية"
+      }
+    },
+    "table": {
+      "title": "العنوان",
+      "action": "الإجراء",
+      "ActionCenter": {
+        "title": "مركز الإجراءات",
+        "edit": "تعديل",
+        "delete": "حذف"
+      }
+    },
+    "modal": {
+      "confirmationTitle": "تأكيد الحذف",
+      "confirmationMessage": "هل أنت متأكد أنك تريد حذف هذه الفئة؟",
+      "cancel": "إلغاء",
+      "confirm": "تأكيد"
+    }
+  },
+
+  "Inspections": {
+    "propertyDetailsLink": "لينك تفاصيل العقار",
+
+    "viewDetails": "عرض التفاصيل",
+
+    "EditInspections": {
+      "title": "تفاصيل المعاينات"
+    },
+
+    "phone": "الهاتف",
+    "address": "الاسم",
+    "offer_type": "نوع العرض",
+    "date": "التاريخ",
+    "time": "الوقت",
+    "description": "الوصف",
+    "requester_type": "نوع مقدم الطلب",
+    "status": "الحالة",
+    "noImagesFound": "لا توجد صور.",
+    "toast": {
+      "fetchError": "فشل في جلب البيانات. حاول مرة أخرى.",
+      "delete": "تم حذف طلب المعاينات بنجاح.",
+      "deleteError": "فشل في حذف طلب المعاينات.",
+      "completed": "تم وضع علامة على المعاينات كمكتمل.",
+      "cancel": "تم إلغاء طلب المعاينات بنجاح."
+    },
+    "table": {
+      "date": "التاريخ",
+      "image": "الصورة",
+      "title": "الاسم",
+      "Desc": "الوصف",
+      "phone": "الهاتف",
+      "offerType": "نوع العرض",
+      "status": "الحالة",
+      "action": "الإجراء",
+      "ActionCenter": {
+        "title": "الإجراءات",
+        "show": "عرض",
+        "markCompleted": "وضع علامة كمكتمل",
+        "cancel": "إلغاء",
+        "delete": "حذف"
+      }
+    },
+    "details": {
+      "phone": "الهاتف",
+      "address": "العنوان",
+      "offer_type": "نوع العرض",
+      "date": "التاريخ",
+      "time": "الوقت",
+      "description": "الوصف",
+      "requester_type": "نوع مقدم الطلب",
+      "status": "الحالة"
+    },
+    "tabs": {
+      "details": "التفاصيل",
+      "images": "الصور"
+    },
+    "title": "طلبات المعاينات",
+    "history": "تاريخ طلبات المعاينات",
+    "NoImages": "لا توجد صور."
+  },
+
+  "Reservations": {
+    "propertyMap": "لينك العقار",
+    "title": "طلبات الحجز",
+    "history": "تاريخ الحجز",
+    "noData": "لا توجد بيانات",
+    "EditReservations": {
+      "title": " تفاصيل الحجز"
+    },
+    "toast": {
+      "fetchError": "فشل في جلب طلبات الحجز.",
+      "delete": "تم حذف الحجز بنجاح.",
+      "deleteError": "فشل في حذف الحجز.",
+      "completed": "تم وضع علامة على الحجز كمكتمل.",
+      "error": "حدث خطأ.",
+      "cancel": "تم إلغاء الحجز بنجاح."
+    },
+    "table": {
+      "Date": "التاريخ",
+      "name": "الاسم",
+      "phone": "رقم الهاتف",
+      "status": "الحالة",
+      "time": "الوقت",
+      "action": "الإجراء",
+      "ActionCenter": {
+        "name": "الإجراءات",
+        "show": "عرض التفاصيل",
+        "markascompleted": "وضع علامة كمكتمل",
+        "cancel": "إلغاء الحجز",
+        "delete": "حذف الحجز"
+      }
+    },
+    "tabs": {
+      "details": "التفاصيل"
+    },
+    "phone": "رقم الهاتف",
+    "date": "التاريخ",
+    "time": "الوقت",
+    "property": "العقار",
+    "status": "الحالة"
+  },
+
+  "BlockedNumbers": {
+    "title": "الأرقام المحظورة",
+    "toast": {
+      "fetchError": "فشل في جلب الأرقام المحظورة.",
+      "completed": "تم إلغاء الحظر عن الرقم بنجاح.",
+      "error": "حدث خطأ."
+    },
+    "table": {
+      "title": "الأرقام المحظورة",
+      "action": "الإجراء",
+      "ActionCenter": {
+        "name": "الإجراءات",
+        "unblock": "إلغاء الحظر"
+      }
+    },
+    "StoreBlockedNumbers": {
+      "title": "حظر رقم",
+      "placeholders": {
+        "title": "أدخل رقم الهاتف"
+      },
+      "formErrors": {
+        "titleMinL": "يجب أن يتكون رقم الهاتف من 3 أحرف على الأقل."
+      }
+    }
+  },
+
+  "HomeTitle": {
+    "title": "عنوان الصفحة الرئيسية",
+    "toast": {
+      "update": "تم تحديث العنوان بنجاح",
+      "error": "حدث خطأ ما"
+    },
+    "StoreHomeTitle": {
+      "title_en": "العنوان (بالإنجليزية)",
+      "title_ar": "العنوان (بالعربية)",
+      "placeholders": {
+        "title_en": "أدخل العنوان باللغة الإنجليزية",
+        "title_ar": "أدخل العنوان باللغة العربية",
+        "description_en": "أدخل الوصف باللغة الإنجليزية",
+        "description_ar": "أدخل الوصف باللغة العربية"
+      },
+      "formErrors": {
+        "titleMinL": "يجب أن يكون العنوان 3 أحرف على الأقل",
+        "descMinL": "يجب أن يكون الوصف 3 أحرف على الأقل"
+      }
+    },
+    "form": {
+      "description_en": "الوصف (بالإنجليزية)",
+      "description_ar": "الوصف (بالعربية)"
+    },
+    "errors": {
+      "description_en": "يجب أن يكون الوصف 3 أحرف على الأقل",
+      "description_ar": "يجب أن يكون الوصف 3 أحرف على الأقل"
+    },
+    "update": {
+      "title": "تحديث العنوان"
+    }
+  },
+  "ChooseUs": {
+    "title": "اخترنا",
+    "toast": {
+      "update": "تم تحديث قسم اخترنا بنجاح.",
+      "delete": "تم حذف قسم اخترنا بنجاح."
+    },
+    "table": {
+      "image": "صورة",
+      "title": "العنوان",
+      "Desc": "الوصف",
+      "action": "الإجراء",
+      "ActionCenter": {
+        "title": "مركز الإجراءات",
+        "edit": "تعديل",
+        "delete": "حذف"
+      }
+    },
+    "EditChooseUs": {
+      "title": "تعديل اخترنا"
+    },
+    "StoreChooseUs": {
+      "title": "إضافة اخترنا",
+      "titleEn": "العنوان (بالإنجليزية)",
+      "titleAr": "العنوان (بالعربية)",
+      "descEn": "الوصف (بالإنجليزية)",
+      "descAr": "الوصف (بالعربية)",
+      "image": "صورة اخترنا",
+      "placeholders": {
+        "titleEn": "أدخل العنوان بالإنجليزية",
+        "titleAr": "أدخل العنوان بالعربية",
+        "descEn": "أدخل الوصف بالإنجليزية",
+        "descAr": "أدخل الوصف بالعربية"
+      },
+      "formErrors": {
+        "titleMinL": "يجب أن يكون العنوان مكوناً من 3 أحرف على الأقل.",
+        "descMinL": "يجب أن يكون الوصف مكوناً من 3 أحرف على الأقل."
+      }
+    }
+  },
+
+  "MarketingSteps": {
+    "title": "خطوات التسويق",
+    "toast": {
+      "update": "تم تحديث خطوة التسويق بنجاح",
+      "delete": "تم حذف خطوة التسويق بنجاح",
+      "error": "حدث خطأ ما"
+    },
+    "EditMarketingSteps": {
+      "title": "تعديل خطوة التسويق"
+    },
+    "StoreMarketingSteps": {
+      "titleEn": "العنوان (بالإنجليزية)",
+      "titleAr": "العنوان (بالعربية)",
+      "descEn": "الوصف (بالإنجليزية)",
+      "descAr": "الوصف (بالعربية)",
+      "image": "الأيقونة",
+      "placeholders": {
+        "titleEn": "أدخل العنوان باللغة الإنجليزية",
+        "titleAr": "أدخل العنوان باللغة العربية",
+        "descEn": "أدخل الوصف باللغة الإنجليزية",
+        "descAr": "أدخل الوصف باللغة العربية"
+      },
+      "formErrors": {
+        "titleMinL": "يجب أن يكون العنوان 3 أحرف على الأقل",
+        "descMinL": "يجب أن يكون الوصف 3 أحرف على الأقل"
+      }
+    },
+    "table": {
+      "image": "الأيقونة",
+      "title": "العنوان",
+      "Desc": "الوصف",
+      "action": "الإجراءات",
+      "ActionCenter": {
+        "title": "مركز الإجراءات",
+        "edit": "تعديل"
+      }
+    }
+  },
+  "OfferType": {
+    "rent": "إيجار",
+    "sale": "بيع"
+  },
+  "Status": {
+    "pending": "قيد الانتظار",
+    "completed": "مكتمل",
+    "cancelled": "ملغي"
+  },
+
+  "Grades": {
+    "title": "المواد",
+    "table": {
+      "title": "العنوان",
+      "Desc": "الوصف",
+      "toggle": "تغيير الحالة",
+      "action": "الإجراءات",
+      "active": "نشط",
+      "inactive": "غير نشط",
+      "ActionCenter": {
+        "books": "المذكرات",
+        "title": "الإجراءات",
+        "show": "عرض المواد",
+        "showScientific": "علمي",
+        "showLiterary": "ادبي"
+      }
+    }
+  },
+
+  "Courses": {
+    "title": "المواد",
+    "table": {
+      "teacher": "المدرس",
+      "teacherearnings": "ارباح المدرس من المادة",
+      "title": "العنوان",
+      "toggle": "تبديل الحالة",
+      "monthly_price": "سعر الشهر",
+      "term_price": "سعر الترم",
+      "action": "الإجراءات"
+    },
+    "status": {
+      "active": "نشط",
+      "inactive": "غير نشط"
+    },
+    "ActionCenter": {
+      "title": "الإجراءات",
+      "edit": "تعديل",
+      "delete": "حذف"
+    },
+    "EditCourses": {
+      "submit": "تعديل المادة",
+      "placeholders": {
+        "termPrice": "سعر الترم",
+        "monthlyPrice": "سعر الشهر"
+      },
+      "title": "تعديل المادة",
+      "termPrice": "سعر الترم",
+      "monthlyPrice": "سعر الشهر"
+    },
+    "toast": { "update": "تم تعديل المادة بنجاح" }
+  },
+  "Teachers": {
+    "title": "نظرة عامة على المعلمين",
+    "EditTeachers": {
+      "title": "تعديل المعلم"
+    },
+    "StoreTeachers": {
+      "title": "إضافة معلم جديد",
+      "titleEn": "العنوان (بالإنجليزية)",
+      "titleAr": "العنوان (بالعربية)",
+      "descEn": "الوصف (بالإنجليزية)",
+      "descAr": "الوصف (بالعربية)",
+      "image": "رفع الصورة",
+      "placeholders": {
+        "titleEn": "أدخل العنوان بالإنجليزية",
+        "titleAr": "أدخل العنوان بالعربية",
+        "descEn": "أدخل الوصف بالإنجليزية",
+        "descAr": "أدخل الوصف بالعربية"
+      },
+      "formErrors": {
+        "titleMinL": "يجب أن يكون العنوان 3 أحرف على الأقل",
+        "descMinL": "يجب أن يكون الوصف 3 أحرف على الأقل"
+      }
+    },
+    "toast": {
+      "update": "تم تحديث بيانات المعلم بنجاح!",
+      "delete": "تم حذف المعلم بنجاح!"
+    },
+    "table": {
+      "password": "الباسورد",
+      "courses": "المواد",
+      "noCourses": "لا يوجد مواد",
+      "image": "صورة",
+      "name": "الاسم",
+      "type": "النوع",
+      "bio": "السيرة الذاتية",
+      "experience": "الخبرة",
+      "years": "سنوات",
+      "title": "العنوان",
+      "Desc": "الوصف",
+      "action": "الإجراءات",
+      "ActionCenter": {
+        "title": "الإجراءات",
+        "edit": "تعديل",
+        "delete": "حذف"
+      }
+    },
+    "types": {
+      "online_course": "مادة عبر الإنترنت",
+      "recorded_course": "مادة مسجلة",
+      "private_teacher": "معلم خاص"
+    }
+  },
+
+  "SuperTeachers": {
+    "total": "اجمالي عدد المدرسين المتميزين",
+    "searchPlaceholder": "ابحث عن اسم المعلم المتميز",
+    "title": "المعلمين المتميزين",
+    "EditSuperTeachers": {
+      "title": "تعديل معلم متميز",
+      "selectKey": "اختر مادة",
+      "gender": "اختر النوع",
+      "male": "ذكر",
+      "female": "أنثي",
+      "gradesSelectGrades": "اختر المرحلة",
+      "formErrors": {
+        "gradesRequired": "المواد مطلوبة",
+        "productIdRequired": "المادة مطلوبة",
+        "descMinL": "يجب أن يكون الوصف 3 أحرف على الأقل",
+        "passwordLength": "يجب أن تكون كلمة المرور 8 أحرف",
+        "titleMinL": "يجب أن يكون الاسم 3 أحرف على الأقل"
+      },
+      "toast": {
+        "update": "تم تحديث المعلم المتميز بنجاح",
+        "delete": "تم حذف المعلم المتميز بنجاح"
+      }
+    },
+    "StoreSuperTeachers": {
+      "passwordLength": " ",
+
+      "title": "إضافة معلم متميز جديد",
+      "placeholders": {
+        "password": "باسورد",
+        "name": "أدخل اسم المعلم",
+        "email": "أدخل بريد المعلم الإلكتروني",
+        "phone": "أدخل رقم هاتف المعلم",
+        "bioEn": "أدخل السيرة الذاتية بالإنجليزية",
+        "bioAr": "أدخل السيرة الذاتية بالعربية",
+        "descEn": "أدخل الوصف بالإنجليزية",
+        "descAr": "أدخل الوصف بالعربية",
+        "yearsOfExp": "أدخل سنوات الخبرة",
+        "videoProfitRate": "أدخل معدل أرباح "
+      },
+      "formErrors": {
+        "passwordLength": " يجب أن تكون كلمة المرور 8 أحرف على الاقل",
+        "phoneRequired": "الرقم مطلوب",
+        "phoneLength": "الرقم يجب ان بكون 8 ارقام",
+        "titleMinL": "يجب أن يكون الاسم 3 أحرف على الأقل",
+        "gradesRequired": "المواد مطلوبة",
+        "productIdRequired": "المادة مطلوبة",
+        "descMinL": "يجب أن يكون الوصف 3 أحرف على الأقل"
+      },
+      "courseSelectKey": "اختر مادة",
+      "gradesSelectGrades": "اختر المرحلة",
+      "bioEn": "السيرة الذاتية (بالإنجليزية)",
+      "bioAr": "السيرة الذاتية (بالعربية)",
+      "descEn": "الوصف (بالإنجليزية)",
+      "descAr": "الوصف (بالعربية)",
+      "password": "كلمة المرور",
+      "phone": "رقم الهاتف",
+      "email": "البريد الإلكتروني",
+      "name": "الاسم",
+      "image": "الصورة الشخصية",
+      "yearsOfExp": "سنوات الخبرة",
+      "videoProfitRate": "معدل أرباح "
+    },
+    "toast": {
+      "update": "تم تحديث المعلم المتميز بنجاح",
+      "delete": "تم حذف المعلم المتميز بنجاح"
+    }
+  },
+
+  "Students": {
+    "subscribe": {
+      "address": "ادخل تفاصيل العنوان",
+      "city": "المدينة",
+      "addressinput": "العنوان",
+      "save": "حفظ",
+      "cancel": "الغاء"
+    },
+    "total": "اجمالي عدد الطلاب",
+    "title": "الطلاب",
+    "toast": {
+      "subscribeupdate": "تم تحديث الاشتراك بنجاح",
+      "update": "تم تحديث الطالب بنجاح.",
+      "delete": "تم حذف الطالب بنجاح."
+    },
+    "table": {
+      "searchPlaceholder": "ابحث عن اسم الطالب",
+      "password": "الباسورد",
+      "name": "الاسم",
+      "phone": "الهاتف",
+      "grade": "الصف",
+      "status": "الحالة",
+      "action": "الإجراءات",
+      "ActionCenter": {
+        "subscribe": "اشترك",
+        "title": "مركز الإجراءات",
+        "edit": "تعديل",
+        "delete": "حذف"
+      }
+    },
+    "StoreStudents": {
+      "subscribe": "اشتراك",
+
+      "free": "مجاني",
+      "paid": "مدفوع",
+      "subscribetitle": "اشتراك الطالب",
+      "subscribtionTypeSelectKey": "حدد نوع الاشتراك",
+      "paymentType": "نوع الدفع",
+      "customPrice": "السعر المخصص",
+      "title": "إضافة طالب جديد",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف",
+      "password": "كلمة المرور",
+      "stageSelectKey": "اختر المرحلة",
+      "gradesSelectGrades": "اختر الصف",
+      "placeholders": {
+        "customPrice": "أدخل السعر المخصص",
+        "name": "أدخل اسم الطالب",
+        "email": "أدخل البريد الإلكتروني للطالب",
+        "phone": "أدخل رقم هاتف الطالب",
+        "password": "أدخل كلمة المرور"
+      },
+      "formErrors": {
+        "required": "هذا الحقل مطلوب",
+        "priceMin": "يجب أن يكون السعر 0 على الأقل",
+        "titleMinL": "يجب أن يكون الاسم 3 أحرف على الأقل.",
+        "invalidEmail": "يرجى إدخال بريد إلكتروني صالح.",
+        "emailRequired": "البريد الإلكتروني مطلوب.",
+        "gradesRequired": "الصف مطلوب.",
+        "offerTypeRequired": "المرحلة مطلوبة."
+      }
+    },
+    "EditStudents": {
+      "scientific": "علمي",
+      "lilerary": "ادبي",
+      "specialitySelectKey": "حدد التخصص",
+      "selectKey": "حدد المادة",
+      "packageSelectKey": "حدد الباقة",
+      "title": "تعديل الطالب",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف",
+      "password": "كلمة المرور",
+      "stageSelectKey": "اختر المرحلة",
+      "gradesSelectKey": "اختر الصف",
+      "placeholders": {
+        "name": "أدخل اسم الطالب",
+        "email": "أدخل البريد الإلكتروني للطالب",
+        "phone": "أدخل رقم هاتف الطالب",
+        "password": "أدخل كلمة المرور"
+      },
+      "formErrors": {
+        "passwordRequired": "الباسورد مطلوب",
+        "titleMinL": "يجب أن يكون الاسم 3 أحرف على الأقل.",
+        "invalidEmail": "يرجى إدخال بريد إلكتروني صالح.",
+        "emailRequired": "البريد الإلكتروني مطلوب.",
+        "gradesRequired": "الصف مطلوب.",
+        "offerTypeRequired": "المرحلة مطلوبة."
+      }
+    },
+    "options": {
+      "perSimister": " فصل دراسي",
+      "perMonth": "لكل شهر",
+      "course": "مادة",
+      "package": "باقة",
+      "primarySchool": "المرحلة الابتدائية",
+      "preparatorySchool": "المرحلة المتوسطة",
+      "highSchool": "المرحلة الثانوية"
+    },
+    "status": {
+      "unsubscribe": "غير مشترك",
+      "subscribe": "مشترك"
+    }
+  },
+
+
+
+  "Books": {
+    "options": {
+      "onlineteacher": "معلم اون لاين",
+      "privateteacher": "معلم حضوري",
+      "superteacher": "معلم متميز",
+      "bookteacher": "معلم مذكرات",
+      "termOne": "الترم الاول",
+      "termTwo": "الترم الثاني",
+      "primarySchool": "المرحلة الابتدائية",
+      "highSchool": "المرحلة الثانوية",
+      "preparatorySchool": "المرحلة المتوسطة"
+    },
+    "title": "المذكرات",
+    "EditBooks": {
+      "viewfile": "عرض الملف",
+      "title": "تعديل المذكرة",
+      "stageSelectKey": "اختر المرحلة",
+      "termSelectKey": "اختر الفصل الدراسي",
+      "teacherSelectKey": "اختر المعلم",
+      "gradeSelectKey": "اختر الصف",
+      "fileSample": "ملف عينة",
+      "image": "الصورة",
+      "submit": "تحديث",
+      "formErrors": {
+        "nameMinL": "يجب أن يكون الاسم على الأقل 3 أحرف.",
+        "priceMin": "يجب أن يكون السعر أكبر من أو يساوي 0.",
+        "quantityMin": "يجب أن تكون الكمية أكبر من أو تساوي 0.",
+        "stageTypeRequired": "اختيار المرحلة مطلوب.",
+        "termTypeRequired": "اختيار الفصل الدراسي مطلوب.",
+        "teacherRequired": "اختيار المعلم مطلوب.",
+        "gradeRequired": "اختيار الصف مطلوب."
+      }
+    },
+    "StoreBooks": {
+      "teacherearnings": "ارباح المدرس من الكتاب",
+      "teacherSelectKey": "اختر نوع المدرس",
+      "title": "إضافة مذكرة جديدة",
+      "nameEn": "الاسم باللغة الإنجليزية",
+      "nameAr": "الاسم باللغة العربية",
+      "price": "سعر المذكرة",
+      "quantity": "الكمية",
+      "image": "الصورة",
+      "printPrice": "سعر الطباعة",
+      "placeholders": {
+        "teacherearnings": "ارباح المدرس من الكتاب",
+        "printPrice": "سعر الطباعة",
+        "nameEn": "أدخل الاسم باللغة الإنجليزية",
+        "nameAr": "أدخل الاسم باللغة العربية",
+        "price": "أدخل السعر",
+        "quantity": "أدخل الكمية"
+      },
+      "formErrors": {
+        "nameMinL": "يجب أن يكون الاسم على الأقل 3 أحرف.",
+        "priceMin": "يجب أن يكون السعر أكبر من أو يساوي 0.",
+        "quantityMin": "يجب أن تكون الكمية أكبر من أو تساوي 0."
+      }
+    },
+    "toast": {
+      "update": "تم تحديث المذكرة بنجاح!",
+      "delete": "تم حذف المذكرة بنجاح!"
+    },
+    "table": {
+      "image": "الصورة",
+      "title": "العنوان",
+      "price": "السعر",
+      "print_price": "سعر الطباعة",
+      "teacher_name": "المعلم",
+      "teacher_profit": "ربح المدرس",
+      "nullTeacher": "لم يحدد بعد",
+      "term": "الفصل الدراسي",
+      "grade": "الصف",
+      "stage": "المرحلة",
+      "action": "الإجراءات",
+      "ActionCenter": {
+        "title": "مركز الإجراءات",
+        "edit": "تعديل",
+        "delete": "حذف"
+      }
+    }
+  },
+
+  "Packages": {
+    "title": "الباقات",
+    "EditPackages": {
+      "title": "تعديل الباقة"
+    },
+    "StorePackages": {
+      "title": "إضافة باقة",
+      "titleEn": "عنوان الباقة (بالإنجليزية)",
+      "titleAr": "عنوان الباقة (بالعربية)",
+      "descEn": "الوصف (بالإنجليزية)",
+      "descAr": "الوصف (بالعربية)",
+      "price": "السعر الأصلي",
+      "offer_price": "سعر العرض",
+      "stageSelectKey": "اختر المرحلة",
+      "packageSelectKey": "اختر نوع الباقة",
+      "gradeSelectKey": "اختر الصف",
+      "courseSelectKey": "اختر المواد",
+      "selectBooks": "اختر المذكرات",
+      "expiryDay": "تاريخ الانتهاء",
+      "isActive": "نشط؟",
+      "placeholders": {
+        "titleEn": "أدخل عنوان الباقة بالإنجليزية",
+        "titleAr": "أدخل عنوان الباقة بالعربية",
+        "descEn": "أدخل الوصف بالإنجليزية",
+        "descAr": "أدخل الوصف بالعربية",
+        "price": "أدخل سعر الباقة",
+        "offer_price": "أدخل سعر العرض",
+        "selectCoursesPlaceholder": "اختر المواد للباقة",
+        "selectBooksPlaceholder": "اختر المذكرات للباقة",
+        "selectExpiryDay": "اختر تاريخ الانتهاء"
+      },
+      "formErrors": {
+        "typeRequired": "النوع مطلوب",
+        "titleMinL": "يجب أن يكون العنوان على الأقل 3 أحرف.",
+        "descMinL": "يجب أن يكون الوصف على الأقل 3 أحرف.",
+        "priceMin": "يجب أن يكون السعر على الأقل 0.",
+        "stageTypeRequired": "مطلوب اختيار المرحلة.",
+        "gradeIdRequired": "مطلوب اختيار الصف.",
+        "courseRequired": "يرجى اختيار مادة واحدة على الأقل.",
+        "expiryDayRequired": "مطلوب تاريخ الانتهاء."
+      }
+    },
+    "table": {
+      "literary": "ادبي",
+      "gradeType": "علمي / ادبي",
+      "scientific": "علمي",
+      "image": "الصورة",
+      "title": "العنوان",
+      "description": "الوصف",
+      "price": "السعر",
+      "offerPrice": "سعر العرض",
+      "grade": "الصف",
+      "stage": "المرحلة",
+      "coursesBooks": "المواد / المذكرات",
+      "action": "الإجراء",
+      "courses": "المواد",
+      "books": "المذكرات",
+      "none": "لا يوجد",
+      "ActionCenter": {
+        "title": "مركز الإجراءات",
+        "edit": "تعديل",
+        "delete": "حذف"
+      }
+    },
+    "options": {
+      "primarySchool": "المرحلة الابتدائية",
+      "preparatorySchool": "المرحلة المتوسطة",
+      "highSchool": "المرحلة الثانوية",
+      "coursePackage": "باقة المواد",
+      "booksPackage": "باقة المذكرات",
+      "diamondPackage": "الباقة الماسية"
+    },
+    "toast": {
+      "update": "تم تحديث الباقة بنجاح!",
+      "delete": "تم حذف الباقة بنجاح!"
+    }
+  },
+  "PlatformControl": {
+    "title": "التحكم في المنصة",
+    "toast": {
+      "update": "تم تحديث الإعدادات بنجاح"
+    },
+    "EditPlatformControl": {
+      "termSelectKey": "اختر الترم",
+      "languageSelectKey": "اختر اللغة",
+      "themeSelectKey": "اختر السمة"
+    },
+    "options": {
+      "termOne": "الترم الاول",
+      "termTwo": "الترم الثاني",
+      "arabic": "العربية",
+      "english": "الإنجليزية",
+      "light": "الفاتح",
+      "dark": "الداكن"
+    },
+    "update": {
+      "title": "تحديث"
+    }
+  },
+  "formErrors": {
+    "passwordLength": " يجب أن تكون كلمة المرور 4 أحرف على الاقل",
+    "passwordRequired": "رقم المرور مطلوب"
+  },
+
+  "BookTeachers": {
+    "title": "معلمين المذكرات",
+    "EditBookTeachers": {
+      "title": "تعديل معلم المذكرات"
+    },
+    "StoreBookTeachers": {
+      "title": "إضافة معلم المذكرات",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "phone": "رقم الهاتف",
+      "placeholders": {
+        "name": "أدخل اسم المعلم",
+        "email": "أدخل البريد الإلكتروني",
+        "password": "أدخل كلمة المرور",
+        "phone": "أدخل رقم الهاتف"
+      },
+      "formErrors": {
+        "titleMinL": "يجب أن يكون الاسم 3 أحرف على الأقل",
+        "passwordRequired": "كلمة المرور مطلوبة",
+        "passwordLength": "يجب أن تتكون كلمة المرور من 4 أحرف على الأقل",
+        "phoneRequired": "رقم الهاتف مطلوب",
+        "phoneLength": "يجب أن يتكون رقم الهاتف من 8 أرقام"
+      }
+    },
+    "toast": {
+      "update": "تم تحديث معلم المذكرات بنجاح!",
+      "delete": "تم حذف معلم المذكرات بنجاح!"
+    },
+    "table": {
+      "name": "الاسم",
+      "type": "النوع",
+      "action": "الإجراء",
+      "ActionCenter": {
+        "title": "مركز الإجراءات",
+        "edit": "تعديل",
+        "delete": "حذف"
+      }
+    },
+    "types": {
+      "book_teacher": "معلم مذكرات"
+    }
+  },
+
+  "Dashboard": {
+    "title": "إعدادات لوحة التحكم",
+    "language": "لغة لوحة التحكم",
+    "theme": "سمة لوحة التحكم",
+    "options": {
+      "english": "الإنجليزية",
+      "arabic": "العربية",
+      "light": "الوضع الفاتح",
+      "dark": "الوضع الداكن"
+    }
+  },
+  "DashboardControl": {
+    "title": "التحكم في لوحة التحكم"
+  },
+
+  "Cities": {
+    "title": "المدن",
+    "EditCities": {
+      "title": "تعديل المحافظة"
+    },
+    "StoreCities": {
+      "title": "إضافة محافظة",
+      "nameEn": "اسم المحافظة (بالإنجليزية)",
+      "nameAr": "اسم المحافظة (بالعربية)",
+      "price": "سعر التوصيل",
+      "image": "صورة المحافظة",
+      "placeholders": {
+        "nameEn": "أدخل اسم المحافظة بالإنجليزية",
+        "nameAr": "أدخل اسم المحافظة بالعربية",
+        "price": "أدخل سعر التوصيل"
+      },
+      "formErrors": {
+        "nameRequired": "اسم المحافظة مطلوب.",
+        "nameMinL": "يجب أن يتكون اسم المحافظة من 3 أحرف على الأقل.",
+        "priceRequired": "سعر التوصيل مطلوب.",
+        "priceMin": "يجب أن يكون سعر التوصيل رقمًا موجبًا."
+      }
+    },
+    "table": {
+      "title": "اسم المحافظة",
+      "deliveryPrice": "سعر التوصيل",
+      "action": "الإجراءات",
+      "ActionCenter": {
+        "title": "مركز الإجراءات",
+        "edit": "تعديل المحافظة",
+        "delete": "حذف المحافظة"
+      }
+    },
+    "toast": {
+      "update": "تم تحديث المحافظة بنجاح!",
+      "delete": "تم حذف المحافظة بنجاح!"
+    },
+    "modal": {
+      "confirmationTitle": "تأكيد الحذف",
+      "confirmationMessage": "هل أنت متأكد أنك تريد حذف هذه المحافظة؟",
+      "cancel": "إلغاء",
+      "confirm": "تأكيد"
+    }
+  },
+  "Agents": {
+    "total": "اجمالي عدد المناديب",
+    "title": "المناديب",
+    "EditAgents": {
+      "title": "تعديل المندوب",
+      "citiesSelectKey": "اختر المدن",
+      "formErrors": {
+        "cityRequired": "يجب اختيار محافظة واحدة على الأقل."
+      }
+    },
+    "StoreAgents": {
+      "title": "إضافة مندوب",
+      "name": "اسم المندوب",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "phone": "رقم الهاتف",
+      "image": "صورة المندوب",
+      "citiesSelectKey": "اختر المدن",
+      "placeholders": {
+        "name": "أدخل اسم المندوب",
+        "email": "أدخل البريد الإلكتروني للمندوب",
+        "password": "أدخل كلمة المرور للمندوب",
+        "phone": "أدخل رقم الهاتف للمندوب"
+      },
+      "formErrors": {
+        "nameRequired": "اسم المندوب مطلوب.",
+        "passwordRequired": "كلمة المرور مطلوبة.",
+        "passwordLength": "يجب أن تتكون كلمة المرور من 4 أحرف على الأقل.",
+        "phoneRequired": "رقم الهاتف مطلوب.",
+        "phoneLength": "يجب أن يكون رقم الهاتف مكونًا من 8 أرقام.",
+        "citiesRequired": "يجب اختيار محافظة واحدة على الأقل."
+      }
+    },
+    "table": {
+      "searchPlaceholder": "ابحث عن اسم المندوب",
+      "image": "الصورة",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف",
+      "cities": "المدن",
+      "action": "الإجراءات",
+      "ActionCenter": {
+        "showStorage": "عرض المخزون",
+        "title": "مركز الإجراءات",
+        "edit": "تعديل المندوب",
+        "delete": "حذف المندوب"
+      }
+    },
+    "toast": {
+      "update": "تم تحديث المندوب بنجاح!",
+      "delete": "تم حذف المندوب بنجاح!"
+    }
+  },
+    "Exams": {
+      "title": "الاختبارات القصيرة",
+      "StoreExams": {
+        "short_first":"قصير اول",
+        "short_second":"قصير ثاني",
+        "title": "إنشاء اختبار قصير جديد",
+        "titleEn": "العنوان (بالإنجليزية)",
+        "titleAr": "العنوان (بالعربية)",
+        "image": "الصورة الرئيسية",
+        "exam": "ملف الاختبار قصير (PDF)",
+        "courseSelectKey": "المادة",
+        "update": "إنشاء الاختبار قصير",
+        "placeholders": {
+          "titleEn": "أدخل العنوان بالإنجليزية",
+          "titleAr": "أدخل العنوان بالعربية"
+        },
+        "formErrors": {
+          "titleMinL": "يجب أن يكون العنوان 3 أحرف على الأقل",
+          "courseRequired": "المادة مطلوبة"
+        }
+      },
+      "EditExams": {
+        "short_first":"قصير اول",
+        "short_second":"قصير ثاني",
+        "title": "تعديل الاختبار القصير",
+        "exam": "ملف الاختبار القصير (PDF)",
+        "viewFile": "عرض الملف",
+        "update": "تحديث الاختبار القصير"
+      },
+      "table": {
+        "image": "الصورة",
+        "title_ar": "العنوان (بالعربية)",
+        "course": "المادة",
+        "grade": "الصف",
+        "exam_link": "رابط الاختبار القصير",
+        "action": "الإجراء",
+        "view_exam": "عرض الاختبار القصير",
+        "ActionCenter": {
+          "title": "مركز الإجراءات",
+          "edit": "تعديل",
+          "delete": "حذف"
+        }
+      },
+      "toast": {
+        "bulkDeleteSuccess": "تم حذف البيانات بنجاع",
+        "bulkDeleteFail": "فشل في حذف البيانات",
+        "update": "تم تحديث الاختبار القصير بنجاح",
+        "delete": "تم حذف الاختبار القصير بنجاح"
+      }
+    },
+  
+    "ExamBanks": {
+      "title": "بنوك الاختبارات",
+      "StoreExamBanks": {
+        "title": "إنشاء بنك اختبارات جديد",
+        "titleEn": "العنوان (بالإنجليزية)",
+        "titleAr": "العنوان (بالعربية)",
+        "image": "الصورة الرئيسية",
+        "bank": "ملف بنك الاختبارات (PDF)",
+        "courseSelectKey": "المادة",
+        "update": "إنشاء بنك الاختبارات",
+        "placeholders": {
+          "titleEn": "أدخل العنوان بالإنجليزية",
+          "titleAr": "أدخل العنوان بالعربية"
+        },
+        "formErrors": {
+          "titleMinL": "يجب أن يكون العنوان 3 أحرف على الأقل",
+          "courseRequired": "المادة مطلوبة",
+          "imageRequired": "الصورة مطلوبة"
+        }
+      },
+      "EditExamBanks": {
+        "title": "تعديل بنك الاختبارات",
+        "bank": "ملف بنك الاختبارات (PDF)",
+        "viewFile": "عرض الملف",
+        "update": "تحديث بنك الاختبارات"
+      },
+      "table": {
+        "solved":"بنك محلول",
+        "unsolved":"بنك غير محلول",
+        "image": "الصورة",
+        "title_ar": "العنوان (بالعربية)",
+        "course": "المادة",
+        "grade": "الصف",
+        "exam_link": "رابط بنك الاختبارات",
+        "action": "الإجراء",
+        "view_exam": "عرض بنك الاختبارات",
+        "ActionCenter": {
+          "title": "مركز الإجراءات",
+          "edit": "تعديل",
+          "delete": "حذف"
+        }
+      },
+      "toast": {
+        "update": "تم تحديث بنك الاختبارات بنجاح",
+        "delete": "تم حذف بنك الاختبارات بنجاح"
+      }
+    },
+      "PreviousExams": {
+        "StoreExams": { 
+          "titleEn": "العنوان (بالإنجليزية)",
+          "titleAr": "العنوان (بالعربية)",
+          "image": "الصورة الرئيسية",
+          "placeholders": {
+            "titleEn": "أدخل العنوان بالإنجليزية",
+            "titleAr": "أدخل العنوان بالعربية"
+          },
+          "formErrors": {
+            "titleMinL": "يجب أن يكون العنوان 3 أحرف على الأقل"
+          }
+        },
+        "title": "الاختبارات السابقة",
+        "StorePreviousExams": {
+          "title": "إنشاء اختبار سابق جديد",
+          "titleEn": "العنوان (بالإنجليزية)",
+          "titleAr": "العنوان (بالعربية)",
+          "image": "الصورة الرئيسية",
+          "previous": "ملف الاختبار السابق (PDF)",
+          "courseSelectKey": "المادة",
+          "update": "إنشاء الاختبار السابق",
+          "placeholders": {
+            "titleEn": "أدخل العنوان بالإنجليزية",
+            "titleAr": "أدخل العنوان بالعربية"
+          },
+          "formErrors": {
+            "titleMinL": "يجب أن يكون العنوان 3 أحرف على الأقل",
+            "courseRequired": "المادة مطلوبة",
+            "imageRequired": "الصورة مطلوبة"
+          }
+        },
+        "EditExams": {
+          "title": "تعديل الاختبار السابق",
+          "previous": "ملف الاختبار السابق (PDF)",
+          "viewFile": "عرض الملف",
+          "update": "تحديث الاختبار السابق"
+        },
+        "table": {
+          "previous_solved":"سابق محلول",
+          "previous_unsolved":"سابق غير محلول",
+          "image": "الصورة",
+          "title_ar": "العنوان (بالعربية)",
+          "course": "المادة",
+          "grade": "الصف",
+          "exam_link": "رابط الاختبار السابق",
+          "action": "الإجراء",
+          "view_exam": "عرض الاختبار السابق",
+          "ActionCenter": {
+            "title": "مركز الإجراءات",
+            "edit": "تعديل",
+            "delete": "حذف"
+          }
+        },
+        "toast": {
+          "update": "تم تحديث الاختبار السابق بنجاح",
+          "delete": "تم حذف الاختبار السابق بنجاح"
+        }
+      },  
+       "BookSolutions": {
+        "StoreBookSolutions": {
+          "titleEn": "العنوان (بالإنجليزية)",
+          "titleAr": "العنوان (بالعربية)",
+          "image": "الصورة الرئيسية",
+          "placeholders": {
+            "titleEn": "أدخل العنوان بالإنجليزية",
+            "titleAr": "أدخل العنوان بالعربية"
+          },
+          "formErrors": {
+            "titleMinL": "يجب أن يكون العنوان 3 أحرف على الأقل"
+          }
+        },
+      "title": "حل الكتب المدرسية",
+      "StoreExams": {
+        "title": "إنشاء حل كتاب جديد",
+        "titleEn": "العنوان (بالإنجليزية)",
+        "titleAr": "العنوان (بالعربية)",
+        "image": "الصورة الرئيسية",
+        "solution": "ملف حل الكتاب (PDF)",
+        "courseSelectKey": "المادة",
+        "update": "إنشاء حل الكتاب",
+        "placeholders": {
+          "titleEn": "أدخل العنوان بالإنجليزية",
+          "titleAr": "أدخل العنوان بالعربية"
+        },
+        "formErrors": {
+          "titleMinL": "يجب أن يكون العنوان 3 أحرف على الأقل",
+          "courseRequired": "المادة مطلوبة",
+          "imageRequired": "الصورة مطلوبة"
+        }
+      },
+      "EditBookSolutions": {
+        "title": "تعديل حل الكتاب",
+        "solution": "ملف حل الكتاب (PDF)",
+        "viewFile": "عرض الملف",
+        "update": "تحديث حل الكتاب"
+      },
+      "table": {
+        "image": "الصورة",
+        "title_ar": "العنوان (بالعربية)",
+        "course": "المادة",
+        "grade": "الصف",
+        "exam_link": "رابط حل الكتاب",
+        "action": "الإجراء",
+        "view_exam": "عرض حل الكتاب",
+        "ActionCenter": {
+          "title": "مركز الإجراءات",
+          "edit": "تعديل",
+          "delete": "حذف"
+        }
+      },
+      "toast": {
+        "update": "تم تحديث حل الكتاب بنجاح",
+        "delete": "تم حذف حل الكتاب بنجاح"
+      }
+    }
+}
