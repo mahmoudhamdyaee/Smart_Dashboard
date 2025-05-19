@@ -2,11 +2,11 @@
   "locale": "ar",
   "welcome": "مرحباً",
   "sideLinks": {
-    "BookSolutions":"حل الكتب المدرسية",
-    "AddBookSolution":"اضافة حل للكتب المدرسية",
-    "PreviousExams":"الاختبارات السابقة",
-    "AddPreviousExam":"اضافة اختبار سابق",
-    "ExamBanks":"بنوك الاختبارات",
+    "BookSolutions": "حل الكتب المدرسية",
+    "AddBookSolution": "اضافة حل للكتب المدرسية",
+    "PreviousExams": "الاختبارات السابقة",
+    "AddPreviousExam": "اضافة اختبار سابق",
+    "ExamBanks": "بنوك الاختبارات",
     "ShowAgentsStorage": "عرض مخزون المناديب",
     "Agents": "المناديب",
     "ShowAgents": "عرض المناديب",
@@ -149,7 +149,8 @@
     "NewOrders": "الطلبات الجديدة",
     "CurrnetOrders": "الطلبات الحالية",
     "CompletedOrders": "الطلبات المكتملة",
-    "CollectedOrders": "الطلبات المحصلة"
+    "CollectedOrders": "الطلبات المحصلة",
+    "ShowTotalCopies": "الإحصائيات"
   },
   "card": {
     "eidt": "تعديل",
@@ -431,8 +432,14 @@
   },
 
   "Orders": {
+    "selectGrade": "اختر الصف",
+    "selectBook": "اختر المذكرة",
+    "from": "من",
+    "to": "إلى",
+    "resetFilters": "تصفية",
     "booksTotalPrice": "اجمالي سعر الكتب",
     "resetData": "تصفية الحساب",
+    "no-data-available": "لا توجد مذكرات متاحة.",
     "student": {
       "searchPlaceholder": "ابحث عن الطلب",
       "searchLabel": "ابحث عن الطلب"
@@ -473,6 +480,9 @@
       "total_price": "السعر الإجمالي",
       "action": "الإجراء",
       "no-data-available": "لا توجد طلبات متاحة.",
+      "Notes": "المذكرات",
+      "total_copies": "اجمالي النسخ",
+      "total_money": "اجمالي الملبغ",
       "ActionCenter": {
         "title": "الإجراءات",
         "cancel": "إلغاء الطلب"
@@ -2452,8 +2462,6 @@
     }
   },
 
-
-
   "Books": {
     "options": {
       "onlineteacher": "معلم اون لاين",
@@ -2795,218 +2803,218 @@
       "delete": "تم حذف المندوب بنجاح!"
     }
   },
-    "Exams": {
-      "title": "الاختبارات القصيرة",
-      "StoreExams": {
-        "short_first":"قصير اول",
-        "short_second":"قصير ثاني",
-        "title": "إنشاء اختبار قصير جديد",
-        "titleEn": "العنوان (بالإنجليزية)",
-        "titleAr": "العنوان (بالعربية)",
-        "image": "الصورة الرئيسية",
-        "exam": "ملف الاختبار قصير (PDF)",
-        "courseSelectKey": "المادة",
-        "update": "إنشاء الاختبار قصير",
-        "placeholders": {
-          "titleEn": "أدخل العنوان بالإنجليزية",
-          "titleAr": "أدخل العنوان بالعربية"
-        },
-        "formErrors": {
-          "titleMinL": "يجب أن يكون العنوان 3 أحرف على الأقل",
-          "courseRequired": "المادة مطلوبة"
-        }
+  "Exams": {
+    "title": "الاختبارات القصيرة",
+    "StoreExams": {
+      "short_first": "قصير اول",
+      "short_second": "قصير ثاني",
+      "title": "إنشاء اختبار قصير جديد",
+      "titleEn": "العنوان (بالإنجليزية)",
+      "titleAr": "العنوان (بالعربية)",
+      "image": "الصورة الرئيسية",
+      "exam": "ملف الاختبار قصير (PDF)",
+      "courseSelectKey": "المادة",
+      "update": "إنشاء الاختبار قصير",
+      "placeholders": {
+        "titleEn": "أدخل العنوان بالإنجليزية",
+        "titleAr": "أدخل العنوان بالعربية"
       },
-      "EditExams": {
-        "short_first":"قصير اول",
-        "short_second":"قصير ثاني",
-        "title": "تعديل الاختبار القصير",
-        "exam": "ملف الاختبار القصير (PDF)",
-        "viewFile": "عرض الملف",
-        "update": "تحديث الاختبار القصير"
-      },
-      "table": {
-        "image": "الصورة",
-        "title_ar": "العنوان (بالعربية)",
-        "course": "المادة",
-        "grade": "الصف",
-        "exam_link": "رابط الاختبار القصير",
-        "action": "الإجراء",
-        "view_exam": "عرض الاختبار القصير",
-        "ActionCenter": {
-          "title": "مركز الإجراءات",
-          "edit": "تعديل",
-          "delete": "حذف"
-        }
-      },
-      "toast": {
-        "bulkDeleteSuccess": "تم حذف البيانات بنجاع",
-        "bulkDeleteFail": "فشل في حذف البيانات",
-        "update": "تم تحديث الاختبار القصير بنجاح",
-        "delete": "تم حذف الاختبار القصير بنجاح"
+      "formErrors": {
+        "titleMinL": "يجب أن يكون العنوان 3 أحرف على الأقل",
+        "courseRequired": "المادة مطلوبة"
       }
     },
-  
-    "ExamBanks": {
-      "title": "بنوك الاختبارات",
-      "StoreExamBanks": {
-        "title": "إنشاء بنك اختبارات جديد",
-        "titleEn": "العنوان (بالإنجليزية)",
-        "titleAr": "العنوان (بالعربية)",
-        "image": "الصورة الرئيسية",
-        "bank": "ملف بنك الاختبارات (PDF)",
-        "courseSelectKey": "المادة",
-        "update": "إنشاء بنك الاختبارات",
-        "placeholders": {
-          "titleEn": "أدخل العنوان بالإنجليزية",
-          "titleAr": "أدخل العنوان بالعربية"
-        },
-        "formErrors": {
-          "titleMinL": "يجب أن يكون العنوان 3 أحرف على الأقل",
-          "courseRequired": "المادة مطلوبة",
-          "imageRequired": "الصورة مطلوبة"
-        }
-      },
-      "EditExamBanks": {
-        "title": "تعديل بنك الاختبارات",
-        "bank": "ملف بنك الاختبارات (PDF)",
-        "viewFile": "عرض الملف",
-        "update": "تحديث بنك الاختبارات"
-      },
-      "table": {
-        "solved":"بنك محلول",
-        "unsolved":"بنك غير محلول",
-        "image": "الصورة",
-        "title_ar": "العنوان (بالعربية)",
-        "course": "المادة",
-        "grade": "الصف",
-        "exam_link": "رابط بنك الاختبارات",
-        "action": "الإجراء",
-        "view_exam": "عرض بنك الاختبارات",
-        "ActionCenter": {
-          "title": "مركز الإجراءات",
-          "edit": "تعديل",
-          "delete": "حذف"
-        }
-      },
-      "toast": {
-        "update": "تم تحديث بنك الاختبارات بنجاح",
-        "delete": "تم حذف بنك الاختبارات بنجاح"
+    "EditExams": {
+      "short_first": "قصير اول",
+      "short_second": "قصير ثاني",
+      "title": "تعديل الاختبار القصير",
+      "exam": "ملف الاختبار القصير (PDF)",
+      "viewFile": "عرض الملف",
+      "update": "تحديث الاختبار القصير"
+    },
+    "table": {
+      "image": "الصورة",
+      "title_ar": "العنوان (بالعربية)",
+      "course": "المادة",
+      "grade": "الصف",
+      "exam_link": "رابط الاختبار القصير",
+      "action": "الإجراء",
+      "view_exam": "عرض الاختبار القصير",
+      "ActionCenter": {
+        "title": "مركز الإجراءات",
+        "edit": "تعديل",
+        "delete": "حذف"
       }
     },
-      "PreviousExams": {
-        "StoreExams": { 
-          "titleEn": "العنوان (بالإنجليزية)",
-          "titleAr": "العنوان (بالعربية)",
-          "image": "الصورة الرئيسية",
-          "placeholders": {
-            "titleEn": "أدخل العنوان بالإنجليزية",
-            "titleAr": "أدخل العنوان بالعربية"
-          },
-          "formErrors": {
-            "titleMinL": "يجب أن يكون العنوان 3 أحرف على الأقل"
-          }
-        },
-        "title": "الاختبارات السابقة",
-        "StorePreviousExams": {
-          "title": "إنشاء اختبار سابق جديد",
-          "titleEn": "العنوان (بالإنجليزية)",
-          "titleAr": "العنوان (بالعربية)",
-          "image": "الصورة الرئيسية",
-          "previous": "ملف الاختبار السابق (PDF)",
-          "courseSelectKey": "المادة",
-          "update": "إنشاء الاختبار السابق",
-          "placeholders": {
-            "titleEn": "أدخل العنوان بالإنجليزية",
-            "titleAr": "أدخل العنوان بالعربية"
-          },
-          "formErrors": {
-            "titleMinL": "يجب أن يكون العنوان 3 أحرف على الأقل",
-            "courseRequired": "المادة مطلوبة",
-            "imageRequired": "الصورة مطلوبة"
-          }
-        },
-        "EditExams": {
-          "title": "تعديل الاختبار السابق",
-          "previous": "ملف الاختبار السابق (PDF)",
-          "viewFile": "عرض الملف",
-          "update": "تحديث الاختبار السابق"
-        },
-        "table": {
-          "previous_solved":"سابق محلول",
-          "previous_unsolved":"سابق غير محلول",
-          "image": "الصورة",
-          "title_ar": "العنوان (بالعربية)",
-          "course": "المادة",
-          "grade": "الصف",
-          "exam_link": "رابط الاختبار السابق",
-          "action": "الإجراء",
-          "view_exam": "عرض الاختبار السابق",
-          "ActionCenter": {
-            "title": "مركز الإجراءات",
-            "edit": "تعديل",
-            "delete": "حذف"
-          }
-        },
-        "toast": {
-          "update": "تم تحديث الاختبار السابق بنجاح",
-          "delete": "تم حذف الاختبار السابق بنجاح"
-        }
-      },  
-       "BookSolutions": {
-        "StoreBookSolutions": {
-          "titleEn": "العنوان (بالإنجليزية)",
-          "titleAr": "العنوان (بالعربية)",
-          "image": "الصورة الرئيسية",
-          "placeholders": {
-            "titleEn": "أدخل العنوان بالإنجليزية",
-            "titleAr": "أدخل العنوان بالعربية"
-          },
-          "formErrors": {
-            "titleMinL": "يجب أن يكون العنوان 3 أحرف على الأقل"
-          }
-        },
-      "title": "حل الكتب المدرسية",
-      "StoreExams": {
-        "title": "إنشاء حل كتاب جديد",
-        "titleEn": "العنوان (بالإنجليزية)",
-        "titleAr": "العنوان (بالعربية)",
-        "image": "الصورة الرئيسية",
-        "solution": "ملف حل الكتاب (PDF)",
-        "courseSelectKey": "المادة",
-        "update": "إنشاء حل الكتاب",
-        "placeholders": {
-          "titleEn": "أدخل العنوان بالإنجليزية",
-          "titleAr": "أدخل العنوان بالعربية"
-        },
-        "formErrors": {
-          "titleMinL": "يجب أن يكون العنوان 3 أحرف على الأقل",
-          "courseRequired": "المادة مطلوبة",
-          "imageRequired": "الصورة مطلوبة"
-        }
-      },
-      "EditBookSolutions": {
-        "title": "تعديل حل الكتاب",
-        "solution": "ملف حل الكتاب (PDF)",
-        "viewFile": "عرض الملف",
-        "update": "تحديث حل الكتاب"
-      },
-      "table": {
-        "image": "الصورة",
-        "title_ar": "العنوان (بالعربية)",
-        "course": "المادة",
-        "grade": "الصف",
-        "exam_link": "رابط حل الكتاب",
-        "action": "الإجراء",
-        "view_exam": "عرض حل الكتاب",
-        "ActionCenter": {
-          "title": "مركز الإجراءات",
-          "edit": "تعديل",
-          "delete": "حذف"
-        }
-      },
-      "toast": {
-        "update": "تم تحديث حل الكتاب بنجاح",
-        "delete": "تم حذف حل الكتاب بنجاح"
-      }
+    "toast": {
+      "bulkDeleteSuccess": "تم حذف البيانات بنجاع",
+      "bulkDeleteFail": "فشل في حذف البيانات",
+      "update": "تم تحديث الاختبار القصير بنجاح",
+      "delete": "تم حذف الاختبار القصير بنجاح"
     }
+  },
+
+  "ExamBanks": {
+    "title": "بنوك الاختبارات",
+    "StoreExamBanks": {
+      "title": "إنشاء بنك اختبارات جديد",
+      "titleEn": "العنوان (بالإنجليزية)",
+      "titleAr": "العنوان (بالعربية)",
+      "image": "الصورة الرئيسية",
+      "bank": "ملف بنك الاختبارات (PDF)",
+      "courseSelectKey": "المادة",
+      "update": "إنشاء بنك الاختبارات",
+      "placeholders": {
+        "titleEn": "أدخل العنوان بالإنجليزية",
+        "titleAr": "أدخل العنوان بالعربية"
+      },
+      "formErrors": {
+        "titleMinL": "يجب أن يكون العنوان 3 أحرف على الأقل",
+        "courseRequired": "المادة مطلوبة",
+        "imageRequired": "الصورة مطلوبة"
+      }
+    },
+    "EditExamBanks": {
+      "title": "تعديل بنك الاختبارات",
+      "bank": "ملف بنك الاختبارات (PDF)",
+      "viewFile": "عرض الملف",
+      "update": "تحديث بنك الاختبارات"
+    },
+    "table": {
+      "solved": "بنك محلول",
+      "unsolved": "بنك غير محلول",
+      "image": "الصورة",
+      "title_ar": "العنوان (بالعربية)",
+      "course": "المادة",
+      "grade": "الصف",
+      "exam_link": "رابط بنك الاختبارات",
+      "action": "الإجراء",
+      "view_exam": "عرض بنك الاختبارات",
+      "ActionCenter": {
+        "title": "مركز الإجراءات",
+        "edit": "تعديل",
+        "delete": "حذف"
+      }
+    },
+    "toast": {
+      "update": "تم تحديث بنك الاختبارات بنجاح",
+      "delete": "تم حذف بنك الاختبارات بنجاح"
+    }
+  },
+  "PreviousExams": {
+    "StoreExams": {
+      "titleEn": "العنوان (بالإنجليزية)",
+      "titleAr": "العنوان (بالعربية)",
+      "image": "الصورة الرئيسية",
+      "placeholders": {
+        "titleEn": "أدخل العنوان بالإنجليزية",
+        "titleAr": "أدخل العنوان بالعربية"
+      },
+      "formErrors": {
+        "titleMinL": "يجب أن يكون العنوان 3 أحرف على الأقل"
+      }
+    },
+    "title": "الاختبارات السابقة",
+    "StorePreviousExams": {
+      "title": "إنشاء اختبار سابق جديد",
+      "titleEn": "العنوان (بالإنجليزية)",
+      "titleAr": "العنوان (بالعربية)",
+      "image": "الصورة الرئيسية",
+      "previous": "ملف الاختبار السابق (PDF)",
+      "courseSelectKey": "المادة",
+      "update": "إنشاء الاختبار السابق",
+      "placeholders": {
+        "titleEn": "أدخل العنوان بالإنجليزية",
+        "titleAr": "أدخل العنوان بالعربية"
+      },
+      "formErrors": {
+        "titleMinL": "يجب أن يكون العنوان 3 أحرف على الأقل",
+        "courseRequired": "المادة مطلوبة",
+        "imageRequired": "الصورة مطلوبة"
+      }
+    },
+    "EditExams": {
+      "title": "تعديل الاختبار السابق",
+      "previous": "ملف الاختبار السابق (PDF)",
+      "viewFile": "عرض الملف",
+      "update": "تحديث الاختبار السابق"
+    },
+    "table": {
+      "previous_solved": "سابق محلول",
+      "previous_unsolved": "سابق غير محلول",
+      "image": "الصورة",
+      "title_ar": "العنوان (بالعربية)",
+      "course": "المادة",
+      "grade": "الصف",
+      "exam_link": "رابط الاختبار السابق",
+      "action": "الإجراء",
+      "view_exam": "عرض الاختبار السابق",
+      "ActionCenter": {
+        "title": "مركز الإجراءات",
+        "edit": "تعديل",
+        "delete": "حذف"
+      }
+    },
+    "toast": {
+      "update": "تم تحديث الاختبار السابق بنجاح",
+      "delete": "تم حذف الاختبار السابق بنجاح"
+    }
+  },
+  "BookSolutions": {
+    "StoreBookSolutions": {
+      "titleEn": "العنوان (بالإنجليزية)",
+      "titleAr": "العنوان (بالعربية)",
+      "image": "الصورة الرئيسية",
+      "placeholders": {
+        "titleEn": "أدخل العنوان بالإنجليزية",
+        "titleAr": "أدخل العنوان بالعربية"
+      },
+      "formErrors": {
+        "titleMinL": "يجب أن يكون العنوان 3 أحرف على الأقل"
+      }
+    },
+    "title": "حل الكتب المدرسية",
+    "StoreExams": {
+      "title": "إنشاء حل كتاب جديد",
+      "titleEn": "العنوان (بالإنجليزية)",
+      "titleAr": "العنوان (بالعربية)",
+      "image": "الصورة الرئيسية",
+      "solution": "ملف حل الكتاب (PDF)",
+      "courseSelectKey": "المادة",
+      "update": "إنشاء حل الكتاب",
+      "placeholders": {
+        "titleEn": "أدخل العنوان بالإنجليزية",
+        "titleAr": "أدخل العنوان بالعربية"
+      },
+      "formErrors": {
+        "titleMinL": "يجب أن يكون العنوان 3 أحرف على الأقل",
+        "courseRequired": "المادة مطلوبة",
+        "imageRequired": "الصورة مطلوبة"
+      }
+    },
+    "EditBookSolutions": {
+      "title": "تعديل حل الكتاب",
+      "solution": "ملف حل الكتاب (PDF)",
+      "viewFile": "عرض الملف",
+      "update": "تحديث حل الكتاب"
+    },
+    "table": {
+      "image": "الصورة",
+      "title_ar": "العنوان (بالعربية)",
+      "course": "المادة",
+      "grade": "الصف",
+      "exam_link": "رابط حل الكتاب",
+      "action": "الإجراء",
+      "view_exam": "عرض حل الكتاب",
+      "ActionCenter": {
+        "title": "مركز الإجراءات",
+        "edit": "تعديل",
+        "delete": "حذف"
+      }
+    },
+    "toast": {
+      "update": "تم تحديث حل الكتاب بنجاح",
+      "delete": "تم حذف حل الكتاب بنجاح"
+    }
+  }
 }
