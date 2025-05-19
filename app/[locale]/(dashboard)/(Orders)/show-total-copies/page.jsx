@@ -147,52 +147,59 @@ export default function CompleteOrdersTable() {
   return (
     <Card>
       <div className='flex flex-wrap gap-4 p-4 items-center'>
-        <Controller
-          name='grade_id'
-          control={control}
-          render={({ field }) => (
-            <Select
-              {...field}
-              options={gradesOptions}
-              placeholder={t('Orders.selectGrade')}
-              onChange={(val) => {
-                field.onChange(val);
-                setSelectedGrade(val);
-              }}
-              value={selectedGrade}
-            />
-          )}
-        />
-        <Controller
-          name='book_id'
-          control={control}
-          render={({ field }) => (
-            <Select
-              {...field}
-              options={booksOptions}
-              placeholder={t('Orders.selectBook')}
-              onChange={(val) => {
-                field.onChange(val);
-                setSelectedBook(val);
-              }}
-              value={selectedBook}
-            />
-          )}
-        />
-        <label htmlFor='fromDate'> {t('Orders.from')}</label>
-        <input
-          type='date'
-          value={fromDate}
-          onChange={(e) => setFromDate(e.target.value)}
-          className='p-2 border rounded'
-        />
-        <label htmlFor='toDate'> {t('Orders.to')}</label>
-        <input
-          type='date'
-          value={toDate}
-          onChange={(e) => setToDate(e.target.value)}
-          className='p-2 border rounded'
-        />
+        <div className='w-1/6'>
+          <Controller
+            name='grade_id'
+            control={control}
+            render={({ field }) => (
+              <Select
+                {...field}
+                options={gradesOptions}
+                placeholder={t('Orders.selectGrade')}
+                onChange={(val) => {
+                  field.onChange(val);
+                  setSelectedGrade(val);
+                }}
+                value={selectedGrade}
+              />
+            )}
+          />
+        </div>
+        <div className='w-1/6'>
+          <Controller
+            name='book_id'
+            control={control}
+            render={({ field }) => (
+              <Select
+                {...field}
+                options={booksOptions}
+                placeholder={t('Orders.selectBook')}
+                onChange={(val) => {
+                  field.onChange(val);
+                  setSelectedBook(val);
+                }}
+                value={selectedBook}
+              />
+            )}
+          />
+        </div>
+
+        <div className='flex gap-3 items-center'>
+          <label htmlFor='fromDate'> {t('Orders.from')}</label>
+          <input
+            type='date'
+            value={fromDate}
+            onChange={(e) => setFromDate(e.target.value)}
+            className='p-2 border rounded'
+          />
+          <label htmlFor='toDate'> {t('Orders.to')}</label>
+          <input
+            type='date'
+            value={toDate}
+            onChange={(e) => setToDate(e.target.value)}
+            className='p-2 border rounded'
+          />
+        </div>
         <Button onClick={handleReset} variant='outline'>
           {t('Orders.resetFilters')}
         </Button>
