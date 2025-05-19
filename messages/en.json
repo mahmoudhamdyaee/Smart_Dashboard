@@ -2,11 +2,11 @@
   "locale": "en",
   "welcome": "Hey",
   "sideLinks": {
-    "BookSolutions":"Book Solutions",
-    "AddBookSolution":"Add Book Solution",
-    "PreviousExams":"Previous Exams",
-    "AddPreviousExam":"Add Previous Exam",
-    "ExamBanks":"Exam Banks",
+    "BookSolutions": "Book Solutions",
+    "AddBookSolution": "Add Book Solution",
+    "PreviousExams": "Previous Exams",
+    "AddPreviousExam": "Add Previous Exam",
+    "ExamBanks": "Exam Banks",
     "ShowAgentsStorage": "Show Agents Storage",
     "Agents": "Agents",
     "ShowAgents": "Show Agents",
@@ -148,7 +148,8 @@
     "NewOrders": "New Orders",
     "CurrnetOrders": "Current Orders",
     "CompletedOrders": "Completed Orders",
-    "CollectedOrders": "Collected Orders"
+    "CollectedOrders": "Collected Orders",
+    "ShowTotalCopies": "Statistics"
   },
   "card": {
     "eidt": "Edit",
@@ -671,9 +672,18 @@
   },
 
   "Orders": {
+    "selectGrade": "Select Grade",
+    "selectBook": "Select Book",
+    "from": "From",
+    "to": "To",
+    "resetFilters": "Reset Filters",
     "booksTotalPrice": "Books Total Price",
     "resetData": "Reset Data",
-    "student": { "searchPlaceholder": "Search Student Order ..." },
+    "no-data-available": "No Data available",
+    "student": {
+      "searchPlaceholder": "Search Student Order ...",
+      "searchLabel": "Search Student Order"
+    },
     "agents": { "searchPlaceholder": "Search Order ..." },
     "customFrom": {
       "unknown": "Unknown",
@@ -739,6 +749,9 @@
       "address": "Address",
       "phone": "Phone",
       "total_price": "Total Price",
+      "Notes": "Notes",
+      "total_copies": "Total Copies",
+      "total_money": "Total Money",
       "action": "Action",
       "no-data-available": "No orders available.",
       "ActionCenter": {
@@ -2444,8 +2457,6 @@
     }
   },
 
-
-
   "Books": {
     "options": {
       "onlineteacher": "Online Teacher",
@@ -2788,220 +2799,220 @@
       "delete": "Agent deleted successfully!"
     }
   },
- 
-    "Exams": {
-      "title": "Exams",
-      "StoreExams": {
-        "title": "Create New Exam",
-        "titleEn": "Title (English)",
-        "titleAr": "Title (Arabic)",
-        "image": "Main Image",
-        "exam": "Exam PDF",
-        "courseSelectKey": "Course",
-        "update": "Create Exam",
-        "placeholders": {
-          "titleEn": "Enter title in English",
-          "titleAr": "Enter title in Arabic"
-        },
-        "formErrors": {
-          "titleMinL": "Title must be at least 3 characters long",
-          "courseRequired": "Course is required"
-        }
+
+  "Exams": {
+    "title": "Exams",
+    "StoreExams": {
+      "title": "Create New Exam",
+      "titleEn": "Title (English)",
+      "titleAr": "Title (Arabic)",
+      "image": "Main Image",
+      "exam": "Exam PDF",
+      "courseSelectKey": "Course",
+      "update": "Create Exam",
+      "placeholders": {
+        "titleEn": "Enter title in English",
+        "titleAr": "Enter title in Arabic"
       },
-      "EditExams": {
-        "title": "Edit Exam",
-        "exam": "Exam PDF",
-        "viewFile": "View File",
-        "update": "Update Exam"
-      },
-      "table": {
-        "image": "Image",
-        "title_ar": "Title (Arabic)",
-        "course": "Course",
-        "grade": "Grade",
-        "exam_link": "Exam Link",
-        "action": "Action",
-        "view_exam": "View Exam",
-        "ActionCenter": {
-          "title": "Action Center",
-          "edit": "Edit",
-          "delete": "Delete"
-        }
-      },
-      "toast": {
-        "bulkDeleteSuccess": "All data deleted successfully.",
-        "bulkDeleteFail": "Failed to delete data",
-        "update": "Exam updated successfully",
-        "delete": "Exam deleted successfully"
+      "formErrors": {
+        "titleMinL": "Title must be at least 3 characters long",
+        "courseRequired": "Course is required"
       }
     },
-    "ExamBanks": {
-      "title": "Exam Banks",
-      "StoreExamBanks": {
-        "title": "Create New Exam Bank",
-        "titleEn": "Title (English)",
-        "titleAr": "Title (Arabic)",
-        "image": "Main Image",
-        "bank": "Exam Bank PDF",
-        "courseSelectKey": "Course",
-        "update": "Create Exam Bank",
-        "placeholders": {
-          "titleEn": "Enter title in English",
-          "titleAr": "Enter title in Arabic"
-        },
-        "formErrors": {
-          "titleMinL": "Title must be at least 3 characters long",
-          "courseRequired": "Course is required",
-          "imageRequired": "Image is required"
-        }
+    "EditExams": {
+      "title": "Edit Exam",
+      "exam": "Exam PDF",
+      "viewFile": "View File",
+      "update": "Update Exam"
+    },
+    "table": {
+      "image": "Image",
+      "title_ar": "Title (Arabic)",
+      "course": "Course",
+      "grade": "Grade",
+      "exam_link": "Exam Link",
+      "action": "Action",
+      "view_exam": "View Exam",
+      "ActionCenter": {
+        "title": "Action Center",
+        "edit": "Edit",
+        "delete": "Delete"
+      }
+    },
+    "toast": {
+      "bulkDeleteSuccess": "All data deleted successfully.",
+      "bulkDeleteFail": "Failed to delete data",
+      "update": "Exam updated successfully",
+      "delete": "Exam deleted successfully"
+    }
+  },
+  "ExamBanks": {
+    "title": "Exam Banks",
+    "StoreExamBanks": {
+      "title": "Create New Exam Bank",
+      "titleEn": "Title (English)",
+      "titleAr": "Title (Arabic)",
+      "image": "Main Image",
+      "bank": "Exam Bank PDF",
+      "courseSelectKey": "Course",
+      "update": "Create Exam Bank",
+      "placeholders": {
+        "titleEn": "Enter title in English",
+        "titleAr": "Enter title in Arabic"
       },
-      "EditExamBanks": {
-        "title": "Edit Exam Bank",
-        "bank": "Exam Bank PDF",
-        "viewFile": "View File",
-        "update": "Update Exam Bank"
+      "formErrors": {
+        "titleMinL": "Title must be at least 3 characters long",
+        "courseRequired": "Course is required",
+        "imageRequired": "Image is required"
+      }
+    },
+    "EditExamBanks": {
+      "title": "Edit Exam Bank",
+      "bank": "Exam Bank PDF",
+      "viewFile": "View File",
+      "update": "Update Exam Bank"
+    },
+    "table": {
+      "solved": "Solved Bank",
+      "unsolved": "Unsolved Bank",
+      "image": "Image",
+      "title_ar": "Title (Arabic)",
+      "course": "Course",
+      "grade": "Grade",
+      "exam_link": "Exam Bank Link",
+      "action": "Action",
+      "view_exam": "View Exam Bank",
+      "ActionCenter": {
+        "title": "Action Center",
+        "edit": "Edit",
+        "delete": "Delete"
+      }
+    },
+    "toast": {
+      "update": "Exam bank updated successfully",
+      "delete": "Exam bank deleted successfully"
+    }
+  },
+
+  "PreviousExams": {
+    "StoreExams": {
+      "titleEn": "Title (English)",
+      "titleAr": "Title (Arabic)",
+      "image": "Main Image",
+      "placeholders": {
+        "titleEn": "Enter title in English",
+        "titleAr": "Enter title in Arabic"
       },
-      "table": {
-        "solved":"Solved Bank",
-        "unsolved":"Unsolved Bank",
-        "image": "Image",
-        "title_ar": "Title (Arabic)",
-        "course": "Course",
-        "grade": "Grade",
-        "exam_link": "Exam Bank Link",
-        "action": "Action",
-        "view_exam": "View Exam Bank",
-        "ActionCenter": {
-          "title": "Action Center",
-          "edit": "Edit",
-          "delete": "Delete"
-        }
+      "formErrors": {
+        "titleMinL": "Title must be at least 3 characters long"
+      }
+    },
+    "title": "Previous Exams",
+    "StorePreviousExams": {
+      "title": "Create New Previous Exam",
+      "titleEn": "Title (English)",
+      "titleAr": "Title (Arabic)",
+      "image": "Main Image",
+      "previous": "Previous Exam PDF",
+      "courseSelectKey": "Course",
+      "update": "Create Previous Exam",
+      "placeholders": {
+        "titleEn": "Enter title in English",
+        "titleAr": "Enter title in Arabic"
       },
-      "toast": {
-        "update": "Exam bank updated successfully",
-        "delete": "Exam bank deleted successfully"
+      "formErrors": {
+        "titleMinL": "Title must be at least 3 characters long",
+        "courseRequired": "Course is required",
+        "imageRequired": "Image is required"
+      }
+    },
+    "EditExams": {
+      "short_first": "Short First",
+      "short_second": "Short Second",
+      "title": "Edit Previous Exam",
+      "previous": "Previous Exam PDF",
+      "viewFile": "View File",
+      "update": "Update Previous Exam"
+    },
+    "table": {
+      "previous_solved": "Previous Solved",
+      "previous_unsolved": "Previous Unsolved",
+      "image": "Image",
+      "title_ar": "Title (Arabic)",
+      "course": "Course",
+      "grade": "Grade",
+      "exam_link": "Previous Exam Link",
+      "action": "Action",
+      "view_exam": "View Previous Exam",
+      "ActionCenter": {
+        "title": "Action Center",
+        "edit": "Edit",
+        "delete": "Delete"
+      }
+    },
+    "toast": {
+      "update": "Previous exam updated successfully",
+      "delete": "Previous exam deleted successfully"
+    }
+  },
+  "BookSolutions": {
+    "StoreBookSolutions": {
+      "titleEn": "Title (English)",
+      "titleAr": "Title (Arabic)",
+      "image": "Main Image",
+      "placeholders": {
+        "titleEn": "Enter title in English",
+        "titleAr": "Enter title in Arabic"
+      },
+      "formErrors": {
+        "titleMinL": "Title must be at least 3 characters long"
       }
     },
 
-      "PreviousExams": {
-        "StoreExams": {
-          "titleEn": "Title (English)",
-          "titleAr": "Title (Arabic)",
-          "image": "Main Image",
-          "placeholders": {
-            "titleEn": "Enter title in English",
-            "titleAr": "Enter title in Arabic"
-          },
-          "formErrors": {
-            "titleMinL": "Title must be at least 3 characters long"
-          }
-        },
-        "title": "Previous Exams",
-        "StorePreviousExams": {
-          "title": "Create New Previous Exam",
-          "titleEn": "Title (English)",
-          "titleAr": "Title (Arabic)",
-          "image": "Main Image",
-          "previous": "Previous Exam PDF",
-          "courseSelectKey": "Course",
-          "update": "Create Previous Exam",
-          "placeholders": {
-            "titleEn": "Enter title in English",
-            "titleAr": "Enter title in Arabic"
-          },
-          "formErrors": {
-            "titleMinL": "Title must be at least 3 characters long",
-            "courseRequired": "Course is required",
-            "imageRequired": "Image is required"
-          }
-        },
-        "EditExams": {     
-          "short_first":"Short First",
-          "short_second":"Short Second",
-          "title": "Edit Previous Exam",
-          "previous": "Previous Exam PDF",
-          "viewFile": "View File",
-          "update": "Update Previous Exam"
-        },
-        "table": {
-          "previous_solved":"Previous Solved",
-          "previous_unsolved":"Previous Unsolved",
-          "image": "Image",
-          "title_ar": "Title (Arabic)",
-          "course": "Course",
-          "grade": "Grade",
-          "exam_link": "Previous Exam Link",
-          "action": "Action",
-          "view_exam": "View Previous Exam",
-          "ActionCenter": {
-            "title": "Action Center",
-            "edit": "Edit",
-            "delete": "Delete"
-          }
-        },
-        "toast": {
-          "update": "Previous exam updated successfully",
-          "delete": "Previous exam deleted successfully"
-        }
+    "title": "Book Solutions",
+    "StoreExams": {
+      "short_first": "Short First",
+      "short_second": "Short Second",
+      "title": "Create New Book Solution",
+      "titleEn": "Title (English)",
+      "titleAr": "Title (Arabic)",
+      "image": "Main Image",
+      "solution": "Book Solution PDF",
+      "courseSelectKey": "Course",
+      "update": "Create Book Solution",
+      "placeholders": {
+        "titleEn": "Enter title in English",
+        "titleAr": "Enter title in Arabic"
       },
-      "BookSolutions": {
-        "StoreBookSolutions": {
-          "titleEn": "Title (English)",
-          "titleAr": "Title (Arabic)",
-          "image": "Main Image",
-          "placeholders": {
-            "titleEn": "Enter title in English",
-            "titleAr": "Enter title in Arabic"
-          },
-          "formErrors": {
-            "titleMinL": "Title must be at least 3 characters long"
-          }
-        },
-      
-        "title": "Book Solutions",
-        "StoreExams": {
-          "short_first":"Short First",
-          "short_second":"Short Second",
-          "title": "Create New Book Solution",
-          "titleEn": "Title (English)",
-          "titleAr": "Title (Arabic)",
-          "image": "Main Image",
-          "solution": "Book Solution PDF",
-          "courseSelectKey": "Course",
-          "update": "Create Book Solution",
-          "placeholders": {
-            "titleEn": "Enter title in English",
-            "titleAr": "Enter title in Arabic"
-          },
-          "formErrors": {
-            "titleMinL": "Title must be at least 3 characters long",
-            "courseRequired": "Course is required",
-            "imageRequired": "Image is required"
-          }
-        },
-        "EditBookSolutions": {
-          "title": "Edit Book Solution",
-          "solution": "Book Solution PDF",
-          "viewFile": "View File",
-          "update": "Update Book Solution"
-        },
-        "table": {
-          "image": "Image",
-          "title_ar": "Title (Arabic)",
-          "course": "Course",
-          "grade": "Grade",
-          "exam_link": "Book Solution Link",
-          "action": "Action",
-          "view_exam": "View Book Solution",
-          "ActionCenter": {
-            "title": "Action Center",
-            "edit": "Edit",
-            "delete": "Delete"
-          }
-        },
-        "toast": {
-          "update": "Book solution updated successfully",
-          "delete": "Book solution deleted successfully"
-        }
+      "formErrors": {
+        "titleMinL": "Title must be at least 3 characters long",
+        "courseRequired": "Course is required",
+        "imageRequired": "Image is required"
       }
+    },
+    "EditBookSolutions": {
+      "title": "Edit Book Solution",
+      "solution": "Book Solution PDF",
+      "viewFile": "View File",
+      "update": "Update Book Solution"
+    },
+    "table": {
+      "image": "Image",
+      "title_ar": "Title (Arabic)",
+      "course": "Course",
+      "grade": "Grade",
+      "exam_link": "Book Solution Link",
+      "action": "Action",
+      "view_exam": "View Book Solution",
+      "ActionCenter": {
+        "title": "Action Center",
+        "edit": "Edit",
+        "delete": "Delete"
+      }
+    },
+    "toast": {
+      "update": "Book solution updated successfully",
+      "delete": "Book solution deleted successfully"
+    }
+  }
 }
