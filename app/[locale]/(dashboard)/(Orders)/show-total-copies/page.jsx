@@ -141,6 +141,7 @@ export default function CompleteOrdersTable() {
   const columns = [
     { key: 'title', label: t('Orders.table.Notes') },
     { key: 'total_copies', label: t('Orders.table.total_copies') },
+    { key: 'teacher_profit', label: t('Orders.table.teacher_profit') },
     { key: 'total_money', label: t('Orders.table.total_money') },
   ];
 
@@ -228,6 +229,7 @@ export default function CompleteOrdersTable() {
               <TableRow key={idx}>
                 <TableCell>{row.title || '-'}</TableCell>
                 <TableCell>{row.total_copies || '-'}</TableCell>
+                <TableCell>{row.teacher_profit || '-'}</TableCell>
                 <TableCell>{row.total_money || '-'}</TableCell>
               </TableRow>
             ))
