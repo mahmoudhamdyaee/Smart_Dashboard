@@ -198,7 +198,7 @@ export const useBranchesHook = () => {
 
             if (res.ok) {
                 setData((prev) => prev.filter((data) => data.id !== id));
-                toast.success(t("Cities.toast.delete"), {
+                toast.success(t("Branches.toast.delete"), {
                     position: "top-right",
                     autoClose: 3000,
                 });

@@ -2867,6 +2867,9 @@
       "toast": {
         "update": "Branch updated successfully!"
       }
+    },
+    "toast": {
+      "delete": "Branch deleted successfully!"
     }
   },
   "Exams": {
