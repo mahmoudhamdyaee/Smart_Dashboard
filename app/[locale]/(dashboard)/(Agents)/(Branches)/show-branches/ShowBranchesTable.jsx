@@ -34,9 +34,8 @@ export default function BranchesTable() {
 
     const columns = [
         { key: 'title', label: t('Branches.ShowBranches.table.title') },
-        { key: 'description', label: t('Branches.ShowBranches.table.description') },
-        { key: 'Latitude', label: t('Branches.ShowBranches.table.lat') },
-        { key: 'Longitude', label: t('Branches.ShowBranches.table.lng') },
+        { key: 'phone', label: t('Branches.ShowBranches.table.phone') },
+        { key: 'password', label: t('Branches.ShowBranches.table.password') },
         { key: 'Action', label: t('Branches.ShowBranches.table.action') },
     ];
 
@@ -77,19 +76,14 @@ export default function BranchesTable() {
                                     {locale === 'ar' ? item.title_ar : item.title_en}
                                 </TableCell>
 
-                                {/* description */}
+                                {/* phone */}
                                 <TableCell className='font-medium text-card-foreground/80'>
-                                    {locale === 'ar' ? item.description_ar : item.description_en}
+                                    {item.phone}
                                 </TableCell>
 
-                                {/* Latitude */}
+                                {/* password */}
                                 <TableCell className='font-medium text-card-foreground/80'>
-                                    {item.lat}
-                                </TableCell>
-
-                                {/* Longitude */}
-                                <TableCell className='font-medium text-card-foreground/80'>
-                                    {item.lng}
+                                    {item.password}
                                 </TableCell>
 
                                 {/* Actions */}

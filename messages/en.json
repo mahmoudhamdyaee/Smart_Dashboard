@@ -2826,10 +2826,8 @@
       "title": "Show Branches",
       "table": {
         "title": "Title",
-        "description": "Description",
-        "lat": "Latitude",
-        "lng": "Longitude",
         "phone": "Phone",
+        "password": "Password",
         "action": "Actions",
         "ActionCenter": {
           "title": "Action Center",
