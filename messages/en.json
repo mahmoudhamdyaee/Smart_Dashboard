@@ -14,6 +14,9 @@
     "Cities": "Cities",
     "ShowCities": "Show Cities",
     "AddCity": "Add City",
+    "Branches": "Branches",
+    "ShowBranches": "Show Branches",
+    "AddBranches": "Add Branch",
     "BookTeachers": "Book Teachers",
     "ShowBookTeachers": "Show Book Teachers",
     "AddBookTeacher": "Add Book Teacher",
@@ -203,7 +206,6 @@
       "error": "Something Went Wrong"
     }
   },
-
   "Projects": {
     "title": "Projects",
     "toast": {
@@ -260,7 +262,6 @@
       "status": "Status",
       "main_image": "Main Image",
       "images": "Images",
-
       "placeholders": {
         "detailed_description_en": "Detailed Decription (English)",
         "detailed_description_ar": "Detailed Decription (Arabic)",
@@ -670,7 +671,6 @@
       "title": "Edit Product"
     }
   },
-
   "Orders": {
     "selectGrade": "Select Grade",
     "selectBook": "Select Book",
@@ -684,7 +684,9 @@
       "searchPlaceholder": "Search Student Order ...",
       "searchLabel": "Search Student Order"
     },
-    "agents": { "searchPlaceholder": "Search Order ..." },
+    "agents": {
+      "searchPlaceholder": "Search Order ..."
+    },
     "customFrom": {
       "unknown": "Unknown",
       "student": "Student",
@@ -920,7 +922,9 @@
         "nameMinL": "Title Must Be Atleast 3 Characters",
         "descMinL": "Message must be at least 3 characters long."
       },
-      "form": { "send": "Send Notification" }
+      "form": {
+        "send": "Send Notification"
+      }
     },
     "EditNotifications": {
       "title": "Edit Notification"
@@ -1106,7 +1110,6 @@
       "yes": "Yes"
     }
   },
-
   "Brands": {
     "title": "Brands",
     "StoreBrands": {
@@ -1300,17 +1303,33 @@
     "notes": "Notes",
     "package": "Package",
     "teachers": "Teachers",
-    "Projects": { "title": "Projects" },
-    "About": { "title": " About Us" },
-    "Contact": { "title": " Contact Us" },
-    "Services": { "title": "Services" },
-    "Products": { "title": "Products Page" },
-    "Rent": { "title": "Rent Page" },
-    "Sale": { "title": "Sale Page" },
+    "Projects": {
+      "title": "Projects"
+    },
+    "About": {
+      "title": " About Us"
+    },
+    "Contact": {
+      "title": " Contact Us"
+    },
+    "Services": {
+      "title": "Services"
+    },
+    "Products": {
+      "title": "Products Page"
+    },
+    "Rent": {
+      "title": "Rent Page"
+    },
+    "Sale": {
+      "title": "Sale Page"
+    },
     "Home": {
       "title": "Home",
       "form": {
-        "toast": { "update": "SEO Data Updated Successfully" },
+        "toast": {
+          "update": "SEO Data Updated Successfully"
+        },
         "nameEn": "Site Name (English)",
         "nameAr": "Site Name (Arabic)",
         "titleEn": "Title (English)",
@@ -1348,7 +1367,6 @@
       "dark_logo": "Dark Logo",
       "primary_phone": "Primary Phone",
       "secondary_phone": "Secondary Phone",
-
       "site_name_en": "Website Name (English)",
       "site_name_ar": "Website Name (Arabic)",
       "phone": "Phone",
@@ -1368,7 +1386,6 @@
       "placeholders": {
         "primary_phone": "Primary Phone",
         "secondary_phone": "Secondary Phone",
-
         "site_name_en": "Enter (English) Website Name...",
         "site_name_ar": "Enter (Arabic) Website Name...",
         "phone": "Enter Phone...",
@@ -1446,7 +1463,6 @@
       }
     }
   },
-
   "ContactUs": {
     "title": "Contact Us",
     "name": "Name",
@@ -1476,7 +1492,6 @@
       "error": "Something Went Wrong"
     }
   },
-
   "ProjectDetails": {
     "title": "Project",
     "toast": {
@@ -1509,7 +1524,6 @@
       "description_ar": "Arabic description must be at least 3 characters"
     }
   },
-
   "Clients": {
     "title": "Our Clients",
     "table": {
@@ -1612,7 +1626,6 @@
       "title": "Edit Partner"
     }
   },
-
   "About": {
     "title": "About Us",
     "toast": {
@@ -1727,7 +1740,6 @@
       "description_four_en": "English description four must be at least 3 characters"
     }
   },
-
   "Banner": {
     "title": "Manage Banner",
     "StoreBanner": {
@@ -1770,7 +1782,6 @@
       "update": "Banner updated successfully!"
     }
   },
-
   "Reviews": {
     "approve": "Approve",
     "disapprove": "Disapprove",
@@ -1812,7 +1823,6 @@
     "review": "Review",
     "delete": "Delete"
   },
-
   "Property": {
     "title": "Property",
     "options": {
@@ -1895,7 +1905,6 @@
       }
     }
   },
-
   "RealEstateCategory": {
     "title": "Real Estate Categories",
     "toast": {
@@ -1932,14 +1941,12 @@
       "confirm": "Confirm"
     }
   },
-
   "Inspections": {
     "propertyDetailsLink": "Property Details Link",
     "viewDetails": "View Details",
     "EditInspections": {
       "title": "Inspection Details"
     },
-
     "phone": "Phone",
     "address": "Address",
     "offer_type": "Offer Type",
@@ -1949,7 +1956,6 @@
     "requester_type": "Requester Type",
     "status": "Status",
     "noImagesFound": "No images found.",
-
     "toast": {
       "fetchError": "Failed to fetch data. Please try again.",
       "delete": "Inspection request deleted successfully.",
@@ -1966,7 +1972,6 @@
       "offerType": "Offer Type",
       "status": "Status",
       "action": "Action",
-
       "ActionCenter": {
         "title": "Actions",
         "show": "Show",
@@ -1993,7 +1998,6 @@
     "history": "Inspection Request History",
     "NoImages": "No images found."
   },
-
   "Reservations": {
     "propertyMap": "Property Link",
     "title": "Reservation Requests",
@@ -2034,7 +2038,6 @@
     "property": "Property",
     "status": "Status"
   },
-
   "BlockedNumbers": {
     "title": "Blocked Numbers",
     "toast": {
@@ -2060,7 +2063,6 @@
       }
     }
   },
-
   "HomeTitle": {
     "title": "Home Page Title",
     "toast": {
@@ -2132,7 +2134,6 @@
       }
     }
   },
-
   "MarketingSteps": {
     "title": "Marketing Steps",
     "toast": {
@@ -2180,7 +2181,6 @@
     "completed": "Completed",
     "cancelled": "Cancelled"
   },
-
   "Grades": {
     "title": "Courses",
     "table": {
@@ -2199,7 +2199,6 @@
       }
     }
   },
-
   "Courses": {
     "title": "Courses",
     "table": {
@@ -2220,7 +2219,6 @@
       "edit": "Edit",
       "delete": "Delete"
     },
-
     "EditCourses": {
       "submit": "Submit",
       "title": "Edit Courses",
@@ -2231,9 +2229,10 @@
         "monthlyPrice": "Monthly Price"
       }
     },
-    "toast": { "update": "Course Updated Successfully" }
+    "toast": {
+      "update": "Course Updated Successfully"
+    }
   },
-
   "Teachers": {
     "title": "Teachers Overview",
     "EditTeachers": {
@@ -2286,7 +2285,6 @@
       "private_teacher": "Private Teacher"
     }
   },
-
   "SuperTeachers": {
     "total": "Total Number of Super Teachers",
     "searchPlaceholder": "Search Super Teacher",
@@ -2352,7 +2350,6 @@
       "delete": "Super Teacher deleted successfully"
     }
   },
-
   "Students": {
     "subscribe": {
       "address": "Please enter address details",
@@ -2457,7 +2454,6 @@
       "subscribe": "subscribed"
     }
   },
-
   "Books": {
     "options": {
       "onlineteacher": "Online Teacher",
@@ -2539,7 +2535,6 @@
       }
     }
   },
-
   "Packages": {
     "title": "Packages",
     "EditPackages": {
@@ -2643,7 +2638,6 @@
     "passwordLength": "Password must be at least 4 characters ",
     "passwordRequired": "Password Required"
   },
-
   "BookTeachers": {
     "title": "Book Teachers",
     "EditBookTeachers": {
@@ -2687,7 +2681,6 @@
       "book_teacher": "Book Teacher"
     }
   },
-
   "Dashboard": {
     "title": "Dashboard Settings",
     "language": "Dashboard Language",
@@ -2702,7 +2695,6 @@
   "DashboardControl": {
     "title": "Dashboard Control"
   },
-
   "Cities": {
     "title": "Cities",
     "EditCities": {
@@ -2800,7 +2792,84 @@
       "delete": "Agent deleted successfully!"
     }
   },
-
+  "Branches": {
+    "StoreBranches": {
+      "title": "Add Branch",
+      "title_en": "Title (English)",
+      "title_ar": "Title (Arabic)",
+      "description_en": "Description (English)",
+      "description_ar": "Description (Arabic)",
+      "lat": "Latitude",
+      "lng": "Longitude",
+      "phone": "Phone",
+      "password": "Password",
+      "placeholders": {
+        "title_en": "Enter title in English",
+        "title_ar": "Enter title in Arabic",
+        "description_en": "Enter description in English",
+        "description_ar": "Enter description in Arabic",
+        "lat": "Enter latitude (e.g., 31.202256)",
+        "lng": "Enter longitude (e.g., 30.254654)",
+        "phone": "Enter phone number (e.g., +1234567890)",
+        "password": "Enter password"
+      },
+      "formErrors": {
+        "titleMinL": "Title must be at least 3 characters long",
+        "phoneInvalid": "Phone number is invalid"
+      },
+      "toast": {
+        "create": "Branch created successfully!",
+        "delete": "Branch deleted successfully!"
+      }
+    },
+    "ShowBranches": {
+      "title": "Show Branches",
+      "table": {
+        "title": "Title",
+        "phone": "Phone",
+        "password": "Password",
+        "action": "Actions",
+        "ActionCenter": {
+          "title": "Action Center",
+          "edit": "Edit",
+          "delete": "Delete"
+        }
+      },
+      "toast": {
+        "update": "Branch updated successfully!"
+      }
+    },
+    "EditBranches": {
+      "title": "Edit Branch",
+      "title_en": "Title (English)",
+      "title_ar": "Title (Arabic)",
+      "description_en": "Description (English)",
+      "description_ar": "Description (Arabic)",
+      "lat": "Latitude",
+      "lng": "Longitude",
+      "phone": "Phone",
+      "password": "Password",
+      "placeholders": {
+        "title_en": "Enter title in English",
+        "title_ar": "Enter title in Arabic",
+        "description_en": "Enter description in English",
+        "description_ar": "Enter description in Arabic",
+        "lat": "Enter latitude (e.g., 31.202256)",
+        "lng": "Enter longitude (e.g., 30.254654)",
+        "phone": "Enter phone number (e.g., +1234567890)",
+        "password": "Enter password"
+      },
+      "formErrors": {
+        "titleMinL": "Title must be at least 3 characters long"
+      },
+      "toast": {
+        "update": "Branch updated successfully!"
+      }
+    },
+    "toast": {
+      "delete": "Branch deleted successfully!"
+    }
+  },
   "Exams": {
     "title": "Exams",
     "StoreExams": {
@@ -2894,7 +2963,6 @@
       "delete": "Exam bank deleted successfully"
     }
   },
-
   "PreviousExams": {
     "StoreExams": {
       "titleEn": "Title (English)",
@@ -2969,7 +3037,6 @@
         "titleMinL": "Title must be at least 3 characters long"
       }
     },
-
     "title": "Book Solutions",
     "StoreExams": {
       "short_first": "Short First",
