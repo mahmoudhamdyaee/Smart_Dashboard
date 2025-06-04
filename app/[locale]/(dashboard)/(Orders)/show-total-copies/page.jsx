@@ -142,6 +142,7 @@ export default function CompleteOrdersTable() {
     { key: 'title', label: t('Orders.table.Notes') },
     { key: 'total_copies', label: t('Orders.table.total_copies') },
     { key: 'teacher_profit', label: t('Orders.table.teacher_profit') },
+    { key: 'book_price', label: t('Orders.table.book_price') },
     { key: 'total_money', label: t('Orders.table.total_money') },
   ];
 
@@ -230,6 +231,7 @@ export default function CompleteOrdersTable() {
                 <TableCell>{row.title || '-'}</TableCell>
                 <TableCell>{row.total_copies || '-'}</TableCell>
                 <TableCell>{row.teacher_profit || '-'}</TableCell>
+                <TableCell>{row.print_price || '-'}</TableCell>
                 <TableCell>{row.total_money || '-'}</TableCell>
               </TableRow>
             ))

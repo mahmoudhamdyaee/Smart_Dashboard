@@ -755,6 +755,7 @@
       "total_copies": "Total Copies",
       "teacher_profit": "Teacher Profit",
       "total_money": "Total Money",
+      "book_price": "Book Price",
       "action": "Action",
       "no-data-available": "No orders available.",
       "ActionCenter": {
@@ -2671,6 +2672,7 @@
       "name": "Name",
       "type": "Type",
       "action": "Action",
+      "phone": "Phone",
       "ActionCenter": {
         "title": "Action Center",
         "edit": "Edit",
