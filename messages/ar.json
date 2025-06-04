@@ -436,7 +436,7 @@
     "selectBook": "اختر المذكرة",
     "from": "من",
     "to": "إلى",
-    "resetFilters": "تصفية",
+    "resetFilters": "تصفية الفلاتر",
     "booksTotalPrice": "اجمالي سعر الكتب",
     "resetData": "تصفية الحساب",
     "no-data-available": "لا توجد مذكرات متاحة.",
@@ -484,6 +484,7 @@
       "total_copies": "اجمالي النسخ",
       "teacher_profit": "ربح المدرس",
       "total_money": "اجمالي الملبغ",
+      "book_price": "سعر المذكرة",
       "ActionCenter": {
         "title": "الإجراءات",
         "cancel": "إلغاء الطلب"
@@ -2681,6 +2682,7 @@
       "name": "الاسم",
       "type": "النوع",
       "action": "الإجراء",
+      "phone": "رقم الهاتف",
       "ActionCenter": {
         "title": "مركز الإجراءات",
         "edit": "تعديل",
