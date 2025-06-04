@@ -2236,6 +2236,7 @@
   },
   "Teachers": {
     "title": "Teachers Overview",
+    "loginAsTeacher": "Login",
     "EditTeachers": {
       "title": "Edit Teacher"
     },
@@ -2259,7 +2260,8 @@
     },
     "toast": {
       "update": "Teacher updated successfully!",
-      "delete": "Teacher deleted successfully!"
+      "delete": "Teacher deleted successfully!",
+      "login": "Logged in as teacher successfully!"
     },
     "table": {
       "password": "Password",
