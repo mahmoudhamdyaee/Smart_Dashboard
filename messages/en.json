@@ -677,6 +677,7 @@
     "from": "From",
     "to": "To",
     "resetFilters": "Reset Filters",
+    "downloadPdf": "Download PDF",
     "booksTotalPrice": "Books Total Price",
     "resetData": "Reset Data",
     "no-data-available": "No Data available",
