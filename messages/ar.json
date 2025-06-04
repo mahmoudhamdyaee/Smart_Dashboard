@@ -48,8 +48,8 @@
     "OnlineTeachers": "المعلمين الاونلاين",
     "ShowTeachers": "عرض المعلمين",
     "AddTeacher": "اضافة معلم",
-    "SuperTeachers": "المعلمين المتميزين",
-    "ShowSuperTeachers": "عرض المعلمين المتميزين",
+    "SuperTeachers": "معلمين الكورسات المسجله",
+    "ShowSuperTeachers": "عرض  معلمين الكورسات المسجله",
     "AddSuperTeacher": "اضافة معلم متميز",
     "PrivateTeachers": "المعلمين الحضوري",
     "ShowPrivateTeachers": "عرض المعلمين الحضوري",
@@ -2268,6 +2268,7 @@
     "table": {
       "password": "الباسورد",
       "courses": "المواد",
+      "phone": "الهاتف",
       "noCourses": "لا يوجد مواد",
       "image": "صورة",
       "name": "الاسم",

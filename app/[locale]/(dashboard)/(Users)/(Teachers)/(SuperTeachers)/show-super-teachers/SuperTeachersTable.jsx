@@ -46,6 +46,7 @@ export default function TeachersTable({ superTeacherHook }) {
   const columns = [
     { key: 'Image', label: t('Teachers.table.image') },
     { key: 'Name', label: t('Teachers.table.name') },
+    { key: 'phone', label: t('Teachers.table.phone') },
     { key: 'Courses', label: t('Teachers.table.courses') },
     { key: 'Bio', label: t('Teachers.table.bio') },
     { key: 'Experience', label: t('Teachers.table.experience') },
@@ -121,6 +122,7 @@ export default function TeachersTable({ superTeacherHook }) {
                   </Avatar>
                 </TableCell>
                 <TableCell className='font-medium'>{item.name}</TableCell>
+                <TableCell className='font-medium'>{item.phone}</TableCell>
                 <TableCell>
                   {item.courses && item.courses.length > 0 ? (
                     item.courses.map((course, index) => (

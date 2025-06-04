@@ -2265,6 +2265,7 @@
     },
     "table": {
       "password": "Password",
+      "phone": "Phone",
       "courses": "Courses",
       "noCourses": "No Courses",
       "image": "Image",
