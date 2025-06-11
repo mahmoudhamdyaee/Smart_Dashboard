@@ -677,6 +677,7 @@
     "from": "From",
     "to": "To",
     "resetFilters": "Reset Filters",
+    "downloadPdf": "Download PDF",
     "booksTotalPrice": "Books Total Price",
     "resetData": "Reset Data",
     "no-data-available": "No Data available",
@@ -755,6 +756,7 @@
       "total_copies": "Total Copies",
       "teacher_profit": "Teacher Profit",
       "total_money": "Total Money",
+      "book_price": "Book Price",
       "action": "Action",
       "no-data-available": "No orders available.",
       "ActionCenter": {
@@ -2235,6 +2237,7 @@
   },
   "Teachers": {
     "title": "Teachers Overview",
+    "loginAsTeacher": "Login",
     "EditTeachers": {
       "title": "Edit Teacher"
     },
@@ -2258,10 +2261,12 @@
     },
     "toast": {
       "update": "Teacher updated successfully!",
-      "delete": "Teacher deleted successfully!"
+      "delete": "Teacher deleted successfully!",
+      "login": "Logged in as teacher successfully!"
     },
     "table": {
       "password": "Password",
+      "phone": "Phone",
       "courses": "Courses",
       "noCourses": "No Courses",
       "image": "Image",
@@ -2671,6 +2676,7 @@
       "name": "Name",
       "type": "Type",
       "action": "Action",
+      "phone": "Phone",
       "ActionCenter": {
         "title": "Action Center",
         "edit": "Edit",

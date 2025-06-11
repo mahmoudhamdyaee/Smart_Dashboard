@@ -48,8 +48,8 @@
     "OnlineTeachers": "المعلمين الاونلاين",
     "ShowTeachers": "عرض المعلمين",
     "AddTeacher": "اضافة معلم",
-    "SuperTeachers": "المعلمين المتميزين",
-    "ShowSuperTeachers": "عرض المعلمين المتميزين",
+    "SuperTeachers": "معلمين الكورسات المسجله",
+    "ShowSuperTeachers": "عرض  معلمين الكورسات المسجله",
     "AddSuperTeacher": "اضافة معلم متميز",
     "PrivateTeachers": "المعلمين الحضوري",
     "ShowPrivateTeachers": "عرض المعلمين الحضوري",
@@ -435,7 +435,8 @@
     "selectBook": "اختر المذكرة",
     "from": "من",
     "to": "إلى",
-    "resetFilters": "تصفية",
+    "resetFilters": "تصفية الفلاتر",
+    "downloadPdf": "تحميل المذكرات",
     "booksTotalPrice": "اجمالي سعر الكتب",
     "resetData": "تصفية الحساب",
     "no-data-available": "لا توجد مذكرات متاحة.",
@@ -485,6 +486,7 @@
       "total_copies": "اجمالي النسخ",
       "teacher_profit": "ربح المدرس",
       "total_money": "اجمالي الملبغ",
+      "book_price": "سعر المذكرة",
       "ActionCenter": {
         "title": "الإجراءات",
         "cancel": "إلغاء الطلب"
@@ -2237,6 +2239,7 @@
   },
   "Teachers": {
     "title": "نظرة عامة على المعلمين",
+    "loginAsTeacher": "تسجيل الدخول ",
     "EditTeachers": {
       "title": "تعديل المعلم"
     },
@@ -2260,11 +2263,13 @@
     },
     "toast": {
       "update": "تم تحديث بيانات المعلم بنجاح!",
-      "delete": "تم حذف المعلم بنجاح!"
+      "delete": "تم حذف المعلم بنجاح!",
+      "login": "تم تسجيل الدخول كمعلم بنجاح!"
     },
     "table": {
       "password": "الباسورد",
       "courses": "المواد",
+      "phone": "الهاتف",
       "noCourses": "لا يوجد مواد",
       "image": "صورة",
       "name": "الاسم",
@@ -2673,6 +2678,7 @@
       "name": "الاسم",
       "type": "النوع",
       "action": "الإجراء",
+      "phone": "رقم الهاتف",
       "ActionCenter": {
         "title": "مركز الإجراءات",
         "edit": "تعديل",

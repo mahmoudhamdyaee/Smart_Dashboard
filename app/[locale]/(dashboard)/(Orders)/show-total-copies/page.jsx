@@ -126,6 +126,41 @@ export default function CompleteOrdersTable() {
       setLoading(false);
     }
   };
+  const handleDownloadPdf = async (gradeId) => {
+    const token = localStorage.getItem('token');
+    console.log(token);
+    setLoading(true);
+    try {
+      let url = `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/printer/download-pdf`;
+      const params = [];
+      if (selectedBook?.value) params.push(`book_id=${selectedBook.value}`);
+      if (fromDate) params.push(`from=${fromDate}`);
+      if (toDate) params.push(`to=${toDate}`);
+      if (params.length) url += `?${params.join('&')}`;
+
+      const res = await fetch(url, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Accept-Language': locale,
+          Accept: 'application/json',
+        },
+      });
+
+      const blob = await res.blob();
+      const urlPDF = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = urlPDF;
+      link.download = 'كل المذكرات.pdf';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(urlPDF);
+    } catch (error) {
+      console.error('Error fetching order data:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleReset = () => {
     reset();
@@ -137,11 +172,11 @@ export default function CompleteOrdersTable() {
     setData([]);
     setTotalBooksPrice(null);
   };
-  // comment 55555555555
   const columns = [
     { key: 'title', label: t('Orders.table.Notes') },
     { key: 'total_copies', label: t('Orders.table.total_copies') },
     { key: 'teacher_profit', label: t('Orders.table.teacher_profit') },
+    { key: 'book_price', label: t('Orders.table.book_price') },
     { key: 'total_money', label: t('Orders.table.total_money') },
   ];
 
@@ -204,6 +239,12 @@ export default function CompleteOrdersTable() {
         <Button onClick={handleReset} variant='outline'>
           {t('Orders.resetFilters')}
         </Button>
+        <button
+          className='bg-red-500 text-white py-2 px-4 rounded'
+          onClick={() => handleDownloadPdf()}
+        >
+          {t('Orders.downloadPdf')}
+        </button>
         <div className='font-semibold'>
           {t('Orders.booksTotalPrice')} : {totalBooksPrice ?? '-'}
           {/* {t('Orders.booksTotalPrice')} : {totalAmount.toLocaleString()} */}
@@ -230,6 +271,7 @@ export default function CompleteOrdersTable() {
                 <TableCell>{row.title || '-'}</TableCell>
                 <TableCell>{row.total_copies || '-'}</TableCell>
                 <TableCell>{row.teacher_profit || '-'}</TableCell>
+                <TableCell>{row.print_price || '-'}</TableCell>
                 <TableCell>{row.total_money || '-'}</TableCell>
               </TableRow>
             ))

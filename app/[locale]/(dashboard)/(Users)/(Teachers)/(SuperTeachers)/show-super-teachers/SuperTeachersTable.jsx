@@ -1,4 +1,4 @@
-"use client";
+'use client';
 import {
   Table,
   TableBody,
@@ -6,10 +6,10 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import { Icon } from "@iconify/react";
-import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+} from '@/components/ui/table';
+import { Icon } from '@iconify/react';
+import { Button } from '@/components/ui/button';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,32 +17,41 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Card } from "@/components/ui/card";
-import { CircularProgress } from "@/components/ui/progress";
-import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import { useSuperTeachersHook } from "../hooks/useSuperTeachersHook";
-import { useState, useEffect } from "react";
+} from '@/components/ui/dropdown-menu';
+import { Card } from '@/components/ui/card';
+import { CircularProgress } from '@/components/ui/progress';
+import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/navigation';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { useSuperTeachersHook } from '../hooks/useSuperTeachersHook';
+import { useState, useEffect } from 'react';
 
 export default function TeachersTable({ superTeacherHook }) {
-  const { data, deleteData, loading, deletingId, getData, page, setPage } =
-    superTeacherHook;
-  const [searchQuery, setSearchQuery] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const {
+    data,
+    deleteData,
+    loading,
+    deletingId,
+    getData,
+    page,
+    setPage,
+    loginAsTeacher,
+  } = superTeacherHook;
+  const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
 
   const t = useTranslations();
-  const locale = t("locale");
+  const locale = t('locale');
   const columns = [
-    { key: "Image", label: t("Teachers.table.image") },
-    { key: "Name", label: t("Teachers.table.name") },
-    { key: "Courses", label: t("Teachers.table.courses") },
-    { key: "Bio", label: t("Teachers.table.bio") },
-    { key: "Experience", label: t("Teachers.table.experience") },
-    { key: "Password", label: t("Teachers.table.password") },
-    { key: "Action", label: t("Teachers.table.action") },
+    { key: 'Image', label: t('Teachers.table.image') },
+    { key: 'Name', label: t('Teachers.table.name') },
+    { key: 'phone', label: t('Teachers.table.phone') },
+    { key: 'Courses', label: t('Teachers.table.courses') },
+    { key: 'Bio', label: t('Teachers.table.bio') },
+    { key: 'Experience', label: t('Teachers.table.experience') },
+    { key: 'Password', label: t('Teachers.table.password') },
+    { key: 'Action', label: t('Teachers.table.action') },
   ];
 
   //  debouncedSearch
@@ -55,7 +64,7 @@ export default function TeachersTable({ superTeacherHook }) {
 
   // reset page to 1 on search
   useEffect(() => {
-    if (debouncedSearch !== "") {
+    if (debouncedSearch !== '') {
       setPage(1);
     }
   }, [debouncedSearch, setPage]);
@@ -68,14 +77,14 @@ export default function TeachersTable({ superTeacherHook }) {
   return (
     <Card>
       {/*  Search Input */}
-      <div className="p-4">
+      <div className='p-4'>
         <input
-          dir="rtl"
-          type="text"
+          dir='rtl'
+          type='text'
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder={t("SuperTeachers.searchPlaceholder")}
-          className="w-full p-2 border rounded outline-none"
+          placeholder={t('SuperTeachers.searchPlaceholder')}
+          className='w-full p-2 border rounded outline-none'
         />
       </div>
       <Table>
@@ -89,14 +98,14 @@ export default function TeachersTable({ superTeacherHook }) {
         <TableBody>
           {loading ? (
             <TableRow>
-              <TableCell colSpan={columns.length} className="text-center">
-                <div className="flex justify-center items-center h-[277px]">
+              <TableCell colSpan={columns.length} className='text-center'>
+                <div className='flex justify-center items-center h-[277px]'>
                   <CircularProgress
-                    value="50"
-                    color="primary"
+                    value='50'
+                    color='primary'
                     loading
-                    size="xs"
-                    className="w-8 h-8"
+                    size='xs'
+                    className='w-8 h-8'
                   />
                 </div>
               </TableCell>
@@ -107,97 +116,112 @@ export default function TeachersTable({ superTeacherHook }) {
                 <TableCell>
                   <Avatar>
                     <AvatarImage
-                      src={item.image || "/images/placeholder.jpg"}
+                      src={item.image || '/images/placeholder.jpg'}
                     />
                     <AvatarFallback>NA</AvatarFallback>
                   </Avatar>
                 </TableCell>
-                <TableCell className="font-medium">{item.name}</TableCell>
+                <TableCell className='font-medium'>{item.name}</TableCell>
+                <TableCell className='font-medium'>{item.phone}</TableCell>
                 <TableCell>
                   {item.courses && item.courses.length > 0 ? (
                     item.courses.map((course, index) => (
-                      <div key={index} className="mb-2">
+                      <div key={index} className='mb-2'>
                         <strong>{course.course_name}</strong>
-                        <ul className="list-disc pl-4">
+                        <ul className='list-disc pl-4'>
                           {course.grades && course.grades.length > 0 ? (
                             course.grades.map((grade) => (
                               <li key={grade.id}>{grade.grade}</li>
                             ))
                           ) : (
-                            <li>{t("Teachers.table.noGrades")}</li>
+                            <li>{t('Teachers.table.noGrades')}</li>
                           )}
                         </ul>
                       </div>
                     ))
                   ) : (
-                    <span>{t("Teachers.table.noCourses")}</span>
+                    <span>{t('Teachers.table.noCourses')}</span>
                   )}
                 </TableCell>
 
-                <TableCell style={{ maxWidth: "300px" }}>
+                <TableCell style={{ maxWidth: '300px' }}>
                   <div
                     style={{
-                      display: "-webkit-box",
-                      WebkitLineClamp: "2",
-                      WebkitBoxOrient: "vertical",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
+                      display: '-webkit-box',
+                      WebkitLineClamp: '2',
+                      WebkitBoxOrient: 'vertical',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
                     }}
                   >
                     {item.bio_ar}
                   </div>
                 </TableCell>
                 <TableCell>{`${item.years_of_experience} ${t(
-                  "Teachers.table.years"
+                  'Teachers.table.years'
                 )}`}</TableCell>
-                <TableCell className="font-medium">{item.password}</TableCell>
-                <TableCell className="ltr:pr-5 rtl:pl-5">
+                <TableCell className='font-medium'>{item.password}</TableCell>
+                <TableCell className='ltr:pr-5 rtl:pl-5'>
                   {deletingId === item.id ? (
                     <div>
                       <CircularProgress
-                        value="50"
-                        color="primary"
+                        value='50'
+                        color='primary'
                         loading
-                        size="xs"
-                        className="w-8 h-8"
+                        size='xs'
+                        className='w-8 h-8'
                       />
                     </div>
                   ) : (
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button
-                          size="icon"
-                          color="secondary"
-                          className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
+                          size='icon'
+                          color='secondary'
+                          className='h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground'
                         >
                           <Icon
-                            icon="heroicons:ellipsis-horizontal"
-                            className="h-6 w-6"
+                            icon='heroicons:ellipsis-horizontal'
+                            className='h-6 w-6'
                           />
                         </Button>
                       </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end" avoidCollisions>
+                      <DropdownMenuContent align='end' avoidCollisions>
                         <DropdownMenuLabel>
-                          {t("Teachers.table.ActionCenter.title")}
+                          {t('Teachers.table.ActionCenter.title')}
                         </DropdownMenuLabel>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem
+                          className='cursor-pointer'
                           onClick={() =>
                             router.push(`edit-super-teacher/${item.id}`)
                           }
                         >
                           <Icon
-                            icon="heroicons:pencil"
-                            className="h-4 w-4 mx-2"
+                            icon='heroicons:pencil'
+                            className='h-4 w-4 mx-2'
                           />
-                          {t("Teachers.table.ActionCenter.edit")}
+                          {t('Teachers.table.ActionCenter.edit')}
                         </DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => deleteData(item.id)}>
+                        <DropdownMenuItem
+                          className='cursor-pointer'
+                          onClick={() => deleteData(item.id)}
+                        >
                           <Icon
-                            icon="heroicons:trash"
-                            className="h-4 w-4 mx-2"
+                            icon='heroicons:trash'
+                            className='h-4 w-4 mx-2'
                           />
-                          {t("Teachers.table.ActionCenter.delete")}
+                          {t('Teachers.table.ActionCenter.delete')}
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          className='cursor-pointer'
+                          onClick={() => loginAsTeacher(item.id)}
+                        >
+                          <Icon
+                            icon='streamline-freehand:login-logout-key'
+                            className='h-4 w-4 mx-2'
+                          />
+                          {t('Teachers.loginAsTeacher')}
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
