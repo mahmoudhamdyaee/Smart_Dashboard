@@ -375,26 +375,27 @@ export const menusConfig = {
             //   },
             // ],
             nested: [
-              { title: 'ShowTeachers', href: '/show-teachers' },
-              { title: 'AddTeacher', href: '/store-teacher' },
+              { title: 'ShowTeachers', href: '/show-online-teachers' },
+              { title: 'AddTeacher', href: '/store-online-teacher' },
             ],
           },
-          {
-            title: 'PrivateTeachers',
-            icon: BarTop,
-            // permissions: [
-            //   {
-            //     id: 10,
-            //     name: "home",
-            //     display_name_ar: "الرئيسية",
-            //     display_name_en: "Home",
-            //   },
-            // ],
-            nested: [
-              { title: 'ShowPrivateTeachers', href: '/show-private-teachers' },
-              { title: 'AddPrivateTeacher', href: '/store-private-teacher' },
-            ],
-          },
+          // PRIVATE TEACHERS
+          // {
+          //   title: 'PrivateTeachers',
+          //   icon: BarTop,
+          //   // permissions: [
+          //   //   {
+          //   //     id: 10,
+          //   //     name: "home",
+          //   //     display_name_ar: "الرئيسية",
+          //   //     display_name_en: "Home",
+          //   //   },
+          //   // ],
+          //   nested: [
+          //     { title: 'ShowPrivateTeachers', href: '/show-private-teachers' },
+          //     { title: 'AddPrivateTeacher', href: '/store-private-teacher' },
+          //   ],
+          // },
         ],
       },
       {

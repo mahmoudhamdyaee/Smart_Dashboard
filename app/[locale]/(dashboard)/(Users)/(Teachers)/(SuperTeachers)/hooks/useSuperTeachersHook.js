@@ -310,11 +310,12 @@ export const useSuperTeachersHook = () => {
 
         const phone = response.data.phone;
         const teacherToken = response.data.token;
+        const password = response.data.password;
 
-        // توجيه إلى دومين المدرّس مع البيانات
-        const redirectUrl = `${process.env.NEXT_PUBLIC_Main_SITE_URL}/login-as-admin?phone=${phone}&token=${teacherToken}`;
+        const redirectUrl = `${process.env.NEXT_PUBLIC_Main_SITE_URL}/${locale}/profile?phone=${phone}&token=${teacherToken}&password=${password}`;
 
-        window.location.href = redirectUrl;
+        // ✅ فتح في تبويب جديد
+        window.open(redirectUrl, '_blank');
       } else {
         toast.error(response.message || 'Login failed');
       }

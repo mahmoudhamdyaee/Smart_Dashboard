@@ -43,8 +43,8 @@
     "PlatFormControl": "PlatForm Control",
     "Teachers": "Teachers",
     "OnlineTeachers": "Online Teachers",
-    "ShowTeachers": "Show Teachers",
-    "AddTeacher": "Add Teacher",
+    "ShowTeachers": "Show Online Teachers",
+    "AddTeacher": "Add Online Teacher",
     "SuperTeachers": "Super Teachers",
     "ShowSuperTeachers": "Show Super Teachers",
     "AddSuperTeacher": "Add Super Teacher",
@@ -2357,7 +2357,72 @@
       "delete": "Super Teacher deleted successfully"
     }
   },
-
+  "onlineTeacher": {
+    "total": "Total Online Teachers",
+    "searchPlaceholder": "Search for an online teacher's name",
+    "title": "Online Teachers",
+    "EditSuperTeachers": {
+      "title": "Edit Online Teacher",
+      "selectKey": "Select Subject",
+      "gender": "Select Gender",
+      "male": "Male",
+      "female": "Female",
+      "gradesSelectGrades": "Select Grade",
+      "formErrors": {
+        "gradesRequired": "Subjects are required",
+        "productIdRequired": "Subject is required",
+        "descMinL": "Description must be at least 3 characters",
+        "passwordLength": "Password must be at least 8 characters",
+        "titleMinL": "Name must be at least 3 characters"
+      },
+      "toast": {
+        "update": "Online teacher updated successfully",
+        "delete": "Online teacher deleted successfully"
+      }
+    },
+    "StoreSuperTeachers": {
+      "passwordLength": " ",
+      "title": "Add New Online Teacher",
+      "placeholders": {
+        "password": "Password",
+        "name": "Enter teacher name",
+        "email": "Enter teacher email",
+        "phone": "Enter teacher phone number",
+        "bioEn": "Enter bio in English",
+        "bioAr": "Enter bio in Arabic",
+        "descEn": "Enter description in English",
+        "descAr": "Enter description in Arabic",
+        "yearsOfExp": "Enter years of experience",
+        "videoProfitRate": "Enter video profit rate"
+      },
+      "formErrors": {
+        "passwordLength": "Password must be at least 8 characters",
+        "phoneRequired": "Phone number is required",
+        "phoneLength": "Phone number must be 8 digits",
+        "titleMinL": "Name must be at least 3 characters",
+        "gradesRequired": "Subjects are required",
+        "productIdRequired": "Subject is required",
+        "descMinL": "Description must be at least 3 characters"
+      },
+      "courseSelectKey": "Select Subject",
+      "gradesSelectGrades": "Select Grade",
+      "bioEn": "Bio (English)",
+      "bioAr": "Bio (Arabic)",
+      "descEn": "Description (English)",
+      "descAr": "Description (Arabic)",
+      "password": "Password",
+      "phone": "Phone Number",
+      "email": "Email",
+      "name": "Name",
+      "image": "Profile Image",
+      "yearsOfExp": "Years of Experience",
+      "videoProfitRate": "Video Profit Rate"
+    },
+    "toast": {
+      "update": "Online teacher updated successfully",
+      "delete": "Online teacher deleted successfully"
+    }
+  },
   "Students": {
     "subscribe": {
       "address": "Please enter address details",
