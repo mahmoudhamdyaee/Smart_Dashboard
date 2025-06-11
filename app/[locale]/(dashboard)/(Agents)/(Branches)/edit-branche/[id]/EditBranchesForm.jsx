@@ -192,6 +192,7 @@ export default function EditBranchesForm() {
                     >
                         {t("Branches.EditBranches.password")} {errors.password && "*"}
                     </Label>
+
                     <div className="relative">
                         <Input
                             type={showPassword ? "text" : "password"}
