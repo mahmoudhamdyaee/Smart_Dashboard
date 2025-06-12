@@ -1,0 +1,343 @@
+import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+import { useState } from 'react';
+import { toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+
+export const useOnlineTeachersHook = () => {
+  const [data, setData] = useState(null);
+  const [uniqueCourseNames, setUniqueCourseNames] = useState([]);
+  const [loadingCourses, setLoadingCourses] = useState(false);
+
+  const [gradesOptions, setGradesOptions] = useState([]);
+  const [loadingGrades, setLoadingGrades] = useState(false);
+
+  const [currentData, setCurrentData] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [deletingId, setDeletingId] = useState(null);
+
+  const [pagination, setPagination] = useState(null);
+  const [page, setPage] = useState(1);
+
+  const token = localStorage.getItem('token');
+
+  const t = useTranslations();
+  const locale = t('locale');
+  const router = useRouter();
+
+  //   Get Data
+  async function getData(locale, searchQuery = '', page = 1) {
+    setLoading(true);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-teachers?search=${searchQuery}&page=${page}`,
+        {
+          next: { revalidate: 0 },
+          headers: {
+            'Accept-Language': locale,
+            Accept: 'application/json',
+            authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      if (!res.ok) {
+        throw new Error('Failed to fetch data');
+      }
+
+      const data = await res.json();
+
+      setData(data.data);
+      setPagination({ last_page: data.meta.last_page, total: data.meta.total });
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  const fetchUniqueCourseNames = async (locale) => {
+    try {
+      setLoadingCourses(true);
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/courses/unique-names`,
+        {
+          headers: {
+            'Accept-Language': locale,
+            authorization: `Bearer ${token}`,
+            Accept: 'application/json',
+          },
+        }
+      );
+
+      if (!res.ok) {
+        throw new Error('Failed to fetch unique course names');
+      }
+
+      const response = await res.json();
+      setUniqueCourseNames(
+        response.data.map((course) => ({
+          value: course.name,
+          label: course.name,
+        }))
+      );
+    } catch (error) {
+      console.error('Error fetching unique course names:', error);
+    } finally {
+      setLoadingCourses(false);
+    }
+  };
+
+  // Fetch grades by course name
+  const fetchGradesByCourse = async (courseName, locale) => {
+    try {
+      setLoadingGrades(true);
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/grades/online-course?course_name=${courseName}`,
+        {
+          headers: {
+            'Accept-Language': locale,
+            Accept: 'application/json',
+            authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      if (!res.ok) {
+        throw new Error('Failed to fetch grades by course');
+      }
+
+      const response = await res.json();
+      setGradesOptions(
+        response.data.map((grade) => ({
+          value: grade.id,
+          label: grade.name,
+        }))
+      );
+    } catch (error) {
+      console.error('Error fetching grades by course:', error);
+    } finally {
+      setLoadingGrades(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchUniqueCourseNames(locale);
+  }, []);
+
+  //   Get Current Data For Edit
+  async function getCurrentData(id) {
+    setLoading(true);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/${id}`,
+        {
+          next: { revalidate: 0 },
+          headers: {
+            authorization: `Bearer ${token}`,
+            Accept: 'application/json',
+          },
+        }
+      );
+
+      if (!res.ok) {
+        throw new Error('Failed to fetch data');
+      }
+
+      const data = await res.json();
+
+      setCurrentData(data.data);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  //   Store Data
+  const storeData = async (values, locale) => {
+    const formData = new FormData();
+    formData.append('name', values['name'] ?? '');
+    formData.append('email', values['email'] ?? '');
+    formData.append('password', values['password'] ?? '');
+    formData.append('phone', values['phone'] ?? '');
+    formData.append('video_profit_rate', values['video_profit_rate'] ?? '');
+    formData.append('course_name', values['course_name'].value ?? '');
+
+    formData.append('type', 'online_course');
+    values['grades']?.map((grade) => formData.append('grades[]', grade.value));
+    formData.append('image', values['image'][0] ?? '');
+
+    try {
+      setLoading(true);
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers`,
+        {
+          body: formData,
+          method: 'POST',
+          headers: {
+            'Accept-Language': locale,
+            Accept: 'application/json',
+            authorization: `Bearer ${token}`,
+          },
+        }
+      );
+      const data = await res.json();
+
+      if (!res.ok) {
+        if (data?.message) {
+          toast.error(data?.message);
+          throw Error(data?.message);
+        }
+      } else {
+      }
+
+      router.push(`show-online-teachers`);
+      return data;
+    } catch (error) {
+      console.log(error);
+    } finally {
+      getData(locale, '', page);
+      setLoading(false);
+    }
+  };
+
+  // Edit Data
+  const EditData = async (id, values, locale) => {
+    const formData = new FormData();
+    formData.append('name', values['name'] ?? '');
+    formData.append('email', values['email'] ?? '');
+    formData.append('password', values['password'] ?? '');
+    formData.append('phone', values['phone'] ?? '');
+    formData.append('video_profit_rate', values['video_profit_rate'] ?? '');
+    formData.append('course_name', values['course_name']?.value ?? '');
+    formData.append('type', 'online_course');
+
+    values['grades']?.map((grade) => formData.append('grades[]', grade.value));
+    if (values['image'] && values['image'].length > 0) {
+      formData.append('image', values['image'][0]);
+    }
+
+    try {
+      setLoading(true);
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/${id}?_method=PUT`,
+        {
+          body: formData,
+          method: 'POST',
+          headers: {
+            authorization: `Bearer ${token}`,
+            Accept: 'application/json',
+          },
+        }
+      );
+      const data = await res.json();
+
+      if (!res.ok) {
+        if (data?.message) {
+          toast.error(data?.message);
+          throw Error(data?.message);
+        }
+      }
+
+      toast.success(t('onlineTeacher.toast.update'), {
+        position: 'top-right',
+        autoClose: 3000,
+      });
+
+      return data;
+    } catch (error) {
+      console.error('Error updating teacher:', error);
+    } finally {
+      getData(locale, '', page);
+      setLoading(false);
+    }
+  };
+
+  // Delete Data
+  async function deleteData(id) {
+    setDeletingId(id);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/${id}`,
+        {
+          method: 'DELETE',
+          headers: { authorization: `Bearer ${token}` },
+        }
+      );
+
+      if (res.ok) {
+        setData((prev) => prev.filter((data) => data.id !== id));
+        toast.success(t('onlineTeacher.toast.delete'), {
+          position: 'top-right',
+          autoClose: 3000,
+        });
+      }
+    } catch (error) {
+      console.error('Deletion failed:', error);
+    } finally {
+      setDeletingId(null);
+    }
+  }
+  // login Data
+  async function loginAsTeacher(id) {
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/login-as-teacher/${id}`,
+        {
+          method: 'POST',
+          headers: { authorization: `Bearer ${token}` },
+        }
+      );
+
+      const response = await res.json();
+
+      if (res.ok) {
+        toast.success(t('onlineTeacher.toast.login'), {
+          position: 'top-right',
+          autoClose: 3000,
+        });
+
+        const phone = response.data.phone;
+        const teacherToken = response.data.token;
+
+        // توجيه إلى دومين المدرّس مع البيانات
+        const redirectUrl = `${process.env.NEXT_PUBLIC_Main_SITE_URL}/${locale}/profile?phone=${phone}&token=${teacherToken}`;
+
+        window.location.href = redirectUrl;
+      } else {
+        toast.error(response.message || 'Login failed');
+      }
+    } catch (error) {
+      console.error('login failed:', error);
+    } finally {
+      setDeletingId(null);
+    }
+  }
+
+  // useEffect(() => {
+  //   getData(locale);
+  // }, [locale, page]);
+
+  return {
+    pagination,
+    data,
+    deletingId,
+    loading,
+    storeData,
+    EditData,
+    deleteData,
+    currentData,
+    getCurrentData,
+    uniqueCourseNames,
+    gradesOptions,
+    fetchGradesByCourse,
+    loadingGrades,
+    loadingCourses,
+    getData,
+    page,
+    setPage,
+    loginAsTeacher,
+  };
+};

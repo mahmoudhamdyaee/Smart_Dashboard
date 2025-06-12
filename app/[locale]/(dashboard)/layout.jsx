@@ -1,7 +1,7 @@
-import DashBoardLayoutProvider from "@/provider/dashboard.layout.provider";
-import { authOptions } from "@/lib/auth";
-import { getServerSession } from "next-auth";
-import { redirect } from "next/navigation";
+import DashBoardLayoutProvider from '@/provider/dashboard.layout.provider';
+import { authOptions } from '@/lib/auth';
+import { getServerSession } from 'next-auth';
+import { redirect } from 'next/navigation';
 
 const layout = async ({ children, params: { locale } }) => {
   const session = await getServerSession(authOptions);
