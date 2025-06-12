@@ -14,6 +14,9 @@
     "Cities": "المحافظات",
     "ShowCities": "عرض المحافظات",
     "AddCity": "اضافة محافظة",
+    "Branches": "الفروع",
+    "ShowBranches": "عرض الفروع",
+    "AddBranches": "اضافة فرع",
     "BookTeachers": "معلمين المذكرات",
     "ShowBookTeachers": "عرض معلمين المذكرات",
     "AddBookTeacher": "اضافة معلم مذكرات",
@@ -124,14 +127,12 @@
     "Articles": "المقالات",
     "ShowArticles": "عرض المقالات",
     "AddArticle": "إضافة مقال",
-
     "OurSupporters": "شركاء النجاح",
     "ShowOurSupporters": "عرض شراكائنا",
     "AddSupporter": "إضافة شريك",
     "Comments": "التعليقات",
     "ShowComments": "عرض التعليقات",
     "AddComment": "إضافة تعليق",
-
     "SEOManagement": "إدارة تحسين محرك البحث",
     "Home": "الرئيسية",
     "About": "من نحن",
@@ -392,7 +393,6 @@
     },
     "StoreProducts": {
       "selectKey": "اختر النوع",
-
       "title": "إضافة منتج",
       "image": "الصورة",
       "name_en": "الإسم (الإنجليزية)",
@@ -430,7 +430,6 @@
       "title": "تعديل المنتج"
     }
   },
-
   "Orders": {
     "selectGrade": "اختر الصف",
     "selectBook": "اختر المذكرة",
@@ -445,7 +444,9 @@
       "searchPlaceholder": "ابحث عن الطلب",
       "searchLabel": "ابحث عن الطلب"
     },
-    "agents": { "searchPlaceholder": "ابحث عن الطلب  ..." },
+    "agents": {
+      "searchPlaceholder": "ابحث عن الطلب  ..."
+    },
     "customFrom": {
       "unknown": "غير معروف",
       "admin": "مدير",
@@ -501,7 +502,6 @@
       "previous": "السابق",
       "next": "التالي"
     },
-
     "new": {
       "title": "الطلبات الجديدة",
       "loading": "جارٍ تحميل الطلبات",
@@ -684,7 +684,9 @@
         "nameMinL": "يجب أن يكون العنوان على الأقل 3 أحرف",
         "descMinL": "يجب أن تكون الرسالة على الأقل 3 أحرف."
       },
-      "form": { "send": "إرسال الإشعار" }
+      "form": {
+        "send": "إرسال الإشعار"
+      }
     },
     "EditNotifications": {
       "title": "تعديل الإشعار"
@@ -871,7 +873,6 @@
       "yes": "نعم"
     }
   },
-
   "Brands": {
     "title": "العلامات التجارية",
     "StoreBrands": {
@@ -1115,7 +1116,6 @@
       "status": "الحالة",
       "main_image": "الصورة الرئيسية",
       "images": "الصور",
-
       "placeholders": {
         "detailed_description_en": "الوصف التفصيلي (بالإنجليزية)",
         "detailed_description_ar": "الوصف التفصيلي (بالعربية)",
@@ -1217,18 +1217,33 @@
     "notes": "المذكرات",
     "package": "الباقات",
     "teachers": "المعلمون",
-    "Projects": { "title": "المشاريع" },
-    "About": { "title": " نبذة عنا" },
-    "Contact": { "title": " تواصل معنا" },
-    "Services": { "title": "خدماتنا" },
-    "Products": { "title": "منتجاتنا" },
-    "Rent": { "title": "صفحة الايجار" },
-    "Sale": { "title": " صفحة البيع" },
-
+    "Projects": {
+      "title": "المشاريع"
+    },
+    "About": {
+      "title": " نبذة عنا"
+    },
+    "Contact": {
+      "title": " تواصل معنا"
+    },
+    "Services": {
+      "title": "خدماتنا"
+    },
+    "Products": {
+      "title": "منتجاتنا"
+    },
+    "Rent": {
+      "title": "صفحة الايجار"
+    },
+    "Sale": {
+      "title": " صفحة البيع"
+    },
     "Home": {
       "title": "الرئيسية",
       "form": {
-        "toast": { "update": "تم تحديث معلومات محرك البحث بنجاح" },
+        "toast": {
+          "update": "تم تحديث معلومات محرك البحث بنجاح"
+        },
         "nameEn": "اسم الموقع (بالإنجليزية)",
         "nameAr": "اسم الموقع (بالعربية)",
         "titleEn": "العنوان (بالإنجليزية)",
@@ -1266,7 +1281,6 @@
       "dark_logo": "اللوجو الداكن",
       "primary_phone": "رقم التليفون الاول",
       "secondary_phone": "رقم التليفون الثاني",
-
       "site_name_en": "(الإنجليزية) إسم موقع الويب",
       "site_name_ar": "(العربية) إسم موقع الويب",
       "phone": "رقم الهاتف",
@@ -1346,7 +1360,6 @@
       "placeholders": {
         "primary_phone": "رقم التليفون الاول",
         "secondary_phone": "رقم التليفون الثاني",
-
         "description_en": "أدخل الوصف باللغة الإنجليزية",
         "description_ar": "أدخل الوصف باللغة العربية",
         "titleOneEn": "عنوان الإحصائيات  (بالإنجليزية)",
@@ -1454,7 +1467,6 @@
       }
     }
   },
-
   "ContactUs": {
     "title": "اتصل بنا",
     "name": "الاسم",
@@ -1516,7 +1528,6 @@
       "description_ar": "يجب أن يكون الوصف العربي على الأقل 3 أحرف"
     }
   },
-
   "About": {
     "StoreAbout": {
       "title_en": "العنوان (بالإنجليزية)",
@@ -1682,7 +1693,6 @@
       "title": "تعديل العميل"
     }
   },
-
   "Banner": {
     "title": "إدارة عنوان الصفحة",
     "StoreBanner": {
@@ -1766,7 +1776,6 @@
     "review": "المراجعة",
     "delete": "حذف"
   },
-
   "Supporters": {
     "title": "شركاؤنا",
     "table": {
@@ -1820,7 +1829,6 @@
   },
   "Property": {
     "title": "العقارات",
-
     "options": {
       "sale": "بيع",
       "rent": "إيجار"
@@ -1901,7 +1909,6 @@
       }
     }
   },
-
   "RealEstateCategory": {
     "title": "فئات العقارات",
     "toast": {
@@ -1938,16 +1945,12 @@
       "confirm": "تأكيد"
     }
   },
-
   "Inspections": {
     "propertyDetailsLink": "لينك تفاصيل العقار",
-
     "viewDetails": "عرض التفاصيل",
-
     "EditInspections": {
       "title": "تفاصيل المعاينات"
     },
-
     "phone": "الهاتف",
     "address": "الاسم",
     "offer_type": "نوع العرض",
@@ -1999,7 +2002,6 @@
     "history": "تاريخ طلبات المعاينات",
     "NoImages": "لا توجد صور."
   },
-
   "Reservations": {
     "propertyMap": "لينك العقار",
     "title": "طلبات الحجز",
@@ -2040,7 +2042,6 @@
     "property": "العقار",
     "status": "الحالة"
   },
-
   "BlockedNumbers": {
     "title": "الأرقام المحظورة",
     "toast": {
@@ -2066,7 +2067,6 @@
       }
     }
   },
-
   "HomeTitle": {
     "title": "عنوان الصفحة الرئيسية",
     "toast": {
@@ -2138,7 +2138,6 @@
       }
     }
   },
-
   "MarketingSteps": {
     "title": "خطوات التسويق",
     "toast": {
@@ -2186,7 +2185,6 @@
     "completed": "مكتمل",
     "cancelled": "ملغي"
   },
-
   "Grades": {
     "title": "المواد",
     "table": {
@@ -2205,7 +2203,6 @@
       }
     }
   },
-
   "Courses": {
     "title": "المواد",
     "table": {
@@ -2236,7 +2233,9 @@
       "termPrice": "سعر الترم",
       "monthlyPrice": "سعر الشهر"
     },
-    "toast": { "update": "تم تعديل المادة بنجاح" }
+    "toast": {
+      "update": "تم تعديل المادة بنجاح"
+    }
   },
   "Teachers": {
     "title": "نظرة عامة على المعلمين",
@@ -2293,7 +2292,6 @@
       "private_teacher": "معلم خاص"
     }
   },
-
   "SuperTeachers": {
     "total": "اجمالي عدد المدرسين المتميزين",
     "searchPlaceholder": "ابحث عن اسم المعلم المتميز",
@@ -2319,7 +2317,6 @@
     },
     "StoreSuperTeachers": {
       "passwordLength": " ",
-
       "title": "إضافة معلم متميز جديد",
       "placeholders": {
         "password": "باسورد",
@@ -2459,7 +2456,6 @@
     },
     "StoreStudents": {
       "subscribe": "اشتراك",
-
       "free": "مجاني",
       "paid": "مدفوع",
       "subscribetitle": "اشتراك الطالب",
@@ -2532,7 +2528,6 @@
       "subscribe": "مشترك"
     }
   },
-
   "Books": {
     "options": {
       "onlineteacher": "معلم اون لاين",
@@ -2613,7 +2608,6 @@
       }
     }
   },
-
   "Packages": {
     "title": "الباقات",
     "EditPackages": {
@@ -2717,7 +2711,6 @@
     "passwordLength": " يجب أن تكون كلمة المرور 4 أحرف على الاقل",
     "passwordRequired": "رقم المرور مطلوب"
   },
-
   "BookTeachers": {
     "title": "معلمين المذكرات",
     "EditBookTeachers": {
@@ -2762,7 +2755,6 @@
       "book_teacher": "معلم مذكرات"
     }
   },
-
   "Dashboard": {
     "title": "إعدادات لوحة التحكم",
     "language": "لغة لوحة التحكم",
@@ -2777,7 +2769,6 @@
   "DashboardControl": {
     "title": "التحكم في لوحة التحكم"
   },
-
   "Cities": {
     "title": "المدن",
     "EditCities": {
@@ -2875,6 +2866,84 @@
       "delete": "تم حذف المندوب بنجاح!"
     }
   },
+  "Branches": {
+    "StoreBranches": {
+      "title": "إضافة فرع",
+      "title_en": "العنوان (بالإنجليزية)",
+      "title_ar": "العنوان (بالعربية)",
+      "description_en": "الوصف (بالإنجليزية)",
+      "description_ar": "الوصف (بالعربية)",
+      "lat": "خط العرض",
+      "lng": "خط الطول",
+      "phone": "رقم الهاتف",
+      "password": "كلمة المرور",
+      "placeholders": {
+        "title_en": "أدخل العنوان بالإنجليزية",
+        "title_ar": "أدخل العنوان بالعربية",
+        "description_en": "أدخل الوصف بالإنجليزية",
+        "description_ar": "أدخل الوصف بالعربية",
+        "lat": "أدخل خط العرض (مثال: 31.202256)",
+        "lng": "أدخل خط الطول (مثال: 30.254654)",
+        "phone": "أدخل رقم الهاتف (مثال: +1234567890)",
+        "password": "أدخل كلمة المرور"
+      },
+      "formErrors": {
+        "titleMinL": "يجب ألا يقل العنوان عن 3 أحرف",
+        "phoneInvalid": "رقم الهاتف غير صالح"
+      },
+      "toast": {
+        "create": "تم إنشاء الفرع بنجاح!",
+        "update": "تم تحديث الفرع بنجاح!",
+        "delete": "تم حذف الفرع بنجاح!"
+      }
+    },
+    "ShowBranches": {
+      "title": "عرض الفروع",
+      "table": {
+        "title": "العنوان",
+        "description": "الوصف",
+        "lat": "خط العرض",
+        "lng": "خط الطول",
+        "phone": "رقم الهاتف",
+        "action": "الإجراءات",
+        "ActionCenter": {
+          "title": "مركز الإجراءات",
+          "edit": "تعديل",
+          "delete": "حذف"
+        }
+      }
+    },
+    "EditBranches": {
+      "title": "تعديل الفرع",
+      "title_en": "العنوان (بالإنجليزية)",
+      "title_ar": "العنوان (بالعربية)",
+      "description_en": "الوصف (بالإنجليزية)",
+      "description_ar": "الوصف (بالعربية)",
+      "lat": "خط العرض",
+      "lng": "خط الطول",
+      "phone": "رقم الهاتف",
+      "password": "كلمة المرور",
+      "placeholders": {
+        "title_en": "أدخل العنوان بالإنجليزية",
+        "title_ar": "أدخل العنوان بالعربية",
+        "description_en": "أدخل الوصف بالإنجليزية",
+        "description_ar": "أدخل الوصف بالعربية",
+        "lat": "أدخل خط العرض (مثال: 31.202256)",
+        "lng": "أدخل خط الطول (مثال: 30.254654)",
+        "phone": "أدخل رقم الهاتف (مثال: +1234567890)",
+        "password": "أدخل كلمة المرور"
+      },
+      "formErrors": {
+        "titleMinL": "يجب ألا يقل العنوان عن 3 أحرف"
+      },
+      "toast": {
+        "update": "تم تحديث الفرع بنجاح!"
+      }
+    },
+    "toast": {
+      "delete": "تم حذف الفرع بنجاح!"
+    }
+  },
   "Exams": {
     "title": "الاختبارات القصيرة",
     "StoreExams": {
@@ -2925,7 +2994,6 @@
       "delete": "تم حذف الاختبار القصير بنجاح"
     }
   },
-
   "ExamBanks": {
     "title": "بنوك الاختبارات",
     "StoreExamBanks": {

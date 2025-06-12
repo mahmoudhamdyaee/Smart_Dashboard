@@ -411,14 +411,6 @@ export const menusConfig = {
           {
             title: 'Students',
             icon: BarTop,
-            // permissions: [
-            //   {
-            //     id: 10,
-            //     name: "home",
-            //     display_name_ar: "الرئيسية",
-            //     display_name_en: "Home",
-            //   },
-            // ],
             nested: [
               { title: 'ShowStudents', href: '/show-students' },
               { title: 'AddStudent', href: '/store-student' },
@@ -426,6 +418,7 @@ export const menusConfig = {
           },
         ],
       },
+
       {
         title: 'Agents',
         icon: UserPlus,
@@ -439,14 +432,6 @@ export const menusConfig = {
           {
             title: 'Cities',
             icon: BarTop,
-            // permissions: [
-            //   {
-            //     id: 10,
-            //     name: "home",
-            //     display_name_ar: "الرئيسية",
-            //     display_name_en: "Home",
-            //   },
-            // ],
             nested: [
               { title: 'ShowCities', href: '/show-cities' },
               { title: 'AddCity', href: '/store-city' },
@@ -455,25 +440,25 @@ export const menusConfig = {
           {
             title: 'Agents',
             icon: BarTop,
-            // permissions: [
-            //   {
-            //     id: 10,
-            //     name: "home",
-            //     display_name_ar: "الرئيسية",
-            //     display_name_en: "Home",
-            //   },
-            // ],
             nested: [
               { title: 'ShowAgents', href: '/show-agents' },
               { title: 'AddAgent', href: '/store-agent' },
-              // {
-              //   title: "ShowAgentsStorage",
-              //   href: "/show-agents-storage-table",
-              // },
+            ],
+          },
+          {
+            title: 'Branches',
+            icon: BarTop,
+            nested: [
+              { title: 'ShowBranches', href: '/show-branches' },
+              { title: 'AddBranches', href: '/store-branche' },
             ],
           },
         ],
       },
+
+
+
+
       {
         title: 'Orders',
         icon: Cart,
