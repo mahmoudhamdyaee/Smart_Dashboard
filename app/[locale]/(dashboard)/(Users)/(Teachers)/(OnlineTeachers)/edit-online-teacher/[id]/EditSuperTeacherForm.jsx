@@ -77,13 +77,14 @@ export default function EditSuperTeacherForm() {
         name: currentData?.name,
         email: currentData?.email,
         password: currentData?.password,
+        salary: currentData?.salary,
         phone: currentData?.phone,
         video_profit_rate: currentData?.video_profit_rate,
         course_name: currentData?.courses?.[0]
           ? {
-              value: currentData.courses[0].course_name,
-              label: currentData.courses[0].course_name,
-            }
+            value: currentData.courses[0].course_name,
+            label: currentData.courses[0].course_name,
+          }
           : null,
         grades:
           currentData?.courses?.[0]?.grades?.map((grade) => ({
@@ -93,13 +94,13 @@ export default function EditSuperTeacherForm() {
         gender:
           currentData?.gender === 'male'
             ? {
-                value: 'male',
-                label: t('onlineTeacher.EditSuperTeachers.male'),
-              }
+              value: 'male',
+              label: t('onlineTeacher.EditSuperTeachers.male'),
+            }
             : {
-                value: 'female',
-                label: t('onlineTeacher.EditSuperTeachers.female'),
-              },
+              value: 'female',
+              label: t('onlineTeacher.EditSuperTeachers.female'),
+            },
       });
       setImagePreview(currentData?.image);
 
@@ -121,9 +122,8 @@ export default function EditSuperTeacherForm() {
         <div className='col-span-2  flex flex-col gap-2'>
           <Label
             htmlFor='name'
-            className={`${
-              errors['name']?.type === 'required' && 'text-red-600'
-            }`}
+            className={`${errors['name']?.type === 'required' && 'text-red-600'
+              }`}
           >
             {t('onlineTeacher.StoreSuperTeachers.name')}{' '}
             {errors['name']?.type === 'required' && '*'}
@@ -188,9 +188,8 @@ export default function EditSuperTeacherForm() {
             />
             <button
               type='button'
-              className={`absolute inset-y-0 ${
-                isRTL ? 'left-0' : 'right-0'
-              } flex items-center pr-3`}
+              className={`absolute inset-y-0 ${isRTL ? 'left-0' : 'right-0'
+                } flex items-center pr-3`}
               onClick={() => setShowPassword(!showPassword)}
             >
               <Icon
@@ -206,13 +205,13 @@ export default function EditSuperTeacherForm() {
             </Label>
           )}
         </div>
+
         {/* phone */}
         <div className='col-span-2 flex flex-col gap-2'>
           <Label
             htmlFor='phone'
-            className={`${
-              errors['phone']?.type === 'required' && 'text-red-600'
-            }`}
+            className={`${errors['phone']?.type === 'required' && 'text-red-600'
+              }`}
           >
             {t('onlineTeacher.StoreSuperTeachers.phone')}{' '}
             {errors['phone']?.type === 'required' && '*'}
@@ -244,13 +243,36 @@ export default function EditSuperTeacherForm() {
             </Label>
           )}
         </div>
+
+        {/* salary */}
+        <div className='col-span-2 flex flex-col gap-2'>
+          <Label
+            htmlFor='salary'
+            className={`${errors['salary']?.type === 'required' && 'text-red-600'}`}
+          >
+            {t('SuperTeachers.StoreSuperTeachers.salary')}{' '}
+            {errors['salary']?.type === 'required' && '*'}
+          </Label>
+          <Input
+            inputMode='numeric'
+            type='number'
+            placeholder={t('SuperTeachers.StoreSuperTeachers.placeholders.salary')}
+            id='salary'
+            {...register('salary', { required: true })}
+          />
+          {errors['salary']?.type === 'required' && (
+            <Label htmlFor='salary' className='text-red-600 mt-2'>
+              {t('SuperTeachers.StoreSuperTeachers.formErrors.salaryRequired')}
+            </Label>
+          )}
+        </div>
+
         {/* Course select */}
         <div className='col-span-2 flex flex-col gap-2'>
           <Label
             htmlFor='course_name'
-            className={`${
-              errors['course_name']?.type === 'required' && 'text-red-600'
-            }`}
+            className={`${errors['course_name']?.type === 'required' && 'text-red-600'
+              }`}
           >
             {t('onlineTeacher.StoreSuperTeachers.courseSelectKey')}{' '}
             {errors['course_name']?.type === 'required' && '*'}
@@ -299,9 +321,8 @@ export default function EditSuperTeacherForm() {
           <div className='col-span-2 flex flex-col gap-2'>
             <Label
               htmlFor='grades'
-              className={`${
-                errors['grades']?.type === 'required' && 'text-red-600'
-              }`}
+              className={`${errors['grades']?.type === 'required' && 'text-red-600'
+                }`}
             >
               {t('onlineTeacher.StoreSuperTeachers.gradesSelectGrades')}{' '}
               {errors['grades']?.type === 'required' && '*'}

@@ -162,6 +162,7 @@ export const useOnlineTeachersHook = () => {
     formData.append('email', values['email'] ?? '');
     formData.append('password', values['password'] ?? '');
     formData.append('phone', values['phone'] ?? '');
+    formData.append('salary', values['salary'] ?? '');
     formData.append('video_profit_rate', values['video_profit_rate'] ?? '');
     formData.append('course_name', values['course_name'].value ?? '');
 
@@ -209,6 +210,7 @@ export const useOnlineTeachersHook = () => {
     formData.append('name', values['name'] ?? '');
     formData.append('email', values['email'] ?? '');
     formData.append('password', values['password'] ?? '');
+    formData.append('salary', values['salary'] ?? '');
     formData.append('phone', values['phone'] ?? '');
     formData.append('video_profit_rate', values['video_profit_rate'] ?? '');
     formData.append('course_name', values['course_name']?.value ?? '');
