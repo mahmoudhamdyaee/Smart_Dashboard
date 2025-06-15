@@ -2320,6 +2320,7 @@
         "name": "Enter teacher's name",
         "email": "Enter teacher's email",
         "phone": "Enter teacher's phone number",
+        "salary": "Enter teacher's salary",
         "bioEn": "Enter biography in English",
         "bioAr": "Enter biography in Arabic",
         "descEn": "Enter description in English",
@@ -2330,6 +2331,7 @@
       "formErrors": {
         "passwordLength": "Password must be at least  8 characters long",
         "phoneRequired": "Phone Required",
+        "salaryRequired": "Salary is required",
         "phoneLength": "Phone Must be 8 Digits",
         "titleMinL": "Name must be at least 3 characters",
         "gradesRequired": "Grades are required",
@@ -2344,6 +2346,7 @@
       "descAr": "Description (Arabic)",
       "password": "Password",
       "phone": "Phone Number",
+      "salary": "For Salary",
       "email": "Email Address",
       "name": "Name",
       "image": "Profile Image",
@@ -2355,7 +2358,6 @@
       "delete": "Super Teacher deleted successfully"
     }
   },
-
   "onlineTeacher": {
     "total": "Total Online Teachers",
     "searchPlaceholder": "Search for an online teacher's name",
@@ -2422,7 +2424,6 @@
       "delete": "Online teacher deleted successfully"
     }
   },
-
   "Students": {
     "subscribe": {
       "address": "Please enter address details",

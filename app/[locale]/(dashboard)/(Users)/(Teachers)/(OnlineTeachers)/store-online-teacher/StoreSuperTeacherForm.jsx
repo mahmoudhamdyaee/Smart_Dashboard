@@ -74,9 +74,8 @@ export default function StoreSuperTeacherForm() {
         <div className='col-span-2  flex flex-col gap-2'>
           <Label
             htmlFor='name'
-            className={`${
-              errors['name']?.type === 'required' && 'text-red-600'
-            }`}
+            className={`${errors['name']?.type === 'required' && 'text-red-600'
+              }`}
           >
             {t('SuperTeachers.StoreSuperTeachers.name')}{' '}
             {errors['name']?.type === 'required' && '*'}
@@ -141,9 +140,8 @@ export default function StoreSuperTeacherForm() {
             />
             <button
               type='button'
-              className={`absolute inset-y-0 ${
-                isRTL ? 'left-0' : 'right-0'
-              } flex items-center pr-3`}
+              className={`absolute inset-y-0 ${isRTL ? 'left-0' : 'right-0'
+                } flex items-center pr-3`}
               onClick={() => setShowPassword(!showPassword)}
             >
               <Icon
@@ -163,9 +161,8 @@ export default function StoreSuperTeacherForm() {
         <div className='col-span-2 flex flex-col gap-2'>
           <Label
             htmlFor='phone'
-            className={`${
-              errors['phone']?.type === 'required' && 'text-red-600'
-            }`}
+            className={`${errors['phone']?.type === 'required' && 'text-red-600'
+              }`}
           >
             {t('SuperTeachers.StoreSuperTeachers.phone')}{' '}
             {errors['phone']?.type === 'required' && '*'}
@@ -197,13 +194,36 @@ export default function StoreSuperTeacherForm() {
             </Label>
           )}
         </div>
+
+         {/* salary */}
+        <div className='col-span-2 flex flex-col gap-2'>
+          <Label
+            htmlFor='salary'
+            className={`${errors['salary']?.type === 'required' && 'text-red-600'}`}
+          >
+            {t('SuperTeachers.StoreSuperTeachers.salary')}{' '}
+            {errors['salary']?.type === 'required' && '*'}
+          </Label>
+          <Input
+            inputMode='numeric'
+            type='number'
+            placeholder={t('SuperTeachers.StoreSuperTeachers.placeholders.salary')}
+            id='salary'
+            {...register('salary', { required: true })}
+          />
+          {errors['salary']?.type === 'required' && (
+            <Label htmlFor='salary' className='text-red-600 mt-2'>
+              {t('SuperTeachers.StoreSuperTeachers.formErrors.salaryRequired')}
+            </Label>
+          )}
+        </div>
+
         {/* Course select */}
         <div className='col-span-2 flex flex-col gap-2'>
           <Label
             htmlFor='course_name'
-            className={`${
-              errors['course_name']?.type === 'required' && 'text-red-600'
-            }`}
+            className={`${errors['course_name']?.type === 'required' && 'text-red-600'
+              }`}
           >
             {t('SuperTeachers.StoreSuperTeachers.courseSelectKey')}{' '}
             {errors['course_name']?.type === 'required' && '*'}
@@ -252,9 +272,8 @@ export default function StoreSuperTeacherForm() {
           <div className='col-span-2 flex flex-col gap-2'>
             <Label
               htmlFor='grades'
-              className={`${
-                errors['grades']?.type === 'required' && 'text-red-600'
-              }`}
+              className={`${errors['grades']?.type === 'required' && 'text-red-600'
+                }`}
             >
               {t('onlineTeacher.StoreSuperTeachers.gradesSelectGrades')}{' '}
               {errors['grades']?.type === 'required' && '*'}
