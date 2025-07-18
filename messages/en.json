@@ -2338,6 +2338,7 @@
         "productIdRequired": "A course is required",
         "descMinL": "Description must be at least 3 characters"
       },
+      "salaryPerGrade": "Salary Per Grade",
       "courseSelectKey": "Select a course",
       "gradesSelectGrades": "Select grades",
       "bioEn": "Biography (English)",

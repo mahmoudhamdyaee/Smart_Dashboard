@@ -1,9 +1,9 @@
-import { useTranslations } from 'next-intl';
-import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
-import { useState } from 'react';
-import { toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { useState } from "react";
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 export const useOnlineTeachersHook = () => {
   const [data, setData] = useState(null);
@@ -20,14 +20,14 @@ export const useOnlineTeachersHook = () => {
   const [pagination, setPagination] = useState(null);
   const [page, setPage] = useState(1);
 
-  const token = localStorage.getItem('token');
+  const token = localStorage.getItem("token");
 
   const t = useTranslations();
-  const locale = t('locale');
+  const locale = t("locale");
   const router = useRouter();
 
   //   Get Data
-  async function getData(locale, searchQuery = '', page = 1) {
+  async function getData(locale, searchQuery = "", page = 1) {
     setLoading(true);
     try {
       const res = await fetch(
@@ -35,15 +35,15 @@ export const useOnlineTeachersHook = () => {
         {
           next: { revalidate: 0 },
           headers: {
-            'Accept-Language': locale,
-            Accept: 'application/json',
+            "Accept-Language": locale,
+            Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
         }
       );
 
       if (!res.ok) {
-        throw new Error('Failed to fetch data');
+        throw new Error("Failed to fetch data");
       }
 
       const data = await res.json();
@@ -64,15 +64,15 @@ export const useOnlineTeachersHook = () => {
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/courses/unique-names`,
         {
           headers: {
-            'Accept-Language': locale,
+            "Accept-Language": locale,
             authorization: `Bearer ${token}`,
-            Accept: 'application/json',
+            Accept: "application/json",
           },
         }
       );
 
       if (!res.ok) {
-        throw new Error('Failed to fetch unique course names');
+        throw new Error("Failed to fetch unique course names");
       }
 
       const response = await res.json();
@@ -83,7 +83,7 @@ export const useOnlineTeachersHook = () => {
         }))
       );
     } catch (error) {
-      console.error('Error fetching unique course names:', error);
+      console.error("Error fetching unique course names:", error);
     } finally {
       setLoadingCourses(false);
     }
@@ -97,15 +97,15 @@ export const useOnlineTeachersHook = () => {
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/grades/online-course?course_name=${courseName}`,
         {
           headers: {
-            'Accept-Language': locale,
-            Accept: 'application/json',
+            "Accept-Language": locale,
+            Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
         }
       );
 
       if (!res.ok) {
-        throw new Error('Failed to fetch grades by course');
+        throw new Error("Failed to fetch grades by course");
       }
 
       const response = await res.json();
@@ -116,7 +116,7 @@ export const useOnlineTeachersHook = () => {
         }))
       );
     } catch (error) {
-      console.error('Error fetching grades by course:', error);
+      console.error("Error fetching grades by course:", error);
     } finally {
       setLoadingGrades(false);
     }
@@ -136,13 +136,13 @@ export const useOnlineTeachersHook = () => {
           next: { revalidate: 0 },
           headers: {
             authorization: `Bearer ${token}`,
-            Accept: 'application/json',
+            Accept: "application/json",
           },
         }
       );
 
       if (!res.ok) {
-        throw new Error('Failed to fetch data');
+        throw new Error("Failed to fetch data");
       }
 
       const data = await res.json();
@@ -158,17 +158,21 @@ export const useOnlineTeachersHook = () => {
   //   Store Data
   const storeData = async (values, locale) => {
     const formData = new FormData();
-    formData.append('name', values['name'] ?? '');
-    formData.append('email', values['email'] ?? '');
-    formData.append('password', values['password'] ?? '');
-    formData.append('phone', values['phone'] ?? '');
-    formData.append('salary', values['salary'] ?? '');
-    formData.append('video_profit_rate', values['video_profit_rate'] ?? '');
-    formData.append('course_name', values['course_name'].value ?? '');
+    formData.append("name", values["name"] ?? "");
+    formData.append("email", values["email"] ?? "");
+    formData.append("password", values["password"] ?? "");
+    formData.append("phone", values["phone"] ?? "");
+    // formData.append("salary", values["salary"] ?? "");
+    formData.append("video_profit_rate", values["video_profit_rate"] ?? "");
+    formData.append("course_name", values["course_name"].value ?? "");
+    values["grade_salary"]?.forEach((entry, index) => {
+      formData.append(`grade_salary[${index}][grade_id]`, entry.grade_id);
+      formData.append(`grade_salary[${index}][salary]`, entry.salary);
+    });
 
-    formData.append('type', 'online_course');
-    values['grades']?.map((grade) => formData.append('grades[]', grade.value));
-    formData.append('image', values['image'][0] ?? '');
+    formData.append("type", "online_course");
+    values["grades"]?.map((grade) => formData.append("grades[]", grade.value));
+    formData.append("image", values["image"][0] ?? "");
 
     try {
       setLoading(true);
@@ -176,10 +180,10 @@ export const useOnlineTeachersHook = () => {
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers`,
         {
           body: formData,
-          method: 'POST',
+          method: "POST",
           headers: {
-            'Accept-Language': locale,
-            Accept: 'application/json',
+            "Accept-Language": locale,
+            Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
         }
@@ -199,7 +203,7 @@ export const useOnlineTeachersHook = () => {
     } catch (error) {
       console.log(error);
     } finally {
-      getData(locale, '', page);
+      getData(locale, "", page);
       setLoading(false);
     }
   };
@@ -207,18 +211,22 @@ export const useOnlineTeachersHook = () => {
   // Edit Data
   const EditData = async (id, values, locale) => {
     const formData = new FormData();
-    formData.append('name', values['name'] ?? '');
-    formData.append('email', values['email'] ?? '');
-    formData.append('password', values['password'] ?? '');
-    formData.append('salary', values['salary'] ?? '');
-    formData.append('phone', values['phone'] ?? '');
-    formData.append('video_profit_rate', values['video_profit_rate'] ?? '');
-    formData.append('course_name', values['course_name']?.value ?? '');
-    formData.append('type', 'online_course');
+    formData.append("name", values["name"] ?? "");
+    formData.append("email", values["email"] ?? "");
+    formData.append("password", values["password"] ?? "");
+    values["grade_salary"]?.forEach((entry, index) => {
+      formData.append(`grade_salary[${index}][grade_id]`, entry.grade_id);
+      formData.append(`grade_salary[${index}][salary]`, entry.salary);
+    });
 
-    values['grades']?.map((grade) => formData.append('grades[]', grade.value));
-    if (values['image'] && values['image'].length > 0) {
-      formData.append('image', values['image'][0]);
+    formData.append("phone", values["phone"] ?? "");
+    formData.append("video_profit_rate", values["video_profit_rate"] ?? "");
+    formData.append("course_name", values["course_name"]?.value ?? "");
+    formData.append("type", "online_course");
+
+    values["grades"]?.map((grade) => formData.append("grades[]", grade.value));
+    if (values["image"] && values["image"].length > 0) {
+      formData.append("image", values["image"][0]);
     }
 
     try {
@@ -227,10 +235,10 @@ export const useOnlineTeachersHook = () => {
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/${id}?_method=PUT`,
         {
           body: formData,
-          method: 'POST',
+          method: "POST",
           headers: {
             authorization: `Bearer ${token}`,
-            Accept: 'application/json',
+            Accept: "application/json",
           },
         }
       );
@@ -243,16 +251,16 @@ export const useOnlineTeachersHook = () => {
         }
       }
 
-      toast.success(t('onlineTeacher.toast.update'), {
-        position: 'top-right',
+      toast.success(t("onlineTeacher.toast.update"), {
+        position: "top-right",
         autoClose: 3000,
       });
 
       return data;
     } catch (error) {
-      console.error('Error updating teacher:', error);
+      console.error("Error updating teacher:", error);
     } finally {
-      getData(locale, '', page);
+      getData(locale, "", page);
       setLoading(false);
     }
   };
@@ -264,20 +272,20 @@ export const useOnlineTeachersHook = () => {
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/${id}`,
         {
-          method: 'DELETE',
+          method: "DELETE",
           headers: { authorization: `Bearer ${token}` },
         }
       );
 
       if (res.ok) {
         setData((prev) => prev.filter((data) => data.id !== id));
-        toast.success(t('onlineTeacher.toast.delete'), {
-          position: 'top-right',
+        toast.success(t("onlineTeacher.toast.delete"), {
+          position: "top-right",
           autoClose: 3000,
         });
       }
     } catch (error) {
-      console.error('Deletion failed:', error);
+      console.error("Deletion failed:", error);
     } finally {
       setDeletingId(null);
     }
@@ -288,7 +296,7 @@ export const useOnlineTeachersHook = () => {
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/login-as-teacher/${id}`,
         {
-          method: 'POST',
+          method: "POST",
           headers: { authorization: `Bearer ${token}` },
         }
       );
@@ -296,8 +304,8 @@ export const useOnlineTeachersHook = () => {
       const response = await res.json();
 
       if (res.ok) {
-        toast.success(t('onlineTeacher.toast.login'), {
-          position: 'top-right',
+        toast.success(t("onlineTeacher.toast.login"), {
+          position: "top-right",
           autoClose: 3000,
         });
 
@@ -309,10 +317,10 @@ export const useOnlineTeachersHook = () => {
 
         window.location.href = redirectUrl;
       } else {
-        toast.error(response.message || 'Login failed');
+        toast.error(response.message || "Login failed");
       }
     } catch (error) {
-      console.error('login failed:', error);
+      console.error("login failed:", error);
     } finally {
       setDeletingId(null);
     }

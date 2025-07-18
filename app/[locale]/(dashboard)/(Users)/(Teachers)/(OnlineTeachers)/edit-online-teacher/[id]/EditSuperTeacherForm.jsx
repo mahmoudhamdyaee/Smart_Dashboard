@@ -1,18 +1,18 @@
-'use client';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
-import { Button } from '@/components/ui/button';
-import { useForm, Controller } from 'react-hook-form';
-import { CircularProgress } from '@/components/ui/progress';
-import { useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
-import { useParams } from 'next/navigation';
-import { useOnlineTeachersHook } from '../../hooks/useOnlineTeachersHook';
-import Select from 'react-select';
-import { ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
-import { Icon } from '@iconify/react';
+"use client";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
+import { useForm, Controller } from "react-hook-form";
+import { CircularProgress } from "@/components/ui/progress";
+import { useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
+import { useOnlineTeachersHook } from "../../hooks/useOnlineTeachersHook";
+import Select from "react-select";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { Icon } from "@iconify/react";
 
 export default function EditSuperTeacherForm() {
   const {
@@ -43,9 +43,9 @@ export default function EditSuperTeacherForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState(null);
 
-  const img = watch('image');
-  const locale = t('locale');
-  const isRTL = locale === 'ar';
+  const img = watch("image");
+  const locale = t("locale");
+  const isRTL = locale === "ar";
 
   // Handle Image Preview
   useEffect(() => {
@@ -77,14 +77,19 @@ export default function EditSuperTeacherForm() {
         name: currentData?.name,
         email: currentData?.email,
         password: currentData?.password,
-        salary: currentData?.salary,
+        grade_salary:
+          currentData?.courses?.[0]?.grades?.map((grade) => ({
+            grade_id: grade.id,
+            salary: grade.pivot?.salary ?? "",
+          })) || [],
+
         phone: currentData?.phone,
         video_profit_rate: currentData?.video_profit_rate,
         course_name: currentData?.courses?.[0]
           ? {
-            value: currentData.courses[0].course_name,
-            label: currentData.courses[0].course_name,
-          }
+              value: currentData.courses[0].course_name,
+              label: currentData.courses[0].course_name,
+            }
           : null,
         grades:
           currentData?.courses?.[0]?.grades?.map((grade) => ({
@@ -92,20 +97,20 @@ export default function EditSuperTeacherForm() {
             label: grade.grade,
           })) || [],
         gender:
-          currentData?.gender === 'male'
+          currentData?.gender === "male"
             ? {
-              value: 'male',
-              label: t('onlineTeacher.EditSuperTeachers.male'),
-            }
+                value: "male",
+                label: t("onlineTeacher.EditSuperTeachers.male"),
+              }
             : {
-              value: 'female',
-              label: t('onlineTeacher.EditSuperTeachers.female'),
-            },
+                value: "female",
+                label: t("onlineTeacher.EditSuperTeachers.female"),
+              },
       });
       setImagePreview(currentData?.image);
 
       if (currentData?.courses?.[0]?.course_name) {
-        fetchGradesByCourse(currentData.courses[0].course_name, t('locale'));
+        fetchGradesByCourse(currentData.courses[0].course_name, t("locale"));
       }
     }
   }, [currentData, reset, uniqueCourseNames]);
@@ -117,179 +122,158 @@ export default function EditSuperTeacherForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
-      <div className='grid grid-cols- gap-6'>
+      <div className="grid grid-cols- gap-6">
         {/* name */}
-        <div className='col-span-2  flex flex-col gap-2'>
+        <div className="col-span-2  flex flex-col gap-2">
           <Label
-            htmlFor='name'
-            className={`${errors['name']?.type === 'required' && 'text-red-600'
-              }`}
+            htmlFor="name"
+            className={`${
+              errors["name"]?.type === "required" && "text-red-600"
+            }`}
           >
-            {t('onlineTeacher.StoreSuperTeachers.name')}{' '}
-            {errors['name']?.type === 'required' && '*'}
+            {t("onlineTeacher.StoreSuperTeachers.name")}{" "}
+            {errors["name"]?.type === "required" && "*"}
           </Label>
           <Input
-            type='text'
+            type="text"
             placeholder={t(
-              'onlineTeacher.StoreSuperTeachers.placeholders.name'
+              "onlineTeacher.StoreSuperTeachers.placeholders.name"
             )}
-            id='name'
-            {...register('name', { required: true, minLength: 3 })}
+            id="name"
+            {...register("name", { required: true, minLength: 3 })}
           />
-          {errors['name']?.type === 'minLength' && (
-            <Label htmlFor='name' className='text-red-600 mt-2'>
-              {t('onlineTeacher.StoreSuperTeachers.formErrors.titleMinL')}
+          {errors["name"]?.type === "minLength" && (
+            <Label htmlFor="name" className="text-red-600 mt-2">
+              {t("onlineTeacher.StoreSuperTeachers.formErrors.titleMinL")}
             </Label>
           )}
         </div>
         {/* email */}
-        <div className='col-span-2  flex flex-col gap-2'>
-          <Label htmlFor='email'>
-            {t('onlineTeacher.StoreSuperTeachers.email')}{' '}
+        <div className="col-span-2  flex flex-col gap-2">
+          <Label htmlFor="email">
+            {t("onlineTeacher.StoreSuperTeachers.email")}{" "}
           </Label>
           <Input
-            type='text'
+            type="text"
             placeholder={t(
-              'onlineTeacher.StoreSuperTeachers.placeholders.email'
+              "onlineTeacher.StoreSuperTeachers.placeholders.email"
             )}
-            id='email'
-            {...register('email', { minLength: 3 })}
+            id="email"
+            {...register("email", { minLength: 3 })}
           />
-          {errors['email']?.type === 'minLength' && (
-            <Label htmlFor='email' className='text-red-600 mt-2'>
-              {t('onlineTeacher.StoreSuperTeachers.formErrors.titleMinL')}
+          {errors["email"]?.type === "minLength" && (
+            <Label htmlFor="email" className="text-red-600 mt-2">
+              {t("onlineTeacher.StoreSuperTeachers.formErrors.titleMinL")}
             </Label>
           )}
         </div>
         {/* Password */}
-        <div className='col-span-2 flex flex-col gap-2'>
+        <div className="col-span-2 flex flex-col gap-2">
           <Label
-            htmlFor='password'
-            className={`${errors['password']?.type && 'text-red-600'}`}
+            htmlFor="password"
+            className={`${errors["password"]?.type && "text-red-600"}`}
           >
-            {t('onlineTeacher.StoreSuperTeachers.password')}{' '}
-            {errors['password']?.type && '*'}
+            {t("onlineTeacher.StoreSuperTeachers.password")}{" "}
+            {errors["password"]?.type && "*"}
           </Label>
-          <div className='relative flex items-center'>
+          <div className="relative flex items-center">
             <Input
-              type={showPassword ? 'text' : 'password'}
+              type={showPassword ? "text" : "password"}
               placeholder={t(
-                'onlineTeacher.StoreSuperTeachers.placeholders.password'
+                "onlineTeacher.StoreSuperTeachers.placeholders.password"
               )}
-              id='password'
-              {...register('password', {
-                required: t('formErrors.passwordRequired'),
+              id="password"
+              {...register("password", {
+                required: t("formErrors.passwordRequired"),
                 minLength: {
                   value: 4,
-                  message: t('formErrors.passwordLength'),
+                  message: t("formErrors.passwordLength"),
                 },
               })}
-              className={`${isRTL ? 'pl-10' : 'pr-10'}`}
+              className={`${isRTL ? "pl-10" : "pr-10"}`}
             />
             <button
-              type='button'
-              className={`absolute inset-y-0 ${isRTL ? 'left-0' : 'right-0'
-                } flex items-center pr-3`}
+              type="button"
+              className={`absolute inset-y-0 ${
+                isRTL ? "left-0" : "right-0"
+              } flex items-center pr-3`}
               onClick={() => setShowPassword(!showPassword)}
             >
               <Icon
-                icon={showPassword ? 'heroicons:eye' : 'heroicons:eye'}
-                className='h-4 w-4 mx-2'
+                icon={showPassword ? "heroicons:eye" : "heroicons:eye"}
+                className="h-4 w-4 mx-2"
               />
             </button>
           </div>
           {/* Error Message */}
-          {errors['password'] && (
-            <Label htmlFor='password' className='text-red-600 mt-2'>
-              {errors['password'].message}
+          {errors["password"] && (
+            <Label htmlFor="password" className="text-red-600 mt-2">
+              {errors["password"].message}
             </Label>
           )}
         </div>
-
         {/* phone */}
-        <div className='col-span-2 flex flex-col gap-2'>
+        <div className="col-span-2 flex flex-col gap-2">
           <Label
-            htmlFor='phone'
-            className={`${errors['phone']?.type === 'required' && 'text-red-600'
-              }`}
+            htmlFor="phone"
+            className={`${
+              errors["phone"]?.type === "required" && "text-red-600"
+            }`}
           >
-            {t('onlineTeacher.StoreSuperTeachers.phone')}{' '}
-            {errors['phone']?.type === 'required' && '*'}
+            {t("onlineTeacher.StoreSuperTeachers.phone")}{" "}
+            {errors["phone"]?.type === "required" && "*"}
           </Label>
           <Input
-            type='text'
+            type="text"
             placeholder={t(
-              'onlineTeacher.StoreSuperTeachers.placeholders.phone'
+              "onlineTeacher.StoreSuperTeachers.placeholders.phone"
             )}
-            id='phone'
-            {...register('phone', {
+            id="phone"
+            {...register("phone", {
               required: true,
               pattern: {
                 value: /^[0-9]{8}$/,
                 message: t(
-                  'onlineTeacher.StoreSuperTeachers.formErrors.phoneLength'
+                  "onlineTeacher.StoreSuperTeachers.formErrors.phoneLength"
                 ),
               },
             })}
           />
-          {errors['phone']?.type === 'required' && (
-            <Label htmlFor='phone' className='text-red-600 mt-2'>
-              {t('onlineTeacher.StoreSuperTeachers.formErrors.phoneRequired')}
+          {errors["phone"]?.type === "required" && (
+            <Label htmlFor="phone" className="text-red-600 mt-2">
+              {t("onlineTeacher.StoreSuperTeachers.formErrors.phoneRequired")}
             </Label>
           )}
-          {errors['phone']?.type === 'pattern' && (
-            <Label htmlFor='phone' className='text-red-600 mt-2'>
-              {t('onlineTeacher.StoreSuperTeachers.formErrors.phoneLength')}
-            </Label>
-          )}
-        </div>
-
-        {/* salary */}
-        <div className='col-span-2 flex flex-col gap-2'>
-          <Label
-            htmlFor='salary'
-            className={`${errors['salary']?.type === 'required' && 'text-red-600'}`}
-          >
-            {t('SuperTeachers.StoreSuperTeachers.salary')}{' '}
-            {errors['salary']?.type === 'required' && '*'}
-          </Label>
-          <Input
-            inputMode='numeric'
-            type='number'
-            placeholder={t('SuperTeachers.StoreSuperTeachers.placeholders.salary')}
-            id='salary'
-            {...register('salary', { required: true })}
-          />
-          {errors['salary']?.type === 'required' && (
-            <Label htmlFor='salary' className='text-red-600 mt-2'>
-              {t('SuperTeachers.StoreSuperTeachers.formErrors.salaryRequired')}
+          {errors["phone"]?.type === "pattern" && (
+            <Label htmlFor="phone" className="text-red-600 mt-2">
+              {t("onlineTeacher.StoreSuperTeachers.formErrors.phoneLength")}
             </Label>
           )}
         </div>
-
         {/* Course select */}
-        <div className='col-span-2 flex flex-col gap-2'>
+        <div className="col-span-2 flex flex-col gap-2">
           <Label
-            htmlFor='course_name'
-            className={`${errors['course_name']?.type === 'required' && 'text-red-600'
-              }`}
+            htmlFor="course_name"
+            className={`${
+              errors["course_name"]?.type === "required" && "text-red-600"
+            }`}
           >
-            {t('onlineTeacher.StoreSuperTeachers.courseSelectKey')}{' '}
-            {errors['course_name']?.type === 'required' && '*'}
+            {t("onlineTeacher.StoreSuperTeachers.courseSelectKey")}{" "}
+            {errors["course_name"]?.type === "required" && "*"}
           </Label>
           <Controller
             rules={{ required: true }}
             control={control}
-            name='course_name'
+            name="course_name"
             render={({ field: { onChange, value, ref } }) => (
               <Select
                 inputRef={ref}
                 isClearable={false}
                 isSearchable={false}
-                name='course_name'
+                name="course_name"
                 options={uniqueCourseNames}
-                className='react-select'
-                classNamePrefix='select'
+                className="react-select"
+                classNamePrefix="select"
                 onChange={(val) => {
                   onChange(val);
                   setSelectedCourse(val);
@@ -307,87 +291,114 @@ export default function EditSuperTeacherForm() {
             )}
           />
 
-          {errors['course_name']?.type === 'required' && (
-            <Label htmlFor='course_name' className='text-red-600 mt-2'>
+          {errors["course_name"]?.type === "required" && (
+            <Label htmlFor="course_name" className="text-red-600 mt-2">
               {t(
-                'onlineTeacher.StoreSuperTeachers.formErrors.productIdRequired'
+                "onlineTeacher.StoreSuperTeachers.formErrors.productIdRequired"
               )}
             </Label>
           )}
         </div>
-
         {/* Grades Multi-Select */}
         {selectedCourse && (
-          <div className='col-span-2 flex flex-col gap-2'>
+          <div className="col-span-2 flex flex-col gap-2">
             <Label
-              htmlFor='grades'
-              className={`${errors['grades']?.type === 'required' && 'text-red-600'
-                }`}
+              htmlFor="grades"
+              className={`${
+                errors["grades"]?.type === "required" && "text-red-600"
+              }`}
             >
-              {t('onlineTeacher.StoreSuperTeachers.gradesSelectGrades')}{' '}
-              {errors['grades']?.type === 'required' && '*'}
+              {t("onlineTeacher.StoreSuperTeachers.gradesSelectGrades")}{" "}
+              {errors["grades"]?.type === "required" && "*"}
             </Label>
             <Controller
               rules={{ required: true }}
               control={control}
-              name='grades'
+              name="grades"
               render={({ field: { onChange, value, ref } }) => (
                 <Select
                   inputRef={ref}
                   isMulti
                   isClearable
-                  name='grades'
+                  name="grades"
                   options={gradesOptions}
-                  className='react-select'
-                  classNamePrefix='select'
+                  className="react-select"
+                  classNamePrefix="select"
                   onChange={onChange}
                   value={value}
                   isDisabled={loadingGrades}
                 />
               )}
             />
-            {errors['grades']?.type === 'required' && (
-              <Label htmlFor='grades' className='text-red-600 mt-2'>
+            {errors["grades"]?.type === "required" && (
+              <Label htmlFor="grades" className="text-red-600 mt-2">
                 {t(
-                  'onlineTeacher.StoreSuperTeachers.formErrors.gradesRequired'
+                  "onlineTeacher.StoreSuperTeachers.formErrors.gradesRequired"
                 )}
               </Label>
             )}
           </div>
         )}
+        {/* salary per grade */}
+        {watch("grades")?.length > 0 && (
+          <div className="col-span-2 flex flex-col gap-2">
+            <Label className="font-semibold">
+              {t("SuperTeachers.StoreSuperTeachers.salaryPerGrade")}
+            </Label>
+            {watch("grades").map((grade, index) => (
+              <div key={grade.value} className="flex items-center gap-4 mb-2">
+                <span className="w-[80px]">{grade.label}</span>
+                <Input
+                  type="number"
+                  step="0.01"
+                  placeholder={t(
+                    "SuperTeachers.StoreSuperTeachers.placeholders.salary"
+                  )}
+                  {...register(`grade_salary.${index}.salary`, {
+                    required: true,
+                  })}
+                />
+                <input
+                  type="hidden"
+                  value={grade.value}
+                  {...register(`grade_salary.${index}.grade_id`)}
+                />
+              </div>
+            ))}
+          </div>
+        )}
 
         {/* Main Image */}
-        <div className='col-span-2  flex flex-col gap-2'>
-          {t('onlineTeacher.StoreSuperTeachers.image')}{' '}
-          <Input type='file' variant='flat' {...register('image')} />
+        <div className="col-span-2  flex flex-col gap-2">
+          {t("onlineTeacher.StoreSuperTeachers.image")}{" "}
+          <Input type="file" variant="flat" {...register("image")} />
         </div>
         {imagePreview && (
-          <div className='col-span-2  flex flex-col gap-2'>
+          <div className="col-span-2  flex flex-col gap-2">
             <img
               src={imagePreview}
               width={100}
               height={100}
-              className='rounded-md'
-              alt='current_image'
+              className="rounded-md"
+              alt="current_image"
             />
           </div>
         )}
-
         {/* Submit */}
-        <div className='col-span-2'>
-          <Button type='submit' className='min-w-[115px]'>
+        <div className="col-span-2">
+          <Button type="submit" className="min-w-[115px]">
             {loading ? (
               <div>
                 <CircularProgress
-                  value='50'
-                  color='dark'
+                  value="50"
+                  color="dark"
                   loading
-                  size='xs'
-                  className='w-8 h-8'
+                  size="xs"
+                  className="w-8 h-8"
                 />
               </div>
             ) : (
-              t('onlineTeacher.StoreSuperTeachers.title')
+              t("onlineTeacher.StoreSuperTeachers.title")
             )}
           </Button>
         </div>

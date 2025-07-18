@@ -2318,8 +2318,8 @@
     "StoreSuperTeachers": {
       "passwordLength": " ",
       "title": "إضافة معلم متميز جديد",
-            "salary": "سعر الساعه",
-
+      "salary": "سعر الساعه",
+      "salaryPerGrade": "الراتب على حسب الصف",
       "placeholders": {
         "password": "باسورد",
         "name": "أدخل اسم المعلم",
