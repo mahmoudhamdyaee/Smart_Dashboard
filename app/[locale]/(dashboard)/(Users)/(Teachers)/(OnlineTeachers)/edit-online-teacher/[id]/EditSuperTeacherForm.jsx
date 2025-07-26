@@ -188,7 +188,7 @@ export default function EditSuperTeacherForm() {
               )}
               id="password"
               {...register("password", {
-                required: t("formErrors.passwordRequired"),
+                // Removed: required
                 minLength: {
                   value: 4,
                   message: t("formErrors.passwordLength"),
@@ -209,6 +209,7 @@ export default function EditSuperTeacherForm() {
               />
             </button>
           </div>
+
           {/* Error Message */}
           {errors["password"] && (
             <Label htmlFor="password" className="text-red-600 mt-2">
@@ -216,6 +217,7 @@ export default function EditSuperTeacherForm() {
             </Label>
           )}
         </div>
+
         {/* phone */}
         <div className="col-span-2 flex flex-col gap-2">
           <Label
