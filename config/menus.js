@@ -49,14 +49,14 @@ import {
   List,
   Web,
   Bell,
-} from '@/components/svg';
+} from "@/components/svg";
 
 export const menusConfig = {
   mainNav: [
     {
-      title: 'Dashboard',
+      title: "Dashboard",
       icon: DashBoard,
-      href: '/',
+      href: "/",
     },
   ],
   sidebarNav: {
@@ -184,199 +184,205 @@ export const menusConfig = {
       // },
 
       {
-        title: 'Content',
+        title: "Content",
         icon: Note,
         permissions: [
           {
             id: 8,
-            name: 'super_admin',
+            name: "super_admin",
           },
           {
             id: 9,
-            name: 'assistant',
+            name: "assistant",
           },
         ],
         child: [
           {
-            title: 'Packages',
+            title: "Packages",
             icon: Diamond,
             permissions: [
               {
                 id: 8,
-                name: 'super_admin',
+                name: "super_admin",
               },
             ],
             nested: [
-              { title: 'ShowPackages', href: '/show-packages' },
+              { title: "ShowPackages", href: "/show-packages" },
               // { title: "AddPackage", href: "/store-package" },
             ],
           },
 
           {
-            title: 'grades',
+            title: "grades",
             icon: Book,
             permissions: [
               {
                 id: 8,
-                name: 'super_admin',
+                name: "super_admin",
               },
             ],
             nested: [
-              { title: 'grades', href: '/show-grades' },
-              { title: 'ShowCoursesPackages', href: '/show-courses-packages' },
+              { title: "grades", href: "/show-grades" },
+              { title: "ShowCoursesPackages", href: "/show-courses-packages" },
               // { title: "AddCoursesPackage", href: "/store-package" },
             ],
           },
           {
-            title: 'Books',
+            title: "Books",
             icon: Book,
 
             permissions: [
               {
                 id: 8,
-                name: 'super_admin',
+                name: "super_admin",
               },
             ],
             nested: [
-              { title: 'Books', href: 'show-grades-books' },
-              { title: 'ShowBooksPackages', href: '/show-books-packages' },
+              { title: "Books", href: "show-grades-books" },
+              { title: "ShowBooksPackages", href: "/show-books-packages" },
             ],
           },
 
           {
-            title: 'Exams',
+            title: "Exams",
             icon: Book,
             permissions: [
               {
                 id: 8,
-                name: 'super_admin',
+                name: "super_admin",
               },
               {
                 id: 9,
-                name: 'assistant',
+                name: "assistant",
               },
             ],
             nested: [
-              { title: 'ShowExams', href: '/show-exams' },
-              { title: 'AddExam', href: '/store-exam' },
+              { title: "ShowExams", href: "/show-exams" },
+              { title: "AddExam", href: "/store-exam" },
             ],
           },
 
           {
-            title: 'ExamBanks',
+            title: "ExamBanks",
             icon: Book,
             permissions: [
               {
                 id: 8,
-                name: 'super_admin',
+                name: "super_admin",
               },
               {
                 id: 9,
-                name: 'assistant',
+                name: "assistant",
               },
             ],
             nested: [
-              { title: 'ShowExamBanks', href: '/show-exambanks' },
-              { title: 'AddExamBank', href: '/store-exambanks' },
+              { title: "ShowExamBanks", href: "/show-exambanks" },
+              { title: "AddExamBank", href: "/store-exambanks" },
             ],
           },
 
           {
-            title: 'PreviousExams',
+            title: "PreviousExams",
             icon: Book,
             permissions: [
               {
                 id: 8,
-                name: 'super_admin',
+                name: "super_admin",
               },
               {
                 id: 9,
-                name: 'assistant',
+                name: "assistant",
               },
             ],
             nested: [
-              { title: 'PreviousExams', href: '/show-previous-exams' },
-              { title: 'AddPreviousExam', href: '/store-previous-exams' },
+              { title: "PreviousExams", href: "/show-previous-exams" },
+              { title: "AddPreviousExam", href: "/store-previous-exams" },
             ],
           },
 
           {
-            title: 'BookSolutions',
+            title: "BookSolutions",
             icon: Book,
             permissions: [
               {
                 id: 8,
-                name: 'super_admin',
+                name: "super_admin",
               },
               {
                 id: 9,
-                name: 'assistant',
+                name: "assistant",
               },
             ],
             nested: [
-              { title: 'BookSolutions', href: '/show-book-solutions' },
-              { title: 'AddBookSolution', href: '/store-book-solutions' },
+              { title: "BookSolutions", href: "/show-book-solutions" },
+              { title: "AddBookSolution", href: "/store-book-solutions" },
             ],
           },
         ],
       },
 
       {
-        title: 'Teachers',
+        title: "Teachers",
         icon: User,
         permissions: [
           {
             id: 8,
-            name: 'super_admin',
+            name: "super_admin",
+          },
+          {
+            id: 10,
+            name: "online_teacher",
           },
         ],
         child: [
           {
-            title: 'SuperTeachers',
+            title: "SuperTeachers",
             icon: BarTop,
-            // permissions: [
-            //   {
-            //     id: 10,
-            //     name: "home",
-            //     display_name_ar: "الرئيسية",
-            //     display_name_en: "Home",
-            //   },
-            // ],
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+            ],
             nested: [
-              { title: 'ShowSuperTeachers', href: '/show-super-teachers' },
-              { title: 'AddSuperTeacher', href: '/store-super-teacher' },
+              { title: "ShowSuperTeachers", href: "/show-super-teachers" },
+              { title: "AddSuperTeacher", href: "/store-super-teacher" },
             ],
           },
           {
-            title: 'BookTeachers',
+            title: "BookTeachers",
             icon: BarTop,
-            // permissions: [
-            //   {
-            //     id: 10,
-            //     name: "home",
-            //     display_name_ar: "الرئيسية",
-            //     display_name_en: "Home",
-            //   },
-            // ],
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+            ],
             nested: [
-              { title: 'ShowBookTeachers', href: '/show-book-teachers' },
-              { title: 'AddBookTeacher', href: '/store-book-teacher' },
+              { title: "ShowBookTeachers", href: "/show-book-teachers" },
+              { title: "AddBookTeacher", href: "/store-book-teacher" },
             ],
           },
           {
-            title: 'OnlineTeachers',
+            title: "OnlineTeachers",
             icon: BarTop,
-            // permissions: [
-            //   {
-            //     id: 10,
-            //     name: "home",
-            //     display_name_ar: "الرئيسية",
-            //     display_name_en: "Home",
-            //   },
-            // ],
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+              {
+                id: 10,
+                name: "online_teacher",
+              },
+            ],
             nested: [
-              { title: 'ShowTeachers', href: '/show-online-teachers' },
-              { title: 'AddTeacher', href: '/store-online-teacher' },
+              { title: "ShowTeachers", href: "/show-online-teachers" },
+              { title: "AddTeacher", href: "/store-online-teacher" },
+              {
+                title: "OnlineTeacherSettlement",
+                href: "/online-settlement-teacher",
+              },
             ],
           },
           // PRIVATE TEACHERS
@@ -399,99 +405,96 @@ export const menusConfig = {
         ],
       },
       {
-        title: 'Students',
+        title: "Students",
         icon: UserSign,
         permissions: [
           {
             id: 8,
-            name: 'super_admin',
+            name: "super_admin",
           },
         ],
         child: [
           {
-            title: 'Students',
+            title: "Students",
             icon: BarTop,
             nested: [
-              { title: 'ShowStudents', href: '/show-students' },
-              { title: 'AddStudent', href: '/store-student' },
+              { title: "ShowStudents", href: "/show-students" },
+              { title: "AddStudent", href: "/store-student" },
             ],
           },
         ],
       },
 
       {
-        title: 'Agents',
+        title: "Agents",
         icon: UserPlus,
         permissions: [
           {
             id: 8,
-            name: 'super_admin',
+            name: "super_admin",
           },
         ],
         child: [
           {
-            title: 'Cities',
+            title: "Cities",
             icon: BarTop,
             nested: [
-              { title: 'ShowCities', href: '/show-cities' },
-              { title: 'AddCity', href: '/store-city' },
+              { title: "ShowCities", href: "/show-cities" },
+              { title: "AddCity", href: "/store-city" },
             ],
           },
           {
-            title: 'Agents',
+            title: "Agents",
             icon: BarTop,
             nested: [
-              { title: 'ShowAgents', href: '/show-agents' },
-              { title: 'AddAgent', href: '/store-agent' },
+              { title: "ShowAgents", href: "/show-agents" },
+              { title: "AddAgent", href: "/store-agent" },
             ],
           },
           {
-            title: 'Branches',
+            title: "Branches",
             icon: BarTop,
             nested: [
-              { title: 'ShowBranches', href: '/show-branches' },
-              { title: 'AddBranches', href: '/store-branche' },
+              { title: "ShowBranches", href: "/show-branches" },
+              { title: "AddBranches", href: "/store-branche" },
             ],
           },
         ],
       },
 
-
-
-
       {
-        title: 'Orders',
+        title: "Orders",
         icon: Cart,
         permissions: [
           {
             id: 8,
-            name: 'super_admin',
+            name: "super_admin",
           },
         ],
         child: [
           {
-            title: 'NewOrders',
-            href: '/show-new-orders',
+            title: "NewOrders",
+            href: "/show-new-orders",
             icon: BarTop,
           },
           {
-            title: 'CurrnetOrders',
-            href: '/show-current-orders',
+            title: "CurrnetOrders",
+            href: "/show-current-orders",
             icon: BarTop,
           },
           {
-            title: 'CompletedOrders',
-            href: '/show-completed-orders',
+            title: "CompletedOrders",
+            href: "/show-completed-orders",
             icon: BarTop,
           },
           {
-            title: 'CollectedOrders',
-            href: '/show-collected-orders',
+            title: "CollectedOrders",
+            href: "/show-collected-orders",
             icon: BarTop,
           },
           {
-            title: 'ShowTotalCopies',
-            href: '/show-total-copies',
+            title: "ShowTotalCopies",
+            href: "/show-total-copies",
             icon: BarTop,
           },
         ],
@@ -538,72 +541,72 @@ export const menusConfig = {
       // },
 
       {
-        title: 'PlatFormControl',
+        title: "PlatFormControl",
         icon: MenuBar,
         permissions: [
           {
             id: 8,
-            name: 'super_admin',
+            name: "super_admin",
           },
         ],
         child: [
           {
-            title: 'PlatformForm',
-            href: '/platform-form',
+            title: "PlatformForm",
+            href: "/platform-form",
             icon: ClipBoard2,
           },
         ],
       },
       {
-        title: 'SEOManagement',
+        title: "SEOManagement",
         icon: Flag,
         permissions: [
           {
             id: 8,
-            name: 'super_admin',
+            name: "super_admin",
           },
         ],
         hideInSidebar: true,
         child: [
           {
-            title: 'Home',
-            href: '/seo-home',
+            title: "Home",
+            href: "/seo-home",
             icon: Pointer,
           },
           {
-            title: 'Material',
-            href: '/seo-material',
+            title: "Material",
+            href: "/seo-material",
             icon: Pointer,
           },
           {
-            title: 'Banks',
-            href: '/seo-banks',
+            title: "Banks",
+            href: "/seo-banks",
             icon: Pointer,
           },
 
           {
-            title: 'Note',
-            href: '/seo-note',
+            title: "Note",
+            href: "/seo-note",
             icon: Pointer,
           },
           {
-            title: 'Package',
-            href: '/seo-package',
+            title: "Package",
+            href: "/seo-package",
             icon: Pointer,
           },
           {
-            title: 'Teacher',
-            href: '/seo-teacher',
+            title: "Teacher",
+            href: "/seo-teacher",
             icon: Pointer,
           },
           {
-            title: 'About',
-            href: '/seo-about',
+            title: "About",
+            href: "/seo-about",
             icon: Pointer,
           },
           {
-            title: 'Contact',
-            href: '/seo-contact',
+            title: "Contact",
+            href: "/seo-contact",
             icon: Pointer,
           },
         ],
@@ -631,12 +634,12 @@ export const menusConfig = {
     classic: [
       {
         isHeader: true,
-        title: 'menu',
+        title: "menu",
       },
       {
-        title: 'Dashboard',
+        title: "Dashboard",
         icon: DashBoard,
-        href: '/',
+        href: "/",
       },
     ],
   },

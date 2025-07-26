@@ -2,6 +2,7 @@
   "locale": "en",
   "welcome": "Hey",
   "sideLinks": {
+    "OnlineTeacherSettlement": "Online Teacher Settlement",
     "BookSolutions": "Book Solutions",
     "AddBookSolution": "Add Book Solution",
     "PreviousExams": "Previous Exams",
@@ -2870,6 +2871,10 @@
   },
   "Branches": {
     "StoreBranches": {
+      "location_en": "Location (English)",
+      "location_ar": "Location (Arabic)",
+      "link": "Google Maps Link",
+
       "title": "Add Branch",
       "title_en": "Title (English)",
       "title_ar": "Title (Arabic)",
@@ -2880,6 +2885,9 @@
       "phone": "Phone",
       "password": "Password",
       "placeholders": {
+        "location_en": "Enter location in English",
+        "location_ar": "Enter location in Arabic",
+        "link": "Paste the map link here",
         "title_en": "Enter title in English",
         "title_ar": "Enter title in Arabic",
         "description_en": "Enter description in English",
@@ -2890,6 +2898,9 @@
         "password": "Enter password"
       },
       "formErrors": {
+        "locationEnRequired": "English location is required",
+        "locationArRequired": "Arabic location is required",
+        "linkRequired": "Link is required",
         "titleMinL": "Title must be at least 3 characters long",
         "phoneInvalid": "Phone number is invalid"
       },
@@ -2916,6 +2927,9 @@
       }
     },
     "EditBranches": {
+      "location_en": "Location (English)",
+      "location_ar": "Location (Arabic)",
+      "link": "Google Maps Link",
       "title": "Edit Branch",
       "title_en": "Title (English)",
       "title_ar": "Title (Arabic)",
@@ -2926,6 +2940,9 @@
       "phone": "Phone",
       "password": "Password",
       "placeholders": {
+        "location_en": "Enter location in English",
+        "location_ar": "Enter location in Arabic",
+        "link": "Paste the map link here",
         "title_en": "Enter title in English",
         "title_ar": "Enter title in Arabic",
         "description_en": "Enter description in English",
@@ -2936,6 +2953,9 @@
         "password": "Enter password"
       },
       "formErrors": {
+        "locationEnRequired": "English location is required",
+        "locationArRequired": "Arabic location is required",
+        "linkRequired": "Link is required",
         "titleMinL": "Title must be at least 3 characters long"
       },
       "toast": {
@@ -3158,5 +3178,29 @@
       "update": "Book solution updated successfully",
       "delete": "Book solution deleted successfully"
     }
+  },
+  "settlements": {
+    "platformAccount": "Platform Account ",
+    "academyAccount": "Alexandria Institute ",
+    "title": "Online Teacher Settlements",
+    "settleAll": "Settle All Accounts",
+    "confirmTitle": "Confirm Settlement",
+    "confirmMessageAll": "Are you sure you want to settle all pending teacher accounts?",
+    "confirm": "Yes, Settle",
+    "cancel": "Cancel",
+    "table": {
+      "date": "Date",
+      "time": "Time",
+      "teacherName": "Teacher Name",
+      "userName": "User Name",
+      "salary": "Salary",
+      "status": "Status"
+    },
+    "toast": {
+      "success": "All settlements processed successfully.",
+      "failed": "Settlement failed. Please try again."
+    },
+    "loading": "Loading settlement data...",
+    "noData": "No settlement records available."
   }
 }

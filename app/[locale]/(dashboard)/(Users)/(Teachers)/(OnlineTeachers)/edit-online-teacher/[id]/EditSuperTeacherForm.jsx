@@ -73,6 +73,13 @@ export default function EditSuperTeacherForm() {
   useEffect(() => {
     if (currentData) {
       console.log(currentData);
+      const selectedCourseData = currentData?.courses?.[0]
+        ? {
+            value: currentData.courses[0].course_name,
+            label: currentData.courses[0].course_name,
+          }
+        : null;
+
       reset({
         name: currentData?.name,
         email: currentData?.email,
@@ -82,15 +89,9 @@ export default function EditSuperTeacherForm() {
             grade_id: grade.id,
             salary: grade.pivot?.salary ?? "",
           })) || [],
-
         phone: currentData?.phone,
         video_profit_rate: currentData?.video_profit_rate,
-        course_name: currentData?.courses?.[0]
-          ? {
-              value: currentData.courses[0].course_name,
-              label: currentData.courses[0].course_name,
-            }
-          : null,
+        course_name: selectedCourseData,
         grades:
           currentData?.courses?.[0]?.grades?.map((grade) => ({
             value: grade.id,
@@ -107,6 +108,9 @@ export default function EditSuperTeacherForm() {
                 label: t("onlineTeacher.EditSuperTeachers.female"),
               },
       });
+
+      setSelectedCourse(selectedCourseData);
+
       setImagePreview(currentData?.image);
 
       if (currentData?.courses?.[0]?.course_name) {
@@ -231,12 +235,6 @@ export default function EditSuperTeacherForm() {
             id="phone"
             {...register("phone", {
               required: true,
-              pattern: {
-                value: /^[0-9]{8}$/,
-                message: t(
-                  "onlineTeacher.StoreSuperTeachers.formErrors.phoneLength"
-                ),
-              },
             })}
           />
           {errors["phone"]?.type === "required" && (
@@ -244,12 +242,8 @@ export default function EditSuperTeacherForm() {
               {t("onlineTeacher.StoreSuperTeachers.formErrors.phoneRequired")}
             </Label>
           )}
-          {errors["phone"]?.type === "pattern" && (
-            <Label htmlFor="phone" className="text-red-600 mt-2">
-              {t("onlineTeacher.StoreSuperTeachers.formErrors.phoneLength")}
-            </Label>
-          )}
         </div>
+
         {/* Course select */}
         <div className="col-span-2 flex flex-col gap-2">
           <Label
@@ -398,7 +392,7 @@ export default function EditSuperTeacherForm() {
                 />
               </div>
             ) : (
-              t("onlineTeacher.StoreSuperTeachers.title")
+              t("onlineTeacher.EditSuperTeachers.title")
             )}
           </Button>
         </div>
