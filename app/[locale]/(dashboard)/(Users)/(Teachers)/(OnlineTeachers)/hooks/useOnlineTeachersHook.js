@@ -20,6 +20,14 @@ export const useOnlineTeachersHook = () => {
   const [pagination, setPagination] = useState(null);
   const [page, setPage] = useState(1);
 
+  const [settlements, setSettlements] = useState([]);
+  const [settlementsPagination, setSettlementsPagination] = useState({});
+  const [settlementsPage, setSettlementsPage] = useState(1);
+  const [settlementOptions, setSettlementOptions] = useState({
+    percentage_55: 0,
+    percentage_45: 0,
+  });
+
   const token = localStorage.getItem("token");
 
   const t = useTranslations();
@@ -330,7 +338,71 @@ export const useOnlineTeachersHook = () => {
   //   getData(locale);
   // }, [locale, page]);
 
+  // Inside useOnlineTeachersHook
+
+  // GET /api/admin/teachers/settlement-account
+  async function fetchSettlementAccounts(page = 1) {
+    setLoading(true);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/settlement-account?page=${page}`,
+        {
+          headers: {
+            authorization: `Bearer ${token}`,
+            Accept: "application/json",
+          },
+        }
+      );
+      const result = await res.json();
+      if (res.ok) {
+        setSettlements(result.data);
+        setSettlementsPagination(result.meta);
+        setSettlementOptions(result.options);
+      }
+    } catch (err) {
+      console.error("Settlement fetch failed:", err);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  // POST /api/admin/teachers/settlement (settle all)
+  async function settleAllAccounts() {
+    setLoading(true);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/settlement`,
+        {
+          method: "POST",
+          headers: {
+            authorization: `Bearer ${token}`,
+            Accept: "application/json",
+          },
+        }
+      );
+      const result = await res.json();
+      if (res.ok) {
+        toast.success(t("settlements.toast.success"));
+        fetchSettlementAccounts(settlementsPage);
+      } else {
+        toast.error(result.message || t("settlements.toast.failed"));
+      }
+    } catch (err) {
+      toast.error(t("settlements.toast.failed"));
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return {
+    fetchSettlementAccounts,
+    settlementOptions,
+    settlements,
+    fetchSettlementAccounts,
+    settleAllAccounts,
+    settlementsPagination,
+    settlementsPage,
+    setSettlementsPage,
     pagination,
     data,
     deletingId,
