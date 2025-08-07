@@ -1,4 +1,5 @@
 "use client";
+
 import React, { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
@@ -15,8 +16,9 @@ import {
 import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
 import PaginationSection from "./PaginationSection";
 
-export default function OnlineSettlementsPage({ hook }) {
+export default function OnlineSettlementsPage({ hook, session }) {
   const t = useTranslations();
+
   const {
     settlements,
     fetchSettlementAccounts,
@@ -25,8 +27,13 @@ export default function OnlineSettlementsPage({ hook }) {
     settlementsPage,
     setSettlementsPage,
     settlementsPagination,
-    settlementOptions, // contains percentage_55 and percentage_45
+    settlementOptions,
   } = hook;
+
+  const allowedRoles = ["super_admin"];
+  const userHasAccess = session?.roles?.some((role) =>
+    allowedRoles.includes(role.name)
+  );
 
   useEffect(() => {
     fetchSettlementAccounts(settlementsPage);
@@ -34,11 +41,16 @@ export default function OnlineSettlementsPage({ hook }) {
 
   return (
     <section className="py-6">
+      {/* Title */}
+      <div className="pb-6">
+        <h2 className="text-2xl font-medium text-default-800">
+          {t("settlements.title")}
+        </h2>
+      </div>
+
+      {/* Percentages - Always visible */}
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between pb-6">
         <div>
-          <h2 className="text-2xl font-medium text-default-800">
-            {t("settlements.title")}
-          </h2>
           <div className="mt-2 space-y-1 text-sm text-muted-foreground">
             <p>
               {t("settlements.platformAccount")}:{" "}
@@ -55,25 +67,29 @@ export default function OnlineSettlementsPage({ hook }) {
           </div>
         </div>
 
-        <Dialog>
-          <DialogTrigger asChild>
-            <Button color="primary">{t("settlements.settleAll")}</Button>
-          </DialogTrigger>
-          <DialogContent>
-            <h3 className="text-lg font-bold">
-              {t("settlements.confirmTitle")}
-            </h3>
-            <p className="py-2">{t("settlements.confirmMessageAll")}</p>
-            <div className="flex justify-end gap-4 pt-2">
-              <Button variant="outline">{t("settlements.cancel")}</Button>
-              <Button color="success" onClick={settleAllAccounts}>
-                {t("settlements.confirm")}
-              </Button>
-            </div>
-          </DialogContent>
-        </Dialog>
+        {/* Settle Button & Dialog - Restricted */}
+        {userHasAccess && (
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button color="primary">{t("settlements.settleAll")}</Button>
+            </DialogTrigger>
+            <DialogContent>
+              <h3 className="text-lg font-bold">
+                {t("settlements.confirmTitle")}
+              </h3>
+              <p className="py-2">{t("settlements.confirmMessageAll")}</p>
+              <div className="flex justify-end gap-4 pt-2">
+                <Button variant="outline">{t("settlements.cancel")}</Button>
+                <Button color="success" onClick={settleAllAccounts}>
+                  {t("settlements.confirm")}
+                </Button>
+              </div>
+            </DialogContent>
+          </Dialog>
+        )}
       </div>
 
+      {/* Table - Always visible */}
       <Card>
         <Table>
           <TableHeader>

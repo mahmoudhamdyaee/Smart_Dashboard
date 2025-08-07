@@ -1,9 +1,10 @@
-"use client";
-import { useOnlineTeachersHook } from "../hooks/useOnlineTeachersHook";
-import OnlineSettlementsPage from "./OnlineSettlementsPage";
+// GetSettlements.jsx
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth"; // adjust the path if needed
+import ClientSettlements from "./ClientSettlements";
 
-export default function GetSettlements() {
-  const hook = useOnlineTeachersHook();
+export default async function GetSettlements() {
+  const session = await getServerSession(authOptions);
 
-  return <OnlineSettlementsPage hook={hook} />;
+  return <ClientSettlements session={session} />;
 }
