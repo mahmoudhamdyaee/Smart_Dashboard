@@ -3194,8 +3194,8 @@
       "date": "التاريخ",
       "time": "الوقت",
       "teacherName": "اسم المعلم",
-      "userName": "اسم المستخدم",
-      "salary": "الراتب",
+      "userName": "اسم الطالب",
+      "salary": "السعر",
       "status": "الحالة"
     },
     "toast": {

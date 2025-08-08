@@ -61,128 +61,6 @@ export const menusConfig = {
   ],
   sidebarNav: {
     modern: [
-      // {
-      //   title: "AccountsManagment",
-      //   icon: User,
-      //   child: [
-      //     {
-      //       title: "Roles",
-      //       href: "/roles",
-      //       // permissions: [
-      //       //   {
-      //       //     id: 5,
-      //       //     name: "role",
-      //       //     display_name_ar: "القواعد",
-      //       //     display_name_en: "Role",
-      //       //   },
-      //       // ],
-      //       icon: UserSign,
-      //       nested: [
-      //         {
-      //           title: "ShowRoles",
-      //           href: "/show-roles",
-      //         },
-      //         {
-      //           title: "CreateRole",
-      //           href: "/store-role",
-      //         },
-      //       ],
-      //     },
-      //     {
-      //       title: "Admins",
-      //       href: "/admins",
-      //       // permissions: [
-      //       //   {
-      //       //     id: 2,
-      //       //     name: "admin",
-      //       //     display_name_ar: "الإدارة",
-      //       //     display_name_en: "Admin",
-      //       //   },
-      //       // ],
-      //       icon: UserPlus,
-      //       nested: [
-      //         {
-      //           title: "ShowAdmins",
-      //           href: "/show-admins",
-      //         },
-      //         {
-      //           title: "AddAdmin",
-      //           href: "/store-admin",
-      //         },
-      //       ],
-      //     },
-      //   ],
-      // },
-      // {
-      //   title: "Sections",
-      //   icon: Grid,
-      //   child: [
-      //     {
-      //       title: "HomeSections",
-      //       icon: BarTop,
-      //       // permissions: [
-      //       //   {
-      //       //     id: 10,
-      //       //     name: "home",
-      //       //     display_name_ar: "الرئيسية",
-      //       //     display_name_en: "Home",
-      //       //   },
-      //       // ],
-      //       nested: [
-      //         {
-      //           title: "Sliders",
-      //           // permissions: [
-      //           //   {
-      //           //     id: 10,
-      //           //     name: "hero",
-      //           //     display_name_ar: "هيرو",
-      //           //     display_name_en: "Hero",
-      //           //   },
-      //           // ],
-      //           child: [
-      //             { title: "ShowSliders", href: "/show-sliders" },
-      //             { title: "AddSlider", href: "/store-slider" },
-      //           ],
-      //         },
-      //       ],
-      //     },
-
-      //     {
-      //       title: "Banner",
-      //       href: "/banner",
-      //       icon: BarTop,
-      //       // permissions: [
-      //       //   {
-      //       //     id: 8,
-      //       //     name: "pages_banner",
-      //       //     display_name_ar: "بانر الصفحات",
-      //       //     display_name_en: "Pages banner",
-      //       //   },
-      //       // ],
-      //     },
-
-      //     {
-      //       title: "Reviews",
-      //       href: "/reviews",
-      //       icon: BarTop,
-      //       // permissions: [
-      //       //   {
-      //       //     id: 14,
-      //       //     name: "review",
-      //       //     display_name_ar: "التقييمات",
-      //       //     display_name_en: "Review",
-      //       //   },
-      //       // ],
-      //       nested: [
-      //         {
-      //           title: "ShowReviews",
-      //           href: "/show-reviews",
-      //         },
-      //       ],
-      //     },
-      //   ],
-      // },
-
       {
         title: "Content",
         icon: Note,
@@ -451,18 +329,33 @@ export const menusConfig = {
               { title: "AddAgent", href: "/store-agent" },
             ],
           },
+        ],
+      },
+      {
+        title: "Branches",
+        icon: BarTop,
+        permissions: [
           {
-            title: "Branches",
+            id: 8,
+            name: "super_admin",
+          },
+        ],
+        child: [
+          {
+            title: "ShowBranches",
+            href: "/show-branches",
             icon: BarTop,
-            nested: [
-              { title: "ShowBranches", href: "/show-branches" },
-              { title: "AddBranches", href: "/store-branche" },
-            ],
+          },
+          {
+            title: "AddBranches",
+            href: "/store-branche",
+            icon: BarTop,
           },
         ],
       },
 
       {
+        //This is orders for agents
         title: "Orders",
         icon: Cart,
         permissions: [
@@ -499,46 +392,6 @@ export const menusConfig = {
           },
         ],
       },
-
-      // {
-      //   title: "Contact",
-      //   icon: Mail,
-      //   // permissions: [
-      //   //   {
-      //   //     id: 3,
-      //   //     name: "contact_us",
-      //   //     display_name_ar: "إتصل بنا",
-      //   //     display_name_en: "Contact us",
-      //   //   },
-      //   // ],
-      //   child: [
-      //     {
-      //       title: "Contact",
-      //       href: "/contact-us-msgs",
-      //       icon: Pointer,
-      //     },
-      //   ],
-      // },
-
-      // {
-      //   title: "Statistics",
-      //   icon: Graph,
-      //   // permissions: [
-      //   //   {
-      //   //     id: 3,
-      //   //     name: "contact_us",
-      //   //     display_name_ar: "إتصل بنا",
-      //   //     display_name_en: "Contact us",
-      //   //   },
-      //   // ],
-      //   child: [
-      //     {
-      //       title: "Statistics",
-      //       href: "/statistics",
-      //       icon: ClipBoard2,
-      //     },
-      //   ],
-      // },
 
       {
         title: "PlatFormControl",
@@ -611,25 +464,6 @@ export const menusConfig = {
           },
         ],
       },
-      // {
-      //   title: "SEOManagement",
-      //   icon: Flag,
-      //   hideInSidebar: true,
-      //   child: [
-      //     {
-      //       title: "Home",
-      //       href: "/seo-home",
-      //       icon: Pointer,
-      //     },
-      //     { title: "Material", href: "/seo-material", icon: Pointer },
-      //     { title: "Banks", href: "/seo-banks", icon: Pointer },
-      //     { title: "Note", href: "/seo-note", icon: Pointer },
-      //     { title: "Package", href: "/seo-package", icon: Pointer },
-      //     { title: "Teacher", href: "/seo-teacher", icon: Pointer },
-      //     { title: "About", href: "/seo-about", icon: Pointer },
-      //     { title: "Contact", href: "/seo-contact", icon: Pointer },
-      //   ],
-      // },
     ],
     classic: [
       {
