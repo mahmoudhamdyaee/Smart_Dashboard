@@ -114,6 +114,22 @@ export default function StoreSuperTeacherForm() {
             </Label>
           )}
         </div>
+        {/* years of experience */}
+        <div className="col-span-2  flex flex-col gap-2">
+          <Label htmlFor="years_of_experience">
+            {t("onlineTeacher.StoreSuperTeachers.yearsOfExp")}{" "}
+          </Label>
+          <Input
+            type="number"
+            min="0"
+            step="1"
+            placeholder={t(
+              "onlineTeacher.StoreSuperTeachers.placeholders.yearsOfExp"
+            )}
+            id="years_of_experience"
+            {...register("years_of_experience")}
+          />
+        </div>
         {/* Password */}
         <div className="col-span-2 flex flex-col gap-2">
           <Label

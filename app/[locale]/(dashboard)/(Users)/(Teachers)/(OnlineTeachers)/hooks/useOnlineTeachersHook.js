@@ -170,6 +170,7 @@ export const useOnlineTeachersHook = () => {
     formData.append("email", values["email"] ?? "");
     formData.append("password", values["password"] ?? "");
     formData.append("phone", values["phone"] ?? "");
+    formData.append("years_of_experience", values["years_of_experience"] ?? "");
     // formData.append("salary", values["salary"] ?? "");
     formData.append("video_profit_rate", values["video_profit_rate"] ?? "");
     formData.append("course_name", values["course_name"].value ?? "");
@@ -221,7 +222,11 @@ export const useOnlineTeachersHook = () => {
     const formData = new FormData();
     formData.append("name", values["name"] ?? "");
     formData.append("email", values["email"] ?? "");
-    formData.append("password", values["password"] ?? "");
+    // Only append password if it has a value
+    if (values["password"] && values["password"].trim() !== "") {
+      formData.append("password", values["password"]);
+    }
+    formData.append("years_of_experience", values["years_of_experience"] ?? "");
     values["grade_salary"]?.forEach((entry, index) => {
       formData.append(`grade_salary[${index}][grade_id]`, entry.grade_id);
       formData.append(`grade_salary[${index}][salary]`, entry.salary);

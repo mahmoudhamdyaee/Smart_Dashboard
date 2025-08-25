@@ -84,6 +84,7 @@ export default function EditSuperTeacherForm() {
         name: currentData?.name,
         email: currentData?.email,
         password: currentData?.password,
+        years_of_experience: currentData?.years_of_experience,
         grade_salary:
           currentData?.courses?.[0]?.grades?.map((grade) => ({
             grade_id: grade.id,
@@ -170,6 +171,22 @@ export default function EditSuperTeacherForm() {
               {t("onlineTeacher.StoreSuperTeachers.formErrors.titleMinL")}
             </Label>
           )}
+        </div>
+        {/* years of experience */}
+        <div className="col-span-2  flex flex-col gap-2">
+          <Label htmlFor="years_of_experience">
+            {t("onlineTeacher.StoreSuperTeachers.yearsOfExp")}{" "}
+          </Label>
+          <Input
+            type="number"
+            min="0"
+            step="1"
+            placeholder={t(
+              "onlineTeacher.StoreSuperTeachers.placeholders.yearsOfExp"
+            )}
+            id="years_of_experience"
+            {...register("years_of_experience")}
+          />
         </div>
         {/* Password */}
         <div className="col-span-2 flex flex-col gap-2">
