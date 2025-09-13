@@ -2,6 +2,8 @@
   "locale": "en",
   "welcome": "Hey",
   "sideLinks": {
+    "OnlineSubjects": "Online Subjects",
+    "ShowOnlineSubjects": "Show Online Subjects",
     "ClassroomCourses": "Classroom Courses",
     "OnlineCourses": "Online Courses",
     "OnlineTeacherSettlement": "Online Teacher Settlement",

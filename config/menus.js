@@ -255,6 +255,23 @@ export const menusConfig = {
         ],
         child: [
           {
+            title: "OnlineSubjects",
+            icon: BarTop,
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+              {
+                id: 10,
+                name: "online_teacher",
+              },
+            ],
+            nested: [
+              { title: "ShowOnlineSubjects", href: "/show-online-grades" },
+            ],
+          },
+          {
             title: "OnlineTeachers",
             icon: BarTop,
             permissions: [
