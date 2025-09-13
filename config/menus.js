@@ -50,7 +50,6 @@ import {
   Web,
   Bell,
 } from "@/components/svg";
-
 export const menusConfig = {
   mainNav: [
     {
@@ -75,6 +74,48 @@ export const menusConfig = {
           },
         ],
         child: [
+          {
+            title: "SuperTeachers",
+            icon: BarTop,
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+            ],
+            nested: [
+              { title: "ShowSuperTeachers", href: "/show-super-teachers" },
+              { title: "AddSuperTeacher", href: "/store-super-teacher" },
+            ],
+          },
+          {
+            title: "BookTeachers",
+            icon: BarTop,
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+            ],
+            nested: [
+              { title: "ShowBookTeachers", href: "/show-book-teachers" },
+              { title: "AddBookTeacher", href: "/store-book-teacher" },
+            ],
+          },
+          {
+            title: "Students",
+            icon: BarTop,
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+            ],
+            nested: [
+              { title: "ShowStudents", href: "/show-students" },
+              { title: "AddStudent", href: "/store-student" },
+            ],
+          },
           {
             title: "Packages",
             icon: Diamond,
@@ -200,8 +241,8 @@ export const menusConfig = {
       },
 
       {
-        title: "Teachers",
-        icon: User,
+        title: "OnlineCourses",
+        icon: Note,
         permissions: [
           {
             id: 8,
@@ -213,34 +254,6 @@ export const menusConfig = {
           },
         ],
         child: [
-          {
-            title: "SuperTeachers",
-            icon: BarTop,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-            ],
-            nested: [
-              { title: "ShowSuperTeachers", href: "/show-super-teachers" },
-              { title: "AddSuperTeacher", href: "/store-super-teacher" },
-            ],
-          },
-          {
-            title: "BookTeachers",
-            icon: BarTop,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-            ],
-            nested: [
-              { title: "ShowBookTeachers", href: "/show-book-teachers" },
-              { title: "AddBookTeacher", href: "/store-book-teacher" },
-            ],
-          },
           {
             title: "OnlineTeachers",
             icon: BarTop,
@@ -257,10 +270,23 @@ export const menusConfig = {
             nested: [
               { title: "ShowTeachers", href: "/show-online-teachers" },
               { title: "AddTeacher", href: "/store-online-teacher" },
+            ],
+          },
+          {
+            title: "OnlineTeacherSettlement",
+            icon: BarTop,
+            permissions: [
               {
-                title: "OnlineTeacherSettlement",
-                href: "/online-settlement-teacher",
+                id: 8,
+                name: "super_admin",
               },
+              {
+                id: 10,
+                name: "online_teacher",
+              },
+            ],
+            nested: [
+              { title: "OnlineTeacherSettlement", href: "/online-settlement-teacher" },
             ],
           },
           // PRIVATE TEACHERS
@@ -282,9 +308,10 @@ export const menusConfig = {
           // },
         ],
       },
+
       {
-        title: "Students",
-        icon: UserSign,
+        title: "ClassroomCourses",
+        icon: BarTop,
         permissions: [
           {
             id: 8,
@@ -293,16 +320,17 @@ export const menusConfig = {
         ],
         child: [
           {
-            title: "Students",
+            title: "ShowBranches",
+            href: "/show-branches",
             icon: BarTop,
-            nested: [
-              { title: "ShowStudents", href: "/show-students" },
-              { title: "AddStudent", href: "/store-student" },
-            ],
+          },
+          {
+            title: "AddBranches",
+            href: "/store-branche",
+            icon: BarTop,
           },
         ],
       },
-
       {
         title: "Agents",
         icon: UserPlus,
@@ -331,28 +359,7 @@ export const menusConfig = {
           },
         ],
       },
-      {
-        title: "Branches",
-        icon: BarTop,
-        permissions: [
-          {
-            id: 8,
-            name: "super_admin",
-          },
-        ],
-        child: [
-          {
-            title: "ShowBranches",
-            href: "/show-branches",
-            icon: BarTop,
-          },
-          {
-            title: "AddBranches",
-            href: "/store-branche",
-            icon: BarTop,
-          },
-        ],
-      },
+
 
       {
         //This is orders for agents
