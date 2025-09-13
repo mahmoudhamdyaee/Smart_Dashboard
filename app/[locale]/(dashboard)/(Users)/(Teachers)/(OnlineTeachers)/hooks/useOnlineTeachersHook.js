@@ -69,7 +69,7 @@ export const useOnlineTeachersHook = () => {
     try {
       setLoadingCourses(true);
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/courses/unique-names`,
+          `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/online-courses/unique-names`,
         {
           headers: {
             "Accept-Language": locale,
@@ -101,6 +101,7 @@ export const useOnlineTeachersHook = () => {
   const fetchGradesByCourse = async (courseName, locale) => {
     try {
       setLoadingGrades(true);
+      
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/grades/online-course?course_name=${courseName}`,
         {
@@ -117,6 +118,7 @@ export const useOnlineTeachersHook = () => {
       }
 
       const response = await res.json();
+      
       setGradesOptions(
         response.data.map((grade) => ({
           value: grade.id,

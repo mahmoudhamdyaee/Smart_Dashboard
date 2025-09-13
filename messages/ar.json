@@ -2,6 +2,8 @@
   "locale": "ar",
   "welcome": "مرحباً",
   "sideLinks": {
+    "OnlineSubjects": "المواد الاونلاين",
+    "ShowOnlineSubjects": "عرض المواد الاونلاين",
     "ClassroomCourses": "الكورسات الحضوري",
     "OnlineTeacherSettlement": "تصفية الحساب",
     "BookSolutions": "حل الكتب المدرسية",
