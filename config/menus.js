@@ -306,6 +306,19 @@ export const menusConfig = {
               { title: "OnlineTeacherSettlement", href: "/online-settlement-teacher" },
             ],
           },
+          {
+            title: "OnlineStudents",
+            icon: BarTop,
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+            ],
+            nested: [
+              { title: "ShowOnlineStudents", href: "/show-online-students" },
+            ],
+          },
           // PRIVATE TEACHERS
           // {
           //   title: 'PrivateTeachers',

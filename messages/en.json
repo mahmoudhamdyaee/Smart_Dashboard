@@ -2,6 +2,8 @@
   "locale": "en",
   "welcome": "Hey",
   "sideLinks": {
+    "OnlineStudents": "Online Students",
+    "ShowOnlineStudents": "Show Online Students",
     "OnlineSubjects": "Online Subjects",
     "ShowOnlineSubjects": "Show Online Subjects",
     "ClassroomCourses": "Classroom Courses",
