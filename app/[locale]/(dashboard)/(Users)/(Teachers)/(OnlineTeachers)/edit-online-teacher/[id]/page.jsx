@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslations } from 'next-intl';
-import EditSuperTeacherForm from './EditSuperTeacherForm';
+import EditOnlineTeacher from './EditOnlineTeacher';
 
 export default function EditSupeTeacher() {
   const t = useTranslations();
@@ -10,7 +10,7 @@ export default function EditSupeTeacher() {
         {t('onlineTeacher.EditSuperTeachers.title')}
       </div>
       <div className='form_container w-[90%] md:w-[50%] mx-auto min-h-[50vh]'>
-        <EditSuperTeacherForm />
+        <EditOnlineTeacher />
       </div>
     </section>
   );

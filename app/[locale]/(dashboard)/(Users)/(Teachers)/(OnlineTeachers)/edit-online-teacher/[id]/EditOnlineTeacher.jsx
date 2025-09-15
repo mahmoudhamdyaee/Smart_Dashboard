@@ -14,7 +14,7 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Icon } from "@iconify/react";
 
-export default function EditSuperTeacherForm() {
+export default function EditOnlineTeacher() {
   const {
     register,
     formState: { errors },
@@ -42,6 +42,7 @@ export default function EditSuperTeacherForm() {
   const [loadingData, setLoadingData] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState(null);
+  console.log(uniqueCourseNames);
 
   const img = watch("image");
   const locale = t("locale");
