@@ -48,7 +48,7 @@ export const useGradesHook = () => {
 
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/grades/${gradeId}/toggle-online-courses`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/grades/${gradeId}/toggle-courses`,
         {
           method: "POST",
           headers: {

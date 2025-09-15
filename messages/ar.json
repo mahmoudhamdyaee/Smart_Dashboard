@@ -2,6 +2,8 @@
   "locale": "ar",
   "welcome": "مرحباً",
   "sideLinks": {
+    "OnlineStudents": "الطلاب الاونلاين",
+    "ShowOnlineStudents": "عرض الطلاب الاونلاين",
     "OnlineSubjects": "المواد الاونلاين",
     "ShowOnlineSubjects": "عرض المواد الاونلاين",
     "ClassroomCourses": "الكورسات الحضوري",

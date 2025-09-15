@@ -17,7 +17,7 @@ export const useGradesHook = () => {
     setLoading(true);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/grades`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-grades`,
         {
           next: { revalidate: 0 },
           headers: {
