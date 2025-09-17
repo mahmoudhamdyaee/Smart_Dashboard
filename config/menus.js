@@ -262,10 +262,6 @@ export const menusConfig = {
                 id: 8,
                 name: "super_admin",
               },
-              {
-                id: 10,
-                name: "online_teacher",
-              },
             ],
             nested: [
               { title: "ShowOnlineSubjects", href: "/show-online-grades" },
@@ -303,7 +299,10 @@ export const menusConfig = {
               },
             ],
             nested: [
-              { title: "OnlineTeacherSettlement", href: "/online-settlement-teacher" },
+              {
+                title: "OnlineTeacherSettlement",
+                href: "/online-settlement-teacher",
+              },
             ],
           },
           {
@@ -313,6 +312,10 @@ export const menusConfig = {
               {
                 id: 8,
                 name: "super_admin",
+              },
+              {
+                id: 10,
+                name: "online_teacher",
               },
             ],
             nested: [
@@ -389,7 +392,6 @@ export const menusConfig = {
           },
         ],
       },
-
 
       {
         //This is orders for agents

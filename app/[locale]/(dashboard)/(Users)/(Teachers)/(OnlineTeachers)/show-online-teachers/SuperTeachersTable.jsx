@@ -44,6 +44,7 @@ export default function TeachersTable({ superTeacherHook }) {
   const t = useTranslations();
   const locale = t('locale');
   const columns = [
+    { key: 'Index', label: '#' },
     { key: 'Image', label: t('Teachers.table.image') },
     { key: 'Name', label: t('Teachers.table.name') },
     { key: 'phone', label: t('Teachers.table.phone') },
@@ -109,8 +110,11 @@ export default function TeachersTable({ superTeacherHook }) {
               </TableCell>
             </TableRow>
           ) : (
-            data?.map((item) => (
+            data?.map((item, index) => (
               <TableRow key={item.id}>
+                <TableCell className="font-medium">
+                  {(page - 1) * 10 + index + 1}
+                </TableCell>
                 <TableCell>
                   <Avatar>
                     <AvatarImage
