@@ -313,6 +313,10 @@ export const menusConfig = {
                 id: 8,
                 name: "super_admin",
               },
+              {
+                id: 10,
+                name: "online_teacher",
+              },
             ],
             nested: [
               { title: "ShowOnlineStudents", href: "/show-online-students" },

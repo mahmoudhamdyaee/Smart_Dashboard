@@ -32,7 +32,7 @@ export const useOnlineStudentsHook = () => {
     setLoading(true);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/userss?page=${page}&search=${searchQuery}`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-course-students?page=${page}&search=${searchQuery}`,
         {
           next: { revalidate: 0 },
           headers: {

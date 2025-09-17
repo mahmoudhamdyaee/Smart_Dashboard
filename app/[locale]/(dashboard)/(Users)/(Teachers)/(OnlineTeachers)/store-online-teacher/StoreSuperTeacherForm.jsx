@@ -38,6 +38,7 @@ export default function StoreSuperTeacherForm() {
   const [imagePreview, setImagePreview] = useState(null);
   const [selectedCourse, setSelectedCourse] = useState(null);
   const [showPassword, setShowPassword] = useState(false);
+  const [gradeSalaryData, setGradeSalaryData] = useState([]);
 
   const img = watch("image");
 
@@ -56,8 +57,45 @@ export default function StoreSuperTeacherForm() {
     }
   }, [img]);
 
+  // Function to sync grade_salary with selected grades
+  const syncGradeSalary = (selectedGrades, currentGradeSalary = []) => {
+    if (!selectedGrades || selectedGrades.length === 0) {
+      setGradeSalaryData([]);
+      return;
+    }
+
+    // Create a map of existing salary data by grade_id
+    const existingSalaryMap = {};
+    currentGradeSalary.forEach(item => {
+      if (item.grade_id) {
+        existingSalaryMap[item.grade_id] = item.salary || '';
+      }
+    });
+
+    // Create new grade_salary array based on selected grades
+    const newGradeSalary = selectedGrades.map(grade => ({
+      grade_id: grade.value,
+      salary: existingSalaryMap[grade.value] || ''
+    }));
+
+    setGradeSalaryData(newGradeSalary);
+  };
+
+  // Watch for changes in grades and sync grade_salary
+  const watchedGrades = watch("grades");
+  useEffect(() => {
+    if (watchedGrades) {
+      syncGradeSalary(watchedGrades, gradeSalaryData);
+    }
+  }, [watchedGrades]);
+
   const onSubmit = (values) => {
-    storeData(values, locale);
+    // Ensure grade_salary is properly formatted with only selected grades
+    const finalValues = {
+      ...values,
+      grade_salary: gradeSalaryData
+    };
+    storeData(finalValues, locale);
   };
 
   // Updated handleCourseChange function
@@ -278,7 +316,10 @@ export default function StoreSuperTeacherForm() {
                   options={gradesOptions}
                   className="react-select"
                   classNamePrefix="select"
-                  onChange={onChange}
+                  onChange={(selectedGrades) => {
+                    onChange(selectedGrades);
+                    syncGradeSalary(selectedGrades, gradeSalaryData);
+                  }}
                   value={value}
                   isDisabled={loadingGrades}
                 />
@@ -295,31 +336,37 @@ export default function StoreSuperTeacherForm() {
         )}
 
         {/* Grade Salary per Grade */}
-        {watch("grades")?.length > 0 && (
+        {gradeSalaryData?.length > 0 && (
           <div className="col-span-2 flex flex-col gap-2">
             <Label>
               {t("SuperTeachers.StoreSuperTeachers.salaryPerGrade")}
             </Label>
-            {watch("grades").map((grade, index) => (
-              <div key={grade.value} className="flex items-center gap-4 mb-2">
-                <span className="w-[80px]">{grade.label}</span>
-                <Input
-                  type="number"
-                  step="0.01"
-                  placeholder={t(
-                    "SuperTeachers.StoreSuperTeachers.placeholders.salary"
-                  )}
-                  {...register(`grade_salary.${index}.salary`, {
-                    required: true,
-                  })}
-                />
-                <input
-                  type="hidden"
-                  value={grade.value}
-                  {...register(`grade_salary.${index}.grade_id`)}
-                />
-              </div>
-            ))}
+            {gradeSalaryData.map((gradeSalary, index) => {
+              const grade = watchedGrades?.find(g => g.value === gradeSalary.grade_id);
+              return (
+                <div key={gradeSalary.grade_id} className="flex items-center gap-4 mb-2">
+                  <span className="w-[80px]">{grade?.label || 'Unknown'}</span>
+                  <Input
+                    type="number"
+                    step="0.01"
+                    placeholder={t(
+                      "SuperTeachers.StoreSuperTeachers.placeholders.salary"
+                    )}
+                    value={gradeSalary.salary}
+                    onChange={(e) => {
+                      const newGradeSalaryData = [...gradeSalaryData];
+                      newGradeSalaryData[index].salary = e.target.value;
+                      setGradeSalaryData(newGradeSalaryData);
+                    }}
+                  />
+                  <input
+                    type="hidden"
+                    value={gradeSalary.grade_id}
+                    {...register(`grade_salary.${index}.grade_id`)}
+                  />
+                </div>
+              );
+            })}
           </div>
         )}
 
