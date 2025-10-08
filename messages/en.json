@@ -4,6 +4,8 @@
   "sideLinks": {
     "OnlineStudents": "Online Students",
     "ShowOnlineStudents": "Show Online Students",
+    "Students": "Students",
+    "AllUsers": "All Users",
     "OnlineSubjects": "Online Subjects",
     "ShowOnlineSubjects": "Show Online Subjects",
     "ClassroomCourses": "Classroom Courses",
@@ -32,7 +34,7 @@
     "Note": "Notes",
     "Package": "Package",
     "Teacher": "Teacher",
-    "Users": "Users",
+    "Users": "Students",
     "Packages": "Diamond Packages",
     "ShowPackages": "Show Diamond Packages",
     "AddPackage": "Add Diamond Package",
@@ -2534,6 +2536,34 @@
     "status": {
       "unsubscribe": "Unsubscribe",
       "subscribe": "subscribed"
+    }
+  },
+  "Users": {
+    "allUsers": {
+      "title": "All Students"
+    },
+    "total": "Total",
+    "table": {
+      "name": "Name",
+      "phone": "Phone",
+      "courseSubscription": "Course Subscription",
+      "onlineBooking": "Online Booking",
+      "branchSubscription": "Branch Subscription",
+      "action": "Actions",
+      "searchPlaceholder": "Search students...",
+      "ActionCenter": {
+        "title": "Action Center",
+        "edit": "Edit",
+        "delete": "Delete",
+        "viewDetails": "View Details"
+      }
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "toast": {
+      "delete": "User deleted successfully"
     }
   },
   "Books": {

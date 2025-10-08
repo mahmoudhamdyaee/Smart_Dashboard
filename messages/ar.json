@@ -4,6 +4,8 @@
   "sideLinks": {
     "OnlineStudents": "الطلاب الاونلاين",
     "ShowOnlineStudents": "عرض الطلاب الاونلاين",
+    "Students": "الطلاب",
+    "AllUsers": "الطلاب",
     "OnlineSubjects": "المواد الاونلاين",
     "ShowOnlineSubjects": "عرض المواد الاونلاين",
     "ClassroomCourses": "الكورسات الحضوري",
@@ -31,7 +33,7 @@
     "Note": "المذكرات",
     "Package": "الباقات",
     "Teacher": "المدرسين",
-    "Users": "المستخدمين",
+    "Users": "الطلاب",
     "Packages": "الباقات الماسية",
     "ShowPackages": "عرض الباقات الماسية",
     "AddPackage": "اضافة باقة ماسية",
@@ -2537,6 +2539,34 @@
     "status": {
       "unsubscribe": "غير مشترك",
       "subscribe": "مشترك"
+    }
+  },
+  "Users": {
+    "allUsers": {
+      "title": "جميع الطلاب"
+    },
+    "total": "المجموع",
+    "table": {
+      "name": "الاسم",
+      "phone": "الهاتف",
+      "courseSubscription": "اشتراك الكورسات",
+      "onlineBooking": "الحجز الاونلاين",
+      "branchSubscription": "اشتراك الفروع",
+      "action": "العمليات",
+      "searchPlaceholder": "البحث في الطلاب...",
+      "ActionCenter": {
+        "title": "مركز العمليات",
+        "edit": "تعديل",
+        "delete": "حذف",
+        "viewDetails": "عرض التفاصيل"
+      }
+    },
+    "status": {
+      "active": "نشط",
+      "inactive": "غير نشط"
+    },
+    "toast": {
+      "delete": "تم حذف المستخدم بنجاح"
     }
   },
   "Books": {
