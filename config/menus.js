@@ -61,6 +61,17 @@ export const menusConfig = {
   sidebarNav: {
     modern: [
       {
+        title: "Students",
+        href: "/show-all-users",
+        icon: User,
+        permissions: [
+          {
+            id: 8,
+            name: "super_admin",
+          },
+        ],
+      },
+      {
         title: "Content",
         icon: Note,
         permissions: [
