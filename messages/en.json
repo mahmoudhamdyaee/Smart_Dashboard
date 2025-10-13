@@ -11,6 +11,7 @@
     "ClassroomCourses": "Classroom Courses",
     "OnlineCourses": "Online Courses",
     "OnlineTeacherSettlement": "Online Teacher Settlement",
+    "ShowOnlineReservations": "Show Online Reservations",
     "BookSolutions": "Book Solutions",
     "AddBookSolution": "Add Book Solution",
     "PreviousExams": "Previous Exams",
@@ -47,7 +48,6 @@
     "ExamBank": "Exam Bank",
     "ShowExamBanks": "Show Exam Banks",
     "AddExamBank": "Add Exam Bank",
-    "Students": "Students",
     "ShowStudents": "Show Students",
     "AddStudent": "Add Student",
     "Statistics": "Statistics",
@@ -3238,5 +3238,21 @@
     },
     "loading": "Loading settlement data...",
     "noData": "No settlement records available."
+  },
+  "Reservations": {
+    "total": "Total Reservations",
+    "table": {
+      "userName": "User Name",
+      "userGrade": "User Grade",
+      "teacherName": "Teacher Name",
+      "course": "Course",
+      "date": "Date",
+      "time": "Time",
+      "hours": "Hours",
+      "meeting": "Meeting",
+      "joinMeeting": "Join Meeting",
+      "searchPlaceholder": "Search reservations...",
+      "selectDate": "Select a date"
+    }
   }
 }

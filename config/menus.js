@@ -316,8 +316,10 @@ export const menusConfig = {
               },
             ],
           },
+          // PRIVATE TEACHERS
           {
-            title: "OnlineStudents",
+            title: "ShowOnlineReservations",
+            href: "/show-online-reservations",
             icon: BarTop,
             permissions: [
               {
@@ -329,11 +331,7 @@ export const menusConfig = {
                 name: "online_teacher",
               },
             ],
-            nested: [
-              { title: "ShowOnlineStudents", href: "/show-online-students" },
-            ],
           },
-          // PRIVATE TEACHERS
           // {
           //   title: 'PrivateTeachers',
           //   icon: BarTop,

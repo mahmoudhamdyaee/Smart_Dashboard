@@ -4,12 +4,12 @@
   "sideLinks": {
     "OnlineStudents": "الطلاب الاونلاين",
     "ShowOnlineStudents": "عرض الطلاب الاونلاين",
-    "Students": "الطلاب",
     "AllUsers": "الطلاب",
     "OnlineSubjects": "المواد الاونلاين",
     "ShowOnlineSubjects": "عرض المواد الاونلاين",
     "ClassroomCourses": "الكورسات الحضوري",
     "OnlineTeacherSettlement": "تصفية الحساب",
+    "ShowOnlineReservations": "عرض الحجوزات الاونلاين",
     "BookSolutions": "حل الكتب المدرسية",
     "AddBookSolution": "اضافة حل للكتب المدرسية",
     "PreviousExams": "الاختبارات السابقة",
@@ -3240,5 +3240,21 @@
     },
     "loading": "جاري تحميل بيانات التسوية...",
     "noData": "لا توجد سجلات تسوية حالياً."
+  },
+  "Reservations": {
+    "total": "إجمالي الحجوزات",
+    "table": {
+      "userName": "اسم الطالب",
+      "userGrade": "صف الطالب",
+      "teacherName": "اسم المعلم",
+      "course": "المادة",
+      "date": "التاريخ",
+      "time": "الوقت",
+      "hours": "الساعات",
+      "meeting": "الاجتماع",
+      "joinMeeting": "انضم للاجتماع",
+      "searchPlaceholder": "البحث في الحجوزات...",
+      "selectDate": "اختر تاريخ"
+    }
   }
 }
