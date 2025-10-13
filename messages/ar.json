@@ -2012,6 +2012,8 @@
     "NoImages": "لا توجد صور."
   },
   "Reservations": {
+    "total": "إجمالي الحجوزات",
+
     "propertyMap": "لينك العقار",
     "title": "طلبات الحجز",
     "history": "تاريخ الحجز",
@@ -2028,6 +2030,16 @@
       "cancel": "تم إلغاء الحجز بنجاح."
     },
     "table": {
+      "userName": "اسم الطالب",
+      "userGrade": "صف الطالب",
+      "teacherName": "اسم المعلم",
+      "course": "المادة",
+      "date": "التاريخ",
+      "hours": "الساعات",
+      "meeting": "الاجتماع",
+      "joinMeeting": "انضم للاجتماع",
+      "searchPlaceholder": "البحث في الحجوزات...",
+      "selectDate": "اختر تاريخ",
       "Date": "التاريخ",
       "name": "الاسم",
       "phone": "رقم الهاتف",
@@ -3240,21 +3252,5 @@
     },
     "loading": "جاري تحميل بيانات التسوية...",
     "noData": "لا توجد سجلات تسوية حالياً."
-  },
-  "Reservations": {
-    "total": "إجمالي الحجوزات",
-    "table": {
-      "userName": "اسم الطالب",
-      "userGrade": "صف الطالب",
-      "teacherName": "اسم المعلم",
-      "course": "المادة",
-      "date": "التاريخ",
-      "time": "الوقت",
-      "hours": "الساعات",
-      "meeting": "الاجتماع",
-      "joinMeeting": "انضم للاجتماع",
-      "searchPlaceholder": "البحث في الحجوزات...",
-      "selectDate": "اختر تاريخ"
-    }
   }
 }
