@@ -11,6 +11,7 @@
     "ClassroomCourses": "Classroom Courses",
     "OnlineCourses": "Online Courses",
     "OnlineTeacherSettlement": "Online Teacher Settlement",
+    "ShowOnlineReservations": "Show Online Reservations",
     "BookSolutions": "Book Solutions",
     "AddBookSolution": "Add Book Solution",
     "PreviousExams": "Previous Exams",
@@ -47,7 +48,6 @@
     "ExamBank": "Exam Bank",
     "ShowExamBanks": "Show Exam Banks",
     "AddExamBank": "Add Exam Bank",
-    "Students": "Students",
     "ShowStudents": "Show Students",
     "AddStudent": "Add Student",
     "Statistics": "Statistics",
@@ -2010,6 +2010,7 @@
     "NoImages": "No images found."
   },
   "Reservations": {
+    "total": "Total Reservations",
     "propertyMap": "Property Link",
     "title": "Reservation Requests",
     "history": "Reservation History",
@@ -2026,6 +2027,16 @@
       "cancel": "Reservation canceled successfully."
     },
     "table": {
+      "userName": "User Name",
+      "userGrade": "User Grade",
+      "teacherName": "Teacher Name",
+      "course": "Course",
+      "date": "Date",
+      "hours": "Hours",
+      "meeting": "Meeting",
+      "joinMeeting": "Join Meeting",
+      "searchPlaceholder": "Search reservations...",
+      "selectDate": "Select a date",
       "Date": "Date",
       "name": "Name",
       "phone": "Phone",
