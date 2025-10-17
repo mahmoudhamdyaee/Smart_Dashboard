@@ -10,6 +10,8 @@
     "ClassroomCourses": "الكورسات الحضوري",
     "OnlineTeacherSettlement": "تصفية الحساب",
     "ShowOnlineReservations": "عرض الحجوزات الاونلاين",
+    "TeacherStatistics": "إحصائيات المدرسين",
+    "ShowTeacherStatistics": "عرض إحصائيات المدرسين",
     "BookSolutions": "حل الكتب المدرسية",
     "AddBookSolution": "اضافة حل للكتب المدرسية",
     "PreviousExams": "الاختبارات السابقة",
@@ -2062,6 +2064,28 @@
     "time": "الوقت",
     "property": "العقار",
     "status": "الحالة"
+  },
+  "TeacherStats": {
+    "total": "إجمالي المدرسين",
+    "table": {
+      "teacherName": "اسم المعلم",
+      "date": "التاريخ",
+      "availabilityHours": "الساعات المتوفره",
+      "bookedHours": "الساعات المحجوزة",
+      "utilizationRate": "معدل الاستخدام",
+      "hours": "ساعات",
+      "selectDate": "يرجى اختيار تاريخ لعرض إحصائيات المدرسين",
+      "selectFilters": "يرجى اختيار جميع المرشحات لعرض إحصائيات المدرسين",
+      "noData": "لا توجد إحصائيات مدرسين للمعايير المحددة"
+    },
+    "filters": {
+      "date": "التاريخ",
+      "grade": "الصف",
+      "course": "المادة",
+      "selectDate": "اختر تاريخ",
+      "selectGrade": "اختر صف",
+      "selectCourse": "اختر مادة"
+    }
   },
   "BlockedNumbers": {
     "title": "الأرقام المحظورة",
