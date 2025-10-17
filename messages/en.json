@@ -12,6 +12,8 @@
     "OnlineCourses": "Online Courses",
     "OnlineTeacherSettlement": "Online Teacher Settlement",
     "ShowOnlineReservations": "Show Online Reservations",
+    "TeacherStatistics": "Teacher Statistics",
+    "ShowTeacherStatistics": "Show Teacher Statistics",
     "BookSolutions": "Book Solutions",
     "AddBookSolution": "Add Book Solution",
     "PreviousExams": "Previous Exams",
@@ -2059,6 +2061,28 @@
     "time": "Time",
     "property": "Property",
     "status": "Status"
+  },
+  "TeacherStats": {
+    "total": "Total Teachers",
+    "table": {
+      "teacherName": "Teacher Name",
+      "date": "Date",
+      "availabilityHours": "Availability Hours",
+      "bookedHours": "Booked Hours",
+      "utilizationRate": "Utilization Rate",
+      "hours": "hours",
+      "selectDate": "Please select a date to view teacher statistics",
+      "selectFilters": "Please select all filters to view teacher statistics",
+      "noData": "No teacher statistics found for the selected criteria"
+    },
+    "filters": {
+      "date": "Date",
+      "grade": "Grade",
+      "course": "Course",
+      "selectDate": "Select a date",
+      "selectGrade": "Select a grade",
+      "selectCourse": "Select a course"
+    }
   },
   "BlockedNumbers": {
     "title": "Blocked Numbers",

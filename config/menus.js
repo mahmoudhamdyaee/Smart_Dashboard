@@ -332,6 +332,17 @@ export const menusConfig = {
               },
             ],
           },
+          {
+            title: "TeacherStatistics",
+            href: "/show-teacher-statistics",
+            icon: ChartBar,
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+            ],
+          },
           // {
           //   title: 'PrivateTeachers',
           //   icon: BarTop,
