@@ -1,10 +1,17 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { CircularProgress } from "@/components/ui/progress";
 import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Calendar } from "@/components/ui/calendar";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import {
   Table,
   TableBody,
@@ -14,10 +21,17 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
+import { CalendarIcon } from "lucide-react";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
 import PaginationSection from "./PaginationSection";
 
 export default function OnlineSettlementsPage({ hook, session }) {
   const t = useTranslations();
+  const [selectedDate, setSelectedDate] = useState(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [debouncedDate, setDebouncedDate] = useState("");
 
   const {
     settlements,
@@ -35,9 +49,37 @@ export default function OnlineSettlementsPage({ hook, session }) {
     allowedRoles.includes(role.name)
   );
 
+  // Debounced search for name
   useEffect(() => {
-    fetchSettlementAccounts(settlementsPage);
-  }, [settlementsPage]);
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchQuery);
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
+
+  // Debounced search for date
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (selectedDate) {
+        const formattedDate = format(selectedDate, "yyyy-MM-dd");
+        setDebouncedDate(formattedDate);
+      } else {
+        setDebouncedDate("");
+      }
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [selectedDate]);
+
+  // Reset page to 1 on search
+  useEffect(() => {
+    if (debouncedSearch !== "" || debouncedDate !== "") {
+      setSettlementsPage(1);
+    }
+  }, [debouncedSearch, debouncedDate, setSettlementsPage]);
+
+  useEffect(() => {
+    fetchSettlementAccounts(settlementsPage, debouncedSearch, debouncedDate);
+  }, [settlementsPage, debouncedSearch, debouncedDate]);
 
   return (
     <section className="py-6">
@@ -91,6 +133,58 @@ export default function OnlineSettlementsPage({ hook, session }) {
 
       {/* Table - Always visible */}
       <Card>
+        {/* Search Filters */}
+        <div className="p-4 space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* Name Search */}
+            <div>
+              <label className="text-sm font-medium mb-2 block">
+                {t("settlements.filters.name")}
+              </label>
+              <Input
+                type="text"
+                placeholder={t("settlements.filters.searchByName")}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full"
+              />
+            </div>
+
+            {/* Date Picker */}
+            <div>
+              <label className="text-sm font-medium mb-2 block">
+                {t("settlements.filters.date")}
+              </label>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant="outline"
+                    className={cn(
+                      "w-full justify-start text-left font-normal",
+                      !selectedDate && "text-muted-foreground"
+                    )}
+                  >
+                    <CalendarIcon className="mr-2 h-4 w-4" />
+                    {selectedDate ? (
+                      format(selectedDate, "PPP")
+                    ) : (
+                      <span>{t("settlements.filters.selectDate")}</span>
+                    )}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                  <Calendar
+                    mode="single"
+                    selected={selectedDate}
+                    onSelect={setSelectedDate}
+                    initialFocus
+                  />
+                </PopoverContent>
+              </Popover>
+            </div>
+          </div>
+        </div>
+
         <Table>
           <TableHeader>
             <TableRow>
