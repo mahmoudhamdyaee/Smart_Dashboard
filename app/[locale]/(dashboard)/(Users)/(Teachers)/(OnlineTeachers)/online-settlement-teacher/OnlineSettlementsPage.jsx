@@ -198,8 +198,16 @@ export default function OnlineSettlementsPage({ hook, session }) {
           <TableBody>
             {loading ? (
               <TableRow>
-                <TableCell colSpan={6} className="text-center">
+                <TableCell colSpan={5} className="text-center">
                   <CircularProgress loading size="xs" className="w-6 h-6" />
+                </TableCell>
+              </TableRow>
+            ) : settlements?.length === 0 ? (
+              <TableRow>
+                <TableCell colSpan={5} className="text-center">
+                  <div className="flex justify-center items-center h-[200px] text-muted-foreground">
+                    {t("settlements.noData")}
+                  </div>
                 </TableCell>
               </TableRow>
             ) : (
