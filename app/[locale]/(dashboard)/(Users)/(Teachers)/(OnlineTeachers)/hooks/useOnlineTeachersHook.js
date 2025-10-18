@@ -69,7 +69,7 @@ export const useOnlineTeachersHook = () => {
     try {
       setLoadingCourses(true);
       const res = await fetch(
-          `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/online-courses/unique-names`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/online-courses/unique-names`,
         {
           headers: {
             "Accept-Language": locale,
@@ -101,7 +101,7 @@ export const useOnlineTeachersHook = () => {
   const fetchGradesByCourse = async (courseName, locale) => {
     try {
       setLoadingGrades(true);
-      
+
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/grades/online-course?course_name=${courseName}`,
         {
@@ -118,7 +118,7 @@ export const useOnlineTeachersHook = () => {
       }
 
       const response = await res.json();
-      
+
       setGradesOptions(
         response.data.map((grade) => ({
           value: grade.id,
@@ -348,11 +348,26 @@ export const useOnlineTeachersHook = () => {
   // Inside useOnlineTeachersHook
 
   // GET /api/admin/teachers/settlement-account
-  async function fetchSettlementAccounts(page = 1) {
+  async function fetchSettlementAccounts(
+    page = 1,
+    searchQuery = "",
+    dateQuery = ""
+  ) {
     setLoading(true);
     try {
+      // Build query parameters
+      let queryParams = `page=${page}`;
+
+      if (searchQuery) {
+        queryParams += `&name=${encodeURIComponent(searchQuery)}`;
+      }
+
+      if (dateQuery) {
+        queryParams += `&date=${dateQuery}`;
+      }
+
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/settlement-account?page=${page}`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/settlement-account?${queryParams}`,
         {
           headers: {
             authorization: `Bearer ${token}`,
@@ -390,7 +405,7 @@ export const useOnlineTeachersHook = () => {
       const result = await res.json();
       if (res.ok) {
         toast.success(t("settlements.toast.success"));
-        fetchSettlementAccounts(settlementsPage);
+        fetchSettlementAccounts(settlementsPage, "", "");
       } else {
         toast.error(result.message || t("settlements.toast.failed"));
       }

@@ -2030,6 +2030,7 @@
     },
     "table": {
       "userName": "User Name",
+      "userPhone": "User Phone",
       "userGrade": "User Grade",
       "teacherName": "Teacher Name",
       "course": "Course",
@@ -3259,6 +3260,12 @@
     "confirmMessageAll": "Are you sure you want to settle all pending teacher accounts?",
     "confirm": "Yes, Settle",
     "cancel": "Cancel",
+    "filters": {
+      "name": "Name",
+      "date": "Date",
+      "searchByName": "Search by teacher name",
+      "selectDate": "Select a date"
+    },
     "table": {
       "date": "Date",
       "time": "Time",

@@ -36,6 +36,10 @@ export default function ReservationsTable({ reservationsHook }) {
       label: t("Reservations.table.userName"),
     },
     {
+      key: "user_phone",
+      label: t("Reservations.table.userPhone"),
+    },
+    {
       key: "user_grade",
       label: t("Reservations.table.userGrade"),
     },
@@ -161,6 +165,9 @@ export default function ReservationsTable({ reservationsHook }) {
               <TableRow key={item.id}>
                 <TableCell className="font-medium text-card-foreground/80">
                   {item.user_name}
+                </TableCell>
+                <TableCell className="font-medium text-card-foreground/80">
+                  {item.user_phone}
                 </TableCell>
                 <TableCell className="font-medium text-card-foreground/80">
                   {item.user_grade}
