@@ -3269,10 +3269,12 @@
     "table": {
       "date": "Date",
       "time": "Time",
+      "hours": "Hours",
+      "course": "Course",
       "teacherName": "Teacher Name",
       "userName": "User Name",
-      "salary": "Salary",
-      "status": "Status"
+      "status": "Status",
+      "salary": "Salary"
     },
     "toast": {
       "success": "All settlements processed successfully.",
