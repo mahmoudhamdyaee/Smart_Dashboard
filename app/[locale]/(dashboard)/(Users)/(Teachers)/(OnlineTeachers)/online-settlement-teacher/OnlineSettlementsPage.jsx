@@ -190,6 +190,8 @@ export default function OnlineSettlementsPage({ hook, session }) {
             <TableRow>
               <TableHead>{t("settlements.table.date")}</TableHead>
               <TableHead>{t("settlements.table.time")}</TableHead>
+              <TableHead>{t("settlements.table.hours")}</TableHead>
+              <TableHead>{t("settlements.table.course")}</TableHead>
               <TableHead>{t("settlements.table.teacherName")}</TableHead>
               <TableHead>{t("settlements.table.userName")}</TableHead>
               <TableHead>{t("settlements.table.salary")}</TableHead>
@@ -198,13 +200,13 @@ export default function OnlineSettlementsPage({ hook, session }) {
           <TableBody>
             {loading ? (
               <TableRow>
-                <TableCell colSpan={5} className="text-center">
+                <TableCell colSpan={7} className="text-center">
                   <CircularProgress loading size="xs" className="w-6 h-6" />
                 </TableCell>
               </TableRow>
             ) : settlements?.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={5} className="text-center">
+                <TableCell colSpan={7} className="text-center">
                   <div className="flex justify-center items-center h-[200px] text-muted-foreground">
                     {t("settlements.noData")}
                   </div>
@@ -214,7 +216,9 @@ export default function OnlineSettlementsPage({ hook, session }) {
               settlements?.map((item) => (
                 <TableRow key={item.id}>
                   <TableCell>{item.date}</TableCell>
-                  <TableCell>{`${item.start_time} - ${item.end_time}`}</TableCell>
+                  <TableCell>{item.start_time}</TableCell>
+                  <TableCell>{item.hours}</TableCell>
+                  <TableCell>{item.course}</TableCell>
                   <TableCell>{item.teacher}</TableCell>
                   <TableCell>{item.user}</TableCell>
                   <TableCell>${item.salary}</TableCell>
