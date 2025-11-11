@@ -8,6 +8,9 @@
     "OnlineSubjects": "المواد الاونلاين",
     "ShowOnlineSubjects": "عرض المواد الاونلاين",
     "ClassroomCourses": "الكورسات الحضوري",
+    "PrivateClasses": "الكورسات الخاصة",
+    "ShowPrivateClasses": "عرض الكورسات الخاصة",
+    "AddPrivateClass": "اضافة كورس خاص",
     "OnlineTeacherSettlement": "تصفية الحساب",
     "ShowOnlineReservations": "عرض الحجوزات الاونلاين",
     "TeacherStatistics": "إحصائيات المدرسين",
@@ -3285,5 +3288,42 @@
     },
     "loading": "جاري تحميل بيانات التسوية...",
     "noData": "لا توجد سجلات تسوية حالياً."
+  },
+  "PrivateSubjects": {
+    "title": "الكورسات الخصوصية",
+    "noData": "لا توجد كورسات خصوصية متاحة.",
+    "table": {
+      "name": "اسم المادة",
+      "grade": "الصف",
+      "price_one": "سعر الساعة",
+      "price_one_and_half": "سعر الساعة ونصف",
+      "price_two": "سعر الساعتين",
+      "action": "الإجراء",
+      "actionCenter": {
+        "title": "مركز الإجراءات",
+        "edit": "تعديل"
+      }
+    },
+    "edit": {
+      "title": "تعديل أسعار الكورسات الخصوصية",
+      "subjectName": "اسم المادة",
+      "gradeName": "اسم الصف",
+      "price_one": "سعر الساعة",
+      "price_one_and_half": "سعر الساعة ونصف",
+      "price_two": "سعر الساعتين",
+      "submit": "تحديث الأسعار",
+      "placeholders": {
+        "price_one": "أدخل سعر الساعة",
+        "price_one_and_half": "أدخل سعر الساعة ونصف",
+        "price_two": "أدخل سعر الساعتين"
+      },
+      "formErrors": {
+        "priceMin": "يجب أن يكون السعر أكبر من أو يساوي 0"
+      }
+    },
+    "toast": {
+      "update": "تم تحديث أسعار الكورسات الخصوصية بنجاح",
+      "fetchError": "فشل في جلب بيانات الكورسات الخصوصية"
+    }
   }
 }

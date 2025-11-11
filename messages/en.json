@@ -9,6 +9,9 @@
     "OnlineSubjects": "Online Subjects",
     "ShowOnlineSubjects": "Show Online Subjects",
     "ClassroomCourses": "Classroom Courses",
+    "PrivateClasses": "Private Classes",
+    "ShowPrivateClasses": "Show Private Classes",
+    "AddPrivateClass": "Add Private Class",
     "OnlineCourses": "Online Courses",
     "OnlineTeacherSettlement": "Online Teacher Settlement",
     "ShowOnlineReservations": "Show Online Reservations",
@@ -3282,5 +3285,42 @@
     },
     "loading": "Loading settlement data...",
     "noData": "No settlement records available."
+  },
+  "PrivateSubjects": {
+    "title": "Private Subjects",
+    "noData": "No private subjects available.",
+    "table": {
+      "name": "Subject Name",
+      "grade": "Grade",
+      "price_one": "Price (1 Hour)",
+      "price_one_and_half": "Price (1.5 Hours)",
+      "price_two": "Price (2 Hours)",
+      "action": "Action",
+      "actionCenter": {
+        "title": "Action Center",
+        "edit": "Edit"
+      }
+    },
+    "edit": {
+      "title": "Edit Private Subject Prices",
+      "subjectName": "Subject Name",
+      "gradeName": "Grade Name",
+      "price_one": "Price (1 Hour)",
+      "price_one_and_half": "Price (1.5 Hours)",
+      "price_two": "Price (2 Hours)",
+      "submit": "Update Prices",
+      "placeholders": {
+        "price_one": "Enter price for 1 hour",
+        "price_one_and_half": "Enter price for 1.5 hours",
+        "price_two": "Enter price for 2 hours"
+      },
+      "formErrors": {
+        "priceMin": "Price must be greater than or equal to 0"
+      }
+    },
+    "toast": {
+      "update": "Private subject prices updated successfully",
+      "fetchError": "Failed to fetch private subjects data"
+    }
   }
 }
