@@ -340,7 +340,8 @@ export const menusConfig = {
               {
                 id: 8,
                 name: "super_admin",
-              },{
+              },
+              {
                 id: 10,
                 name: "online_teacher",
               },
@@ -387,6 +388,30 @@ export const menusConfig = {
           },
         ],
       },
+
+      {
+        title: "PrivateClasses",
+        icon: BarTop,
+        permissions: [
+          {
+            id: 8,
+            name: "super_admin",
+          },
+        ],
+        child: [
+          {
+            title: "ShowPrivateClasses",
+            href: "/show-private-classes",
+            icon: BarTop,
+          },
+          // {
+          //   title: "AddPrivateClass",
+          //   href: "/store-private-class",
+          //   icon: BarTop,
+          // },
+        ],
+      },
+
       {
         title: "Agents",
         icon: UserPlus,
