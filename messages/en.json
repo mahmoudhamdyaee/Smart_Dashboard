@@ -11,6 +11,7 @@
     "ClassroomCourses": "Classroom Courses",
     "PrivateClasses": "Private Classes",
     "ShowPrivateClasses": "Show Private Classes",
+    "ShowPrivateClassesBookings": "Show Private Classes Bookings",
     "AddPrivateClass": "Add Private Class",
     "OnlineCourses": "Online Courses",
     "OnlineTeacherSettlement": "Online Teacher Settlement",
@@ -3298,7 +3299,9 @@
       "action": "Action",
       "actionCenter": {
         "title": "Action Center",
-        "edit": "Edit"
+        "edit": "Edit",
+        "delete": "Delete",
+        "deleting": "Deleting..."
       }
     },
     "edit": {
@@ -3320,7 +3323,50 @@
     },
     "toast": {
       "update": "Private subject prices updated successfully",
+      "create": "Private subject created successfully",
+      "delete": "Private subject deleted successfully",
+      "deleteError": "Failed to delete private subject",
       "fetchError": "Failed to fetch private subjects data"
+    },
+    "store": {
+      "title": "Create Private Subject",
+      "grade_id": "Grade",
+      "name_ar": "Subject Name (Arabic)",
+      "name_en": "Subject Name (English)",
+      "price_one": "Price (1 Hour)",
+      "price_one_and_half": "Price (1.5 Hours)",
+      "price_two": "Price (2 Hours)",
+      "submit": "Create",
+      "placeholders": {
+        "grade_id": "Select grade",
+        "name_ar": "Enter subject name in Arabic",
+        "name_en": "Enter subject name in English (optional)",
+        "price_one": "Enter price for 1 hour",
+        "price_one_and_half": "Enter price for 1.5 hours",
+        "price_two": "Enter price for 2 hours"
+      },
+      "formErrors": {
+        "gradeRequired": "Grade is required",
+        "nameMinL": "Name must be at least 2 characters",
+        "priceMin": "Price must be greater than or equal to 0"
+      }
+    }
+  },
+  "PrivateClasses": {
+    "title": "Private Classes Bookings",
+    "noData": "No private class bookings available.",
+    "table": {
+      "name": "Name",
+      "phone": "Phone",
+      "date_time": "Date & Time",
+      "hours": "Hours",
+      "subject": "Subject",
+      "grade": "Grade",
+      "address": "Address",
+      "governorate": "Governorate"
+    },
+    "toast": {
+      "fetchError": "Failed to fetch private classes data"
     }
   }
 }

@@ -27,7 +27,7 @@ import { useEffect } from "react";
 import { usePrivateSubjectsHook } from "../hooks/usePrivateSubjectsHook";
 
 export default function PrivateSubjectsTable() {
-  const { data, loading, getData } = usePrivateSubjectsHook();
+  const { data, loading, getData, deleteData, deletingId } = usePrivateSubjectsHook();
   const t = useTranslations();
   const router = useRouter();
   const locale = t("locale");
@@ -142,6 +142,18 @@ export default function PrivateSubjectsTable() {
                           className="h-4 w-4 mx-2"
                         />
                         {t("PrivateSubjects.table.actionCenter.edit")}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        onClick={() => deleteData(item.id)}
+                        disabled={deletingId === item.id}
+                      >
+                        <Icon
+                          icon="heroicons:trash"
+                          className="h-4 w-4 mx-2"
+                        />
+                        {deletingId === item.id
+                          ? t("PrivateSubjects.table.actionCenter.deleting")
+                          : t("PrivateSubjects.table.actionCenter.delete")}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
