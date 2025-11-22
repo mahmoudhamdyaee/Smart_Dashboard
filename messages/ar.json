@@ -9,9 +9,9 @@
     "ShowOnlineSubjects": "عرض المواد الاونلاين",
     "ClassroomCourses": "الكورسات الحضوري",
     "PrivateClasses": "تدريس منزلي",
-    "ShowPrivateClasses": "عرض تدريس منزلي",
-    "ShowPrivateClassesBookings": "عرض حجوزات تدريس منزلي",
-    "AddPrivateClass": "اضافة كورس خاص",
+    "ShowPrivateClasses": "عرض مواد التدريس المنزلي",
+    "ShowPrivateClassesBookings": "عرض حجوزات التدريس المنزلي",
+    "AddPrivateClass": "انشاء كورس تدريس منزلي",
     "OnlineTeacherSettlement": "تصفية الحساب",
     "ShowOnlineReservations": "عرض الحجوزات الاونلاين",
     "TeacherStatistics": "إحصائيات المدرسين",
@@ -3291,7 +3291,7 @@
     "noData": "لا توجد سجلات تسوية حالياً."
   },
   "PrivateSubjects": {
-    "title": "تدريس منزلي",
+    "title": "مواد التدريس المنزلي",
     "noData": "لا توجد كورسات خصوصية متاحة.",
     "table": {
       "name": "اسم المادة",
@@ -3326,13 +3326,13 @@
     },
     "toast": {
       "update": "تم تحديث أسعار تدريس منزلي بنجاح",
-      "create": "تم إنشاء تدريس منزلي بنجاح",
+      "create": "تم إنشاء كورس تدريس منزلي بنجاح",
       "delete": "تم حذف تدريس منزلي بنجاح",
       "deleteError": "فشل في حذف تدريس منزلي",
       "fetchError": "فشل في جلب بيانات تدريس منزلي"
     },
     "store": {
-      "title": "إنشاء تدريس منزلي",
+      "title": "إنشاء كورس تدريس منزلي",
       "grade_id": "الصف",
       "name_ar": "اسم المادة (عربي)",
       "name_en": "اسم المادة (إنجليزي)",
@@ -3356,7 +3356,7 @@
     }
   },
   "PrivateClasses": {
-    "title": "حجوزات تدريس منزلي",
+    "title": "حجوزات التدريس المنزلي",
     "noData": "لا توجد حجوزات تدريس منزلي متاحة.",
     "table": {
       "name": "الاسم",

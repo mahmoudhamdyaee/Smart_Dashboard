@@ -10,9 +10,9 @@
     "ShowOnlineSubjects": "Show Online Subjects",
     "ClassroomCourses": "Classroom Courses",
     "PrivateClasses": "Private Classes",
-    "ShowPrivateClasses": "Show Private Classes",
+    "ShowPrivateClasses": "Show Private Class Subjects",
     "ShowPrivateClassesBookings": "Show Private Classes Bookings",
-    "AddPrivateClass": "Add Private Class",
+    "AddPrivateClass": "Create Private Class Course",
     "OnlineCourses": "Online Courses",
     "OnlineTeacherSettlement": "Online Teacher Settlement",
     "ShowOnlineReservations": "Show Online Reservations",
@@ -3323,13 +3323,13 @@
     },
     "toast": {
       "update": "Private subject prices updated successfully",
-      "create": "Private subject created successfully",
+      "create": "Private class course created successfully",
       "delete": "Private subject deleted successfully",
       "deleteError": "Failed to delete private subject",
       "fetchError": "Failed to fetch private subjects data"
     },
     "store": {
-      "title": "Create Private Subject",
+      "title": "Create Private Class Course",
       "grade_id": "Grade",
       "name_ar": "Subject Name (Arabic)",
       "name_en": "Subject Name (English)",
