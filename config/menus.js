@@ -404,11 +404,16 @@ export const menusConfig = {
             href: "/show-private-classes",
             icon: BarTop,
           },
-          // {
-          //   title: "AddPrivateClass",
-          //   href: "/store-private-class",
-          //   icon: BarTop,
-          // },
+          {
+            title: "ShowPrivateClassesBookings",
+            href: "/show-private-classes-bookings",
+            icon: BarTop,
+          },
+          {
+            title: "AddPrivateClass",
+            href: "/store-private-class",
+            icon: BarTop,
+          },
         ],
       },
 

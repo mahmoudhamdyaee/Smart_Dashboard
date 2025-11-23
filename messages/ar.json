@@ -8,9 +8,10 @@
     "OnlineSubjects": "المواد الاونلاين",
     "ShowOnlineSubjects": "عرض المواد الاونلاين",
     "ClassroomCourses": "الكورسات الحضوري",
-    "PrivateClasses": "الكورسات الخاصة",
-    "ShowPrivateClasses": "عرض الكورسات الخاصة",
-    "AddPrivateClass": "اضافة كورس خاص",
+    "PrivateClasses": "تدريس منزلي",
+    "ShowPrivateClasses": "عرض مواد التدريس المنزلي",
+    "ShowPrivateClassesBookings": "عرض حجوزات التدريس المنزلي",
+    "AddPrivateClass": "انشاء كورس تدريس منزلي",
     "OnlineTeacherSettlement": "تصفية الحساب",
     "ShowOnlineReservations": "عرض الحجوزات الاونلاين",
     "TeacherStatistics": "إحصائيات المدرسين",
@@ -3290,7 +3291,7 @@
     "noData": "لا توجد سجلات تسوية حالياً."
   },
   "PrivateSubjects": {
-    "title": "الكورسات الخصوصية",
+    "title": "مواد التدريس المنزلي",
     "noData": "لا توجد كورسات خصوصية متاحة.",
     "table": {
       "name": "اسم المادة",
@@ -3301,11 +3302,13 @@
       "action": "الإجراء",
       "actionCenter": {
         "title": "مركز الإجراءات",
-        "edit": "تعديل"
+        "edit": "تعديل",
+        "delete": "حذف",
+        "deleting": "جاري الحذف..."
       }
     },
     "edit": {
-      "title": "تعديل أسعار الكورسات الخصوصية",
+      "title": "تعديل أسعار تدريس منزلي",
       "subjectName": "اسم المادة",
       "gradeName": "اسم الصف",
       "price_one": "سعر الساعة",
@@ -3322,8 +3325,51 @@
       }
     },
     "toast": {
-      "update": "تم تحديث أسعار الكورسات الخصوصية بنجاح",
-      "fetchError": "فشل في جلب بيانات الكورسات الخصوصية"
+      "update": "تم تحديث أسعار تدريس منزلي بنجاح",
+      "create": "تم إنشاء كورس تدريس منزلي بنجاح",
+      "delete": "تم حذف تدريس منزلي بنجاح",
+      "deleteError": "فشل في حذف تدريس منزلي",
+      "fetchError": "فشل في جلب بيانات تدريس منزلي"
+    },
+    "store": {
+      "title": "إنشاء كورس تدريس منزلي",
+      "grade_id": "الصف",
+      "name_ar": "اسم المادة (عربي)",
+      "name_en": "اسم المادة (إنجليزي)",
+      "price_one": "سعر الساعة",
+      "price_one_and_half": "سعر الساعة ونصف",
+      "price_two": "سعر الساعتين",
+      "submit": "إنشاء",
+      "placeholders": {
+        "grade_id": "اختر الصف",
+        "name_ar": "أدخل اسم المادة بالعربية",
+        "name_en": "أدخل اسم المادة بالإنجليزية (اختياري)",
+        "price_one": "أدخل سعر الساعة",
+        "price_one_and_half": "أدخل سعر الساعة ونصف",
+        "price_two": "أدخل سعر الساعتين"
+      },
+      "formErrors": {
+        "gradeRequired": "الصف مطلوب",
+        "nameMinL": "يجب أن يكون الاسم على الأقل حرفين",
+        "priceMin": "يجب أن يكون السعر أكبر من أو يساوي 0"
+      }
+    }
+  },
+  "PrivateClasses": {
+    "title": "حجوزات التدريس المنزلي",
+    "noData": "لا توجد حجوزات تدريس منزلي متاحة.",
+    "table": {
+      "name": "الاسم",
+      "phone": "الهاتف",
+      "date_time": "التاريخ والوقت",
+      "hours": "الساعات",
+      "subject": "المادة",
+      "grade": "الصف",
+      "address": "العنوان",
+      "governorate": "المحافظة"
+    },
+    "toast": {
+      "fetchError": "فشل في جلب بيانات حجوزات تدريس منزلي"
     }
   }
 }
