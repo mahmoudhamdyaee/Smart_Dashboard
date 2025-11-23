@@ -18,7 +18,7 @@ export const usePrivateClassesHook = () => {
     setLoading(true);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/mandub/private-courses`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/private-courses`,
         {
           next: { revalidate: 0 },
           headers: {
