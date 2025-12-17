@@ -3358,6 +3358,7 @@
   "PrivateClasses": {
     "title": "حجوزات التدريس المنزلي",
     "noData": "لا توجد حجوزات تدريس منزلي متاحة.",
+    "searchPlaceholder": "بحث حجوزات التدريس المنزلي...",
     "table": {
       "name": "الاسم",
       "phone": "الهاتف",
@@ -3366,7 +3367,12 @@
       "subject": "المادة",
       "grade": "الصف",
       "address": "العنوان",
-      "governorate": "المحافظة"
+      "governorate": "المحافظة",
+      "actions": "الإجراءات",
+      "actionCenter": {
+        "title": "مركز الإجراءات",
+        "delete": "حذف"
+      }
     },
     "toast": {
       "fetchError": "فشل في جلب بيانات حجوزات تدريس منزلي"

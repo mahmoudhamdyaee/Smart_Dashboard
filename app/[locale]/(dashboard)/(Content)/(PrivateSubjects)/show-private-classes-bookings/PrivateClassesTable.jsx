@@ -14,9 +14,26 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useEffect } from "react";
 import { usePrivateClassesHook } from "../hooks/usePrivateClassesHook";
+import { useState } from "react";
+import CommonPagination from "@/components/CommonPagination";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Icon } from "@iconify/react";
+import { Button } from "@/components/ui/button";
 
 export default function PrivateClassesTable() {
-  const { data, loading, getData } = usePrivateClassesHook();
+  const { data, loading, getData, pagination, deletingId, setDeletingId } =
+    usePrivateClassesHook();
+  const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [page, setPage] = useState(1);
+
   const t = useTranslations();
   const locale = t("locale");
 
@@ -29,15 +46,39 @@ export default function PrivateClassesTable() {
     { key: "grade", label: t("PrivateClasses.table.grade") },
     { key: "address", label: t("PrivateClasses.table.address") },
     { key: "governorate", label: t("PrivateClasses.table.governorate") },
+    { key: "actions", label: t("PrivateClasses.table.actions") },
   ];
 
+  //  debouncedSearch
   useEffect(() => {
-    getData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchQuery);
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
 
+  // reset page to 1 on search
+  useEffect(() => {
+    if (debouncedSearch !== "") {
+      setPage(1);
+    }
+  }, [debouncedSearch, setPage]);
+
+  useEffect(() => {
+    getData(debouncedSearch, page);
+  }, [debouncedSearch, page]);
   return (
     <Card>
+      {/*  Search Input */}
+      <div className="p-4">
+        <input
+          type="text"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder={t("PrivateClasses.searchPlaceholder")}
+          className="w-full p-2 border rounded outline-none"
+        />
+      </div>
       <Table>
         <TableHeader>
           <TableRow>
@@ -111,13 +152,61 @@ export default function PrivateClassesTable() {
                 <TableCell className="font-medium text-card-foreground/80">
                   {item.governorate}
                 </TableCell>
+                {/* Actions */}
+                <TableCell className="ltr:pr-5 rtl:pl-5">
+                  {deletingId === item.id ? (
+                    <div>
+                      <CircularProgress
+                        value="50"
+                        color="primary"
+                        loading
+                        size="xs"
+                        className="w-8 h-8"
+                      />
+                    </div>
+                  ) : (
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          size="icon"
+                          color="secondary"
+                          className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
+                        >
+                          <Icon
+                            icon="heroicons:ellipsis-horizontal"
+                            className="h-6 w-6"
+                          />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" avoidCollisions>
+                        <DropdownMenuLabel>
+                          {t("PrivateClasses.table.actionCenter.title")}
+                        </DropdownMenuLabel>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem onClick={() => deleteData(item.id)}>
+                          <Icon
+                            icon="heroicons:trash"
+                            className="h-4 w-4 mx-2"
+                          />
+                          {t("PrivateClasses.table.actionCenter.delete")}
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  )}
+                </TableCell>
               </TableRow>
             ))
           )}
         </TableBody>
       </Table>
+      {/* <div className="pagination my-4">
+        <CommonPagination
+          pagination={pagination}
+          page={page}
+          setPage={setPage}
+        />
+      </div> */}
       <ToastContainer />
     </Card>
   );
 }
-

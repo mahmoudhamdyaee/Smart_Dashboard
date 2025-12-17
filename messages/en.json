@@ -3355,6 +3355,7 @@
   "PrivateClasses": {
     "title": "Private Classes Bookings",
     "noData": "No private class bookings available.",
+    "searchPlaceholder": "Search private class bookings...",
     "table": {
       "name": "Name",
       "phone": "Phone",
@@ -3363,7 +3364,12 @@
       "subject": "Subject",
       "grade": "Grade",
       "address": "Address",
-      "governorate": "Governorate"
+      "governorate": "Governorate",
+      "actions": "Actions",
+      "actionCenter": {
+        "title": "Action Center",
+        "delete": "Delete"
+      }
     },
     "toast": {
       "fetchError": "Failed to fetch private classes data"
