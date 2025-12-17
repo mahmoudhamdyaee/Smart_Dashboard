@@ -72,7 +72,6 @@ export default function TeachersTable({ superTeacherHook }) {
   useEffect(() => {
     getData(locale, debouncedSearch, page);
   }, [locale, debouncedSearch, page]);
-
   const router = useRouter();
   return (
     <Card>
