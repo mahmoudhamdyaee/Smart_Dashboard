@@ -28,7 +28,7 @@ import { Icon } from "@iconify/react";
 import { Button } from "@/components/ui/button";
 
 export default function PrivateClassesTable() {
-  const { data, loading, getData, pagination, deletingId, setDeletingId } =
+  const { data, loading, getData, pagination, deletingId, deleteData } =
     usePrivateClassesHook();
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
@@ -199,13 +199,13 @@ export default function PrivateClassesTable() {
           )}
         </TableBody>
       </Table>
-      {/* <div className="pagination my-4">
+      <div className="pagination my-4">
         <CommonPagination
           pagination={pagination}
           page={page}
           setPage={setPage}
         />
-      </div> */}
+      </div>
       <ToastContainer />
     </Card>
   );
