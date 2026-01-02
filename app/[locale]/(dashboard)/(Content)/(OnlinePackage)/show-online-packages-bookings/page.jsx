@@ -1,0 +1,185 @@
+"use client";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
+import { useState, useEffect } from "react";
+import { useOnlinePackageBookingsHook } from "../hooks/useOnlinePackageBookings";
+import { Card } from "@/components/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Icon } from "@iconify/react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import CommonPagination from "@/components/CommonPagination";
+import { CircularProgress } from "@/components/ui/progress";
+
+export default function ShowOnlinePackagesBookings() {
+  const t = useTranslations();
+  const router = useRouter();
+  const [page, setPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+
+  const { data, loading, pagination, getData } = useOnlinePackageBookingsHook();
+  // Debounced search
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(searchQuery);
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
+
+  // Reset page to 1 on search
+  useEffect(() => {
+    if (debouncedSearch !== "") {
+      setPage(1);
+    }
+  }, [debouncedSearch]);
+
+  useEffect(() => {
+    getData(debouncedSearch, page);
+  }, [debouncedSearch, page]);
+
+  const columns = [
+    {
+      key: "package_name",
+      label: t("OnlinePackageBookings.table.packageName"),
+    },
+    { key: "course_name", label: t("OnlinePackageBookings.table.courseName") },
+    {
+      key: "student_name",
+      label: t("OnlinePackageBookings.table.studentName"),
+    },
+    { key: "teacher", label: t("OnlinePackageBookings.table.teacherName") },
+    {
+      key: "number_of_sessions",
+      label: t("OnlinePackageBookings.table.numberOfSessions"),
+    },
+    { key: "end_at", label: t("OnlinePackageBookings.table.endAt") },
+    { key: "action", label: t("OnlinePackageBookings.table.action") },
+  ];
+
+  return (
+    <section className="py-6">
+      <div className="flex justify-between items-center text-2xl font-medium text-default-800 py-8">
+        <h3>{t("OnlinePackageBookings.title")}</h3>
+      </div>
+      <Card>
+        <div className="p-4 flex justify-between items-center gap-4">
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder={t("OnlinePackage.searchPlaceholder")}
+            className="w-full p-2 border rounded outline-none"
+          />
+        </div>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              {columns.map((column) => (
+                <TableHead key={column.key}>{column.label}</TableHead>
+              ))}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {loading ? (
+              <TableRow>
+                <TableCell colSpan={columns.length} className="text-center">
+                  <div className="flex justify-center items-center h-[277px]">
+                    <CircularProgress
+                      value="50"
+                      color="primary"
+                      loading
+                      size="xs"
+                      className="w-8 h-8"
+                    />
+                  </div>
+                </TableCell>
+              </TableRow>
+            ) : (
+              data?.map((item) => (
+                <TableRow key={item.id}>
+                  <TableCell className="font-medium text-card-foreground/80">
+                    {item.package_name}
+                  </TableCell>
+                  <TableCell className="font-medium text-card-foreground/80">
+                    {item.course_name}
+                  </TableCell>
+                  <TableCell className="font-medium text-card-foreground/80">
+                    {item.users[0].name}
+                  </TableCell>
+                  <TableCell className="font-medium text-card-foreground/80">
+                    {item.teacher}
+                  </TableCell>
+                  <TableCell className="font-medium text-card-foreground/80">
+                    {item.number_of_sessions}
+                  </TableCell>
+                  <TableCell className="font-medium text-card-foreground/80">
+                    {item.end_at}
+                  </TableCell>
+                  <TableCell className="ltr:pr-5 rtl:pl-5">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          size="icon"
+                          color="secondary"
+                          className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
+                        >
+                          <Icon
+                            icon="heroicons:ellipsis-horizontal"
+                            className="h-6 w-6"
+                          />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" avoidCollisions>
+                        <DropdownMenuLabel>
+                          {t("OnlinePackage.table.ActionCenter.title")}
+                        </DropdownMenuLabel>
+                        <DropdownMenuSeparator />
+
+                        <DropdownMenuItem
+                          onClick={() =>
+                            router.push(
+                              `show-online-packages-bookings/${item.id}`
+                            )
+                          }
+                        >
+                          <Icon icon="heroicons:eye" className="h-4 w-4 mx-2" />
+                          {t("OnlinePackage.table.ActionCenter.view")}
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                </TableRow>
+              ))
+            )}
+          </TableBody>
+        </Table>
+        <div className="pagination my-4">
+          <CommonPagination
+            pagination={pagination}
+            page={page}
+            setPage={setPage}
+          />
+        </div>
+
+        <ToastContainer />
+      </Card>
+    </section>
+  );
+}

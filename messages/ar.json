@@ -15,6 +15,10 @@
     "OnlineTeacherSettlement": "تصفية الحساب",
     "ShowOnlineReservations": "عرض الحجوزات الاونلاين",
     "TeacherStatistics": "إحصائيات المدرسين",
+    "OnlinePackages": "باقات الاونلاين",
+    "ShowOnlinePackages": "عرض الباقات الاونلاين",
+    "AddOnlinePackage": "اضافة باقة اونلاين",
+    "ShowOnlinePackagesBookings": "عرض حجوزات الباقات",
     "ShowTeacherStatistics": "عرض إحصائيات المدرسين",
     "BookSolutions": "حل الكتب المدرسية",
     "AddBookSolution": "اضافة حل للكتب المدرسية",
@@ -167,6 +171,82 @@
     "CompletedOrders": "الطلبات المكتملة",
     "CollectedOrders": "الطلبات المحصلة",
     "ShowTotalCopies": "الإحصائيات"
+  },
+  "OnlinePackage": {
+    "EditOnlinePackage": {
+      "title": "تعديل باقة اونلاين"
+    },
+    "addOnlinePackage": "إضافة باقة اونلاين",
+    "title": "الباقات الاونلاين",
+    "searchPlaceholder": "بحث عن باقة...",
+    "noData": "لا يوجد بيانات",
+    "table": {
+      "packageName": "اسم الباقة",
+      "type": "النوع",
+      "price": "السعر",
+      "priceAfterDiscount": "السعر بعد الخصم",
+      "action": "العمليات",
+      "courseName": "الكورس",
+      "gradeName": "الصف",
+      "stageName": "المرحلة",
+      "termName": "الترم",
+      "numberOfSessions": "عدد الحصص",
+      "weekDay": "يوم الأسبوع",
+      "fromTime": "من",
+      "toTime": "إلى",
+      "specialty": "التخصص",
+      "description": "الوصف",
+      "ActionCenter": {
+        "title": "العمليات",
+        "view": "عرض التفاصيل",
+        "edit": "تعديل",
+        "delete": "حذف"
+      }
+    },
+    "dialog": {
+      "detailsTitle": "تفاصيل الباقة"
+    },
+    "toast": {
+      "deleteSuccess": "تم حذف الباقة بنجاح"
+    }
+  },
+  "OnlinePackageBookings": {
+    "title": "حجوزات الباقات الاونلاين",
+    "table": {
+      "packageName": "اسم الباقة",
+      "courseName": "اسم الكورس",
+      "teacherName": "اسم المدرس",
+      "studentName": "اسم الطالب",
+      "endAt": "تاريخ الانتهاء",
+      "numberOfSessions": "عدد الحصص",
+      "action": "العمليات"
+    },
+    "view": {
+      "title": "تفاصيل الحجز",
+      "StudentName": "اسم الطالب",
+      "PackageName": "اسم الباقة",
+      "TeacherName": "اسم المدرس",
+      "dayDate": "التاريخ",
+      "fromTime": "من",
+      "toTime": "إلى",
+      "url": "رابط الاجتماع",
+      "action": "العمليات",
+      "edit": "تعديل",
+      "courseName": "اسم الكورس",
+      "editSchedule": "تعديل الجدول",
+      "cancel": "إلغاء"
+    },
+    "form": {
+      "editSchedule": "تعديل جدول الحصة",
+      "save": "حفظ التغييرات",
+      "updating": "جاري التحديث..."
+    },
+    "formErrors": {
+      "dayDateRequired": "التاريخ مطلوب",
+      "urlRequired": "الرابط مطلوب",
+      "fromTimeRequired": "وقت البدء مطلوب",
+      "toTimeRequired": "وقت الانتهاء مطلوب"
+    }
   },
   "card": {
     "eidt": "تعديل",
@@ -2722,6 +2802,7 @@
         "selectExpiryDay": "اختر تاريخ الانتهاء"
       },
       "formErrors": {
+        "nameRequired": "الاسم مطلوب",
         "typeRequired": "النوع مطلوب",
         "titleMinL": "يجب أن يكون العنوان على الأقل 3 أحرف.",
         "descMinL": "يجب أن يكون الوصف على الأقل 3 أحرف.",
@@ -2760,7 +2841,71 @@
       "highSchool": "المرحلة الثانوية",
       "coursePackage": "باقة المواد",
       "booksPackage": "باقة المذكرات",
-      "diamondPackage": "الباقة الماسية"
+      "diamondPackage": "الباقة الماسية",
+      "single": "فردي",
+      "multiple": "متعدد",
+      "saturday": "السبت",
+      "sunday": "الأحد",
+      "monday": "الاثنين",
+      "tuesday": "الثلاثاء",
+      "wednesday": "الأربعاء",
+      "thursday": "الخميس",
+      "friday": "الجمعة",
+      "term1": "الترم الأول",
+      "term2": "الترم الثاني",
+      "scientific": "علمي",
+      "literary": "أدبي"
+    },
+    "StoreOnlinePackages": {
+      "create": "إنشاء باقة اونلاين",
+      "title": "حفظ الباقة",
+      "packageName": "اسم الباقة",
+      "descEn": "الوصف",
+      "price": "السعر",
+      "priceAfterDiscount": "السعر بعد الخصم",
+      "stageSelectKey": "المرحلة التعليمية",
+      "gradeSelectKey": "الصف الدراسي",
+      "courseSelectKey": "الكورسات",
+      "packageSelectKey": "نوع الباقة",
+      "weekDaySelectKey": "الايام",
+      "specialitySelectKey": "التخصص",
+      "isActive": "مفعل",
+      "numberOfSessions": "عدد الحصص",
+      "termSelectKey": "اختر الترم",
+      "fromTimeSelectKey": "اختر وقت البدء",
+      "toTimeSelectKey": "اختر وقت الانتهاء",
+      "emailSelectKey": "البريد الالكتروني",
+      "placeholders": {
+        "titleEn": "أدخل اسم الباقة",
+        "descEn": "أدخل وصف الباقة",
+        "price": "أدخل السعر",
+        "priceAfterDiscount": "أدخل السعر بعد الخصم",
+        "select": "اختر...",
+        "selectCoursesPlaceholder": "اختر الكورسات",
+        "numberOfSessions": "أدخل عدد الحصص",
+        "email": "ادخل البريد الالكتروني"
+      },
+      "formErrors": {
+        "nameRequired": "الاسم مطلوب",
+        "titleMinL": "يجب أن يكون اسم الباقة 3 أحرف على الأقل",
+        "courseRequired": "يجب اختيار كورس",
+        "weekDayRequired": " يجب اختيار يوم على الأقل",
+        "specialityRequired": "التخصص مطلوب",
+        "gradeRequired": "الصف مطلوب",
+        "priceRequired": "السعر مطلوب",
+        "priceAfterDiscountRequired": "السعر بعد الخصم مطلوب",
+        "stageRequired": "المرحلة مطلوبة",
+        "descMinL": "الوصف يجب أن يكون 3 أحرف على الأقل",
+        "descRequired": "الوصف مطلوب",
+        "priceMin": "يجب أن يكون السعر 0 أو أكثر",
+        "gradeIdRequired": "الصف مطلوب",
+        "typeRequired": "نوع الباقة مطلوب",
+        "numberOfSessionsRequired": "العدد مطلوب",
+        "termRequired": "الترم مطلوب",
+        "fromTimeRequired": "وقت البدء مطلوب",
+        "toTimeRequired": "وقت الانتهاء مطلوب",
+        "emailRequired": "البريد الالكتروني مطلوب"
+      }
     },
     "toast": {
       "update": "تم تحديث الباقة بنجاح!",

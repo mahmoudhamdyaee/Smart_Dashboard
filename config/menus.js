@@ -333,6 +333,25 @@ export const menusConfig = {
             ],
           },
           {
+            title: "OnlinePackages",
+            icon: BarTop,
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+              {
+                id: 10,
+                name: "online_teacher",
+              },
+            ],
+            nested: [
+              { title: "ShowOnlinePackages", href: "/show-online-packages" },
+              { title: "AddOnlinePackage", href: "/store-online-package" },
+              { title: "ShowOnlinePackagesBookings", href: "/show-online-packages-bookings" },
+            ],
+          },
+          {
             title: "TeacherStatistics",
             href: "/show-teacher-statistics",
             icon: ChartBar,
@@ -347,6 +366,7 @@ export const menusConfig = {
               },
             ],
           },
+
           // {
           //   title: 'PrivateTeachers',
           //   icon: BarTop,
