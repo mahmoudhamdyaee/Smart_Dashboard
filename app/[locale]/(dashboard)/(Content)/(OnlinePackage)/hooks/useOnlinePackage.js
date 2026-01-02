@@ -1,0 +1,342 @@
+import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+const PER_PAGE = 15;
+
+export const useOnlinePackageHook = () => {
+  const [currentData, setCurrentData] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [isPending, setIsPending] = useState(false);
+  const [gradesOptions, setGradesOptions] = useState([]);
+  const [coursesOptions, setCoursesOptions] = useState([]);
+  const [loadingGrades, setLoadingGrades] = useState(false);
+  const [loadingCourses, setLoadingCourses] = useState(false);
+
+  const token = localStorage.getItem("token");
+
+  const t = useTranslations();
+  const locale = t("locale");
+  const router = useRouter();
+
+  async function getCurrentData(id) {
+    setLoading(true);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-packages/${id}`,
+        {
+          next: { revalidate: 0 },
+          headers: {
+            "Accept-Language": locale,
+            authorization: `Bearer ${token}`,
+            Accept: "application/json",
+          },
+        }
+      );
+
+      if (!res.ok) {
+        throw new Error("Failed to fetch data");
+      }
+
+      const data = await res.json();
+      setCurrentData(data.data);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  // Fetch Grades
+  const fetchGrades = async (stageId) => {
+    if (!stageId) {
+      setGradesOptions([]);
+      setCoursesOptions([]);
+      return;
+    }
+    try {
+      setLoadingGrades(true);
+      // Clear previous options to avoid flickering/mismatched data
+      setGradesOptions([]);
+      setCoursesOptions([]);
+
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/grades`,
+        {
+          headers: {
+            "Accept-Language": locale,
+            authorization: `Bearer ${token}`,
+            Accept: "application/json",
+          },
+        }
+      );
+
+      if (!res.ok) {
+        throw new Error("Failed to fetch grades");
+      }
+
+      const response = await res.json();
+      const filteredGrades = response.data
+        .filter((grade) => {
+          if (stageId === 1) return grade.id >= 1 && grade.id <= 5;
+          if (stageId === 2) return grade.id >= 6 && grade.id <= 9;
+          if (stageId === 3) return grade.id >= 10 && grade.id <= 12;
+          return false;
+        })
+        .map((grade) => ({
+          value: grade.id,
+          label: grade.name,
+        }));
+
+      setGradesOptions(filteredGrades);
+    } catch (error) {
+      console.error("Error fetching grades:", error);
+    } finally {
+      setLoadingGrades(false);
+    }
+  };
+
+  // Fetch courses by grades
+  const fetchCoursesByGrades = async (gradeId) => {
+    if (!gradeId) {
+      setCoursesOptions([]);
+      return;
+    }
+    try {
+      setLoadingCourses(true);
+      setCoursesOptions([]);
+
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/grades/${gradeId}/courses`,
+        {
+          headers: {
+            "Accept-Language": locale,
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      if (!res.ok) {
+        throw new Error("Failed to fetch courses by grades");
+      }
+
+      const response = await res.json();
+
+      setCoursesOptions(
+        response.data.map((course) => ({
+          value: course.id,
+          label: course.name,
+        }))
+      );
+    } catch (error) {
+      console.error("Error fetching courses by grades:", error);
+    } finally {
+      setLoadingCourses(false);
+    }
+  };
+
+  const storeData = async (values) => {
+    const formData = new FormData();
+    formData.append("type", values["type"] ?? "single");
+    formData.append("name", values["name"] ?? "");
+    formData.append("price", values["price"] ?? "");
+    formData.append(
+      "price_after_discount",
+      values["price_after_discount"] ?? ""
+    );
+    formData.append("description", values["description"] ?? "");
+    formData.append("grade_id", values["grade_id"] ?? "");
+    formData.append("stage_id", values["stage_id"] ?? "");
+    formData.append("term_id", values["term_id"] ?? "");
+    formData.append("course_id", values["course_id"] ?? "");
+    formData.append("from_time", values["from_time"] ?? "");
+    formData.append("to_time", values["to_time"] ?? "");
+    formData.append("week_day", values["week_day"] ?? "");
+    // values["week_day"]?.map((week_day,i) => formData.append(`week_day[${i}]`, week_day));
+    formData.append("number_of_sessions", values["number_of_sessions"] ?? "");
+    formData.append("specialty", values["specialty"] ?? "Literary");
+
+    try {
+      setIsPending(true);
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-packages`,
+        {
+          body: formData,
+          method: "POST",
+          headers: {
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+          },
+        }
+      );
+      const data = await res.json();
+      if (!res.ok) {
+        if (data?.message) {
+          toast.error(data?.message);
+          throw Error(data?.message);
+        }
+        throw new Error("Failed to store online packages");
+      } else {
+        router.push(`show-online-packages`);
+        toast.success(data?.message);
+      }
+      return data;
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setIsPending(false);
+    }
+  };
+
+  // Edit Data
+  const EditData = async (id, values) => {
+    const formData = new FormData();
+    formData.append("type", values["type"] ?? "single");
+    formData.append("name", values["name"] ?? "");
+    formData.append("price", values["price"] ?? "");
+    formData.append(
+      "price_after_discount",
+      values["price_after_discount"] ?? ""
+    );
+    formData.append("description", values["description"] ?? "");
+    formData.append("grade_id", values["grade_id"] ?? "");
+    formData.append("stage_id", values["stage_id"] ?? "");
+    formData.append("term_id", values["term_id"] ?? "");
+    formData.append("course_id", values["course_id"] ?? "");
+    formData.append("from_time", values["from_time"] ?? "");
+    formData.append("to_time", values["to_time"] ?? "");
+    formData.append("week_day", values["week_day"] ?? "");
+    formData.append("number_of_sessions", values["number_of_sessions"] ?? "");
+    formData.append("specialty", values["specialty"] ?? "Literary");
+    formData.append("_method", "PUT");
+
+    try {
+      setIsPending(true);
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-packages/${id}`,
+        {
+          body: formData,
+          method: "POST",
+          headers: {
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+          },
+        }
+      );
+      const data = await res.json();
+      if (!res.ok) {
+        if (data?.message) {
+          toast.error(data?.message);
+          throw Error(data?.message);
+        }
+        throw new Error("Failed to update online packages");
+      } else {
+        router.push(`/${locale}/show-online-packages`);
+        toast.success(data?.message);
+      }
+      return data;
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setIsPending(false);
+    }
+  };
+
+  return {
+    loading,
+    storeData,
+    currentData,
+    gradesOptions,
+    coursesOptions,
+    loadingGrades,
+    loadingCourses,
+    fetchGrades,
+    fetchCoursesByGrades,
+    setCoursesOptions,
+    setGradesOptions,
+    isPending,
+    EditData,
+    getCurrentData,
+  };
+};
+
+export const useGetAllOnlinePackage = () => {
+  const token = localStorage.getItem("token");
+  const t = useTranslations();
+  const locale = t("locale");
+  const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [deletingId, setDeletingId] = useState(null);
+  const [pagination, setPagination] = useState(null);
+
+  async function getData(search = "", page = 1) {
+    setLoading(true);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-packages?search=${search}&page=${page}&per_page=${PER_PAGE}`,
+        {
+          next: { revalidate: 0 },
+          headers: {
+            "Accept-Language": locale,
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      if (!res.ok) {
+        throw new Error("Failed to fetch data");
+      }
+
+      const response = await res.json();
+
+      setData(response.data.data);
+      setPagination({
+        last_page: response.data.meta.last_page,
+        total: response.data.meta.total,
+      });
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  // Delete Data
+  async function deleteData(id) {
+    setDeletingId(id);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-packages/${id}`,
+        {
+          method: "DELETE",
+          headers: { authorization: `Bearer ${token}` },
+        }
+      );
+
+      const data = await res.json();
+      if (res.ok) {
+        setData((prev) => prev.filter((item) => item.id !== id));
+        toast.success(data?.message || t("OnlinePackage.toast.deleteSuccess"));
+      } else {
+        toast.error(data?.message || "Deletion failed");
+      }
+    } catch (error) {
+      console.error("Deletion failed:", error);
+      toast.error("An error occurred during deletion");
+    } finally {
+      setDeletingId(null);
+    }
+  }
+
+  return {
+    data,
+    loading,
+    getData,
+    deleteData,
+    deletingId,
+    pagination,
+  };
+};

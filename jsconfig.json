@@ -46,7 +46,8 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    ".contentlayer/generated"
+    ".contentlayer/generated",
+    "app/[locale]/(dashboard)/(Content)/(OnlinePackage)/store-online-package/page.jsx"
   ],
   "exclude": ["node_modules"]
 }

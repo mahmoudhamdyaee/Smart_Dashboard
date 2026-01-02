@@ -36,6 +36,7 @@ export const useOnlineTeachersHook = () => {
 
   //   Get Data
   async function getData(locale, searchQuery = "", page = 1) {
+    console.log("getData called with:", { locale, searchQuery, page });
     setLoading(true);
     try {
       const res = await fetch(
@@ -55,7 +56,7 @@ export const useOnlineTeachersHook = () => {
       }
 
       const data = await res.json();
-
+      console.log("Teacher search API response:", data.data);
       setData(data.data);
       setPagination({ last_page: data.meta.last_page, total: data.meta.total });
     } catch (error) {
