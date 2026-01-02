@@ -17,6 +17,11 @@
     "OnlineTeacherSettlement": "Online Teacher Settlement",
     "ShowOnlineReservations": "Show Online Reservations",
     "TeacherStatistics": "Teacher Statistics",
+    "OnlinePackages": "Online Packages",
+    "ShowOnlinePackages": "Show Online Packages",
+    "StoreOnlinePackage": "Store Online Package",
+    "ShowOnlinePackagesBookings": "Show Online Packages Bookings",
+    "AddOnlinePackage": "Add Online Package",
     "ShowTeacherStatistics": "Show Teacher Statistics",
     "BookSolutions": "Book Solutions",
     "AddBookSolution": "Add Book Solution",
@@ -168,6 +173,82 @@
     "CompletedOrders": "Completed Orders",
     "CollectedOrders": "Collected Orders",
     "ShowTotalCopies": "Statistics"
+  },
+  "OnlinePackage": {
+    "EditOnlinePackage": {
+      "title": "Edit Online Package"
+    },
+    "addOnlinePackage": "Add Online Package",
+    "title": "Online Packages",
+    "searchPlaceholder": "Search packages...",
+    "noData": "No Data",
+    "table": {
+      "packageName": "Package Name",
+      "type": "Type",
+      "price": "Price",
+      "priceAfterDiscount": "Price After Discount",
+      "action": "Actions",
+      "courseName": "Course",
+      "gradeName": "Grade",
+      "stageName": "Stage",
+      "termName": "Term",
+      "numberOfSessions": "Sessions",
+      "weekDay": "Week Day",
+      "fromTime": "From",
+      "toTime": "To",
+      "specialty": "Specialty",
+      "description": "Description",
+      "ActionCenter": {
+        "title": "Actions",
+        "view": "View Details",
+        "edit": "Edit",
+        "delete": "Delete"
+      }
+    },
+    "dialog": {
+      "detailsTitle": "Package Details"
+    },
+    "toast": {
+      "deleteSuccess": "Package deleted successfully"
+    }
+  },
+  "OnlinePackageBookings": {
+    "title": "Online Package Bookings",
+    "table": {
+      "packageName": "Package Name",
+      "courseName": "Course Name",
+      "teacherName": "Teacher Name",
+      "studentName": "Student Name",
+      "endAt": "End At",
+      "numberOfSessions": "Number of Sessions",
+      "action": "Actions"
+    },
+    "view": {
+      "title": "Booking Details",
+      "StudentName": "Student Name",
+      "PackageName": "Package Name",
+      "TeacherName": "Teacher Name",
+      "dayDate": "Date",
+      "fromTime": "From",
+      "toTime": "To",
+      "url": "Meeting Link",
+      "action": "Actions",
+      "edit": "Edit",
+      "courseName": "Course Name",
+      "editSchedule": "Edit Schedule",
+      "cancel": "Cancel"
+    },
+    "form": {
+      "editSchedule": "Edit Session Schedule",
+      "save": "Save Changes",
+      "updating": "Updating..."
+    },
+    "formErrors": {
+      "dayDateRequired": "Date is required",
+      "urlRequired": "URL is required",
+      "fromTimeRequired": "From time is required",
+      "toTimeRequired": "To time is required"
+    }
   },
   "card": {
     "eidt": "Edit",
@@ -2757,7 +2838,72 @@
       "highSchool": "High School",
       "coursePackage": "Course Package",
       "booksPackage": "Books Package",
-      "diamondPackage": "Diamond Package"
+      "diamondPackage": "Diamond Package",
+      "single": "Single",
+      "multiple": "Multiple",
+      "saturday": "Saturday",
+      "sunday": "Sunday",
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "term1": "Term 1",
+      "term2": "Term 2",
+      "scientific": "Scientific",
+      "literary": "Literary"
+    },
+    "StoreOnlinePackages": {
+      "create": "Create Online Package",
+      "title": "Save Package",
+      "packageName": "Package Name",
+      "descEn": "Description",
+      "price": "Price",
+      "priceAfterDiscount": "Price After Discount",
+      "stageSelectKey": "Educational Stage",
+      "gradeSelectKey": "Grade",
+      "courseSelectKey": "Courses",
+      "packageSelectKey": "Package Type",
+      "isActive": "Active",
+      "weekDaySelectKey": "Week Days",
+      "specialitySelectKey": "Speciality",
+      "numberOfSessions": "Number of Sessions",
+      "termSelectKey": "Select Term",
+      "fromTimeSelectKey": "Select From Time",
+      "toTimeSelectKey": "Select To Time",
+      "emailSelectKey": "Email",
+      "placeholders": {
+        "titleEn": "Enter package name",
+        "descEn": "Enter package description",
+        "price": "Enter price",
+        "priceAfterDiscount": "Enter discounted price",
+        "selectCoursesPlaceholder": "Select courses",
+        "select": "Select",
+        "numberOfSessions": "Enter number of sessions",
+        "email": "Enter email"
+      },
+
+      "formErrors": {
+        "nameRequired": "Name is required",
+        "titleMinL": "Package name must be at least 3 characters",
+        "courseRequired": "Course is required",
+        "weekDayRequired": "Week day is required",
+        "specialityRequired": "Speciality is required",
+        "gradeRequired": "Grade is required",
+        "priceRequired": "Price is required",
+        "priceAfterDiscountRequired": "Discounted price is required",
+        "stageRequired": "Stage is required",
+        "descMinL": "Description must be at least 3 characters",
+        "priceMin": "Price must be greater than or equal to 0",
+        "gradeIdRequired": "Grade is required",
+        "typeRequired": "Package type is required",
+        "descRequired": "Description is required",
+        "numberOfSessionsRequired": "Number of sessions is required",
+        "termRequired": "Term is required",
+        "fromTimeRequired": "From time is required",
+        "toTimeRequired": "To time is required",
+        "emailRequired": "Email is required"
+      }
     },
     "toast": {
       "update": "Package updated successfully!",
