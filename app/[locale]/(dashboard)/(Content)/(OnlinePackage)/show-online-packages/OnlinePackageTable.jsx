@@ -81,8 +81,8 @@ export default function OnlinePackageTable() {
     { key: "to_time", label: t("OnlinePackage.table.toTime") },
     { key: "course_name", label: t("OnlinePackage.table.courseName") },
     { key: "grade_name", label: t("OnlinePackage.table.gradeName") },
-    { key: "stage_name", label: t("OnlinePackage.table.stageName") },
-    { key: "term_name", label: t("OnlinePackage.table.termName") },
+    // { key: "stage_name", label: t("OnlinePackage.table.stageName") },
+    // { key: "term_name", label: t("OnlinePackage.table.termName") },
     {
       key: "number_of_sessions",
       label: t("OnlinePackage.table.numberOfSessions"),
@@ -162,12 +162,12 @@ export default function OnlinePackageTable() {
                 <TableCell className="font-medium text-card-foreground/80">
                   {item.grade_name}
                 </TableCell>
-                <TableCell className="font-medium text-card-foreground/80">
+                {/* <TableCell className="font-medium text-card-foreground/80">
                   {item.stage_name}
-                </TableCell>
-                <TableCell className="font-medium text-card-foreground/80">
+                </TableCell> */}
+                {/* <TableCell className="font-medium text-card-foreground/80">
                   {item.term_name}
-                </TableCell>
+                </TableCell> */}
                 <TableCell className="font-medium text-card-foreground/80 text-center">
                   {item.number_of_sessions}
                 </TableCell>

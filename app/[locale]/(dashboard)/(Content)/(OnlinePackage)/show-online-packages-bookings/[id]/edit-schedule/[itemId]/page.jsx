@@ -2,25 +2,29 @@
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useOnlinePackageBookingsHook } from "../../../../hooks/useOnlinePackageBookings";
 import { Card } from "@/components/ui/card";
-import { Icon } from "@iconify/react";
 import CommonLabel from "@/components/CommonLabel";
 import { Input } from "@/components/ui/input";
 import { CircularProgress } from "@/components/ui/progress";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { toast } from "react-toastify";
 
 export default function EditBookingSchedule({ params }) {
   const { id, itemId } = params;
   const t = useTranslations();
   const router = useRouter();
 
-  const { updateBookingItem, getBookingItem } = useOnlinePackageBookingsHook();
-  const [loading, setLoading] = useState(true);
-  const [updating, setUpdating] = useState(false);
+  const {
+    updateBookingItem,
+    getBookingItem,
+    isPending,
+    isLoading,
+    bookingItem,
+  } = useOnlinePackageBookingsHook();
 
   const {
     register,
@@ -30,32 +34,30 @@ export default function EditBookingSchedule({ params }) {
   } = useForm();
 
   useEffect(() => {
-    getBookingItem(itemId)
-      .then((data) => {
-        if (data) {
-          reset({
-            day_date: data.day_date || "",
-            url: data.url || "",
-            from_time: convert12To24(data.from_time) || "",
-            to_time: convert12To24(data.to_time) || "",
-          });
-        }
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
-  }, [itemId, reset]);
+    if (!itemId) return;
+    getBookingItem(itemId);
+  }, [itemId]);
+
+  useEffect(() => {
+    if (!bookingItem) return;
+    reset({
+      day_date: bookingItem.day_date,
+      url: bookingItem.url,
+      from_time: bookingItem.from_time,
+      to_time: bookingItem.to_time,
+    });
+  }, [bookingItem, reset]);
 
   const onSubmit = async (data) => {
-    setUpdating(true);
-    try {
-      await updateBookingItem(itemId, data);
-      router.push(`/${t("locale")}/show-online-packages-bookings/${id}`);
-    } catch (error) {
-      setUpdating(false);
-    }
+   const response= await updateBookingItem(itemId, data);
+   console.log(response.success,response.message);
+   if(response?.success){
+     toast.success(response?.message);
+    router.push(`/${t("locale")}/show-online-packages-bookings/${id}`);
+   }
   };
 
-  if (loading) {
+  if (isLoading) {
     return (
       <div className="flex justify-center items-center h-[400px]">
         <CircularProgress value="50" color="primary" loading size="lg" />
@@ -154,12 +156,8 @@ export default function EditBookingSchedule({ params }) {
           </div>
 
           <div className="md:col-span-2 pt-6">
-            <Button
-              type="submit"
-             className="min-w-[115px]"
-              disabled={updating}
-            >
-              {updating ? (
+            <Button type="submit" className="min-w-[115px]" disabled={isPending}>
+              {isPending ? (
                 <span className="flex items-center gap-2">
                   <CircularProgress
                     value="50"
@@ -182,20 +180,3 @@ export default function EditBookingSchedule({ params }) {
   );
 }
 
-
-function convert12To24(time12) {
-  const [time, modifier] = time12.split(" ");
-  let [hours, minutes] = time.split(":").map(Number);
-
-  if (modifier === "PM" && hours !== 12) {
-    hours += 12;
-  }
-
-  if (modifier === "AM" && hours === 12) {
-    hours = 0;
-  }
-
-  return `${hours.toString().padStart(2, "0")}:${minutes
-    .toString()
-    .padStart(2, "0")}`;
-}
