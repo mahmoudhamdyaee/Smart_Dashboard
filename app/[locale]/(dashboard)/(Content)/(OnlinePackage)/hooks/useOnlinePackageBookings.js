@@ -1,5 +1,4 @@
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -18,11 +17,11 @@ export const useOnlinePackageBookingsHook = () => {
   const PER_PAGE = 15;
 
   //   Get Data
-  async function getData(search = "", page = 1) {
+  async function getData(search = "", page = 1, type = null) {
     setLoading(true);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/bookings-online-packages?search=${search}&page=${page}&per_page=${PER_PAGE}`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/bookings-online-packages?search=${search}&page=${page}&per_page=${PER_PAGE}${type ? `&type=${type}` : ""}`,
         {
           next: { revalidate: 0 },
           headers: {

@@ -26,6 +26,8 @@ import "react-toastify/dist/ReactToastify.css";
 import { useGetAllOnlinePackage } from "../hooks/useOnlinePackage";
 import CommonPagination from "@/components/CommonPagination";
 import { useEffect, useState } from "react";
+import Select from "react-select";
+import { useDebounce } from "@/hooks/useDebounce";
 // import {
 //   Dialog,
 //   DialogContent,
@@ -41,27 +43,21 @@ export default function OnlinePackageTable() {
 
   const [page, setPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [typeValue, setTypeValue] = useState(null);
   // const [isDetailsOpen, setIsDetailsOpen] = useState(false);
 
-  // Debounced search
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setDebouncedSearch(searchQuery);
-    }, 500);
-    return () => clearTimeout(timer);
-  }, [searchQuery]);
+const debouncedSearch = useDebounce(searchQuery, 500);
 
   // Reset page to 1 on search
   useEffect(() => {
-    if (debouncedSearch !== "") {
+    if (debouncedSearch !== "" || typeValue !== null) {
       setPage(1);
     }
-  }, [debouncedSearch]);
+  }, [debouncedSearch, typeValue]);
 
   useEffect(() => {
-    getData(debouncedSearch, page);
-  }, [debouncedSearch, page]);
+    getData(debouncedSearch, page, typeValue);
+  }, [debouncedSearch, page, typeValue]);
 
   // const handleOpenDetails = (item) => {
   //   setSelectedItem(item);
@@ -90,6 +86,10 @@ export default function OnlinePackageTable() {
     { key: "action", label: t("OnlinePackage.table.action") },
   ];
 
+  const typeOptions = [
+    { value: "single", label: t("Packages.options.single") },
+    { value: "multiple", label: t("Packages.options.multiple") },
+  ];
   return (
     <Card>
       <div className="p-4 flex justify-between items-center gap-4">
@@ -98,8 +98,26 @@ export default function OnlinePackageTable() {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder={t("OnlinePackage.searchPlaceholder")}
-          className="w-full p-2 border rounded outline-none"
+          className="flex-1 p-2 border rounded outline-none"
         />
+        <div className="w-60 sm:w-100">
+
+        <Select
+          isClearable
+          isSearchable={false}
+          name="type"
+          className="react-select"
+          classNamePrefix="select"
+          placeholder={t("OnlinePackage.type")}
+          options={typeOptions}
+          onChange={(selectedOption) => {
+            setTypeValue(selectedOption ? selectedOption.value : null);
+          }}
+          value={
+            typeOptions.find((option) => option.value === typeValue) || null
+          }
+          />
+          </div>
       </div>
       <Table>
         <TableHeader>

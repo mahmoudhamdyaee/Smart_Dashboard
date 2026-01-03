@@ -181,6 +181,7 @@
     "addOnlinePackage": "Add Online Package",
     "title": "Online Packages",
     "searchPlaceholder": "Search packages...",
+    "type": "Type",
     "noData": "No Data",
     "table": {
       "packageName": "Package Name",
@@ -221,11 +222,12 @@
       "studentName": "Student Name",
       "endAt": "End At",
       "numberOfSessions": "Number of Sessions",
+      "type": "Type",
       "action": "Actions"
     },
     "view": {
       "title": "Booking Details",
-      "StudentName": "Student Name",
+      "StudentName": "Students Name",
       "PackageName": "Package Name",
       "TeacherName": "Teacher Name",
       "dayDate": "Date",

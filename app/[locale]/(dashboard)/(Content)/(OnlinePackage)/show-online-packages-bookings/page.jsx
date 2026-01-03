@@ -2,7 +2,7 @@
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useOnlinePackageBookingsHook } from "../hooks/useOnlinePackageBookings";
 import { Card } from "@/components/ui/card";
 import {
@@ -27,28 +27,33 @@ import "react-toastify/dist/ReactToastify.css";
 import CommonPagination from "@/components/CommonPagination";
 import { CircularProgress } from "@/components/ui/progress";
 import { useDebounce } from "@/hooks/useDebounce";
+import Select from "react-select";
 
 export default function ShowOnlinePackagesBookings() {
   const t = useTranslations();
   const router = useRouter();
   const [page, setPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
-
   const { data, loading, pagination, getData } = useOnlinePackageBookingsHook();
   const debouncedSearch = useDebounce(searchQuery, 500);
+  const ref = useRef(null);
+  const [termValue, setTermValue] = useState(null);
 
+  const typeOptions = [
+    { value: "single", label: t("Packages.options.single") },
+    { value: "multiple", label: t("Packages.options.multiple") },
+  ];
 
   // Reset page to 1 on search
   useEffect(() => {
-    if (debouncedSearch !== "") {
+    if (debouncedSearch !== "" || termValue !== null) {
       setPage(1);
     }
-  }, [debouncedSearch]);
+  }, [debouncedSearch, termValue]);
 
-  
   useEffect(() => {
-    getData(debouncedSearch, page);
-  }, [debouncedSearch, page]);
+    getData(debouncedSearch, page, termValue);
+  }, [debouncedSearch, page, termValue]);
 
   const columns = [
     {
@@ -56,16 +61,16 @@ export default function ShowOnlinePackagesBookings() {
       label: t("OnlinePackageBookings.table.packageName"),
     },
     { key: "course_name", label: t("OnlinePackageBookings.table.courseName") },
-    {
-      key: "student_name",
-      label: t("OnlinePackageBookings.table.studentName"),
-    },
+    // {
+    //   key: "student_name",
+    //   label: t("OnlinePackageBookings.table.studentName"),
+    // },
     { key: "teacher", label: t("OnlinePackageBookings.table.teacherName") },
     {
       key: "number_of_sessions",
       label: t("OnlinePackageBookings.table.numberOfSessions"),
     },
-    { key: "end_at", label: t("OnlinePackageBookings.table.endAt") },
+    { key: "type", label: t("OnlinePackageBookings.table.type") },
     { key: "action", label: t("OnlinePackageBookings.table.action") },
   ];
 
@@ -83,6 +88,22 @@ export default function ShowOnlinePackagesBookings() {
             placeholder={t("OnlinePackage.searchPlaceholder")}
             className="w-full p-2 border rounded outline-none"
           />
+          {/* <Select
+            inputRef={ref}
+            isClearable
+            isSearchable={false}
+            name="type"
+            className="react-select"
+            classNamePrefix="select"
+            placeholder={t("Packages.StoreOnlinePackages.placeholders.select")}
+            options={typeOptions}
+            onChange={(selectedOption) => {
+              setTermValue(selectedOption ? selectedOption.value : null);
+            }}
+            value={
+              typeOptions.find((option) => option.value === termValue) || null
+            }
+          /> */}
         </div>
         <Table>
           <TableHeader>
@@ -116,9 +137,9 @@ export default function ShowOnlinePackagesBookings() {
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.course_name}
                   </TableCell>
-                  <TableCell className="font-medium text-card-foreground/80">
+                  {/* <TableCell className="font-medium text-card-foreground/80">
                     {item.users[0].name}
-                  </TableCell>
+                  </TableCell> */}
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.teacher}
                   </TableCell>
@@ -126,7 +147,7 @@ export default function ShowOnlinePackagesBookings() {
                     {item.number_of_sessions}
                   </TableCell>
                   <TableCell className="font-medium text-card-foreground/80">
-                    {item.end_at}
+                    {item.type}
                   </TableCell>
                   <TableCell className="ltr:pr-5 rtl:pl-5">
                     <DropdownMenu>

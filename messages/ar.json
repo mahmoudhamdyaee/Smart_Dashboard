@@ -179,6 +179,7 @@
     "addOnlinePackage": "إضافة باقة اونلاين",
     "title": "الباقات الاونلاين",
     "searchPlaceholder": "بحث عن باقة...",
+    "type": "النوع",
     "noData": "لا يوجد بيانات",
     "table": {
       "packageName": "اسم الباقة",
@@ -218,12 +219,13 @@
       "teacherName": "اسم المدرس",
       "studentName": "اسم الطالب",
       "endAt": "تاريخ الانتهاء",
+      "type": "النوع",
       "numberOfSessions": "عدد الحصص",
       "action": "العمليات"
     },
     "view": {
       "title": "تفاصيل الحجز",
-      "StudentName": "اسم الطالب",
+      "StudentName": "اسم الطلاب",
       "PackageName": "اسم الباقة",
       "TeacherName": "اسم المدرس",
       "dayDate": "التاريخ",
