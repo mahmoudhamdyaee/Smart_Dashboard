@@ -233,7 +233,7 @@
       "action": "العمليات",
       "edit": "تعديل",
       "courseName": "اسم الكورس",
-      "editSchedule": "تعديل الجدول",
+      "editSchedule": "تعديل الحصة",
       "cancel": "إلغاء"
     },
     "form": {
@@ -2854,7 +2854,9 @@
       "term1": "الترم الأول",
       "term2": "الترم الثاني",
       "scientific": "علمي",
-      "literary": "أدبي"
+      "literary": "أدبي",
+      "male": "اولاد",
+      "female": "بنات"
     },
     "StoreOnlinePackages": {
       "create": "إنشاء باقة اونلاين",
@@ -2875,6 +2877,8 @@
       "fromTimeSelectKey": "اختر وقت البدء",
       "toTimeSelectKey": "اختر وقت الانتهاء",
       "emailSelectKey": "البريد الالكتروني",
+      "limitedUsers": "عدد الطلاب",
+      "gender":"اختر النوع",
       "placeholders": {
         "titleEn": "أدخل اسم الباقة",
         "descEn": "أدخل وصف الباقة",
@@ -2883,7 +2887,9 @@
         "select": "اختر...",
         "selectCoursesPlaceholder": "اختر الكورسات",
         "numberOfSessions": "أدخل عدد الحصص",
-        "email": "ادخل البريد الالكتروني"
+        "email": "ادخل البريد الالكتروني",
+        "gender":"اختر النوع",
+        "limitedUsers":"أدخل عدد الطلاب"
       },
       "formErrors": {
         "nameRequired": "الاسم مطلوب",
@@ -2904,7 +2910,9 @@
         "termRequired": "الترم مطلوب",
         "fromTimeRequired": "وقت البدء مطلوب",
         "toTimeRequired": "وقت الانتهاء مطلوب",
-        "emailRequired": "البريد الالكتروني مطلوب"
+        "emailRequired": "البريد الالكتروني مطلوب",
+        "genderRequired": "النوع مطلوب",
+        "limitedUsersRequired": "عدد الطلاب مطلوب"
       }
     },
     "toast": {

@@ -26,22 +26,17 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import CommonPagination from "@/components/CommonPagination";
 import { CircularProgress } from "@/components/ui/progress";
+import { useDebounce } from "@/hooks/useDebounce";
 
 export default function ShowOnlinePackagesBookings() {
   const t = useTranslations();
   const router = useRouter();
   const [page, setPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
 
   const { data, loading, pagination, getData } = useOnlinePackageBookingsHook();
-  // Debounced search
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setDebouncedSearch(searchQuery);
-    }, 500);
-    return () => clearTimeout(timer);
-  }, [searchQuery]);
+  const debouncedSearch = useDebounce(searchQuery, 500);
+
 
   // Reset page to 1 on search
   useEffect(() => {
@@ -50,6 +45,7 @@ export default function ShowOnlinePackagesBookings() {
     }
   }, [debouncedSearch]);
 
+  
   useEffect(() => {
     getData(debouncedSearch, page);
   }, [debouncedSearch, page]);

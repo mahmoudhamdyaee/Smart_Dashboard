@@ -27,63 +27,37 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import CommonPagination from "@/components/CommonPagination";
 import { CircularProgress } from "@/components/ui/progress";
-import { useOnlineTeachersHook } from "@/app/[locale]/(dashboard)/(Users)/(Teachers)/(OnlineTeachers)/hooks/useOnlineTeachersHook";
-import { BackendSearchSelect } from "@/components/ui/backend-search-select";
+import UpdatingTeacher from "./UpdatingTeacher";
+
 
 export default function ShowOnlinePackageBooking({ params }) {
   const { id } = params;
   const t = useTranslations();
-  const locale = t("locale");
   const router = useRouter();
   const [page, setPage] = useState(1);
   const [isEditTeacher, setIsEditTeacher] = useState(false);
-  const [teacherSearch, setTeacherSearch] = useState("");
-  const [debouncedTeacherSearch, setDebouncedTeacherSearch] = useState("");
-  const [selectedTeacherId, setSelectedTeacherId] = useState("");
-  const [updatingTeacher, setUpdatingTeacher] = useState(false);
 
   const {
     currentData,
     loading,
+    isPending,
     pagination,
     getCurrentData,
     updateBookingTeacher,
   } = useOnlinePackageBookingsHook();
 
-  const {
-    data: teachers,
-    loading: loadingTeachers,
-    getData: getTeachers,
-  } = useOnlineTeachersHook();
-
   useEffect(() => {
     getCurrentData(id);
   }, [id]);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setDebouncedTeacherSearch(teacherSearch);
-    }, 500);
-    return () => clearTimeout(timer);
-  }, [teacherSearch]);
 
-  useEffect(() => {
-    if (isEditTeacher) {
-      getTeachers(locale, debouncedTeacherSearch, 1);
-    }
-  }, [debouncedTeacherSearch, isEditTeacher]);
 
-  const handleSaveTeacher = async () => {
-    if (!selectedTeacherId) return;
-    setUpdatingTeacher(true);
-    try {
-      await updateBookingTeacher(id, selectedTeacherId);
-      setIsEditTeacher(false);
+
+  const handleSaveTeacher = async (selectedTeacherId) => {
+    const res = await updateBookingTeacher(id, selectedTeacherId);
+    if (res?.success) {
       getCurrentData(id);
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setUpdatingTeacher(false);
+      setIsEditTeacher(false);
     }
   };
 
@@ -130,61 +104,13 @@ export default function ShowOnlinePackageBooking({ params }) {
                 </span>
                 <span>{currentData?.course_name || "---"}</span>
               </div>
-              <div className="flex items-center gap-4">
-                <span className="font-semibold">
-                  {t("OnlinePackageBookings.view.TeacherName")}:
-                </span>
-                <span>{currentData?.teacher || "---"}</span>
-                {isEditTeacher ? (
-                  <div className="flex items-center gap-2">
-                    <BackendSearchSelect
-                      label="Teacher"
-                      placeholder={t("OnlinePackageBookings.view.TeacherName")}
-                      options={teachers || []}
-                      loading={loadingTeachers}
-                      onSearchChange={(val) => {
-                        setTeacherSearch(val);
-                      }}
-                      onValueChange={(val) => setSelectedTeacherId(val)}
-                    />
-                    <div className="flex gap-2">
-                      <Button
-                        size="sm"
-                        onClick={handleSaveTeacher}
-                        disabled={!selectedTeacherId || updatingTeacher}
-                      >
-                        {updatingTeacher ? (
-                          <Icon
-                            icon="line-md:loading-twotone-loop"
-                            className="h-4 w-4"
-                          />
-                        ) : (
-                          t("OnlinePackageBookings.form.save")
-                        )}
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => {
-                          setIsEditTeacher(false);
-                          setSelectedTeacherId("");
-                        }}
-                      >
-                        {t("OnlinePackageBookings.view.cancel") || "Cancel"}
-                      </Button>
-                    </div>
-                  </div>
-                ) : (
-                  <Button
-                    className="ms-10"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setIsEditTeacher(true)}
-                  >
-                    {t("OnlinePackageBookings.view.edit")}
-                  </Button>
-                )}
-              </div>
+              <UpdatingTeacher
+                teacherName={currentData?.teacher || "---"}
+                isEditTeacher={isEditTeacher}
+                setIsEditTeacher={setIsEditTeacher}
+                handleSaveTeacher={handleSaveTeacher}
+                isPending={isPending}
+              />
             </div>
           </div>
         </Card>

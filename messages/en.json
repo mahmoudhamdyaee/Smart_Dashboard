@@ -2851,7 +2851,9 @@
       "term1": "Term 1",
       "term2": "Term 2",
       "scientific": "Scientific",
-      "literary": "Literary"
+      "literary": "Literary",
+      "male": "Boys",
+      "female": "Girls"
     },
     "StoreOnlinePackages": {
       "create": "Create Online Package",
@@ -2872,6 +2874,8 @@
       "fromTimeSelectKey": "Select From Time",
       "toTimeSelectKey": "Select To Time",
       "emailSelectKey": "Email",
+      "gender": "Gender",
+      "limitedUsers":"Limited Users",
       "placeholders": {
         "titleEn": "Enter package name",
         "descEn": "Enter package description",
@@ -2880,7 +2884,9 @@
         "selectCoursesPlaceholder": "Select courses",
         "select": "Select",
         "numberOfSessions": "Enter number of sessions",
-        "email": "Enter email"
+        "email": "Enter email",
+        "gender": "Select gender",
+        "limitedUsers": "Enter limited users"
       },
 
       "formErrors": {
@@ -2902,7 +2908,9 @@
         "termRequired": "Term is required",
         "fromTimeRequired": "From time is required",
         "toTimeRequired": "To time is required",
-        "emailRequired": "Email is required"
+        "emailRequired": "Email is required",
+        "genderRequired": "Gender is required",
+        "limitedUsersRequired": "Limited users is required"
       }
     },
     "toast": {

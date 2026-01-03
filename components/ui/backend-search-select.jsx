@@ -4,9 +4,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
   Command,
-  CommandEmpty,
   CommandGroup,
-  CommandInput,
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
@@ -43,7 +41,7 @@ const BackendSearchSelect = React.forwardRef(
       setSelectedLabel(newLabel);
       if (onValueChange) onValueChange(newValue);
       setOpen(false);
-      setSearch(""); // Reset search on select
+      setSearch(""); 
     };
 
     return (
@@ -133,4 +131,4 @@ const BackendSearchSelect = React.forwardRef(
 );
 BackendSearchSelect.displayName = "BackendSearchSelect";
 
-export { BackendSearchSelect };
+export default BackendSearchSelect;

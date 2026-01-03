@@ -139,25 +139,26 @@ export const useOnlinePackageHook = () => {
 
   const storeData = async (values) => {
     const formData = new FormData();
-    formData.append("type", values["type"] ?? "single");
-    formData.append("name", values["name"] ?? "");
-    formData.append("price", values["price"] ?? "");
-    formData.append(
-      "price_after_discount",
-      values["price_after_discount"] ?? ""
-    );
-    formData.append("description", values["description"] ?? "");
-    formData.append("grade_id", values["grade_id"] ?? "");
-    formData.append("stage_id", values["stage_id"] ?? "");
-    formData.append("term_id", values["term_id"] ?? "");
-    formData.append("course_id", values["course_id"] ?? "");
-    formData.append("from_time", values["from_time"] ?? "");
-    formData.append("to_time", values["to_time"] ?? "");
-    formData.append("week_day", values["week_day"] ?? "");
+    formData.append("type", values["type"]);
+    formData.append("name", values["name"]);
+    formData.append("price", values["price"]);
+    formData.append("price_after_discount", values["price_after_discount"]);
+    formData.append("description", values["description"]);
+    formData.append("grade_id", values["grade_id"]);
+    formData.append("stage_id", values["stage_id"]);
+    formData.append("term_id", values["term_id"]);
+    formData.append("course_id", values["course_id"]);
+    formData.append("from_time", values["from_time"]);
+    formData.append("to_time", values["to_time"]);
+    formData.append("week_day", values["week_day"]);
     // values["week_day"]?.map((week_day,i) => formData.append(`week_day[${i}]`, week_day));
-    formData.append("number_of_sessions", values["number_of_sessions"] ?? "");
-    formData.append("specialty", values["specialty"] ?? "Literary");
-
+    formData.append("number_of_sessions", values["number_of_sessions"]);
+    formData.append("specialty", values["specialty"]);
+    formData.append("email", values["email"]);
+    if (values["type"] === "multiple") {
+      formData.append("limited_users", values["limited_users"]);
+      formData.append("gender", values["gender"]);
+    }
     try {
       setIsPending(true);
       const res = await fetch(
@@ -210,6 +211,11 @@ export const useOnlinePackageHook = () => {
     formData.append("week_day", values["week_day"] ?? "");
     formData.append("number_of_sessions", values["number_of_sessions"] ?? "");
     formData.append("specialty", values["specialty"] ?? "Literary");
+    formData.append("email", values["email"] ?? "");
+    if (values["type"] === "multiple") {
+      formData.append("limited_users", values["limited_users"]);
+      formData.append("gender", values["gender"]);
+    }
     formData.append("_method", "PUT");
 
     try {

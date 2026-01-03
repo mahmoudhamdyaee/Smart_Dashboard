@@ -12,7 +12,7 @@ const router = useRouter();
     <section className="py-6">
       <div className="flex justify-between items-center text-2xl font-medium text-default-800 py-8">
         <h3>{t("OnlinePackage.title")}</h3>
-        <Button onClick={() => router.push("store-online-package")}>{t("OnlinePackage.addOnlinePackage")}</Button>
+        {/* <Button onClick={() => router.push("store-online-package")}>{t("OnlinePackage.addOnlinePackage")}</Button> */}
       </div>
       <OnlinePackageTable />
     </section>
