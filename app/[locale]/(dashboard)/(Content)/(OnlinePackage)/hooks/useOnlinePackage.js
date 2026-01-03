@@ -277,11 +277,11 @@ export const useGetAllOnlinePackage = () => {
   const [deletingId, setDeletingId] = useState(null);
   const [pagination, setPagination] = useState(null);
 
-  async function getData(search = "", page = 1) {
+  async function getData(search = "", page = 1, typeValue = null) {
     setLoading(true);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-packages?search=${search}&page=${page}&per_page=${PER_PAGE}`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-packages?search=${search}&page=${page}&per_page=${PER_PAGE}${typeValue ? `&type=${typeValue}` : ""}`,
         {
           next: { revalidate: 0 },
           headers: {

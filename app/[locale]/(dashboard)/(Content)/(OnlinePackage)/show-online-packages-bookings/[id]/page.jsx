@@ -29,7 +29,6 @@ import CommonPagination from "@/components/CommonPagination";
 import { CircularProgress } from "@/components/ui/progress";
 import UpdatingTeacher from "./UpdatingTeacher";
 
-
 export default function ShowOnlinePackageBooking({ params }) {
   const { id } = params;
   const t = useTranslations();
@@ -49,9 +48,6 @@ export default function ShowOnlinePackageBooking({ params }) {
   useEffect(() => {
     getCurrentData(id);
   }, [id]);
-
-
-
 
   const handleSaveTeacher = async (selectedTeacherId) => {
     const res = await updateBookingTeacher(id, selectedTeacherId);
@@ -88,12 +84,6 @@ export default function ShowOnlinePackageBooking({ params }) {
             <div className="grid grid-cols-1 gap-4">
               <div className="flex items-center gap-4">
                 <span className="font-semibold">
-                  {t("OnlinePackageBookings.view.StudentName")}:
-                </span>
-                <span>{currentData?.users?.[0]?.name || "---"}</span>
-              </div>
-              <div className="flex items-center gap-4">
-                <span className="font-semibold">
                   {t("OnlinePackageBookings.view.PackageName")}:
                 </span>
                 <span>{currentData?.package_name || "---"}</span>
@@ -111,6 +101,16 @@ export default function ShowOnlinePackageBooking({ params }) {
                 handleSaveTeacher={handleSaveTeacher}
                 isPending={isPending}
               />
+              <div className="flex items-center gap-4 flex-wrap">
+                <span className="font-semibold">
+                  {t("OnlinePackageBookings.view.StudentName")}:
+                </span>
+                {currentData?.users?.map((user, i) => (
+                  <span key={user.id}>
+                    {user.name} {i < currentData?.users?.length - 1 ? "-" : ""}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </Card>
