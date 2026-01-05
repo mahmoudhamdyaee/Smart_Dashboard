@@ -197,6 +197,8 @@
       "toTime": "إلى",
       "specialty": "التخصص",
       "description": "الوصف",
+      "remainingUsers": "عدد المستخدمين المتبقين",
+      "limitedUsers": "الحد الأقصى",
       "ActionCenter": {
         "title": "العمليات",
         "view": "عرض التفاصيل",
@@ -2672,6 +2674,8 @@
     "table": {
       "name": "الاسم",
       "phone": "الهاتف",
+      "password": "الباسورد",
+      "grade":"الصف",
       "courseSubscription": "اشتراك الكورسات",
       "onlineBooking": "الحجز الاونلاين",
       "branchSubscription": "اشتراك الفروع",
@@ -2891,7 +2895,8 @@
         "numberOfSessions": "أدخل عدد الحصص",
         "email": "ادخل البريد الالكتروني",
         "gender":"اختر النوع",
-        "limitedUsers":"أدخل عدد الطلاب"
+        "limitedUsers":"أدخل عدد الطلاب",
+        "selectGrade":"اختر الصف"
       },
       "formErrors": {
         "nameRequired": "الاسم مطلوب",

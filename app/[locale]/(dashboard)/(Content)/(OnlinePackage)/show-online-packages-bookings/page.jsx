@@ -28,16 +28,27 @@ import CommonPagination from "@/components/CommonPagination";
 import { CircularProgress } from "@/components/ui/progress";
 import { useDebounce } from "@/hooks/useDebounce";
 import Select from "react-select";
+import { useOnlinePackageHook } from "../hooks/useOnlinePackage";
 
 export default function ShowOnlinePackagesBookings() {
   const t = useTranslations();
   const router = useRouter();
   const [page, setPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
+   const [typeValue, setTypeValue] = useState(null);
+  const [selectedGrade, setSelectedGrade] = useState(null);
+  const [selectedCourse, setSelectedCourse] = useState(null);
   const { data, loading, pagination, getData } = useOnlinePackageBookingsHook();
+  const {
+    allGradeOptions,
+    coursesOptions,
+    loadingGrades,
+    loadingCourses,
+    fetchCoursesByGrades,
+    fetchGrades,
+  } = useOnlinePackageHook();
+
   const debouncedSearch = useDebounce(searchQuery, 500);
-  const ref = useRef(null);
-  const [termValue, setTermValue] = useState(null);
 
   const typeOptions = [
     { value: "single", label: t("Packages.options.single") },
@@ -46,14 +57,23 @@ export default function ShowOnlinePackagesBookings() {
 
   // Reset page to 1 on search
   useEffect(() => {
-    if (debouncedSearch !== "" || termValue !== null) {
+    if (
+      debouncedSearch !== "" ||
+      typeValue !== null ||
+      selectedGrade !== null ||
+      selectedCourse !== null
+    ) {
       setPage(1);
     }
-  }, [debouncedSearch, termValue]);
+  }, [debouncedSearch, typeValue, selectedGrade, selectedCourse]);
 
   useEffect(() => {
-    getData(debouncedSearch, page, termValue);
-  }, [debouncedSearch, page, termValue]);
+    fetchGrades();
+  }, []);
+
+  useEffect(() => {
+    getData(debouncedSearch, page, typeValue,selectedGrade,selectedCourse);
+  }, [debouncedSearch, page, typeValue,selectedGrade,selectedCourse]);
 
   const columns = [
     {
@@ -61,10 +81,6 @@ export default function ShowOnlinePackagesBookings() {
       label: t("OnlinePackageBookings.table.packageName"),
     },
     { key: "course_name", label: t("OnlinePackageBookings.table.courseName") },
-    // {
-    //   key: "student_name",
-    //   label: t("OnlinePackageBookings.table.studentName"),
-    // },
     { key: "teacher", label: t("OnlinePackageBookings.table.teacherName") },
     {
       key: "number_of_sessions",
@@ -78,6 +94,64 @@ export default function ShowOnlinePackagesBookings() {
     <section className="py-6">
       <div className="flex justify-between items-center text-2xl font-medium text-default-800 py-8">
         <h3>{t("OnlinePackageBookings.title")}</h3>
+      </div>
+      <div className="mb-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-4">
+        <Select
+          isClearable
+          isSearchable={false}
+          name="grade_id"
+          className="react-select"
+          placeholder={t(
+            "Packages.StoreOnlinePackages.placeholders.selectGrade"
+          )}
+          classNamePrefix="select"
+          options={allGradeOptions}
+          onChange={(selectedOption) => {
+            setSelectedGrade(selectedOption ? selectedOption.value : null);
+            setSelectedCourse(null);
+            fetchCoursesByGrades(selectedOption?.value);
+          }}
+          value={
+            allGradeOptions.find((option) => option.value === selectedGrade) ||
+            null
+          }
+          isDisabled={loadingGrades}
+        />
+
+        <Select
+          isClearable
+          isSearchable={false}
+          name="course_id"
+          className="react-select"
+          classNamePrefix="select"
+          options={coursesOptions}
+          onChange={(selectedOption) => {
+            setSelectedCourse(selectedOption ? selectedOption.value : null);
+          }}
+          value={
+            coursesOptions.find((option) => option.value === selectedCourse) ||
+            null
+          }
+          isDisabled={loadingCourses || !selectedGrade}
+          placeholder={t(
+            "Packages.StoreOnlinePackages.placeholders.selectCoursesPlaceholder"
+          )}
+        />
+        <Select
+          isClearable
+          isSearchable={false}
+          name="type"
+          className="react-select"
+          classNamePrefix="select"
+          placeholder={t("OnlinePackage.type")}
+          options={typeOptions}
+          onChange={(selectedOption) => {
+            setTypeValue(selectedOption ? selectedOption.value : null);
+          }}
+          value={
+            typeOptions.find((option) => option.value === typeValue) || null
+          }
+        />
       </div>
       <Card>
         <div className="p-4 flex justify-between items-center gap-4">

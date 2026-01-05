@@ -45,6 +45,7 @@ export default function StoreOnlinePackageForm({
 
   const [selectedGrade, setSelectedGrade] = useState(null);
 const type = watch("type");
+
   useEffect(() => {
     if (isEdit && data) {
       reset({
@@ -474,22 +475,22 @@ const type = watch("type");
             />
           </CommonLabel>
         </div>
-        <div className="col-span-4 md:col-span-2 flex flex-col gap-2">
+       { selectedGrade?.value>10 && <div className="col-span-4 md:col-span-2 flex flex-col gap-2">
           <CommonLabel
             htmlFor="specialty"
             label={t("Packages.StoreOnlinePackages.specialitySelectKey")}
-            error={
-              errors.specialty?.type === "required"
-                ? t(
-                    "Packages.StoreOnlinePackages.formErrors.specialityRequired"
-                  )
-                : ""
-            }
+            // error={
+            //   errors.specialty?.type === "required"
+            //     ? t(
+            //         "Packages.StoreOnlinePackages.formErrors.specialityRequired"
+            //       )
+            //     : ""
+            // }
           >
             <Controller
               name="specialty"
               control={control}
-              rules={{ required: true }}
+              rules={{ required: selectedGrade?.value>10 }}
               render={({ field: { onChange, value, ref } }) => (
                 <Select
                   inputRef={ref}
@@ -515,7 +516,7 @@ const type = watch("type");
             />
           </CommonLabel>
         </div>
-
+}
         <div className="col-span-4 md:col-span-2 flex flex-col gap-2">
           <CommonLabel
             label={t("Packages.StoreOnlinePackages.numberOfSessions")}

@@ -25,6 +25,8 @@ export default function AllUsersTable({ allUsersHook }) {
     { key: "Index", label: "#" },
     { key: "Name", label: t("Users.table.name") },
     { key: "Phone", label: t("Users.table.phone") },
+    { key: "password", label: t("Users.table.password") },
+    { key: "grade", label: t("Users.table.grade") },
     { key: "CourseSubscription", label: "كورسات مسجلة" },
     { key: "OnlineBooking", label: "كورسات اونلاين" },
     { key: "BranchSubscription", label: "كورسات الحضوري" },
@@ -104,6 +106,11 @@ export default function AllUsersTable({ allUsersHook }) {
                 </TableCell>
                 <TableCell className="font-medium text-card-foreground/80">
                   {item.phone}
+                </TableCell>
+                   <TableCell className="font-medium text-card-foreground/80">
+                  {item.password}
+                </TableCell>   <TableCell className="font-medium text-card-foreground/80">
+                  {item.grade}
                 </TableCell>
                 <TableCell className="text-card-foreground/80">
                   <div className="flex items-center gap-2">
