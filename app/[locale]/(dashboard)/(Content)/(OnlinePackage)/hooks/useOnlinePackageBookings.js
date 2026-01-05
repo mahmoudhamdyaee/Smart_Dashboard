@@ -17,11 +17,23 @@ export const useOnlinePackageBookingsHook = () => {
   const PER_PAGE = 15;
 
   //   Get Data
-  async function getData(search = "", page = 1, type = null) {
+  async function getData(
+    search = "",
+    page = 1,
+    type = null,
+    grade = null,
+    course = null
+  ) {
     setLoading(true);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/bookings-online-packages?search=${search}&page=${page}&per_page=${PER_PAGE}${type ? `&type=${type}` : ""}`,
+        `${
+          process.env.NEXT_PUBLIC_BACKEND_BASE_URL
+        }/api/admin/bookings-online-packages?search=${search}&page=${page}&per_page=${PER_PAGE}${
+          type ? `&type=${type}` : ""
+        }${grade ? `&grade_id=${grade}` : ""}${
+          course ? `&course_id=${course}` : ""
+        }`,
         {
           next: { revalidate: 0 },
           headers: {

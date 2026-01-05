@@ -199,6 +199,8 @@
       "toTime": "To",
       "specialty": "Specialty",
       "description": "Description",
+      "remainingUsers": "Remaining Users",
+      "limitedUsers": "Limited Users",
       "ActionCenter": {
         "title": "Actions",
         "view": "View Details",
@@ -2669,6 +2671,8 @@
     "table": {
       "name": "Name",
       "phone": "Phone",
+      "password": "Password",
+      "grade": "Grade",
       "courseSubscription": "Course Subscription",
       "onlineBooking": "Online Booking",
       "branchSubscription": "Branch Subscription",
@@ -2877,7 +2881,7 @@
       "toTimeSelectKey": "Select To Time",
       "emailSelectKey": "Email",
       "gender": "Gender",
-      "limitedUsers":"Limited Users",
+      "limitedUsers": "Limited Users",
       "placeholders": {
         "titleEn": "Enter package name",
         "descEn": "Enter package description",
@@ -2888,7 +2892,8 @@
         "numberOfSessions": "Enter number of sessions",
         "email": "Enter email",
         "gender": "Select gender",
-        "limitedUsers": "Enter limited users"
+        "limitedUsers": "Enter limited users",
+        "selectGrade": "Select grade"
       },
 
       "formErrors": {
