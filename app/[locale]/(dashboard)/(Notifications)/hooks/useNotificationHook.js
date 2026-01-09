@@ -44,7 +44,7 @@ export const useNotificationHook = () => {
           break;
 
         case "specific_teacher":
-          payload.teacher_id = values.user_id;
+          payload.teacher_id = values.teacher_id;
           break;
 
         default:
