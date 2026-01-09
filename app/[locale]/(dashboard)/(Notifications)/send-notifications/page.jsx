@@ -12,6 +12,7 @@ import { ToastContainer } from "react-toastify";
 import BackendSearchSelect from "@/components/ui/backend-search-select";
 import { useNotificationHook } from "../hooks/useNotificationHook";
 import { useDebounce } from "@/hooks/useDebounce";
+import { Card } from "@/components/ui/card";
 
 export default function SendNotificationsPage() {
   const t = useTranslations();
@@ -113,225 +114,232 @@ export default function SendNotificationsPage() {
           {t("Notifications.SendNotification")}
         </h3>
       </div>
+      <Card className="p-4">
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <div className="grid grid-cols-4 gap-6 max-w-[1200px]">
+            {/* Notification Title */}
+            <div className="col-span-4 md:col-span-2">
+              <CommonLabel
+                label={t("Notifications.table.title")}
+                htmlFor="title"
+                error={
+                  errors.title
+                    ? t("Notifications.form.formErrors.nameMinL")
+                    : ""
+                }
+              >
+                <Input
+                  id="title"
+                  placeholder={t("Notifications.form.placeholders.title_ar")}
+                  {...register("title", { required: true, minLength: 3 })}
+                />
+              </CommonLabel>
+            </div>
 
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <div className="grid grid-cols-4 gap-6">
-          {/* Notification Title */}
-          <div className="col-span-4 md:col-span-2">
-            <CommonLabel
-              label={t("Notifications.table.title")}
-              htmlFor="title"
-              error={
-                errors.title ? t("Notifications.form.formErrors.nameMinL") : ""
-              }
-            >
-              <Input
-                id="title"
-                placeholder={t("Notifications.form.placeholders.title_ar")}
-                {...register("title", { required: true, minLength: 3 })}
-              />
-            </CommonLabel>
-          </div>
+            {/* Notification Body */}
+            <div className="col-span-4">
+              <CommonLabel
+                label={t("Notifications.table.message")}
+                htmlFor="body"
+                error={
+                  errors.body ? t("Notifications.form.formErrors.descMinL") : ""
+                }
+              >
+                <Textarea
+                  id="body"
+                  rows={5}
+                  placeholder={t("Notifications.form.placeholders.message_ar")}
+                  {...register("body", { required: true, minLength: 3 })}
+                />
+              </CommonLabel>
+            </div>
 
-          {/* Notification Body */}
-          <div className="col-span-4">
-            <CommonLabel
-              label={t("Notifications.table.message")}
-              htmlFor="body"
-              error={
-                errors.body ? t("Notifications.form.formErrors.descMinL") : ""
-              }
-            >
-              <Textarea
-                id="body"
-                rows={5}
-                placeholder={t("Notifications.form.placeholders.message_ar")}
-                {...register("body", { required: true, minLength: 3 })}
-              />
-            </CommonLabel>
-          </div>
+            {/* Send To Selection */}
+            <div className="col-span-4 md:col-span-2">
+              <CommonLabel
+                label={t("Notifications.send_to.label")}
+                htmlFor="send_to"
+              >
+                <Controller
+                  name="send_to"
+                  control={control}
+                  rules={{ required: true }}
+                  render={({ field: { onChange, value } }) => (
+                    <Select
+                      className="react-select"
+                      classNamePrefix="select"
+                      options={sendToOptions}
+                      placeholder={t("Notifications.send_to.placeholder")}
+                      value={sendToOptions.find((opt) => opt.value === value)}
+                      onChange={(opt) => {
+                        onChange(opt.value);
+                        setValue("user_id", null);
+                        setValue("grade_id", null);
+                        setValue("stage_id", null);
+                      }}
+                    />
+                  )}
+                />
+              </CommonLabel>
+            </div>
 
-          {/* Send To Selection */}
-          <div className="col-span-4 md:col-span-2">
-            <CommonLabel
-              label={t("Notifications.send_to.label")}
-              htmlFor="send_to"
-            >
-              <Controller
-                name="send_to"
-                control={control}
-                rules={{ required: true }}
-                render={({ field: { onChange, value } }) => (
-                  <Select
-                    className="react-select"
-                    classNamePrefix="select"
-                    options={sendToOptions}
-                    placeholder={t("Notifications.send_to.placeholder")}
-                    value={sendToOptions.find((opt) => opt.value === value)}
-                    onChange={(opt) => {
-                      onChange(opt.value);
-                      setValue("user_id", null);
-                      setValue("grade_id", null);
-                      setValue("stage_id", null);
-                    }}
+            {/* Conditional Field: User Search */}
+            {sendTo === "specific_user" && (
+              <div className="col-span-4 md:col-span-2">
+                <CommonLabel
+                  label={t("Notifications.user")}
+                  htmlFor="user_id"
+                  error={
+                    errors.user_id
+                      ? t("Packages.StoreOnlinePackages.placeholders.select")
+                      : ""
+                  }
+                >
+                  <Controller
+                    name="user_id"
+                    control={control}
+                    rules={{ required: true }}
+                    render={({ field: { onChange, value } }) => (
+                      <BackendSearchSelect
+                        key="specific_user"
+                        placeholder={t("Notifications.user")}
+                        searchPlaceholder={t("Notifications.searchStudent")}
+                        options={students}
+                        loading={loadingStudents}
+                        onSearchChange={(val) => setUserSearch(val)}
+                        onValueChange={onChange}
+                        value={value}
+                        labelClass="border-[#e2e8f0] bg-white text-[#1e293b] hover:bg-white hover:text-[#1e293b] hover:border-[#e2e8f0]"
+                      />
+                    )}
                   />
+                </CommonLabel>
+              </div>
+            )}
+
+            {/* Conditional Field: Teacher Search */}
+            {sendTo === "specific_teacher" && (
+              <div className="col-span-4 md:col-span-2">
+                <CommonLabel
+                  label={t("Notifications.teacher")}
+                  htmlFor="teacher_id"
+                  error={
+                    errors.teacher_id
+                      ? t("Packages.StoreOnlinePackages.placeholders.select")
+                      : ""
+                  }
+                >
+                  <Controller
+                    name="teacher_id"
+                    control={control}
+                    rules={{ required: true }}
+                    render={({ field: { onChange, value } }) => (
+                      <BackendSearchSelect
+                        key="specific_teacher"
+                        placeholder={t("Notifications.teacher")}
+                        searchPlaceholder={t("Notifications.searchTeacher")}
+                        options={teachers}
+                        loading={loadingTeachers}
+                        onSearchChange={(val) => setUserSearch(val)}
+                        onValueChange={onChange}
+                        value={value}
+                        labelClass="border-[#e2e8f0] bg-white text-[#1e293b] hover:bg-white hover:text-[#1e293b] hover:border-[#e2e8f0]"
+                      />
+                    )}
+                  />
+                </CommonLabel>
+              </div>
+            )}
+
+            {/* Conditional Field: Grade Select */}
+            {sendTo === "specific_grade" && (
+              <div className="col-span-4 md:col-span-2">
+                <CommonLabel
+                  label={t("Notifications.grade")}
+                  htmlFor="grade_id"
+                  error={
+                    errors.grade_id
+                      ? t(
+                          "Packages.StoreOnlinePackages.formErrors.gradeRequired"
+                        )
+                      : ""
+                  }
+                >
+                  <Controller
+                    name="grade_id"
+                    control={control}
+                    rules={{ required: true }}
+                    render={({ field: { onChange, value } }) => (
+                      <Select
+                        className="react-select"
+                        classNamePrefix="select"
+                        placeholder={t("select")}
+                        disabled={loadingGrades}
+                        options={grades}
+                        value={grades.find((opt) => opt.value === value)}
+                        onChange={(opt) => onChange(opt.value)}
+                      />
+                    )}
+                  />
+                </CommonLabel>
+              </div>
+            )}
+
+            {/* Conditional Field: Stage Select */}
+            {sendTo === "specific_stage" && (
+              <div className="col-span-4 md:col-span-2">
+                <CommonLabel
+                  label={t("Notifications.stage")}
+                  htmlFor="stage_id"
+                  error={
+                    errors.stage_id
+                      ? t(
+                          "Packages.StoreOnlinePackages.formErrors.stageRequired"
+                        )
+                      : ""
+                  }
+                >
+                  <Controller
+                    name="stage_id"
+                    control={control}
+                    rules={{ required: true }}
+                    render={({ field: { onChange, value } }) => (
+                      <Select
+                        className="react-select"
+                        classNamePrefix="select"
+                        options={StageOptions}
+                        value={StageOptions.find((opt) => opt.value === value)}
+                        onChange={(opt) => onChange(opt.value)}
+                      />
+                    )}
+                  />
+                </CommonLabel>
+              </div>
+            )}
+
+            {/* Submit Button */}
+            <div className="col-span-4">
+              <Button
+                type="submit"
+                className="min-w-[150px] mt-4"
+                disabled={isPending}
+              >
+                {isPending ? (
+                  <CircularProgress
+                    value="50"
+                    color="dark"
+                    loading
+                    size="xs"
+                    className="w-8 h-8"
+                  />
+                ) : (
+                  t("Notifications.form.submit")
                 )}
-              />
-            </CommonLabel>
+              </Button>
+            </div>
           </div>
-
-          {/* Conditional Field: User Search */}
-          {sendTo === "specific_user" && (
-            <div className="col-span-4 md:col-span-2">
-              <CommonLabel
-                label={t("Notifications.user")}
-                htmlFor="user_id"
-                error={
-                  errors.user_id
-                    ? t("Packages.StoreOnlinePackages.placeholders.select")
-                    : ""
-                }
-              >
-                <Controller
-                  name="user_id"
-                  control={control}
-                  rules={{ required: true }}
-                  render={({ field: { onChange, value } }) => (
-                    <BackendSearchSelect
-                      key="specific_user"
-                      placeholder={t("Notifications.user")}
-                      searchPlaceholder={t("Notifications.searchStudent")}
-                      options={students}
-                      loading={loadingStudents}
-                      onSearchChange={(val) => setUserSearch(val)}
-                      onValueChange={onChange}
-                      value={value}
-                      labelClass="border-[#e2e8f0] bg-white text-[#1e293b] hover:bg-white hover:text-[#1e293b] hover:border-[#e2e8f0]"
-                    />
-                  )}
-                />
-              </CommonLabel>
-            </div>
-          )}
-
-          {/* Conditional Field: Teacher Search */}
-          {sendTo === "specific_teacher" && (
-            <div className="col-span-4 md:col-span-2">
-              <CommonLabel
-                label={t("Notifications.teacher")}
-                htmlFor="teacher_id"
-                error={
-                  errors.teacher_id
-                    ? t("Packages.StoreOnlinePackages.placeholders.select")
-                    : ""
-                }
-              >
-                <Controller
-                  name="teacher_id"
-                  control={control}
-                  rules={{ required: true }}
-                  render={({ field: { onChange, value } }) => (
-                    <BackendSearchSelect
-                      key="specific_teacher"
-                      placeholder={t("Notifications.teacher")}
-                      searchPlaceholder={t("Notifications.searchTeacher")}
-                      options={teachers}
-                      loading={loadingTeachers}
-                      onSearchChange={(val) => setUserSearch(val)}
-                      onValueChange={onChange}
-                      value={value}
-                      labelClass="border-[#e2e8f0] bg-white text-[#1e293b] hover:bg-white hover:text-[#1e293b] hover:border-[#e2e8f0]"
-                    />
-                  )}
-                />
-              </CommonLabel>
-            </div>
-          )}
-
-          {/* Conditional Field: Grade Select */}
-          {sendTo === "specific_grade" && (
-            <div className="col-span-4 md:col-span-2">
-              <CommonLabel
-                label={t("Notifications.grade")}
-                htmlFor="grade_id"
-                error={
-                  errors.grade_id
-                    ? t("Packages.StoreOnlinePackages.formErrors.gradeRequired")
-                    : ""
-                }
-              >
-                <Controller
-                  name="grade_id"
-                  control={control}
-                  rules={{ required: true }}
-                  render={({ field: { onChange, value } }) => (
-                    <Select
-                      className="react-select"
-                      classNamePrefix="select"
-                      placeholder={t("select")}
-                      disabled={loadingGrades}
-                      options={grades}
-                      value={grades.find((opt) => opt.value === value)}
-                      onChange={(opt) => onChange(opt.value)}
-                    />
-                  )}
-                />
-              </CommonLabel>
-            </div>
-          )}
-
-          {/* Conditional Field: Stage Select */}
-          {sendTo === "specific_stage" && (
-            <div className="col-span-4 md:col-span-2">
-              <CommonLabel
-                label={t("Notifications.stage")}
-                htmlFor="stage_id"
-                error={
-                  errors.stage_id
-                    ? t("Packages.StoreOnlinePackages.formErrors.stageRequired")
-                    : ""
-                }
-              >
-                <Controller
-                  name="stage_id"
-                  control={control}
-                  rules={{ required: true }}
-                  render={({ field: { onChange, value } }) => (
-                    <Select
-                      className="react-select"
-                      classNamePrefix="select"
-                      options={StageOptions}
-                      value={StageOptions.find((opt) => opt.value === value)}
-                      onChange={(opt) => onChange(opt.value)}
-                    />
-                  )}
-                />
-              </CommonLabel>
-            </div>
-          )}
-
-          {/* Submit Button */}
-          <div className="col-span-4">
-            <Button
-              type="submit"
-              className="min-w-[150px] mt-4"
-              disabled={isPending}
-            >
-              {isPending ? (
-                <CircularProgress
-                  value="50"
-                  color="dark"
-                  loading
-                  size="xs"
-                  className="w-8 h-8"
-                />
-              ) : (
-                t("Notifications.form.submit")
-              )}
-            </Button>
-          </div>
-        </div>
-      </form>
+        </form>
+      </Card>
       <ToastContainer />
     </div>
   );

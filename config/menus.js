@@ -348,7 +348,10 @@ export const menusConfig = {
             nested: [
               { title: "ShowOnlinePackages", href: "/show-online-packages" },
               { title: "AddOnlinePackage", href: "/store-online-package" },
-              { title: "ShowOnlinePackagesBookings", href: "/show-online-packages-bookings" },
+              {
+                title: "ShowOnlinePackagesBookings",
+                href: "/show-online-packages-bookings",
+              },
             ],
           },
           {
@@ -507,19 +510,7 @@ export const menusConfig = {
       {
         title: "Notifications",
         icon: Bell,
-        // permissions: [
-        //   {
-        //     id: 8,
-        //     name: "super_admin",
-        //   },
-        // ],
-        child: [
-          {
-            title: "SendNotifications",
-            href: "/send-notifications",
-            icon: Bell,
-          },
-        ],
+        href: "/send-notifications",
       },
 
       {
