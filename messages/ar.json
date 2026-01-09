@@ -19,6 +19,7 @@
     "ShowOnlinePackages": "عرض الباقات الاونلاين",
     "AddOnlinePackage": "اضافة باقة اونلاين",
     "ShowOnlinePackagesBookings": "عرض حجوزات الباقات",
+    "SendNotifications": "ارسال اشعارات",
     "ShowTeacherStatistics": "عرض إحصائيات المدرسين",
     "BookSolutions": "حل الكتب المدرسية",
     "AddBookSolution": "اضافة حل للكتب المدرسية",
@@ -725,8 +726,11 @@
   },
   "Notifications": {
     "title": "الإشعارات",
+    "SendNotification": "ارسال إشعار",
     "loading-notifications": "جارٍ تحميل الإشعارات",
     "no-contacts-available": "لا توجد إشعارات متاحة",
+    "searchStudent": "بحث عن طالب",
+    "searchTeacher": "بحث عن معلم",
     "table": {
       "title": "العنوان",
       "message": "الرسالة",
@@ -797,6 +801,22 @@
     "EditNotifications": {
       "title": "تعديل الإشعار"
     },
+    "send_to": {
+      "label": "إرسال إلى",
+      "placeholder": "اختر نوع المستلم",
+      "options": {
+        "all_students": "كل الطلاب",
+        "all_teachers": "كل المدرسين",
+        "specific_student": "طالب معين",
+        "specific_teacher": "مدرس معين",
+        "specific_grade": "صف معين",
+        "specific_stage": "مرحلة معينة"
+      }
+    },
+    "stage": "المرحلة",
+    "grade": "الصف",
+    "user": "الطالب",
+    "teacher": "المدرس",
     "ShowNotifications": {
       "title": "عرض الإشعارات",
       "product": "المنتج",
@@ -3548,5 +3568,7 @@
     "toast": {
       "fetchError": "فشل في جلب بيانات حجوزات تدريس منزلي"
     }
-  }
+  },
+  "NoItemFound": "لا يوجد عنصر",
+  "select": "اختر"
 }

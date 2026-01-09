@@ -1,3 +1,4 @@
+"use client"
 import * as React from "react";
 import { Check, ChevronsUpDown, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -13,6 +14,8 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useTranslations } from "next-intl";
+
 
 const BackendSearchSelect = React.forwardRef(
   (
@@ -26,6 +29,7 @@ const BackendSearchSelect = React.forwardRef(
       onSearchChange,
       onValueChange,
       labelClass,
+      inputClass,
       ...props
     },
     ref
@@ -33,6 +37,7 @@ const BackendSearchSelect = React.forwardRef(
     const [open, setOpen] = React.useState(false);
     const [value, setValue] = React.useState("");
     const [selectedLabel, setSelectedLabel] = React.useState(placeholder);
+    const t = useTranslations();
 
     const [search, setSearch] = React.useState("");
 
@@ -45,7 +50,7 @@ const BackendSearchSelect = React.forwardRef(
     };
 
     return (
-      <DropdownMenu open={open} onOpenChange={setOpen}>
+      <DropdownMenu modal={false} open={open} onOpenChange={setOpen}>
         <DropdownMenuTrigger asChild>
           <Button
             variant="outline"
@@ -74,7 +79,7 @@ const BackendSearchSelect = React.forwardRef(
                 )}
               />
               <input
-                className="flex h-11 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
+                className={cn("flex h-11 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50", inputClass)}
                 placeholder={searchPlaceholder}
                 value={search}
                 onChange={(e) => {
@@ -92,7 +97,7 @@ const BackendSearchSelect = React.forwardRef(
                 </div>
               ) : (options || []).length === 0 ? (
                 <div className="py-6 text-center text-sm text-muted-foreground">
-                  No item found.
+                  {t("NoItemFound")}
                 </div>
               ) : (
                 <CommandGroup>

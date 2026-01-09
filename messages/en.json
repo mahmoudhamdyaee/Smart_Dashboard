@@ -22,6 +22,7 @@
     "StoreOnlinePackage": "Store Online Package",
     "ShowOnlinePackagesBookings": "Show Online Packages Bookings",
     "AddOnlinePackage": "Add Online Package",
+    "SendNotifications": "Send Notifications",
     "ShowTeacherStatistics": "Show Teacher Statistics",
     "BookSolutions": "Book Solutions",
     "AddBookSolution": "Add Book Solution",
@@ -966,8 +967,11 @@
   },
   "Notifications": {
     "title": "Notifications",
+    "SendNotification":"Send Notification",
     "loading-notifications": "Loading notifications",
     "no-contacts-available": "No notifications available",
+    "searchStudent": "Search Student",
+    "searchTeacher": "Search Teacher",
     "table": {
       "title": "Title",
       "message": "Message",
@@ -1038,6 +1042,22 @@
     "EditNotifications": {
       "title": "Edit Notification"
     },
+    "send_to": {
+      "label": "Send To",
+      "placeholder": "Select recipient type",
+      "options": {
+        "all_students": "All Students",
+        "all_teachers": "All Teachers",
+        "specific_student": "Specific Student",
+        "specific_teacher": "Specific Teacher",
+        "specific_grade": "Specific Grade",
+        "specific_stage": "Specific Stage"
+      }
+    },
+    "stage": "Stage",
+    "grade": "Grade",
+    "user": "User",
+    "teacher": "Teacher",
     "ShowNotifications": {
       "title": "Show Notifications",
       "product": "Product",
@@ -3546,5 +3566,7 @@
     "toast": {
       "fetchError": "Failed to fetch private classes data"
     }
-  }
+  },
+  "NoItemFound": "No item found",
+  "select":"Select"
 }
