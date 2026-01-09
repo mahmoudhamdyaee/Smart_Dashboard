@@ -504,6 +504,23 @@ export const menusConfig = {
           },
         ],
       },
+      {
+        title: "Notifications",
+        icon: Bell,
+        // permissions: [
+        //   {
+        //     id: 8,
+        //     name: "super_admin",
+        //   },
+        // ],
+        child: [
+          {
+            title: "SendNotifications",
+            href: "/send-notifications",
+            icon: Bell,
+          },
+        ],
+      },
 
       {
         title: "PlatFormControl",
