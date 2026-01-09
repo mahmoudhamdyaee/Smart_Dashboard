@@ -43,6 +43,7 @@ export default function OnlinePackageTable() {
     loadingCourses,
     fetchCoursesByGrades,
     fetchGrades,
+    duplicatePackage,
   } = useOnlinePackageHook();
   const t = useTranslations();
   const router = useRouter();
@@ -52,6 +53,9 @@ export default function OnlinePackageTable() {
   const [typeValue, setTypeValue] = useState(null);
   const [selectedGrade, setSelectedGrade] = useState(null);
   const [selectedCourse, setSelectedCourse] = useState(null);
+  const [duplicateId, setDuplicateId] = useState(null);
+  const [duplicateCount, setDuplicateCount] = useState(1);
+
   const debouncedSearch = useDebounce(searchQuery, 500);
 
   // Reset page to 1 on search
@@ -204,9 +208,17 @@ export default function OnlinePackageTable() {
               </TableRow>
             ) : (
               data?.map((item) => (
-                <TableRow key={item.id}>
-                  <TableCell className="font-medium text-card-foreground/80">
-                    {item.name}
+                <TableRow
+                  className={!item.is_active ? "bg-muted/40 opacity-60" : ""}
+                  key={item.id}
+                >
+                  <TableCell className="font-medium relative text-card-foreground/80">
+                    <div
+                      className={`w-1.5 h-1.5 rounded-full absolute top-1/2 start-1 -translate-y-1/2 ${
+                        item.is_active === 1 ? "bg-green-500" : "bg-red-500"
+                      }`}
+                    ></div>
+                    {item.description}
                   </TableCell>
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.type}
@@ -272,6 +284,19 @@ export default function OnlinePackageTable() {
                             {t("OnlinePackage.table.ActionCenter.title")}
                           </DropdownMenuLabel>
                           <DropdownMenuSeparator />
+
+                          <DropdownMenuItem
+                            onClick={() => {
+                              setDuplicateId(item.id);
+                              setDuplicateCount(1);
+                            }}
+                          >
+                            <Icon
+                              icon="heroicons:document-duplicate"
+                              className="h-4 w-4 mx-2"
+                            />
+                            {t("OnlinePackage.table.ActionCenter.duplicate")}
+                          </DropdownMenuItem>
                           <DropdownMenuItem
                             onClick={() =>
                               router.push(`edit-online-package/${item.id}`)
@@ -307,6 +332,54 @@ export default function OnlinePackageTable() {
             setPage={setPage}
           />
         </div>
+        {duplicateId && (
+          <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+            <Card className="p-6 w-[350px]">
+              <h3 className="text-lg font-semibold mb-4">
+                {t("OnlinePackage.popup.title")}
+              </h3>
+<label className="block mb-2">{t("OnlinePackage.popup.count")}</label>
+              <input
+                type="number"
+                min={1}
+                value={duplicateCount}
+                onChange={(e) => setDuplicateCount(Number(e.target.value))}
+                className="w-full border rounded p-2 mb-4 outline-none"
+              />
+
+              <div className="flex justify-end gap-2">
+                <Button
+                  variant="secondary"
+                  onClick={() => setDuplicateId(null)}
+                >
+                  {t("OnlinePackage.popup.cancel")}
+                </Button>
+
+                <Button
+                  onClick={async () => {
+                    const success = await duplicatePackage(
+                      duplicateId,
+                      duplicateCount
+                    );
+                    if (success) {
+                      getData(
+                        debouncedSearch,
+                        page,
+                        typeValue,
+                        selectedGrade,
+                        selectedCourse
+                      );
+                    }
+                    setDuplicateId(null);
+                  }}
+                >
+                  {t("OnlinePackage.popup.confirm")}
+                </Button>
+              </div>
+            </Card>
+          </div>
+        )}
+
         <ToastContainer />
       </Card>
     </>

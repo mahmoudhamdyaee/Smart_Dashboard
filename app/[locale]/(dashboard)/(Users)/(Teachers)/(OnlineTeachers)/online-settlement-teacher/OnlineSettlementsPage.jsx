@@ -192,6 +192,7 @@ export default function OnlineSettlementsPage({ hook, session }) {
               <TableHead>{t("settlements.table.time")}</TableHead>
               <TableHead>{t("settlements.table.hours")}</TableHead>
               <TableHead>{t("settlements.table.course")}</TableHead>
+              <TableHead>{t("settlements.table.type")}</TableHead>
               <TableHead>{t("settlements.table.teacherName")}</TableHead>
               <TableHead>{t("settlements.table.userName")}</TableHead>
               <TableHead>{t("settlements.table.salary")}</TableHead>
@@ -219,6 +220,7 @@ export default function OnlineSettlementsPage({ hook, session }) {
                   <TableCell>{item.start_time}</TableCell>
                   <TableCell>{item.hours}</TableCell>
                   <TableCell>{item.course}</TableCell>
+                  <TableCell>{item.type}</TableCell>
                   <TableCell>{item.teacher}</TableCell>
                   <TableCell>{item.user}</TableCell>
                   <TableCell>${item.salary}</TableCell>

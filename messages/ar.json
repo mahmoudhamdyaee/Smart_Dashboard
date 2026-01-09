@@ -182,7 +182,7 @@
     "type": "النوع",
     "noData": "لا يوجد بيانات",
     "table": {
-      "packageName": "اسم الباقة",
+      "packageName": "وصف الباقة",
       "type": "النوع",
       "price": "السعر",
       "priceAfterDiscount": "السعر بعد الخصم",
@@ -203,8 +203,15 @@
         "title": "العمليات",
         "view": "عرض التفاصيل",
         "edit": "تعديل",
-        "delete": "حذف"
+        "delete": "حذف",
+        "duplicate": "نسخ"
       }
+    },
+    "popup": {
+      "title": "نسخ الباقة",
+      "count": "عدد النسخ",
+      "confirm": "تأكيد",
+      "cancel": "إلغاء"
     },
     "dialog": {
       "detailsTitle": "تفاصيل الباقة"
@@ -216,7 +223,7 @@
   "OnlinePackageBookings": {
     "title": "حجوزات الباقات الاونلاين",
     "table": {
-      "packageName": "اسم الباقة",
+      "packageName": "وصف الباقة",
       "courseName": "اسم الكورس",
       "teacherName": "اسم المدرس",
       "studentName": "اسم الطالب",
@@ -2675,7 +2682,7 @@
       "name": "الاسم",
       "phone": "الهاتف",
       "password": "الباسورد",
-      "grade":"الصف",
+      "grade": "الصف",
       "courseSubscription": "اشتراك الكورسات",
       "onlineBooking": "الحجز الاونلاين",
       "branchSubscription": "اشتراك الفروع",
@@ -2884,7 +2891,10 @@
       "toTimeSelectKey": "اختر وقت الانتهاء",
       "emailSelectKey": "البريد الالكتروني",
       "limitedUsers": "عدد الطلاب",
-      "gender":"اختر النوع",
+      "gender": "اختر النوع",
+      "status": "الحالة",
+      "active": "مفعل",
+      "inactive": "غير مفعل",
       "placeholders": {
         "titleEn": "أدخل اسم الباقة",
         "descEn": "أدخل وصف الباقة",
@@ -2894,9 +2904,9 @@
         "selectCoursesPlaceholder": "اختر الكورسات",
         "numberOfSessions": "أدخل عدد الحصص",
         "email": "ادخل البريد الالكتروني",
-        "gender":"اختر النوع",
-        "limitedUsers":"أدخل عدد الطلاب",
-        "selectGrade":"اختر الصف"
+        "gender": "اختر النوع",
+        "limitedUsers": "أدخل عدد الطلاب",
+        "selectGrade": "اختر الصف"
       },
       "formErrors": {
         "nameRequired": "الاسم مطلوب",
@@ -3438,6 +3448,7 @@
       "time": "الوقت",
       "hours": "الساعات",
       "course": "المادة",
+      "type": "النوع",
       "teacherName": "اسم المعلم",
       "userName": "اسم الطالب",
       "status": "الحالة",
