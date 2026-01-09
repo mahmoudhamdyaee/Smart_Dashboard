@@ -218,7 +218,7 @@ export const useOnlinePackageHook = () => {
   const storeData = async (values) => {
     const formData = new FormData();
     formData.append("type", values["type"]);
-    formData.append("name", values["name"]);
+    formData.append("name", values["description"]);
     formData.append("price", values["price"]);
     formData.append("price_after_discount", values["price_after_discount"]);
     formData.append("description", values["description"]);
@@ -232,6 +232,7 @@ export const useOnlinePackageHook = () => {
     formData.append("number_of_sessions", values["number_of_sessions"]);
     formData.append("specialty", values["specialty"] ?? "Scientific");
     formData.append("email", values["email"]);
+    formData.append("is_active", values["is_active"] ? 1 : 0);
     if (values["type"] === "multiple") {
       formData.append("limited_users", values["limited_users"]);
       formData.append("gender", values["gender"]);
@@ -272,7 +273,7 @@ export const useOnlinePackageHook = () => {
   const EditData = async (id, values) => {
     const formData = new FormData();
     formData.append("type", values["type"] ?? "single");
-    formData.append("name", values["name"] ?? "");
+    formData.append("name", values["description"] ?? "");
     formData.append("price", values["price"] ?? "");
     formData.append(
       "price_after_discount",
@@ -289,6 +290,7 @@ export const useOnlinePackageHook = () => {
     formData.append("number_of_sessions", values["number_of_sessions"] ?? "");
     formData.append("specialty", values["specialty"] ?? "Scientific");
     formData.append("email", values["email"] ?? "");
+    formData.append("is_active", values["is_active"] ? 1 : 0);
     if (values["type"] === "multiple") {
       formData.append("limited_users", values["limited_users"]);
       formData.append("gender", values["gender"]);
@@ -327,6 +329,38 @@ export const useOnlinePackageHook = () => {
     }
   };
 
+  const duplicatePackage = async (id, times) => {
+    try {
+      setIsPending(true);
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/duplicate/online-packages/${id}/${times}`,
+        {
+          method: "POST",
+          headers: {
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+          },
+        }
+      );
+      const data = await res.json();
+      if (!res.ok) {
+        if (data?.message) {
+          toast.error(data?.message);
+          throw Error(data?.message);
+        }
+        throw new Error("Failed to update online packages");
+      } else {
+        router.push(`/${locale}/show-online-packages`);
+        toast.success(data?.message);
+        return true;
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setIsPending(false);
+    }
+  };
+
   return {
     data,
     loading,
@@ -348,5 +382,6 @@ export const useOnlinePackageHook = () => {
     isPending,
     EditData,
     getCurrentData,
+    duplicatePackage,
   };
 };

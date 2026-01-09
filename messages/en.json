@@ -184,7 +184,7 @@
     "type": "Type",
     "noData": "No Data",
     "table": {
-      "packageName": "Package Name",
+      "packageName": "Package Description",
       "type": "Type",
       "price": "Price",
       "priceAfterDiscount": "Price After Discount",
@@ -205,8 +205,15 @@
         "title": "Actions",
         "view": "View Details",
         "edit": "Edit",
-        "delete": "Delete"
+        "delete": "Delete",
+        "duplicate": "Duplicate"
       }
+    },
+    "popup": {
+      "title": "Duplicate package",
+      "count": "Number of copies",
+      "confirm": "Confirm",
+      "cancel": "Cancel"
     },
     "dialog": {
       "detailsTitle": "Package Details"
@@ -218,7 +225,7 @@
   "OnlinePackageBookings": {
     "title": "Online Package Bookings",
     "table": {
-      "packageName": "Package Name",
+      "packageName": "Package Description",
       "courseName": "Course Name",
       "teacherName": "Teacher Name",
       "studentName": "Student Name",
@@ -2882,6 +2889,9 @@
       "emailSelectKey": "Email",
       "gender": "Gender",
       "limitedUsers": "Limited Users",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Inactive",
       "placeholders": {
         "titleEn": "Enter package name",
         "descEn": "Enter package description",
@@ -3436,6 +3446,7 @@
       "time": "Time",
       "hours": "Hours",
       "course": "Course",
+      "type": "Type",
       "teacherName": "Teacher Name",
       "userName": "User Name",
       "status": "Status",

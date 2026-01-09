@@ -35,7 +35,7 @@ export default function ShowOnlinePackagesBookings() {
   const router = useRouter();
   const [page, setPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
-   const [typeValue, setTypeValue] = useState(null);
+  const [typeValue, setTypeValue] = useState(null);
   const [selectedGrade, setSelectedGrade] = useState(null);
   const [selectedCourse, setSelectedCourse] = useState(null);
   const { data, loading, pagination, getData } = useOnlinePackageBookingsHook();
@@ -72,8 +72,8 @@ export default function ShowOnlinePackagesBookings() {
   }, []);
 
   useEffect(() => {
-    getData(debouncedSearch, page, typeValue,selectedGrade,selectedCourse);
-  }, [debouncedSearch, page, typeValue,selectedGrade,selectedCourse]);
+    getData(debouncedSearch, page, typeValue, selectedGrade, selectedCourse);
+  }, [debouncedSearch, page, typeValue, selectedGrade, selectedCourse]);
 
   const columns = [
     {
@@ -211,9 +211,6 @@ export default function ShowOnlinePackagesBookings() {
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.course_name}
                   </TableCell>
-                  {/* <TableCell className="font-medium text-card-foreground/80">
-                    {item.users[0].name}
-                  </TableCell> */}
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.teacher}
                   </TableCell>

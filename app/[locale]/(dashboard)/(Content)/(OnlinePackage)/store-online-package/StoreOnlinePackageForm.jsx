@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { CircularProgress } from "@/components/ui/progress";
 import { ToastContainer } from "react-toastify";
+import { Switch } from "@/components/ui/switch";
 
 export default function StoreOnlinePackageForm({
   isEdit = false,
@@ -44,7 +45,7 @@ export default function StoreOnlinePackageForm({
   const isPending = isEdit ? updatePending : storePending;
 
   const [selectedGrade, setSelectedGrade] = useState(null);
-const type = watch("type");
+  const type = watch("type");
 
   useEffect(() => {
     if (isEdit && data) {
@@ -66,6 +67,7 @@ const type = watch("type");
         email: data.email,
         limited_users: data.type === "multiple" ? data.limited_users : null,
         gender: data.type === "multiple" ? data.gender : null,
+        is_active: data.is_active===1,
       });
 
       if (data.stage_id) {
@@ -138,29 +140,6 @@ const type = watch("type");
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       <div className="grid grid-cols-4 gap-6">
-        <div className="col-span-4 md:col-span-2 flex flex-col gap-2">
-          <CommonLabel
-            label={t("Packages.StoreOnlinePackages.packageName")}
-            htmlFor="name"
-            error={
-              errors.name?.type === "required"
-                ? t("Packages.StoreOnlinePackages.formErrors.nameRequired")
-                : errors.name?.type === "minLength"
-                ? t("Packages.StoreOnlinePackages.formErrors.titleMinL")
-                : ""
-            }
-          >
-            <Input
-              type="text"
-              id="name"
-              placeholder={t(
-                "Packages.StoreOnlinePackages.placeholders.titleEn"
-              )}
-              {...register("name", { required: true, minLength: 3 })}
-            />
-          </CommonLabel>
-        </div>
-
         {/* Package Type */}
         <div className="col-span-4 md:col-span-2 flex flex-col gap-2">
           <CommonLabel
@@ -200,7 +179,27 @@ const type = watch("type");
           </CommonLabel>
         </div>
 
-        {/* Descriptions */}
+        <div className="col-span-4 md:col-span-2 flex flex-col gap-2">
+          <CommonLabel
+            label={t("Packages.StoreOnlinePackages.emailSelectKey")}
+            htmlFor="email"
+            error={
+              errors.email?.type === "required"
+                ? t("Packages.StoreOnlinePackages.formErrors.emailRequired")
+                : ""
+            }
+          >
+            <Input
+              type="email"
+              name="email"
+              id="email"
+              placeholder={t("Packages.StoreOnlinePackages.placeholders.email")}
+              {...register("email", { required: true })}
+            />
+          </CommonLabel>
+        </div>
+
+        {/* name as Descriptions */}
         <div className="col-span-4 flex flex-col gap-2">
           <CommonLabel
             label={t("Packages.StoreOnlinePackages.descEn")}
@@ -475,48 +474,42 @@ const type = watch("type");
             />
           </CommonLabel>
         </div>
-       { selectedGrade?.value>10 && <div className="col-span-4 md:col-span-2 flex flex-col gap-2">
-          <CommonLabel
-            htmlFor="specialty"
-            label={t("Packages.StoreOnlinePackages.specialitySelectKey")}
-            // error={
-            //   errors.specialty?.type === "required"
-            //     ? t(
-            //         "Packages.StoreOnlinePackages.formErrors.specialityRequired"
-            //       )
-            //     : ""
-            // }
-          >
-            <Controller
-              name="specialty"
-              control={control}
-              rules={{ required: selectedGrade?.value>10 }}
-              render={({ field: { onChange, value, ref } }) => (
-                <Select
-                  inputRef={ref}
-                  isClearable={false}
-                  isSearchable={false}
-                  name="specialty"
-                  className="react-select"
-                  classNamePrefix="select"
-                  placeholder={t(
-                    "Packages.StoreOnlinePackages.placeholders.select"
-                  )}
-                  options={specialityOptions}
-                  onChange={(selectedOption) => {
-                    onChange(selectedOption ? selectedOption.value : null);
-                  }}
-                  value={
-                    specialityOptions.find(
-                      (option) => option.value === value
-                    ) || null
-                  }
-                />
-              )}
-            />
-          </CommonLabel>
-        </div>
-}
+        {selectedGrade?.value > 10 && (
+          <div className="col-span-4 md:col-span-2 flex flex-col gap-2">
+            <CommonLabel
+              htmlFor="specialty"
+              label={t("Packages.StoreOnlinePackages.specialitySelectKey")}
+            >
+              <Controller
+                name="specialty"
+                control={control}
+                rules={{ required: selectedGrade?.value > 10 }}
+                render={({ field: { onChange, value, ref } }) => (
+                  <Select
+                    inputRef={ref}
+                    isClearable={false}
+                    isSearchable={false}
+                    name="specialty"
+                    className="react-select"
+                    classNamePrefix="select"
+                    placeholder={t(
+                      "Packages.StoreOnlinePackages.placeholders.select"
+                    )}
+                    options={specialityOptions}
+                    onChange={(selectedOption) => {
+                      onChange(selectedOption ? selectedOption.value : null);
+                    }}
+                    value={
+                      specialityOptions.find(
+                        (option) => option.value === value
+                      ) || null
+                    }
+                  />
+                )}
+              />
+            </CommonLabel>
+          </div>
+        )}
         <div className="col-span-4 md:col-span-2 flex flex-col gap-2">
           <CommonLabel
             label={t("Packages.StoreOnlinePackages.numberOfSessions")}
@@ -582,65 +575,49 @@ const type = watch("type");
             />
           </CommonLabel>
         </div>
-        <div className="col-span-4 md:col-span-2 flex flex-col gap-2">
-          <CommonLabel
-            label={t("Packages.StoreOnlinePackages.emailSelectKey")}
-            htmlFor="email"
-            error={
-              errors.email?.type === "required"
-                ? t("Packages.StoreOnlinePackages.formErrors.emailRequired")
-                : ""
-            }
-          >
-            <Input
-              type="email"
-              name="email"
-              id="email"
-              placeholder={t("Packages.StoreOnlinePackages.placeholders.email")}
-              {...register("email", { required: true })}
-            />
-          </CommonLabel>
-        </div>
-
         {type === "multiple" && (
           <>
-                  <div className="col-span-2 md:col-span-1 flex flex-col gap-2">
-          <CommonLabel
-            htmlFor="gender"
-            label={t("Packages.StoreOnlinePackages.gender")}
-            error={
-              errors.gender?.type === "required"
-                ? t("Packages.StoreOnlinePackages.formErrors.genderRequired")
-                : ""
-            }
-          >
-            <Controller
-              name="gender"
-              control={control}
-              rules={{ required: true }}
-              render={({ field: { onChange, value, ref } }) => (
-                <Select
-                  inputRef={ref}
-                  isClearable={false}
-                  isSearchable={false}
-                  placeholder={t(
-                    "Packages.StoreOnlinePackages.placeholders.select"
-                  )}
+            <div className="col-span-2 md:col-span-1 flex flex-col gap-2">
+              <CommonLabel
+                htmlFor="gender"
+                label={t("Packages.StoreOnlinePackages.gender")}
+                error={
+                  errors.gender?.type === "required"
+                    ? t(
+                        "Packages.StoreOnlinePackages.formErrors.genderRequired"
+                      )
+                    : ""
+                }
+              >
+                <Controller
                   name="gender"
-                  className="react-select"
-                  classNamePrefix="select"
-                  options={genderOptions}
-                  onChange={(selectedOption) => {
-                    onChange(selectedOption ? selectedOption.value : null);
-                  }}
-                  value={
-                    genderOptions.find((option) => option.value === value) || null
-                  }
+                  control={control}
+                  rules={{ required: true }}
+                  render={({ field: { onChange, value, ref } }) => (
+                    <Select
+                      inputRef={ref}
+                      isClearable={false}
+                      isSearchable={false}
+                      placeholder={t(
+                        "Packages.StoreOnlinePackages.placeholders.select"
+                      )}
+                      name="gender"
+                      className="react-select"
+                      classNamePrefix="select"
+                      options={genderOptions}
+                      onChange={(selectedOption) => {
+                        onChange(selectedOption ? selectedOption.value : null);
+                      }}
+                      value={
+                        genderOptions.find(
+                          (option) => option.value === value
+                        ) || null
+                      }
+                    />
+                  )}
                 />
-              )}
-            />
-          </CommonLabel>
-        </div>
+              </CommonLabel>
+            </div>
             <div className="col-span-2 md:col-span-1 flex flex-col gap-2">
               <CommonLabel
                 label={t("Packages.StoreOnlinePackages.limitedUsers")}
@@ -668,11 +645,31 @@ const type = watch("type");
                 />
               </CommonLabel>
             </div>
-            <div className="col-span-2 md:col-span-1 flex flex-col gap-2">
-         
-            </div>
           </>
         )}
+        <div className="col-span-4 md:col-span-2 flex flex-col justify-center gap-2">
+          <CommonLabel label={t("Packages.StoreOnlinePackages.status")}>
+            <Controller
+              name="is_active"
+              control={control}
+              render={({ field: { value, onChange } }) => (
+                <div className="flex items-center gap-3">
+                  <Switch
+                    checked={value}
+                    onCheckedChange={onChange}
+                    color="success"
+                    size="md"
+                  />
+                  <span className="text-sm font-medium">
+                    {value
+                      ? t("Packages.StoreOnlinePackages.active")
+                      : t("Packages.StoreOnlinePackages.inactive")}
+                  </span>
+                </div>
+              )}
+            />
+          </CommonLabel>
+        </div>
 
         {/* Submit */}
         <div className="col-span-4">
