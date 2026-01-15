@@ -46,8 +46,14 @@
     "Teacher": "المدرسين",
     "Users": "الطلاب",
     "Packages": "الباقات الماسية",
+    "VipPackages": "باقات المميزة",
+    "DahehPackages": "باقات الدحيح",
     "ShowPackages": "عرض الباقات الماسية",
     "AddPackage": "اضافة باقة ماسية",
+    "ShowVipPackages": "عرض باقات المميزة",
+    "AddVipPackage": "اضافة باقة مميزة",
+    "ShowDahehPackages": "عرض باقات الدحيح",
+    "AddDahehPackage": "اضافة باقة دحيح",
     "Books": "المذكرات",
     "ShowBooks": "عرض المذكرات",
     "AddBook": "اضافة مذكرة",
@@ -2805,6 +2811,12 @@
   },
   "Packages": {
     "title": "الباقات",
+    "vipPackages": {
+      "title": "الباقات المميزة"
+    },
+    "dahehPackages": {
+      "title":"باقة الدحيح"
+    },
     "EditPackages": {
       "title": "تعديل الباقة"
     },
