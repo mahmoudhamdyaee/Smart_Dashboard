@@ -142,20 +142,6 @@ export const menusConfig = {
             ],
           },
           {
-            title: "VipPackages",
-            icon: Diamond,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-            ],
-            nested: [
-              { title: "ShowVipPackages", href: "/show-vip-packages" },
-              // { title: "AddVipPackage", href: "/store-vip-package" },
-            ],
-          },
-          {
             title: "DahehPackages",
             icon: Diamond,
             permissions: [
@@ -167,6 +153,20 @@ export const menusConfig = {
             nested: [
               { title: "ShowDahehPackages", href: "/show-daheh-packages" },
               // { title: "AddDahehPackage", href: "/store-daheh-package" },
+            ],
+          },
+          {
+            title: "VipPackages",
+            icon: Diamond,
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+            ],
+            nested: [
+              { title: "ShowVipPackages", href: "/show-vip-packages" },
+              // { title: "AddVipPackage", href: "/store-vip-package" },
             ],
           },
 
