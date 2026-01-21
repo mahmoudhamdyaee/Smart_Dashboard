@@ -57,6 +57,16 @@
     "AddPackage": "Add Diamond Package",
     "ShowPackagesReservations": "Show Diamond Packages Reservations",
     "PackagesReservations": "Diamond Packages Reservations",
+    "VipPackages": "VIP Packages",
+    "ShowVipPackages": "Show VIP Packages",
+    "AddVipPackage": "Add VIP Package",
+    "ShowVipPackagesReservations": "Show VIP Packages Reservations",
+    "VipPackagesReservations": "VIP Packages Reservations",
+    "DahehPackages": "Daheh Packages",
+    "ShowDahehPackages": "Show Daheh Packages",
+    "AddDahehPackage": "Add Daheh Package",
+    "ShowDahehPackagesReservations": "Show Daheh Packages Reservations",
+    "DahehPackagesReservations": "Daheh Packages Reservations",
     "Books": "Books",
     "ShowBooks": "Show Books",
     "AddBook": "Add Book",
@@ -2825,6 +2835,12 @@
     "title": "Packages",
     "EditPackages": {
       "title": "Edit Package"
+    },
+    "vipPackages": {
+      "title": "VIP Packages"
+    },
+    "dahehPackages": {
+      "title": "Daheh Packages"
     },
     "StorePackages": {
       "title": "Add Package",
