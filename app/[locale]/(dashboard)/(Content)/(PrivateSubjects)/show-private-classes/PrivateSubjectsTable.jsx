@@ -23,15 +23,18 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { usePrivateSubjectsHook } from "../hooks/usePrivateSubjectsHook";
+import { useDebounce } from "@/hooks/useDebounce";
 
 export default function PrivateSubjectsTable() {
-  const { data, loading, getData, deleteData, deletingId } = usePrivateSubjectsHook();
+  const { data, loading, getData, deleteData, deletingId } =
+    usePrivateSubjectsHook();
+  const [searchQuery, setSearchQuery] = useState("");
   const t = useTranslations();
   const router = useRouter();
   const locale = t("locale");
-
+  const denounceSearch = useDebounce(searchQuery, 500);
   const columns = [
     { key: "name", label: t("PrivateSubjects.table.name") },
     { key: "grade", label: t("PrivateSubjects.table.grade") },
@@ -45,12 +48,21 @@ export default function PrivateSubjectsTable() {
   ];
 
   useEffect(() => {
-    getData(locale);
+    getData(denounceSearch);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [locale]);
+  }, [denounceSearch]);
 
   return (
     <Card>
+      <div className="p-4 flex justify-between items-center gap-4">
+        <input
+          type="text"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder={t("PrivateSubjects.searchPlaceholder")}
+          className="flex-1 p-2 border rounded outline-none"
+        />
+      </div>
       <Table>
         <TableHeader>
           <TableRow>
@@ -133,7 +145,7 @@ export default function PrivateSubjectsTable() {
                       <DropdownMenuItem
                         onClick={() => {
                           router.push(
-                            `/${locale}/edit-private-class/${item.id}`
+                            `/${locale}/edit-private-class/${item.id}`,
                           );
                         }}
                       >
@@ -147,10 +159,7 @@ export default function PrivateSubjectsTable() {
                         onClick={() => deleteData(item.id)}
                         disabled={deletingId === item.id}
                       >
-                        <Icon
-                          icon="heroicons:trash"
-                          className="h-4 w-4 mx-2"
-                        />
+                        <Icon icon="heroicons:trash" className="h-4 w-4 mx-2" />
                         {deletingId === item.id
                           ? t("PrivateSubjects.table.actionCenter.deleting")
                           : t("PrivateSubjects.table.actionCenter.delete")}
@@ -167,4 +176,3 @@ export default function PrivateSubjectsTable() {
     </Card>
   );
 }
-

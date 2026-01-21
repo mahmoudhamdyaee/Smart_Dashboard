@@ -5,6 +5,11 @@
     "OnlineStudents": "الطلاب الاونلاين",
     "ShowOnlineStudents": "عرض الطلاب الاونلاين",
     "AllUsers": "الطلاب",
+    "StudentsCourse": "طلاب الكورسات المسجلة",
+    "StudentsPackage": "طلاب الكورسات الاونلاين",
+    "StudentsBooking": "طلاب الكورسات الحضورى",
+    "StudentsOnlinePackage": "طلاب الباقات الاونلاين",
+    "StudentsHome": "طلاب الكورسات المنزلية",
     "OnlineSubjects": "المواد الاونلاين",
     "ShowOnlineSubjects": "عرض المواد الاونلاين",
     "ClassroomCourses": "الكورسات الحضوري",
@@ -54,6 +59,8 @@
     "AddVipPackage": "VIP اضافة باقة ",
     "ShowDahehPackages": "عرض باقات الدحيح",
     "AddDahehPackage": "اضافة باقة دحيح",
+    "ShowPackagesReservations": "عرض حجوزات الباقات",
+    "PackagesReservations": "حجوزات الباقات",
     "Books": "المذكرات",
     "ShowBooks": "عرض المذكرات",
     "AddBook": "اضافة مذكرة",
@@ -745,6 +752,7 @@
       "users": "المستخدمون",
       "status": "الحالة",
       "action": "الإجراء",
+      "date": "التاريخ",
       "ActionCenter": {
         "title": "مركز الإجراءات",
         "edit": "تعديل",
@@ -2153,6 +2161,8 @@
       "cancel": "تم إلغاء الحجز بنجاح."
     },
     "table": {
+      "startDate": "تاريخ البدء",
+      "endDate": "تاريخ الانتهاء",
       "userName": "اسم الطالب",
       "userPhone": "رقم هاتف الطالب",
       "userGrade": "صف الطالب",
@@ -2162,7 +2172,7 @@
       "hours": "الساعات",
       "meeting": "الاجتماع",
       "joinMeeting": "انضم للاجتماع",
-      "searchPlaceholder": "البحث في الحجوزات...",
+      "searchPlaceholder": "البحث في عن طريق الاسم او رقم الهاتف...",
       "selectDate": "اختر تاريخ",
       "Date": "التاريخ",
       "name": "الاسم",
@@ -2701,10 +2711,22 @@
   },
   "Users": {
     "allUsers": {
-      "title": "جميع الطلاب"
+      "title": "جميع الطلاب",
+      "recordedUsersTitle": "جميع طلاب الكورسات المسجلة",
+      "onlineUsersTitle": "جميع طلاب الباقات الاونلاين",
+      "branchUsersTitle": "جميع طلاب الباقات الحضورى",
+      "homeeUsersTitle": "جميع طلاب الباقات الاونلاين"
     },
     "total": "المجموع",
     "table": {
+      "onlinePackage": "الكورسات الاونلاين",
+      "selectDate": "اختر التاريخ",
+      "recordedCourse": "الكورسات المسجلة",
+      "homePackage": "الكورسات المنزلية",
+      "branchPackage": "الكورسات الحضورى",
+      "selectFromDate": "اختر تاريخ البداية",
+      "selectToDate": "اختر تاريخ النهاية",
+      "selectType": "اختر نوع الكورس",
       "name": "الاسم",
       "phone": "الهاتف",
       "password": "الباسورد",
@@ -2815,7 +2837,7 @@
       "title": "الباقات المميزة"
     },
     "dahehPackages": {
-      "title":"باقة الدحيح"
+      "title": "باقة الدحيح"
     },
     "EditPackages": {
       "title": "تعديل الباقة"
@@ -3496,6 +3518,7 @@
   "PrivateSubjects": {
     "title": "مواد التدريس المنزلي",
     "noData": "لا توجد مواد تدريس منزلية متاحة.",
+    "searchPlaceholder": "بحث مواد باسم المادة أو الصف...",
     "table": {
       "name": "اسم المادة",
       "grade": "الصف",
@@ -3563,6 +3586,8 @@
     "noData": "لا توجد حجوزات تدريس منزلي متاحة.",
     "searchPlaceholder": "بحث حجوزات التدريس المنزلي...",
     "table": {
+      "startDate": "تاريخ البدء",
+      "endDate": "تاريخ الانتهاء",
       "name": "الاسم",
       "phone": "الهاتف",
       "date_time": "التاريخ والوقت",
@@ -3582,5 +3607,22 @@
     }
   },
   "NoItemFound": "لا يوجد عنصر",
-  "select": "اختر"
+  "select": "اختر",
+  "PackagesReservations": {
+    "title": "حجوزات الباقات",
+    "noData": "لا توجد حجوزات الباقات متاحة.",
+    "searchPlaceholder": "بحث حجوزات الباقات...",
+    "selectType": "اختر نوع الحجز",
+    "typeOptions": {
+      "course": "الباقات الكورسات",
+      "book": "باقة المذكرات",
+      "vip": "باقة ال Vip",
+      "daheh": "باقة الدحيح",
+      "diamond": "باقة الماسية"
+    },
+    "table": {},
+    "toast": {
+      "fetchError": "فشل في جلب بيانات حجوزات الباقات"
+    }
+  }
 }

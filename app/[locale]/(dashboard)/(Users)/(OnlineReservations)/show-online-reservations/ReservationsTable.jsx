@@ -21,11 +21,13 @@ import { useState, useEffect } from "react";
 import { ExternalLink, CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
+import { useDebounce } from "@/hooks/useDebounce";
 
 export default function ReservationsTable({ reservationsHook }) {
   const { data, loading, getData, page, setPage } = reservationsHook;
-  const [selectedDate, setSelectedDate] = useState(null);
-  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [startDate, setStartDate] = useState(null);
+  const [endDate, setEndDate] = useState(null);
+  const [search, setSearch] = useState("");
 
   const t = useTranslations();
   const locale = t("locale");
@@ -69,30 +71,18 @@ export default function ReservationsTable({ reservationsHook }) {
     },
   ];
 
-  // Debounced search for date
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (selectedDate) {
-        // Format date as YYYY-MM-DD (e.g., 2025-10-13)
-        const formattedDate = format(selectedDate, "yyyy-MM-dd");
-        setDebouncedSearch(formattedDate);
-      } else {
-        setDebouncedSearch("");
-      }
-    }, 500);
-    return () => clearTimeout(timer);
-  }, [selectedDate]);
+  const debouncedSearch = useDebounce(search, 500);
 
   // Reset page to 1 on search
   useEffect(() => {
-    if (debouncedSearch !== "") {
-      setPage(1);
-    }
-  }, [debouncedSearch, setPage]);
+    setPage(1);
+  }, [debouncedSearch, startDate, endDate]);
 
   useEffect(() => {
-    getData(locale, debouncedSearch, page);
-  }, [locale, debouncedSearch, page]);
+    const formattedStartDate = startDate ? format(startDate, "yyyy-MM-dd") : "";
+    const formattedEndDate = endDate ? format(endDate, "yyyy-MM-dd") : "";
+    getData(locale, debouncedSearch, page, formattedStartDate, formattedEndDate);
+  }, [locale, debouncedSearch, page, startDate, endDate]);
 
   const handleMeetingClick = (meetingUrl) => {
     window.open(meetingUrl, "_blank", "noopener,noreferrer");
@@ -101,33 +91,69 @@ export default function ReservationsTable({ reservationsHook }) {
   return (
     <Card>
       {/* Date Picker */}
-      <div className="p-4">
+      <div className="p-4 flex flex-col md:flex-row justify-between md:gap-x-40 gap-y-4 md:items-center">
+        <input
+          type="text"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder={t("Reservations.table.searchPlaceholder")}
+          className="flex-1 p-2 border rounded outline-none"
+        />
+        <div className="flex gap-2 flex-wrap items-center">
+
         <Popover>
           <PopoverTrigger asChild>
             <Button
               variant="outline"
               className={cn(
-                "w-full justify-start text-left font-normal",
-                !selectedDate && "text-muted-foreground"
+                "justify-start text-left font-normal min-w-[200px]",
+                !startDate && "text-muted-foreground",
               )}
-            >
+              >
               <CalendarIcon className="mr-2 h-4 w-4" />
-              {selectedDate ? (
-                format(selectedDate, "PPP")
+              {startDate ? (
+                format(startDate, "PPP")
               ) : (
-                <span>{t("Reservations.table.selectDate")}</span>
+                <span>{t("Reservations.table.startDate")}</span>
               )}
             </Button>
           </PopoverTrigger>
           <PopoverContent className="w-auto p-0" align="start">
             <Calendar
               mode="single"
-              selected={selectedDate}
-              onSelect={setSelectedDate}
+              selected={startDate}
+              onSelect={setStartDate}
               initialFocus
-            />
+              />
           </PopoverContent>
         </Popover>
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button
+              variant="outline"
+              className={cn(
+                "justify-start text-left font-normal min-w-[200px]",
+                !endDate && "text-muted-foreground",
+              )}
+              >
+              <CalendarIcon className="mr-2 h-4 w-4" />
+              {endDate ? (
+                format(endDate, "PPP")
+              ) : (
+                <span>{t("Reservations.table.endDate")}</span>
+              )}
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="w-auto p-0" align="start">
+            <Calendar
+              mode="single"
+              selected={endDate}
+              onSelect={setEndDate}
+              initialFocus
+              />
+          </PopoverContent>
+        </Popover>
+            </div>
       </div>
       <Table>
         <TableHeader>

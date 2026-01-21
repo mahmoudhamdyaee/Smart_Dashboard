@@ -20,11 +20,11 @@ export const usePrivateSubjectsHook = () => {
   const router = useRouter();
 
   // Get Data
-  async function getData(locale) {
+  async function getData(searchQuery) {
     setLoading(true);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/private-subjects`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/private-subjects?search=${searchQuery}`,
         {
           next: { revalidate: 0 },
           headers: {
@@ -32,7 +32,7 @@ export const usePrivateSubjectsHook = () => {
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       if (!res.ok) {
@@ -62,7 +62,7 @@ export const usePrivateSubjectsHook = () => {
             authorization: `Bearer ${token}`,
             Accept: "application/json",
           },
-        }
+        },
       );
 
       if (!res.ok) {
@@ -98,7 +98,7 @@ export const usePrivateSubjectsHook = () => {
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
       const response = await res.json();
 
@@ -134,7 +134,7 @@ export const usePrivateSubjectsHook = () => {
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       if (!res.ok) {
@@ -173,7 +173,7 @@ export const usePrivateSubjectsHook = () => {
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
       const response = await res.json();
 
@@ -208,7 +208,7 @@ export const usePrivateSubjectsHook = () => {
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       if (res.ok) {
@@ -224,7 +224,7 @@ export const usePrivateSubjectsHook = () => {
           {
             position: "top-right",
             autoClose: 3000,
-          }
+          },
         );
       }
     } catch (error) {
