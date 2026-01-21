@@ -14,12 +14,12 @@ export const usePrivateClassesHook = () => {
   const locale = t("locale");
   const PER_PAGE = 15;
   // Get Data
-  const getData = async (search = "", page = 1) => {
+  const getData = async (search = "", page = 1, startDate, endDate) => {
     setLoading(true);
     const token = localStorage.getItem("token");
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/private-courses?search=${search}&page=${page}&per_page=${PER_PAGE}`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/private-courses?search=${search}&page=${page}&per_page=${PER_PAGE}${startDate ? `&from=${startDate}` : ""}${endDate ? `&to=${endDate}` : ""}`,
         {
           next: { revalidate: 0 },
           headers: {
@@ -27,7 +27,7 @@ export const usePrivateClassesHook = () => {
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
       if (!res.ok) {
         throw new Error("Failed to fetch data");
@@ -56,7 +56,7 @@ export const usePrivateClassesHook = () => {
         {
           method: "DELETE",
           headers: { authorization: `Bearer ${token}` },
-        }
+        },
       );
 
       if (res.ok) {

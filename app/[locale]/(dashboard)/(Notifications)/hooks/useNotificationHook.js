@@ -62,7 +62,7 @@ export const useNotificationHook = () => {
             "Accept-Language": locale,
           },
           body: JSON.stringify(payload),
-        }
+        },
       );
 
       const data = await res.json();
@@ -74,12 +74,12 @@ export const useNotificationHook = () => {
         }
         throw new Error("Failed to send notification");
       } else {
-        toast.success(data?.message || "Notification sent successfully");
         return data;
       }
     } catch (error) {
       console.error("Send notification error:", error);
     } finally {
+      await getNotifications();
       setIsPending(false);
     }
   };
@@ -96,7 +96,7 @@ export const useNotificationHook = () => {
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       if (!res.ok) {
@@ -127,13 +127,12 @@ export const useNotificationHook = () => {
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       if (!res.ok) {
         throw new Error("Failed to fetch data");
       }
-      
 
       const data = await res.json();
       const allTeacherOptions = data.data.map((teacher) => ({
@@ -159,7 +158,7 @@ export const useNotificationHook = () => {
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       if (!res.ok) {
@@ -178,6 +177,76 @@ export const useNotificationHook = () => {
       setLoadingStudents(false);
     }
   }
+  /* Notifications List State */
+  const [notifications, setNotifications] = useState([]);
+  const [loadingNotifications, setLoadingNotifications] = useState(false);
+  const [deletingNotificationId, setDeletingNotificationId] = useState(null);
+
+  async function getNotifications() {
+    setLoadingNotifications(true);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/notifications`,
+        {
+          next: { revalidate: 0 },
+          headers: {
+            "Accept-Language": locale,
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+          },
+        },
+      );
+
+      if (!res.ok) {
+        throw new Error("Failed to fetch notifications");
+      }
+
+      const response = await res.json();
+      setNotifications(response.data);
+
+      return response;
+    } catch (error) {
+      console.log(error);
+      return null;
+    } finally {
+      setLoadingNotifications(false);
+    }
+  }
+
+  async function deleteNotification(id) {
+    setDeletingNotificationId(id);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/notifications/${id}`,
+        {
+          method: "DELETE",
+          headers: {
+            "Accept-Language": locale,
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+          },
+        },
+      );
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        toast.error(data?.message || "Failed to delete notification");
+        return false;
+      }
+
+      setNotifications((prev) => prev.filter((item) => item.id !== id));
+      toast.success(data?.message || "Notification deleted successfully");
+      return true;
+    } catch (error) {
+      console.log(error);
+      toast.error("Failed to delete notification");
+      return false;
+    } finally {
+      setDeletingNotificationId(null);
+    }
+  }
+
   return {
     sendNotification,
     isPending,
@@ -190,5 +259,10 @@ export const useNotificationHook = () => {
     getGrades,
     getTeachers,
     getStudents,
+    notifications,
+    loadingNotifications,
+    deletingNotificationId,
+    getNotifications,
+    deleteNotification,
   };
 };

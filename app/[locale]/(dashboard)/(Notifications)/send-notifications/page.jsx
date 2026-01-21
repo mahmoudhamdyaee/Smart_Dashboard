@@ -13,6 +13,7 @@ import BackendSearchSelect from "@/components/ui/backend-search-select";
 import { useNotificationHook } from "../hooks/useNotificationHook";
 import { useDebounce } from "@/hooks/useDebounce";
 import { Card } from "@/components/ui/card";
+import NotificationTable from "./NotificationTable";
 
 export default function SendNotificationsPage() {
   const t = useTranslations();
@@ -29,6 +30,7 @@ export default function SendNotificationsPage() {
       send_to: "all_students",
     },
   });
+  const notificationHook = useNotificationHook();
 
   const {
     sendNotification,
@@ -42,7 +44,7 @@ export default function SendNotificationsPage() {
     getGrades,
     getTeachers,
     getStudents,
-  } = useNotificationHook();
+  } = notificationHook;
 
   const sendTo = watch("send_to");
   const [userSearch, setUserSearch] = useState("");
@@ -260,7 +262,7 @@ export default function SendNotificationsPage() {
                   error={
                     errors.grade_id
                       ? t(
-                          "Packages.StoreOnlinePackages.formErrors.gradeRequired"
+                          "Packages.StoreOnlinePackages.formErrors.gradeRequired",
                         )
                       : ""
                   }
@@ -294,7 +296,7 @@ export default function SendNotificationsPage() {
                   error={
                     errors.stage_id
                       ? t(
-                          "Packages.StoreOnlinePackages.formErrors.stageRequired"
+                          "Packages.StoreOnlinePackages.formErrors.stageRequired",
                         )
                       : ""
                   }
@@ -341,6 +343,13 @@ export default function SendNotificationsPage() {
         </form>
       </Card>
       <ToastContainer />
+      <NotificationTable
+        notifications={notificationHook.notifications}
+        loadingNotifications={notificationHook.loadingNotifications}
+        deletingNotificationId={notificationHook.deletingNotificationId}
+        getNotifications={notificationHook.getNotifications}
+        deleteNotification={notificationHook.deleteNotification}
+      />{" "}
     </div>
   );
 }

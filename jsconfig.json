@@ -48,6 +48,6 @@
     ".next/types/**/*.ts",
     ".contentlayer/generated",
     "app/[locale]/(dashboard)/(Content)/(OnlinePackage)/store-online-package/page.jsx"
-  ],
+, "app/[locale]/(dashboard)/(Users)/(Students)/show-all-users/[type]/AllusersTypeTable.jsx", "app/[locale]/(dashboard)/(Users)/(Students)/show-all-users/[type]/page.jsx"  ],
   "exclude": ["node_modules"]
 }

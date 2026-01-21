@@ -24,18 +24,28 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { CalendarIcon } from "lucide-react";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
 import { Icon } from "@iconify/react";
 import { Button } from "@/components/ui/button";
+import { useDebounce } from "@/hooks/useDebounce";
 
 export default function PrivateClassesTable() {
   const { data, loading, getData, pagination, deletingId, deleteData } =
     usePrivateClassesHook();
   const [searchQuery, setSearchQuery] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [startDate, setStartDate] = useState(null);
+  const [endDate, setEndDate] = useState(null);
   const [page, setPage] = useState(1);
 
   const t = useTranslations();
-  const locale = t("locale");
 
   const columns = [
     { key: "name", label: t("PrivateClasses.table.name") },
@@ -49,28 +59,22 @@ export default function PrivateClassesTable() {
     { key: "actions", label: t("PrivateClasses.table.actions") },
   ];
 
-  //  debouncedSearch
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setDebouncedSearch(searchQuery);
-    }, 500);
-    return () => clearTimeout(timer);
-  }, [searchQuery]);
+  const debouncedSearch = useDebounce(searchQuery, 500);
 
   // reset page to 1 on search
   useEffect(() => {
-    if (debouncedSearch !== "") {
-      setPage(1);
-    }
-  }, [debouncedSearch, setPage]);
+    setPage(1);
+  }, [debouncedSearch, startDate, endDate]);
 
   useEffect(() => {
-    getData(debouncedSearch, page);
-  }, [debouncedSearch, page]);
+    const formattedStartDate = startDate ? format(startDate, "yyyy-MM-dd") : null;
+    const formattedEndDate = endDate ? format(endDate, "yyyy-MM-dd") : null;
+    getData(debouncedSearch, page, formattedStartDate, formattedEndDate);
+  }, [debouncedSearch, page, startDate, endDate]);
   return (
     <Card>
       {/*  Search Input */}
-      <div className="p-4">
+      <div className="p-4 flex flex-col md:flex-row md:items-center gap-4 md:gap-40 ">
         <input
           type="text"
           value={searchQuery}
@@ -78,6 +82,50 @@ export default function PrivateClassesTable() {
           placeholder={t("PrivateClasses.searchPlaceholder")}
           className="w-full p-2 border rounded outline-none"
         />
+        <div className="flex flex-col sm:flex-row items-center gap-2 ">
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button
+              variant="outline"
+              className={cn(
+                "justify-start text-left font-normal min-w-[200px]",
+                !startDate && "text-muted-foreground",
+              )}
+            >
+              <CalendarIcon className="mr-2 h-4 w-4" />
+              {startDate ? (
+                format(startDate, "PPP")
+              ) : (
+                <span>{t("PrivateClasses.table.startDate")}</span>
+              )}
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="w-auto p-0" align="start">
+            <Calendar mode="single" selected={startDate} onSelect={setStartDate} />
+          </PopoverContent>
+        </Popover>
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button
+              variant="outline"
+              className={cn(
+                "justify-start text-left font-normal min-w-[200px]",
+                !endDate && "text-muted-foreground",
+              )}
+              >
+              <CalendarIcon className="mr-2 h-4 w-4" />
+              {endDate ? (
+                format(endDate, "PPP")
+              ) : (
+                <span>{t("PrivateClasses.table.endDate")}</span>
+              )}
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="w-auto p-0" align="start">
+            <Calendar mode="single" selected={endDate} onSelect={setEndDate} />
+          </PopoverContent>
+        </Popover>
+              </div>
       </div>
       <Table>
         <TableHeader>

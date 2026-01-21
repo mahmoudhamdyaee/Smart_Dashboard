@@ -5,6 +5,10 @@
     "OnlineStudents": "Online Students",
     "ShowOnlineStudents": "Show Online Students",
     "Students": "Students",
+    "StudentsCourse": "Students Course",
+    "StudentsOnlinePackage": "Students Online Package",
+    "StudentsPackage": "Students Package",
+    "StudentsBooking": "Students Booking",
     "AllUsers": "All Users",
     "OnlineSubjects": "Online Subjects",
     "ShowOnlineSubjects": "Show Online Subjects",
@@ -51,6 +55,8 @@
     "Packages": "Diamond Packages",
     "ShowPackages": "Show Diamond Packages",
     "AddPackage": "Add Diamond Package",
+    "ShowPackagesReservations": "Show Diamond Packages Reservations",
+    "PackagesReservations": "Diamond Packages Reservations",
     "Books": "Books",
     "ShowBooks": "Show Books",
     "AddBook": "Add Book",
@@ -2145,6 +2151,8 @@
       "cancel": "Reservation canceled successfully."
     },
     "table": {
+      "startDate": "Start Date",
+      "endDate": "End Date",
       "userName": "User Name",
       "userPhone": "User Phone",
       "userGrade": "User Grade",
@@ -2154,7 +2162,7 @@
       "hours": "Hours",
       "meeting": "Meeting",
       "joinMeeting": "Join Meeting",
-      "searchPlaceholder": "Search reservations...",
+      "searchPlaceholder": "Search by name or phone...",
       "selectDate": "Select a date",
       "Date": "Date",
       "name": "Name",
@@ -2692,10 +2700,22 @@
   },
   "Users": {
     "allUsers": {
-      "title": "All Students"
+      "title": "All Students",
+      "courseUsersTitle": "All Course Students",
+      "packageUsersTitle": "All Package Students",
+      "onlinePackageUsersTitle": "All Online Package Students",
+      "bookingUsersTitle": "All Booking Students"
     },
     "total": "Total",
     "table": {
+      "onlinePackage": "Online Package",
+      "selectDate": "Select Date",
+      "course": "Course",
+      "package": "Package",
+      "booking": "Booking",
+      "selectType": "Select Course Type",
+      "selectFromDate": "Select From Date",
+      "selectToDate": "Select To Date",
       "name": "Name",
       "phone": "Phone",
       "password": "Password",
@@ -3482,6 +3502,7 @@
   "PrivateSubjects": {
     "title": "Private Subjects",
     "noData": "No private subjects available.",
+    "searchPlaceholder": "Search private subjects...",
     "table": {
       "name": "Subject Name",
       "grade": "Grade",
@@ -3549,6 +3570,8 @@
     "noData": "No private class bookings available.",
     "searchPlaceholder": "Search private class bookings...",
     "table": {
+      "startDate": "Start Date",
+      "endDate": "End Date",
       "name": "Name",
       "phone": "Phone",
       "date_time": "Date & Time",
@@ -3568,5 +3591,24 @@
     }
   },
   "NoItemFound": "No item found",
-  "select":"Select"
+  "select":"Select",
+"PackagesReservations":{
+  "title":"Packages Reservations",
+  "noData":"No packages reservations available.",
+  "searchPlaceholder":"Search packages reservations...",
+  "selectType":"Select Type",
+  "typeOptions":{
+    "course":"Course",
+    "book":"Book",
+    "vip":"VIP",
+    "daheh":"Daheh",
+    "diamond":"Diamond"
+  },
+  "table":{
+
+  },
+  "toast":{
+    "fetchError":"Failed to fetch packages reservations data"
+  }
+}
 }
