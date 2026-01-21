@@ -132,7 +132,7 @@ export default function EditSuperTeacherForm() {
           <Input
             type="text"
             placeholder={t(
-              "SuperTeachers.StoreSuperTeachers.placeholders.name"
+              "SuperTeachers.StoreSuperTeachers.placeholders.name",
             )}
             id="name"
             {...register("name", { required: true, minLength: 3 })}
@@ -191,7 +191,7 @@ export default function EditSuperTeacherForm() {
           {errors["gender"]?.type === "required" && (
             <Label htmlFor="gender" className="text-red-600 mt-2">
               {t(
-                "SuperTeachers.StoreSuperTeachers.formErrors.productIdRequired"
+                "SuperTeachers.StoreSuperTeachers.formErrors.productIdRequired",
               )}
             </Label>
           )}
@@ -209,7 +209,7 @@ export default function EditSuperTeacherForm() {
           <Input
             type="text"
             placeholder={t(
-              "SuperTeachers.StoreSuperTeachers.placeholders.email"
+              "SuperTeachers.StoreSuperTeachers.placeholders.email",
             )}
             id="email"
             {...register("email")}
@@ -229,7 +229,7 @@ export default function EditSuperTeacherForm() {
             <Input
               type={showPassword ? "text" : "password"}
               placeholder={t(
-                "SuperTeachers.StoreSuperTeachers.placeholders.password"
+                "SuperTeachers.StoreSuperTeachers.placeholders.password",
               )}
               id="password"
               {...register("password", {
@@ -276,27 +276,16 @@ export default function EditSuperTeacherForm() {
           <Input
             type="text"
             placeholder={t(
-              "SuperTeachers.StoreSuperTeachers.placeholders.phone"
+              "SuperTeachers.StoreSuperTeachers.placeholders.phone",
             )}
             id="phone"
             {...register("phone", {
               required: true,
-              pattern: {
-                value: /^[0-9]{8}$/,
-                message: t(
-                  "SuperTeachers.StoreSuperTeachers.formErrors.phoneLength"
-                ),
-              },
             })}
           />
           {errors["phone"]?.type === "required" && (
             <Label htmlFor="phone" className="text-red-600 mt-2">
               {t("SuperTeachers.StoreSuperTeachers.formErrors.phoneRequired")}
-            </Label>
-          )}
-          {errors["phone"]?.type === "pattern" && (
-            <Label htmlFor="phone" className="text-red-600 mt-2">
-              {t("SuperTeachers.StoreSuperTeachers.formErrors.phoneLength")}
             </Label>
           )}
         </div>
@@ -307,7 +296,7 @@ export default function EditSuperTeacherForm() {
           </Label>
           <Textarea
             placeholder={t(
-              "SuperTeachers.StoreSuperTeachers.placeholders.bioEn"
+              "SuperTeachers.StoreSuperTeachers.placeholders.bioEn",
             )}
             id="bio_en"
             rows="3"
@@ -327,7 +316,7 @@ export default function EditSuperTeacherForm() {
 
           <Textarea
             placeholder={t(
-              "SuperTeachers.StoreSuperTeachers.placeholders.bioAr"
+              "SuperTeachers.StoreSuperTeachers.placeholders.bioAr",
             )}
             id="bio_ar"
             rows="3"
@@ -347,7 +336,7 @@ export default function EditSuperTeacherForm() {
           </Label>
           <Textarea
             placeholder={t(
-              "SuperTeachers.StoreSuperTeachers.placeholders.descEn"
+              "SuperTeachers.StoreSuperTeachers.placeholders.descEn",
             )}
             id="description_en"
             rows="3"
@@ -366,7 +355,7 @@ export default function EditSuperTeacherForm() {
 
           <Textarea
             placeholder={t(
-              "SuperTeachers.StoreSuperTeachers.placeholders.descAr"
+              "SuperTeachers.StoreSuperTeachers.placeholders.descAr",
             )}
             id="description_ar"
             rows="3"
@@ -387,7 +376,7 @@ export default function EditSuperTeacherForm() {
           <Input
             type="number"
             placeholder={t(
-              "SuperTeachers.StoreSuperTeachers.placeholders.yearsOfExp"
+              "SuperTeachers.StoreSuperTeachers.placeholders.yearsOfExp",
             )}
             id="years_of_experience"
             {...register("years_of_experience")}
@@ -410,7 +399,7 @@ export default function EditSuperTeacherForm() {
             step="0.01"
             min="0"
             placeholder={t(
-              "SuperTeachers.StoreSuperTeachers.placeholders.videoProfitRate"
+              "SuperTeachers.StoreSuperTeachers.placeholders.videoProfitRate",
             )}
             id="video_profit_rate"
             {...register("video_profit_rate", { required: true })}
@@ -461,7 +450,7 @@ export default function EditSuperTeacherForm() {
           {errors["course_name"]?.type === "required" && (
             <Label htmlFor="course_name" className="text-red-600 mt-2">
               {t(
-                "SuperTeachers.StoreSuperTeachers.formErrors.productIdRequired"
+                "SuperTeachers.StoreSuperTeachers.formErrors.productIdRequired",
               )}
             </Label>
           )}

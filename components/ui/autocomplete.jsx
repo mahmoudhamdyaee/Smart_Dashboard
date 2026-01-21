@@ -83,7 +83,6 @@ const AutocompleteItem = React.forwardRef(
             isSelected ? "opacity-100" : "opacity-0"
           )}
         />
-
       </CommandItem>
     );
   }

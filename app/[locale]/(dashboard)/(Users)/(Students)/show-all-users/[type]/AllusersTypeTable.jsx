@@ -1,0 +1,203 @@
+"use client";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Card } from "@/components/ui/card";
+import { CircularProgress } from "@/components/ui/progress";
+import { useTranslations } from "next-intl";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { useState, useEffect } from "react";
+import { Calendar } from "@/components/ui/calendar";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { CalendarIcon } from "lucide-react";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { useDebounce } from "@/hooks/useDebounce";
+import { useAllUsersHook } from "../../hooks/useAllUsersHook";
+import CommonPagination from "@/components/CommonPagination";
+
+export default function AllusersTypeTable({ type }) {
+  const { data, loading, getData, page, setPage, pagination } =
+    useAllUsersHook();
+  const [searchQuery, setSearchQuery] = useState("");
+  const [fromDate, setFromDate] = useState(null);
+  const [toDate, setToDate] = useState(null);
+
+  const t = useTranslations();
+  const columns = [
+    { key: "Index", label: "#" },
+    { key: "Name", label: t("Users.table.name") },
+    { key: "Phone", label: t("Users.table.phone") },
+    { key: "password", label: t("Users.table.password") },
+    { key: "grade", label: t("Users.table.grade") },
+  ];
+
+  const debouncedSearch = useDebounce(searchQuery, 500);
+
+  // Reset page to 1 on search
+  useEffect(() => {
+    setPage(1);
+  }, [debouncedSearch, fromDate, toDate]);
+
+  useEffect(() => {
+    const formattedFromDate = fromDate ? format(fromDate, "yyyy-MM-dd") : null;
+    const formattedToDate = toDate ? format(toDate, "yyyy-MM-dd") : null;
+
+    getData(debouncedSearch, page, formattedFromDate, formattedToDate, type);
+  }, [debouncedSearch, page, fromDate, toDate, type]);
+
+  return (
+    <>
+      <div className="flex items-center justify-between">
+        <div className="text-2xl font-medium text-default-800 py-8">
+          {type === "online"
+            ? t("Users.allUsers.onlineUsersTitle")
+            : type === "branch"
+              ? t("Users.allUsers.branchUsersTitle")
+              : type === "home"
+                  ? t("Users.allUsers.homeeUsersTitle")
+                  : t("Users.allUsers.recordedUsersTitle")}
+        </div>
+        {/* Show total users */}
+        <div className="text-2xl font-medium text-default-800 py-8">
+          {t("Users.total")}: {pagination?.total}
+        </div>
+      </div>
+      <div className="mb-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-4">
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button
+              variant="outline"
+              className={cn(
+                "justify-start text-left font-normal min-w-[200px]",
+                !fromDate && "text-muted-foreground",
+              )}
+            >
+              <CalendarIcon className="mr-2 h-4 w-4" />
+              {fromDate ? (
+                format(fromDate, "PPP")
+              ) : (
+                <span>{t("Users.table.selectFromDate")}</span>
+              )}
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="w-auto p-0" align="start">
+            <Calendar
+              mode="single"
+              selected={fromDate}
+              onSelect={setFromDate}
+            />
+          </PopoverContent>
+        </Popover>
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button
+              variant="outline"
+              className={cn(
+                "justify-start text-left font-normal min-w-[200px]",
+                !toDate && "text-muted-foreground",
+              )}
+            >
+              <CalendarIcon className="mr-2 h-4 w-4" />
+              {toDate ? (
+                format(toDate, "PPP")
+              ) : (
+                <span>{t("Users.table.selectToDate")}</span>
+              )}
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="w-auto p-0" align="start">
+            <Calendar mode="single" selected={toDate} onSelect={setToDate} />
+          </PopoverContent>
+        </Popover>
+      </div>
+      <Card>
+        {/* Search Input */}
+        <div className="p-4">
+          <input
+            dir="rtl"
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder={t("Users.table.searchPlaceholder")}
+            className="w-full p-2 border rounded outline-none"
+          />
+        </div>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              {columns.map((column, index) => (
+                <TableHead key={column.key}>
+                  {index === columns.length - 1 ? (
+                    <div style={{ textAlign: "start", width: "100%" }}>
+                      {column.label}
+                    </div>
+                  ) : (
+                    column.label
+                  )}
+                </TableHead>
+              ))}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {loading ? (
+              <TableRow>
+                <TableCell colSpan={columns.length} className="text-center">
+                  <div className="flex justify-center items-center h-[277px]">
+                    <CircularProgress
+                      value="50"
+                      color="primary"
+                      loading
+                      size="xs"
+                      className="w-8 h-8"
+                    />
+                  </div>
+                </TableCell>
+              </TableRow>
+            ) : (
+              data?.map((item, index) => (
+                <TableRow key={item.id}>
+                  <TableCell className="font-medium">
+                    {(page - 1) * 30 + index + 1}
+                  </TableCell>
+                  <TableCell className="font-medium text-card-foreground/80">
+                    {item.name}
+                  </TableCell>
+                  <TableCell className="font-medium text-card-foreground/80">
+                    {item.phone}
+                  </TableCell>
+                  <TableCell className="font-medium text-card-foreground/80">
+                    {item.password}
+                  </TableCell>{" "}
+                  <TableCell className="font-medium text-card-foreground/80">
+                    {item.grade}
+                  </TableCell>
+                  <TableCell></TableCell>
+                </TableRow>
+              ))
+            )}
+          </TableBody>
+        </Table>
+      </Card>
+      <div className="pagination my-4">
+        <CommonPagination
+          pagination={pagination}
+          page={page}
+          setPage={setPage}
+        />
+      </div>
+      <ToastContainer />
+    </>
+  );
+}

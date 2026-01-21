@@ -55,7 +55,6 @@ export const useOnlineTeachersHook = () => {
       }
 
       const data = await res.json();
-
       setData(data.data);
       setPagination({ last_page: data.meta.last_page, total: data.meta.total });
     } catch (error) {

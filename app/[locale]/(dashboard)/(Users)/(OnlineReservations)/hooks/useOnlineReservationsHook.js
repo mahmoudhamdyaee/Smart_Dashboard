@@ -11,11 +11,11 @@ export const useOnlineReservationsHook = () => {
   const t = useTranslations();
   const locale = t("locale");
 
-  async function getData(locale, searchQuery = "", page = 1) {
+  async function getData(locale, searchQuery = "", page = 1, startDate = null, endDate = null) {
     setLoading(true);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/bookings?page=${page}&search=${searchQuery}`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/bookings?page=${page}&search=${searchQuery}${startDate ? `&from=${startDate}` : ""}${endDate ? `&to=${endDate}` : ""}`,
         {
           next: { revalidate: 0 },
           headers: {
@@ -23,7 +23,7 @@ export const useOnlineReservationsHook = () => {
             authorization: `Bearer ${token}`,
             "Accept-Language": locale,
           },
-        }
+        },
       );
 
       if (!res.ok) {

@@ -237,22 +237,11 @@ export default function StoreSuperTeacherForm() {
             id="phone"
             {...register("phone", {
               required: true,
-              pattern: {
-                value: /^[0-9]{8}$/,
-                message: t(
-                  "SuperTeachers.StoreSuperTeachers.formErrors.phoneLength"
-                ),
-              },
             })}
           />
           {errors["phone"]?.type === "required" && (
             <Label htmlFor="phone" className="text-red-600 mt-2">
               {t("SuperTeachers.StoreSuperTeachers.formErrors.phoneRequired")}
-            </Label>
-          )}
-          {errors["phone"]?.type === "pattern" && (
-            <Label htmlFor="phone" className="text-red-600 mt-2">
-              {t("SuperTeachers.StoreSuperTeachers.formErrors.phoneLength")}
             </Label>
           )}
         </div>

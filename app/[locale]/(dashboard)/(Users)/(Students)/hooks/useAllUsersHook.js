@@ -1,6 +1,4 @@
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 import { useState } from "react";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -16,14 +14,19 @@ export const useAllUsersHook = () => {
 
   const t = useTranslations();
   const locale = t("locale");
-  const router = useRouter();
 
   // Get Data
-  async function getData(locale, searchQuery = "", page = 1) {
+  async function getData(
+    searchQuery = "",
+    page = 1,
+    fromDate,
+    toDate,
+    typeValue,
+  ) {
     setLoading(true);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/all-users?search=${searchQuery}&page=${page}`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/all-users?search=${searchQuery}&page=${page}${fromDate ? `&from=${fromDate}` : ""}${toDate ? `&to=${toDate}` : ""}${typeValue ? `&type=${typeValue}` : ""}`,
         {
           next: { revalidate: 0 },
           headers: {
@@ -31,7 +34,7 @@ export const useAllUsersHook = () => {
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       if (!res.ok) {
@@ -63,7 +66,7 @@ export const useAllUsersHook = () => {
         {
           method: "DELETE",
           headers: { authorization: `Bearer ${token}` },
-        }
+        },
       );
 
       if (res.ok) {

@@ -86,6 +86,17 @@ export const menusConfig = {
         ],
         child: [
           {
+            title: "StudentsCourse",
+            href: "/show-all-users/recorded",
+            icon: User,
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+            ],
+          },
+          {
             title: "SuperTeachers",
             icon: BarTop,
             permissions: [
@@ -141,7 +152,50 @@ export const menusConfig = {
               // { title: "AddPackage", href: "/store-package" },
             ],
           },
-
+          {
+            title: "DahehPackages",
+            icon: Diamond,
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+            ],
+            nested: [
+              { title: "ShowDahehPackages", href: "/show-daheh-packages" },
+              // { title: "AddDahehPackage", href: "/store-daheh-package" },
+            ],
+          },
+          {
+            title: "VipPackages",
+            icon: Diamond,
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+            ],
+            nested: [
+              { title: "ShowVipPackages", href: "/show-vip-packages" },
+              // { title: "AddVipPackage", href: "/store-vip-package" },
+            ],
+          },
+          // {
+          //   title: "PackagesReservations",
+          //   icon: Diamond,
+          //   permissions: [
+          //     {
+          //       id: 8,
+          //       name: "super_admin",
+          //     },
+          //   ],
+          //   nested: [
+          //     {
+          //       title: "ShowPackagesReservations",
+          //       href: "/show-packages-reservations",
+          //     },
+          //   ],
+          // },
           {
             title: "grades",
             icon: Book,
@@ -157,22 +211,6 @@ export const menusConfig = {
               // { title: "AddCoursesPackage", href: "/store-package" },
             ],
           },
-          {
-            title: "Books",
-            icon: Book,
-
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-            ],
-            nested: [
-              { title: "Books", href: "show-grades-books" },
-              { title: "ShowBooksPackages", href: "/show-books-packages" },
-            ],
-          },
-
           {
             title: "Exams",
             icon: Book,
@@ -266,6 +304,17 @@ export const menusConfig = {
         ],
         child: [
           {
+            title: "StudentsPackage",
+            href: "/show-all-users/online",
+            icon: User,
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+            ],
+          },
+          {
             title: "OnlineSubjects",
             icon: BarTop,
             permissions: [
@@ -333,6 +382,28 @@ export const menusConfig = {
             ],
           },
           {
+            title: "OnlinePackages",
+            icon: BarTop,
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+              {
+                id: 10,
+                name: "online_teacher",
+              },
+            ],
+            nested: [
+              { title: "ShowOnlinePackages", href: "/show-online-packages" },
+              { title: "AddOnlinePackage", href: "/store-online-package" },
+              {
+                title: "ShowOnlinePackagesBookings",
+                href: "/show-online-packages-bookings",
+              },
+            ],
+          },
+          {
             title: "TeacherStatistics",
             href: "/show-teacher-statistics",
             icon: ChartBar,
@@ -347,6 +418,7 @@ export const menusConfig = {
               },
             ],
           },
+
           // {
           //   title: 'PrivateTeachers',
           //   icon: BarTop,
@@ -377,6 +449,17 @@ export const menusConfig = {
         ],
         child: [
           {
+            title: "StudentsBooking",
+            href: "/show-all-users/branch",
+            icon: User,
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+            ],
+          },
+          {
             title: "ShowBranches",
             href: "/show-branches",
             icon: BarTop,
@@ -399,6 +482,17 @@ export const menusConfig = {
           },
         ],
         child: [
+          {
+            title: "StudentsHome",
+            href: "/show-all-users/home",
+            icon: User,
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+            ],
+          },
           {
             title: "ShowPrivateClasses",
             href: "/show-private-classes",
@@ -448,7 +542,7 @@ export const menusConfig = {
 
       {
         //This is orders for agents
-        title: "Orders",
+        title: "Books",
         icon: Cart,
         permissions: [
           {
@@ -457,6 +551,21 @@ export const menusConfig = {
           },
         ],
         child: [
+          {
+            title: "Books",
+            icon: Book,
+
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+            ],
+            nested: [
+              { title: "Books", href: "show-grades-books" },
+              { title: "ShowBooksPackages", href: "/show-books-packages" },
+            ],
+          },
           {
             title: "NewOrders",
             href: "/show-new-orders",
@@ -483,6 +592,11 @@ export const menusConfig = {
             icon: BarTop,
           },
         ],
+      },
+      {
+        title: "Notifications",
+        icon: Bell,
+        href: "/send-notifications",
       },
 
       {
