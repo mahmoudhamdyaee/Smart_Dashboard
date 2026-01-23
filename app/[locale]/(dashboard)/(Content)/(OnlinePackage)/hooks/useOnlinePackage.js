@@ -26,9 +26,9 @@ export const useOnlinePackageHook = () => {
   async function getData(
     search = "",
     page = 1,
-    typeValue = null,
-    gradeId = null,
-    courseId = null
+    typeValue,
+    gradeId,
+    courseId
   ) {
     setLoading(true);
     try {
@@ -36,7 +36,7 @@ export const useOnlinePackageHook = () => {
         `${
           process.env.NEXT_PUBLIC_BACKEND_BASE_URL
         }/api/admin/online-packages?search=${search}&page=${page}&per_page=${PER_PAGE}${
-          typeValue ? `&type=${typeValue}` : ""
+        (typeValue !== "null" && typeValue) ? `&type=${typeValue}` : ""
         }${gradeId ? `&grade_id=${gradeId}` : ""}${
           courseId ? `&course_id=${courseId}` : ""
         }`,
@@ -258,7 +258,7 @@ export const useOnlinePackageHook = () => {
         }
         throw new Error("Failed to store online packages");
       } else {
-        // router.push(`show-online-packages`);
+        router.push(`show-online-packages`);
         toast.success(data?.message);
       }
       return data;
@@ -270,7 +270,7 @@ export const useOnlinePackageHook = () => {
   };
 
   // Edit Data
-  const EditData = async (id, values) => {
+  const EditData = async (id, values, searchParams) => {
     const formData = new FormData();
     formData.append("type", values["type"] ?? "single");
     formData.append("name", values["description"] ?? "");
@@ -318,7 +318,7 @@ export const useOnlinePackageHook = () => {
         }
         throw new Error("Failed to update online packages");
       } else {
-        router.push(`/${locale}/show-online-packages`);
+        router.push(`/${locale}/show-online-packages?${new URLSearchParams(searchParams).toString()}`);
         toast.success(data?.message);
       }
       return data;

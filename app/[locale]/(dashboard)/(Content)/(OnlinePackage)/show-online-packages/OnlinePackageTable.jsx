@@ -28,8 +28,9 @@ import CommonPagination from "@/components/CommonPagination";
 import { useEffect, useState } from "react";
 import Select from "react-select";
 import { useDebounce } from "@/hooks/useDebounce";
+import { useSearchParams } from "next/navigation";
 
-export default function OnlinePackageTable() {
+export default function OnlinePackageTable({ searchParams:currentSearchParams }) {
   const {
     data,
     loading,
@@ -47,31 +48,47 @@ export default function OnlinePackageTable() {
   } = useOnlinePackageHook();
   const t = useTranslations();
   const router = useRouter();
+  const {
+    page: searchPage,
+    searchQuery: searchSearchQuery,
+    typeValue: searchTypeValue,
+    selectedGrade: searchSelectedGrade,
+    selectedCourse: searchSelectedCourse,
+  } = currentSearchParams;
+  const searchParams = useSearchParams();
 
-  const [page, setPage] = useState(1);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [typeValue, setTypeValue] = useState(null);
-  const [selectedGrade, setSelectedGrade] = useState(null);
-  const [selectedCourse, setSelectedCourse] = useState(null);
+  const [page, setPage] = useState(Number(searchPage) || 1);
+  const [searchQuery, setSearchQuery] = useState(searchSearchQuery || "");
+  const [typeValue, setTypeValue] = useState(searchTypeValue!=null?searchTypeValue:null);
+  const [selectedGrade, setSelectedGrade] = useState(
+    Number(searchSelectedGrade) || null,
+  );
+  const [selectedCourse, setSelectedCourse] = useState(
+    Number(searchSelectedCourse) || null,
+  );
   const [duplicateId, setDuplicateId] = useState(null);
   const [duplicateCount, setDuplicateCount] = useState(1);
 
   const debouncedSearch = useDebounce(searchQuery, 500);
 
-  // Reset page to 1 on search
-  useEffect(() => {
-    if (
-      debouncedSearch !== "" ||
-      typeValue !== null ||
-      selectedGrade !== null ||
-      selectedCourse !== null
-    ) {
-      setPage(1);
-    }
-  }, [debouncedSearch, typeValue, selectedGrade, selectedCourse]);
+
+const changeSearchParam = (key, value) => {
+  const params = new URLSearchParams(searchParams.toString());
+
+  if (value === null || value === "") {
+    params.delete(key);
+  } else {
+    params.set(key, value);
+  }
+
+  router.replace(`?${params.toString()}`);
+};
 
   useEffect(() => {
     fetchGrades();
+    if(selectedGrade){
+      fetchCoursesByGrades(selectedGrade);
+    }
   }, []);
 
   useEffect(() => {
@@ -114,14 +131,18 @@ export default function OnlinePackageTable() {
           name="grade_id"
           className="react-select"
           placeholder={t(
-            "Packages.StoreOnlinePackages.placeholders.selectGrade"
+            "Packages.StoreOnlinePackages.placeholders.selectGrade",
           )}
           classNamePrefix="select"
           options={allGradeOptions}
           onChange={(selectedOption) => {
             setSelectedGrade(selectedOption ? selectedOption.value : null);
             setSelectedCourse(null);
+            setPage(1);
             fetchCoursesByGrades(selectedOption?.value);
+            changeSearchParam("selectedGrade", selectedOption?.value);
+            changeSearchParam("selectedCourse", null);
+            changeSearchParam("page", 1);
           }}
           value={
             allGradeOptions.find((option) => option.value === selectedGrade) ||
@@ -139,6 +160,9 @@ export default function OnlinePackageTable() {
           options={coursesOptions}
           onChange={(selectedOption) => {
             setSelectedCourse(selectedOption ? selectedOption.value : null);
+            changeSearchParam("selectedCourse", selectedOption?.value);
+            setPage(1);
+            changeSearchParam("page", 1);
           }}
           value={
             coursesOptions.find((option) => option.value === selectedCourse) ||
@@ -146,7 +170,7 @@ export default function OnlinePackageTable() {
           }
           isDisabled={loadingCourses || !selectedGrade}
           placeholder={t(
-            "Packages.StoreOnlinePackages.placeholders.selectCoursesPlaceholder"
+            "Packages.StoreOnlinePackages.placeholders.selectCoursesPlaceholder",
           )}
         />
         <Select
@@ -159,6 +183,9 @@ export default function OnlinePackageTable() {
           options={typeOptions}
           onChange={(selectedOption) => {
             setTypeValue(selectedOption ? selectedOption.value : null);
+            changeSearchParam("typeValue", selectedOption?.value);
+            setPage(1);
+            changeSearchParam("page", 1);
           }}
           value={
             typeOptions.find((option) => option.value === typeValue) || null
@@ -170,7 +197,12 @@ export default function OnlinePackageTable() {
           <input
             type="text"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              changeSearchParam("searchQuery", e.target.value);
+              setPage(1);
+              changeSearchParam("page", 1);
+            }}
             placeholder={t("OnlinePackage.searchPlaceholder")}
             className="flex-1 p-2 border rounded outline-none"
           />
@@ -299,7 +331,17 @@ export default function OnlinePackageTable() {
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             onClick={() =>
-                              router.push(`edit-online-package/${item.id}`)
+                              router.push(
+                                `edit-online-package/${item.id}?${new URLSearchParams(
+                                  {
+                                    page,
+                                    searchQuery,
+                                    typeValue,
+                                    selectedGrade,
+                                    selectedCourse,
+                                  },
+                                ).toString()}`,
+                              )
                             }
                           >
                             <Icon
@@ -329,7 +371,10 @@ export default function OnlinePackageTable() {
           <CommonPagination
             pagination={pagination}
             page={page}
-            setPage={setPage}
+            setPage={(value) => {
+              setPage(value);
+              changeSearchParam("page", value);
+            }}
           />
         </div>
         {duplicateId && (
@@ -338,7 +383,9 @@ export default function OnlinePackageTable() {
               <h3 className="text-lg font-semibold mb-4">
                 {t("OnlinePackage.popup.title")}
               </h3>
-<label className="block mb-2">{t("OnlinePackage.popup.count")}</label>
+              <label className="block mb-2">
+                {t("OnlinePackage.popup.count")}
+              </label>
               <input
                 type="number"
                 min={1}
@@ -359,7 +406,7 @@ export default function OnlinePackageTable() {
                   onClick={async () => {
                     const success = await duplicatePackage(
                       duplicateId,
-                      duplicateCount
+                      duplicateCount,
                     );
                     if (success) {
                       getData(
@@ -367,7 +414,7 @@ export default function OnlinePackageTable() {
                         page,
                         typeValue,
                         selectedGrade,
-                        selectedCourse
+                        selectedCourse,
                       );
                     }
                     setDuplicateId(null);
