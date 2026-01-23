@@ -258,7 +258,7 @@ export const useOnlinePackageHook = () => {
         }
         throw new Error("Failed to store online packages");
       } else {
-        router.push(`show-online-packages`);
+        // router.push(`show-online-packages`);
         toast.success(data?.message);
       }
       return data;
