@@ -14,8 +14,10 @@
     "ShowOnlineSubjects": "Show Online Subjects",
     "ClassroomCourses": "Classroom Courses",
     "PrivateClasses": "Private Classes",
+    "goldenPackages":"Golden Packages",
     "ShowPrivateClasses": "Show Private Class Subjects",
     "ShowPrivateClassesBookings": "Show Private Classes Bookings",
+    "ShowApprovedPrivateClassesBookings": "Approved Private Classes Bookings",
     "AddPrivateClass": "Create Private Class Course",
     "OnlineCourses": "Online Courses",
     "OnlineTeacherSettlement": "Online Teacher Settlement",
@@ -2898,7 +2900,9 @@
       "ActionCenter": {
         "title": "Action Center",
         "edit": "Edit",
-        "delete": "Delete"
+        "delete": "Delete",
+        "activate": "Activate",
+        "deactivate": "Deactivate"
       }
     },
     "options": {
@@ -3583,6 +3587,7 @@
   },
   "PrivateClasses": {
     "title": "Private Classes Bookings",
+    "titleApproved": "Approved Private Classes Bookings",
     "noData": "No private class bookings available.",
     "searchPlaceholder": "Search private class bookings...",
     "table": {
@@ -3597,9 +3602,11 @@
       "address": "Address",
       "governorate": "Governorate",
       "actions": "Actions",
+      "package_name":"Package Name",
       "actionCenter": {
         "title": "Action Center",
-        "delete": "Delete"
+        "delete": "Delete",
+        "approve": "Approve"
       }
     },
     "toast": {

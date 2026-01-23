@@ -20,8 +20,7 @@ import Select from "react-select";
 import { useDebounce } from "@/hooks/useDebounce";
 
 export default function PackagesReservationsTable() {
-  const { data, loading, getData, pagination, deletingId, deleteData } =
-    usePackagesReservationsHook();
+  const { data, loading, getData, pagination } = usePackagesReservationsHook();
   const [searchQuery, setSearchQuery] = useState("");
   const [type, setType] = useState(null);
   const [page, setPage] = useState(1);
@@ -30,14 +29,8 @@ export default function PackagesReservationsTable() {
 
   const columns = [
     { key: "name", label: t("PrivateClasses.table.name") },
-    { key: "phone", label: t("PrivateClasses.table.phone") },
-    { key: "date_time", label: t("PrivateClasses.table.date_time") },
-    { key: "hours", label: t("PrivateClasses.table.hours") },
-    { key: "subject", label: t("PrivateClasses.table.subject") },
-    { key: "grade", label: t("PrivateClasses.table.grade") },
-    { key: "address", label: t("PrivateClasses.table.address") },
-    { key: "governorate", label: t("PrivateClasses.table.governorate") },
-    { key: "actions", label: t("PrivateClasses.table.actions") },
+    { key: "package_name", label: t("PrivateClasses.table.package_name") },
+    { key: "end_date", label: t("PrivateClasses.table.endDate") },
   ];
 
   const debouncedSearch = useDebounce(searchQuery, 500);
@@ -55,7 +48,7 @@ export default function PackagesReservationsTable() {
     { value: "Book", label: t("PackagesReservations.typeOptions.book") },
     { value: "Vip", label: t("PackagesReservations.typeOptions.vip") },
     { value: "Daheh", label: t("PackagesReservations.typeOptions.daheh") },
-    { value: "Diamound", label: t("PackagesReservations.typeOptions.diamond") },
+    { value: "Diamond", label: t("PackagesReservations.typeOptions.diamond") },
   ];
 
   return (
@@ -121,9 +114,15 @@ export default function PackagesReservationsTable() {
               data?.map((item) => (
                 <TableRow key={item.id}>
                   {/* name */}
-                  {/* <TableCell className="font-medium text-card-foreground/80">
-                  {item.name}
-                </TableCell> */}
+                  <TableCell className="font-medium text-card-foreground/80">
+                    {item.student_name}
+                  </TableCell>
+                  <TableCell className="font-medium text-card-foreground/80">
+                    {item.package_name}
+                  </TableCell>
+                  <TableCell className="font-medium text-card-foreground/80">
+                    {item.end_date}
+                  </TableCell>
                 </TableRow>
               ))
             )}
