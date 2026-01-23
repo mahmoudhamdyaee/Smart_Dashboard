@@ -11,11 +11,13 @@
     "StudentsOnlinePackage": "طلاب الباقات الاونلاين",
     "StudentsHome": "طلاب الكورسات المنزلية",
     "OnlineSubjects": "المواد الاونلاين",
+    "goldenPackages": "الباقات الذهبية",
     "ShowOnlineSubjects": "عرض المواد الاونلاين",
     "ClassroomCourses": "الكورسات الحضوري",
     "PrivateClasses": "تدريس منزلي",
     "ShowPrivateClasses": "عرض مواد التدريس المنزلي",
-    "ShowPrivateClassesBookings": "عرض حجوزات التدريس المنزلي",
+    "ShowPrivateClassesBookings": "حجوزات التدريس المنزلي المطلوبة",
+    "ShowApprovedPrivateClassesBookings": "محصلة حجوزات التدريس المنزلي",
     "AddPrivateClass": "انشاء مادة تدريس منزلية",
     "OnlineTeacherSettlement": "تصفية الحساب",
     "ShowOnlineReservations": "عرض الحجوزات الاونلاين",
@@ -2715,7 +2717,7 @@
       "recordedUsersTitle": "جميع طلاب الكورسات المسجلة",
       "onlineUsersTitle": "جميع طلاب الباقات الاونلاين",
       "branchUsersTitle": "جميع طلاب الباقات الحضورى",
-      "homeeUsersTitle": "جميع طلاب الباقات الاونلاين"
+      "homeeUsersTitle": "جميع طلاب الباقات المنزلية"
     },
     "total": "المجموع",
     "table": {
@@ -2899,7 +2901,9 @@
       "ActionCenter": {
         "title": "مركز الإجراءات",
         "edit": "تعديل",
-        "delete": "حذف"
+        "delete": "حذف",
+        "activate": "تفعيل",
+        "deactivate": "الغاء التفعيل"
       }
     },
     "options": {
@@ -3582,7 +3586,8 @@
     }
   },
   "PrivateClasses": {
-    "title": "حجوزات التدريس المنزلي",
+    "title": "حجوزات التدريس المنزلي المطلوبة",
+    "titleApproved": "محصلة حجوزات التدريس المنزلي",
     "noData": "لا توجد حجوزات تدريس منزلي متاحة.",
     "searchPlaceholder": "بحث حجوزات التدريس المنزلي...",
     "table": {
@@ -3597,9 +3602,11 @@
       "address": "العنوان",
       "governorate": "المحافظة",
       "actions": "الإجراءات",
+      "package_name": "اسم الباق",
       "actionCenter": {
         "title": "مركز الإجراءات",
-        "delete": "حذف"
+        "delete": "حذف",
+        "approve": "موافقة"
       }
     },
     "toast": {

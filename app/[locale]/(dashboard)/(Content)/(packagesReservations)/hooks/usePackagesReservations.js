@@ -32,7 +32,7 @@ export const usePackagesReservationsHook = () => {
       }
 
       const response = await res.json();
-      setData(response.data.data);
+      setData(response.data);
       setPagination({
         last_page: response.data.last_page,
         total: response.data.total,

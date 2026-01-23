@@ -29,7 +29,8 @@ import { useVipPackagesHook } from "../hooks/useVipPackagesHook";
 import { useEffect } from "react";
 
 export default function VipPackagesTable() {
-  const { data, deleteData, loading, deletingId, getData } = useVipPackagesHook();
+  const { data, deleteData, loading, deletingId, getData, EditData } =
+    useVipPackagesHook();
   const t = useTranslations();
 
   const columns = [
@@ -77,9 +78,17 @@ export default function VipPackagesTable() {
             </TableRow>
           ) : (
             data?.map((item) => (
-              <TableRow key={item.id}>
+              <TableRow
+                key={item.id}
+                className={!item.is_active ? "bg-muted/40 opacity-60" : ""}
+              >
                 {/* Grade */}
-                <TableCell className="font-medium text-card-foreground/80">
+                <TableCell className="font-medium text-card-foreground/80 relative">
+                  <div
+                    className={`w-1.5 h-1.5 rounded-full absolute top-1/2 start-1 -translate-y-1/2 ${
+                      item.is_active ? "bg-green-500" : "bg-red-500"
+                    }`}
+                  ></div>
                   {item.grade}
                 </TableCell>
 
@@ -88,8 +97,8 @@ export default function VipPackagesTable() {
                   {item.grade_type?.toLowerCase() === "scientific"
                     ? t("Packages.table.scientific")
                     : item.grade_type?.toLowerCase() === "literary"
-                    ? t("Packages.table.literary")
-                    : ""}
+                      ? t("Packages.table.literary")
+                      : ""}
                 </TableCell>
 
                 {/* Title */}
@@ -184,11 +193,11 @@ export default function VipPackagesTable() {
                             !item.grade_type
                               ? t("Packages.table.scientific")
                               : item.grade_type?.toLowerCase() === "literary"
-                              ? t("Packages.table.literary")
-                              : "";
+                                ? t("Packages.table.literary")
+                                : "";
 
                           router.push(
-                            `edit-vip-package/${item.id}?grade=${item?.grade}&package=${item?.name_ar}&gradeType=${localizedGradeType}`
+                            `edit-vip-package/${item.id}?grade=${item?.grade}&package=${item?.name_ar}&gradeType=${localizedGradeType}`,
                           );
                         }}
                       >
@@ -197,6 +206,31 @@ export default function VipPackagesTable() {
                           className="h-4 w-4 mx-2"
                         />
                         {t("Packages.table.ActionCenter.edit")}
+                      </DropdownMenuItem>
+
+                      <DropdownMenuItem
+                        onClick={async () => {
+                          await EditData(item.id, {
+                            name_ar: item.name_ar,
+                            name_en: item.name_en,
+                            description_ar: item.description_ar,
+                            description_en: item.description_en,
+                            price: item.price,
+                            offer_price: item.offer_price,
+                            courses: item.courses.map((course) => course.id),
+                            books: item.books.map((book) => book.id),
+                            is_active: item.is_active ? 0 : 1,
+                          });
+                          await getData("Vip");
+                        }}
+                      >
+                        <Icon
+                          icon="heroicons:power"
+                          className="size-3.5 mx-2"
+                        />
+                        {item.is_active
+                          ? t("Packages.table.ActionCenter.deactivate")
+                          : t("Packages.table.ActionCenter.activate")}
                       </DropdownMenuItem>
 
                       {/* <DropdownMenuItem onClick={() => deleteData(item.id)}>
