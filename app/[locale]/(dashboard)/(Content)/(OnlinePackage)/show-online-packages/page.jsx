@@ -4,7 +4,7 @@ import OnlinePackageTable from "./OnlinePackageTable";
 import { useRouter } from "next/navigation";
 
 
-export default function ShowOnlinePackages() {
+export default function ShowOnlinePackages({searchParams}) {
   const t = useTranslations();
 const router = useRouter();
   return (
@@ -13,7 +13,7 @@ const router = useRouter();
         <h3>{t("OnlinePackage.title")}</h3>
         {/* <Button onClick={() => router.push("store-online-package")}>{t("OnlinePackage.addOnlinePackage")}</Button> */}
       </div>
-      <OnlinePackageTable />
+      <OnlinePackageTable searchParams={searchParams}/>
     </section>
   );
 }

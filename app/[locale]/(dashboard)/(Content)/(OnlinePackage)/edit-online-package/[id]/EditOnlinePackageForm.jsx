@@ -4,7 +4,7 @@ import { useOnlinePackageHook } from "../../hooks/useOnlinePackage";
 import StoreOnlinePackageForm from "../../store-online-package/StoreOnlinePackageForm";
 import { CircularProgress } from "@/components/ui/progress";
 
-export default function EditOnlinePackageForm({ id }) {
+export default function EditOnlinePackageForm({ id, searchParams }) {
   const { getCurrentData, currentData, loading, EditData, isPending } =
     useOnlinePackageHook();
 
@@ -26,7 +26,7 @@ export default function EditOnlinePackageForm({ id }) {
     <StoreOnlinePackageForm
       isEdit={true}
       data={currentData}
-      handleUpdate={(values) => EditData(id, values)}
+      handleUpdate={(values) => EditData(id, values, searchParams)}
       isPending={isPending}
     />
   );
