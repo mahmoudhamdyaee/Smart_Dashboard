@@ -290,45 +290,12 @@ export const useSuperTeachersHook = () => {
     }
   }
   // login Data
-  async function loginAsTeacher(id) {
-    try {
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/login-as-teacher/${id}`,
-        {
-          method: 'POST',
-          headers: { authorization: `Bearer ${token}` },
-        }
-      );
-
-      const response = await res.json();
-
-      if (res.ok) {
-        toast.success(t('SuperTeachers.toast.login'), {
-          position: 'top-right',
-          autoClose: 3000,
-        });
-
-        const phone = response.data.phone;
-        const teacherToken = response.data.token;
-        const password = response.data.password;
-
-        const redirectUrl = `${process.env.NEXT_PUBLIC_Main_SITE_URL}/${locale}/profile?phone=${phone}&token=${teacherToken}&password=${password}`;
-
-        // ✅ فتح في تبويب جديد
+  async function loginAsTeacher(phone,password) {
+        const redirectUrl = `${process.env.NEXT_PUBLIC_Main_SITE_URL}/${locale}/profile?phone=${phone}&password=${password}`;
         window.open(redirectUrl, '_blank');
-      } else {
-        toast.error(response.message || 'Login failed');
-      }
-    } catch (error) {
-      console.error('login failed:', error);
-    } finally {
       setDeletingId(null);
-    }
-  }
 
-  // useEffect(() => {
-  //   getData(locale);
-  // }, [locale, page]);
+  }
 
   return {
     pagination,

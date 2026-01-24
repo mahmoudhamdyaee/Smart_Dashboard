@@ -184,12 +184,12 @@ export default function PrivateClassesTable() {
 
                 {/* subject */}
                 <TableCell className="font-medium text-card-foreground/80">
-                  {item.private_subject.name}
+                  {item.private_subject_name}
                 </TableCell>
 
                 {/* grade */}
                 <TableCell className="font-medium text-card-foreground/80">
-                  {item.grade.name}
+                  {item.grade_name}
                 </TableCell>
 
                 {/* address */}
