@@ -2835,6 +2835,9 @@
   },
   "Packages": {
     "title": "Packages",
+    "onlinePackages": {
+      "title": "Online Packages"
+    },
     "EditPackages": {
       "title": "Edit Package"
     },

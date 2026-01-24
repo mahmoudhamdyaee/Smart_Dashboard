@@ -2835,8 +2835,11 @@
   },
   "Packages": {
     "title": "الباقات",
+    "onlinePackages": {
+      "title": "باقات الاونلاين"
+    },
     "vipPackages": {
-      "title": "الباقات المميزة"
+      "title": "باقات ال Vip"
     },
     "dahehPackages": {
       "title": "باقة الدحيح"

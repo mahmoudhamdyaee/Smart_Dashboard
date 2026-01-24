@@ -47,7 +47,7 @@ export const useOnlineTeachersHook = () => {
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       if (!res.ok) {
@@ -75,7 +75,7 @@ export const useOnlineTeachersHook = () => {
             authorization: `Bearer ${token}`,
             Accept: "application/json",
           },
-        }
+        },
       );
 
       if (!res.ok) {
@@ -87,7 +87,7 @@ export const useOnlineTeachersHook = () => {
         response.data.map((course) => ({
           value: course.name,
           label: course.name,
-        }))
+        })),
       );
     } catch (error) {
       console.error("Error fetching unique course names:", error);
@@ -109,7 +109,7 @@ export const useOnlineTeachersHook = () => {
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       if (!res.ok) {
@@ -122,7 +122,7 @@ export const useOnlineTeachersHook = () => {
         response.data.map((grade) => ({
           value: grade.id,
           label: grade.name,
-        }))
+        })),
       );
     } catch (error) {
       console.error("Error fetching grades by course:", error);
@@ -147,7 +147,7 @@ export const useOnlineTeachersHook = () => {
             authorization: `Bearer ${token}`,
             Accept: "application/json",
           },
-        }
+        },
       );
 
       if (!res.ok) {
@@ -196,7 +196,7 @@ export const useOnlineTeachersHook = () => {
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
       const data = await res.json();
 
@@ -254,7 +254,7 @@ export const useOnlineTeachersHook = () => {
             authorization: `Bearer ${token}`,
             Accept: "application/json",
           },
-        }
+        },
       );
       const data = await res.json();
 
@@ -288,7 +288,7 @@ export const useOnlineTeachersHook = () => {
         {
           method: "DELETE",
           headers: { authorization: `Bearer ${token}` },
-        }
+        },
       );
 
       if (res.ok) {
@@ -305,39 +305,10 @@ export const useOnlineTeachersHook = () => {
     }
   }
   // login Data
-  async function loginAsTeacher(id) {
-    try {
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/login-as-teacher/${id}`,
-        {
-          method: "POST",
-          headers: { authorization: `Bearer ${token}` },
-        }
-      );
-
-      const response = await res.json();
-
-      if (res.ok) {
-        toast.success(t("onlineTeacher.toast.login"), {
-          position: "top-right",
-          autoClose: 3000,
-        });
-
-        const phone = response.data.phone;
-        const teacherToken = response.data.token;
-
-        // توجيه إلى دومين المدرّس مع البيانات
-        const redirectUrl = `${process.env.NEXT_PUBLIC_Main_SITE_URL}/${locale}/profile?phone=${phone}&token=${teacherToken}`;
-
-        window.location.href = redirectUrl;
-      } else {
-        toast.error(response.message || "Login failed");
-      }
-    } catch (error) {
-      console.error("login failed:", error);
-    } finally {
-      setDeletingId(null);
-    }
+  async function loginAsTeacher(phone, password) {
+    const redirectUrl = `${process.env.NEXT_PUBLIC_Main_SITE_URL}/${locale}/profile?phone=${phone}&password=${password}`;
+    window.open(redirectUrl, "_blank");
+    setDeletingId(null);
   }
 
   // useEffect(() => {
@@ -350,7 +321,7 @@ export const useOnlineTeachersHook = () => {
   async function fetchSettlementAccounts(
     page = 1,
     searchQuery = "",
-    dateQuery = ""
+    dateQuery = "",
   ) {
     setLoading(true);
     try {
@@ -372,7 +343,7 @@ export const useOnlineTeachersHook = () => {
             authorization: `Bearer ${token}`,
             Accept: "application/json",
           },
-        }
+        },
       );
       const result = await res.json();
       if (res.ok) {
@@ -399,7 +370,7 @@ export const useOnlineTeachersHook = () => {
             authorization: `Bearer ${token}`,
             Accept: "application/json",
           },
-        }
+        },
       );
       const result = await res.json();
       if (res.ok) {

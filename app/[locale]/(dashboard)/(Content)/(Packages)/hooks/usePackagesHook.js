@@ -25,7 +25,6 @@ export const usePackagesHook = () => {
 
   //   Get Data
   async function getData(locale, type) {
-    console.log(type);
     setLoading(true);
     try {
       const res = await fetch(

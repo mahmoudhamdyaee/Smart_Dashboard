@@ -201,7 +201,7 @@ export default function TeachersTable({ superTeacherHook }) {
                         </DropdownMenuItem>
                         <DropdownMenuItem
                           className='cursor-pointer'
-                          onClick={() => loginAsTeacher(item.id)}
+                          onClick={() => loginAsTeacher(item.phone,item.password)}
                         >
                           <Icon
                             icon='streamline-freehand:login-logout-key'
