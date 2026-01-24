@@ -28,19 +28,19 @@ import { useOnlineHook } from "../hooks/useOnlineHook";
 import { useEffect } from "react";
 
 export default function OnlinePackagesTable() {
-  const { data, loading, getData, EditData } =
-    useOnlineHook();
+  const { data, loading, getData, EditData } = useOnlineHook();
   const t = useTranslations();
 
   const columns = [
+    { key: "Stage", label: t("Packages.table.stage") },
     { key: "Grade", label: t("Packages.table.grade") },
-    { key: "GradeType", label: t("Packages.table.gradeType") },
-    { key: "Title", label: t("Packages.table.title") },
+    { key: "Title", label: t("Packages.table.name") },
     { key: "Description", label: t("Packages.table.description") },
-    { key: "Price", label: t("Packages.table.price") },
-    { key: "OfferPrice", label: t("Packages.table.offerPrice") },
+    { key: "GradeType", label: t("Packages.table.gradeType") },
+    // { key: "Price", label: t("Packages.table.price") },
+    // { key: "OfferPrice", label: t("Packages.table.offerPrice") },
     // { key: "Stage", label: t("Packages.table.stage") },
-    { key: "CoursesBooks", label: t("Packages.table.coursesBooks") },
+    // { key: "CoursesBooks", label: t("Packages.table.coursesBooks") },
     { key: "Action", label: t("Packages.table.action") },
   ];
 
@@ -91,13 +91,8 @@ export default function OnlinePackagesTable() {
                   {item.grade}
                 </TableCell>
 
-                {/* Grade Type */}
                 <TableCell className="font-medium text-card-foreground/80">
-                  {item.grade_type?.toLowerCase() === "scientific"
-                    ? t("Packages.table.scientific")
-                    : item.grade_type?.toLowerCase() === "literary"
-                      ? t("Packages.table.literary")
-                      : ""}
+                  {item.stage}
                 </TableCell>
 
                 {/* Title */}
@@ -120,15 +115,23 @@ export default function OnlinePackagesTable() {
                   </div>
                 </TableCell>
 
-                {/* Price */}
+                {/* Grade Type */}
                 <TableCell className="font-medium text-card-foreground/80">
-                  ${item.price}
+                  {item.grade_type?.toLowerCase() === "scientific"
+                    ? t("Packages.table.scientific")
+                    : item.grade_type?.toLowerCase() === "literary"
+                      ? t("Packages.table.literary")
+                      : ""}
                 </TableCell>
+                {/* Price */}
+                {/* <TableCell className="font-medium text-card-foreground/80">
+                  ${item.price}
+                </TableCell> */}
 
                 {/* Offer Price */}
-                <TableCell className="font-medium text-card-foreground/80">
+                {/* <TableCell className="font-medium text-card-foreground/80">
                   ${item.offer_price}
-                </TableCell>
+                </TableCell> */}
 
                 {/* Stage */}
                 {/* <TableCell className="font-medium text-card-foreground/80">
@@ -136,7 +139,7 @@ export default function OnlinePackagesTable() {
                 </TableCell> */}
 
                 {/* Courses and Books */}
-                <TableCell style={{ maxWidth: "300px" }}>
+                {/* <TableCell style={{ maxWidth: "300px" }}>
                   <div>
                     <strong>{t("Packages.table.courses")}:</strong>{" "}
                     {item?.courses.length > 0
@@ -149,7 +152,7 @@ export default function OnlinePackagesTable() {
                       ? item.books.map((book) => book.name).join(", ")
                       : t("Packages.table.none")}
                   </div>
-                </TableCell>
+                </TableCell> */}
 
                 {/* Actions */}
                 <TableCell className="ltr:pr-5 rtl:pl-5">
@@ -196,7 +199,7 @@ export default function OnlinePackagesTable() {
                                 : "";
 
                           router.push(
-                            `edit-daheh-package/${item.id}?grade=${item?.grade}&package=${item?.name_ar}&gradeType=${localizedGradeType}`,
+                            `edit-online/${item.id}?grade=${item?.grade}&package=${item?.name_ar}&gradeType=${localizedGradeType}`,
                           );
                         }}
                       >
@@ -219,7 +222,7 @@ export default function OnlinePackagesTable() {
                             books: item.books.map((book) => book.id),
                             is_active: item.is_active ? 0 : 1,
                           });
-                          await getData("Daheh");
+                          await getData();
                         }}
                       >
                         <Icon

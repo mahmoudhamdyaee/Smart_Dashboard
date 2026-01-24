@@ -229,13 +229,9 @@ export const useOnlineHook = () => {
     // formData.append("expiry_day", values["expiry_day"] ?? "");
 
     // courses
-    values.courses.map((courseId) => {
-      formData.append("course_ids[]", courseId);
-    });
+
     // books
-    values.books.map((bookId) => {
-      formData.append("book_ids[]", bookId);
-    });
+
     try {
       setLoading(true);
       const res = await fetch(
@@ -259,7 +255,7 @@ export const useOnlineHook = () => {
         }
         throw new Error("Failed to fetch data");
       } else {
-        router.push(`/${locale}/show-daheh-packages`);
+        router.push(`/${locale}/show-online`);
         toast.success(t("Packages.toast.update"), {
           position: "top-right",
           autoClose: 3000,

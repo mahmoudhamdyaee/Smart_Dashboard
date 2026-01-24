@@ -2900,6 +2900,7 @@
       "courses": "Courses",
       "books": "Books",
       "none": "None",
+      "name":"Name",
       "ActionCenter": {
         "title": "Action Center",
         "edit": "Edit",
