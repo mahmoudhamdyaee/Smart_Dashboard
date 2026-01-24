@@ -76,8 +76,8 @@ export default function EditOnlineForm() {
         name_ar: currentData?.name_ar,
         description_en: currentData?.description_en,
         description_ar: currentData?.description_ar,
-        // price: currentData?.price,
-        // offer_price: currentData?.offer_price,
+        price: currentData?.price,
+        offer_price: currentData?.offer_price,
         // grade_id:
         //   gradesOptions?.find((g) => g.value === currentData?.grade_id),
         // stage_id: {
@@ -205,7 +205,7 @@ export default function EditOnlineForm() {
         </div>
 
         {/* Offer Price */}
-        {/* <div className="col-span-2 flex flex-col gap-2">
+        <div className="col-span-2  hidden flex-col gap-2">
           <Label
             htmlFor="offer_price"
             className={errors.offer_price ? "text-red-600" : ""}
@@ -221,10 +221,10 @@ export default function EditOnlineForm() {
             id="offer_price"
             {...register("offer_price", { required: true, min: 0 })}
           />
-        </div> */}
+        </div>
 
         {/* Price */}
-        {/* <div className="col-span-2 flex flex-col gap-2">
+        <div className="col-span-2 hidden flex-col gap-2">
           <Label htmlFor="price" className={errors.price ? "text-red-600" : ""}>
             {t("Packages.StorePackages.price")} {errors.price && "*"}
           </Label>
@@ -236,7 +236,7 @@ export default function EditOnlineForm() {
             id="price"
             {...register("price", { required: true, min: 0 })}
           />
-        </div> */}
+        </div>
 
         {/* Stage */}
         {/* <div className="col-span-2 flex flex-col gap-2">

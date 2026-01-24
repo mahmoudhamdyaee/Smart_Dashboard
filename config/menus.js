@@ -151,6 +151,19 @@ export const menusConfig = {
               { title: "ShowPackages", href: "/show-packages" },
               // { title: "AddPackage", href: "/store-package" },
             ],
+          },        {
+            title: "OnlinePackages",
+            icon: Diamond,
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+            ],
+            nested: [
+              { title: "ShowOnlinePackages", href: "/show-online" },
+              // { title: "AddDahehPackage", href: "/store-daheh-package" },
+            ],
           },
           {
             title: "DahehPackages",
