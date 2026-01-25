@@ -223,7 +223,9 @@
         "delete": "حذف",
         "duplicate": "نسخ",
         "duplicateGrade": "نسخ باقات الصف",
-        "deleteGrade": "حذف باقات الصف"
+        "deleteGrade": "حذف باقات الصف",
+        "duplicateCourse": "نسخ باقات الكورس",
+        "deleteCourse": "حذف باقات الكورس"
       }
     },
     "popup": {
@@ -247,6 +249,28 @@
       "description": "سيتم حذف جميع الباقات في الصف المحدد. لا يمكن التراجع عن هذا الإجراء.",
       "selectGrade": "اختر الصف",
       "gradePlaceholder": "اختر الصف لحذف باقاته",
+      "confirm": "حذف الكل",
+      "deleting": "جاري الحذف..."
+    },
+    "duplicateCourseModal": {
+      "title": "نسخ الباقات إلى كورس آخر",
+      "description": "نسخ جميع الباقات من كورس إلى كورس آخر داخل نفس الصف",
+      "selectGrade": "اختر الصف",
+      "gradePlaceholder": "اختر الصف",
+      "fromCourse": "من كورس",
+      "toCourse": "إلى كورس",
+      "fromCoursePlaceholder": "اختر الكورس ",
+      "toCoursePlaceholder": "اختر الكورس ",
+      "confirm": "نسخ",
+      "duplicating": "جاري النسخ..."
+    },
+    "deleteCourseModal": {
+      "title": "حذف باقات الكورس",
+      "description": "سيتم حذف جميع الباقات في الكورس المحدد داخل الصف المختار. لا يمكن التراجع عن هذا الإجراء.",
+      "selectGrade": "اختر الصف",
+      "gradePlaceholder": "اختر الصف",
+      "selectCourse": "اختر الكورس",
+      "coursePlaceholder": "اختر الكورس لحذف باقاته",
       "confirm": "حذف الكل",
       "deleting": "جاري الحذف..."
     },
