@@ -189,6 +189,7 @@
     "ShowTotalCopies": "الإحصائيات"
   },
   "OnlinePackage": {
+    "weekDay": "يوم الاسبوع",
     "EditOnlinePackage": {
       "title": "تعديل باقة اونلاين"
     },
@@ -220,7 +221,9 @@
         "view": "عرض التفاصيل",
         "edit": "تعديل",
         "delete": "حذف",
-        "duplicate": "نسخ"
+        "duplicate": "نسخ",
+        "duplicateGrade": "نسخ باقات الصف",
+        "deleteGrade": "حذف باقات الصف"
       }
     },
     "popup": {
@@ -228,6 +231,24 @@
       "count": "عدد النسخ",
       "confirm": "تأكيد",
       "cancel": "إلغاء"
+    },
+    "duplicateGradeModal": {
+      "title": "نسخ الباقات إلى صف آخر",
+      "description": "نسخ جميع الباقات من صف إلى صف آخر",
+      "fromGrade": "من الصف",
+      "toGrade": "إلى الصف",
+      "fromGradePlaceholder": "اختر الصف ",
+      "toGradePlaceholder": "اختر الصف ",
+      "confirm": "نسخ",
+      "duplicating": "جاري النسخ..."
+    },
+    "deleteGradeModal": {
+      "title": "حذف باقات الصف",
+      "description": "سيتم حذف جميع الباقات في الصف المحدد. لا يمكن التراجع عن هذا الإجراء.",
+      "selectGrade": "اختر الصف",
+      "gradePlaceholder": "اختر الصف لحذف باقاته",
+      "confirm": "حذف الكل",
+      "deleting": "جاري الحذف..."
     },
     "dialog": {
       "detailsTitle": "تفاصيل الباقة"
