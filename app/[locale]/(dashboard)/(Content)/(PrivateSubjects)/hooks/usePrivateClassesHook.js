@@ -12,7 +12,7 @@ export const usePrivateClassesHook = () => {
 
   const t = useTranslations();
   const locale = t("locale");
-  const PER_PAGE = 15;
+  const PER_PAGE = 1;
   // Get Data
   const getData = async (search = "", page = 1, startDate, endDate, status) => {
     setLoading(true);
@@ -36,8 +36,8 @@ export const usePrivateClassesHook = () => {
       const response = await res.json();
       setData(response.data);
       setPagination({
-        last_page: response.data.last_page,
-        total: response.data.total,
+        last_page: response.meta.last_page,
+        total: response.meta.total,
       });
     } catch (error) {
       console.log(error);
