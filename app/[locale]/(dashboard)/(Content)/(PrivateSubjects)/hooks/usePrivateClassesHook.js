@@ -14,12 +14,12 @@ export const usePrivateClassesHook = () => {
   const locale = t("locale");
   const PER_PAGE = 15;
   // Get Data
-  const getData = async (search = "", page = 1, startDate, endDate) => {
+  const getData = async (search = "", page = 1, startDate, endDate, status) => {
     setLoading(true);
     const token = localStorage.getItem("token");
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/private-courses?search=${search}&page=${page}&per_page=${PER_PAGE}${startDate ? `&from=${startDate}` : ""}${endDate ? `&to=${endDate}` : ""}`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/private-courses?search=${search}&page=${page}&per_page=${PER_PAGE}${startDate ? `&from=${startDate}` : ""}${endDate ? `&to=${endDate}` : ""}${status ? `&status=${status}` : ""}`,
         {
           next: { revalidate: 0 },
           headers: {
@@ -34,10 +34,10 @@ export const usePrivateClassesHook = () => {
       }
 
       const response = await res.json();
-      setData(response.data.data);
+      setData(response.data);
       setPagination({
-        last_page: response.data.last_page,
-        total: response.data.total,
+        last_page: response.meta.last_page,
+        total: response.meta.total,
       });
     } catch (error) {
       console.log(error);
@@ -73,6 +73,28 @@ export const usePrivateClassesHook = () => {
     }
   };
 
+  const toggleStatus = async (id, status) => {
+    const token = localStorage.getItem("token");
+    const formData = new FormData();
+    formData.append("id", id);
+    formData.append("status", status);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/update-private-subject-status`,
+        {
+          method: "POST",
+          headers: { authorization: `Bearer ${token}` },
+          body: formData,
+        },
+      );
+      if (res.ok) {
+        setData((prev) => prev.filter((data) => data.id !== id));
+      }
+    } catch (error) {
+      console.error("Toggle status failed:", error);
+    }
+  };
+
   return {
     data,
     loading,
@@ -80,6 +102,7 @@ export const usePrivateClassesHook = () => {
     deleteData,
     pagination,
     deletingId,
+    toggleStatus,
     setDeletingId,
   };
 };

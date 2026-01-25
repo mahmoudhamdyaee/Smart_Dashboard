@@ -38,7 +38,7 @@ import { Button } from "@/components/ui/button";
 import { useDebounce } from "@/hooks/useDebounce";
 
 export default function PrivateClassesTable() {
-  const { data, loading, getData, pagination, deletingId, deleteData } =
+  const { data, loading, getData, pagination, deletingId, deleteData, toggleStatus } =
     usePrivateClassesHook();
   const [searchQuery, setSearchQuery] = useState("");
   const [startDate, setStartDate] = useState(null);
@@ -69,7 +69,7 @@ export default function PrivateClassesTable() {
   useEffect(() => {
     const formattedStartDate = startDate ? format(startDate, "yyyy-MM-dd") : null;
     const formattedEndDate = endDate ? format(endDate, "yyyy-MM-dd") : null;
-    getData(debouncedSearch, page, formattedStartDate, formattedEndDate);
+    getData(debouncedSearch, page, formattedStartDate, formattedEndDate, "pending");
   }, [debouncedSearch, page, startDate, endDate]);
   return (
     <Card>
@@ -231,6 +231,15 @@ export default function PrivateClassesTable() {
                           {t("PrivateClasses.table.actionCenter.title")}
                         </DropdownMenuLabel>
                         <DropdownMenuSeparator />
+                          
+                        <DropdownMenuItem onClick={() => toggleStatus(item.id, "approved")}>
+                          <Icon
+                            icon="heroicons:check"
+                            className="h-4 w-4 mx-2"
+                          />
+                          {t("PrivateClasses.table.actionCenter.approve")}
+                        </DropdownMenuItem>
+                        
                         <DropdownMenuItem onClick={() => deleteData(item.id)}>
                           <Icon
                             icon="heroicons:trash"

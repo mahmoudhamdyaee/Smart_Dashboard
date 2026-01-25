@@ -111,20 +111,6 @@ export const menusConfig = {
             ],
           },
           {
-            title: "BookTeachers",
-            icon: BarTop,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-            ],
-            nested: [
-              { title: "ShowBookTeachers", href: "/show-book-teachers" },
-              { title: "AddBookTeacher", href: "/store-book-teacher" },
-            ],
-          },
-          {
             title: "Students",
             icon: BarTop,
             permissions: [
@@ -136,6 +122,20 @@ export const menusConfig = {
             nested: [
               { title: "ShowStudents", href: "/show-students" },
               { title: "AddStudent", href: "/store-student" },
+            ],
+          },
+                    {
+            title: "goldenPackages",
+            icon: Book,
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+            ],
+            nested: [
+              { title: "ShowCoursesPackages", href: "/show-courses-packages" },
+              // { title: "AddCoursesPackage", href: "/store-package" },
             ],
           },
           {
@@ -150,6 +150,19 @@ export const menusConfig = {
             nested: [
               { title: "ShowPackages", href: "/show-packages" },
               // { title: "AddPackage", href: "/store-package" },
+            ],
+          },        {
+            title: "OnlinePackages",
+            icon: Diamond,
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+            ],
+            nested: [
+              { title: "ShowOnlinePackages", href: "/show-online" },
+              // { title: "AddDahehPackage", href: "/store-daheh-package" },
             ],
           },
           {
@@ -180,22 +193,22 @@ export const menusConfig = {
               // { title: "AddVipPackage", href: "/store-vip-package" },
             ],
           },
-          // {
-          //   title: "PackagesReservations",
-          //   icon: Diamond,
-          //   permissions: [
-          //     {
-          //       id: 8,
-          //       name: "super_admin",
-          //     },
-          //   ],
-          //   nested: [
-          //     {
-          //       title: "ShowPackagesReservations",
-          //       href: "/show-packages-reservations",
-          //     },
-          //   ],
-          // },
+          {
+            title: "PackagesReservations",
+            icon: Diamond,
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+            ],
+            nested: [
+              {
+                title: "ShowPackagesReservations",
+                href: "/show-packages-reservations",
+              },
+            ],
+          },
           {
             title: "grades",
             icon: Book,
@@ -207,8 +220,6 @@ export const menusConfig = {
             ],
             nested: [
               { title: "grades", href: "/show-grades" },
-              { title: "ShowCoursesPackages", href: "/show-courses-packages" },
-              // { title: "AddCoursesPackage", href: "/store-package" },
             ],
           },
           {
@@ -504,6 +515,11 @@ export const menusConfig = {
             icon: BarTop,
           },
           {
+            title: "ShowApprovedPrivateClassesBookings",
+            href: "/show-approved-private-classes-bookings",
+            icon: BarTop,
+          },
+          {
             title: "AddPrivateClass",
             href: "/store-private-class",
             icon: BarTop,
@@ -564,6 +580,20 @@ export const menusConfig = {
             nested: [
               { title: "Books", href: "show-grades-books" },
               { title: "ShowBooksPackages", href: "/show-books-packages" },
+            ],
+          },
+          {
+            title: "BookTeachers",
+            icon: BarTop,
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+            ],
+            nested: [
+              { title: "ShowBookTeachers", href: "/show-book-teachers" },
+              { title: "AddBookTeacher", href: "/store-book-teacher" },
             ],
           },
           {

@@ -14,8 +14,10 @@
     "ShowOnlineSubjects": "Show Online Subjects",
     "ClassroomCourses": "Classroom Courses",
     "PrivateClasses": "Private Classes",
+    "goldenPackages": "Golden Packages",
     "ShowPrivateClasses": "Show Private Class Subjects",
     "ShowPrivateClassesBookings": "Show Private Classes Bookings",
+    "ShowApprovedPrivateClassesBookings": "Approved Private Classes Bookings",
     "AddPrivateClass": "Create Private Class Course",
     "OnlineCourses": "Online Courses",
     "OnlineTeacherSettlement": "Online Teacher Settlement",
@@ -57,6 +59,16 @@
     "AddPackage": "Add Diamond Package",
     "ShowPackagesReservations": "Show Diamond Packages Reservations",
     "PackagesReservations": "Diamond Packages Reservations",
+    "VipPackages": "VIP Packages",
+    "ShowVipPackages": "Show VIP Packages",
+    "AddVipPackage": "Add VIP Package",
+    "ShowVipPackagesReservations": "Show VIP Packages Reservations",
+    "VipPackagesReservations": "VIP Packages Reservations",
+    "DahehPackages": "Daheh Packages",
+    "ShowDahehPackages": "Show Daheh Packages",
+    "AddDahehPackage": "Add Daheh Package",
+    "ShowDahehPackagesReservations": "Show Daheh Packages Reservations",
+    "DahehPackagesReservations": "Daheh Packages Reservations",
     "Books": "Books",
     "ShowBooks": "Show Books",
     "AddBook": "Add Book",
@@ -190,6 +202,7 @@
     "searchPlaceholder": "Search packages...",
     "type": "Type",
     "noData": "No Data",
+    "weekDay": "Week Day",
     "table": {
       "packageName": "Package Description",
       "type": "Type",
@@ -213,7 +226,9 @@
         "view": "View Details",
         "edit": "Edit",
         "delete": "Delete",
-        "duplicate": "Duplicate"
+        "duplicate": "Duplicate",
+        "duplicateGrade": "Duplicate Grade Packages",
+        "deleteGrade": "Delete Grade Packages"
       }
     },
     "popup": {
@@ -221,6 +236,24 @@
       "count": "Number of copies",
       "confirm": "Confirm",
       "cancel": "Cancel"
+    },
+    "duplicateGradeModal": {
+      "title": "Duplicate Packages to Grade",
+      "description": "Copy all packages from one grade to another grade",
+      "fromGrade": "From Grade",
+      "toGrade": "To Grade",
+      "fromGradePlaceholder": "Select source grade",
+      "toGradePlaceholder": "Select destination grade",
+      "confirm": "Duplicate",
+      "duplicating": "Duplicating..."
+    },
+    "deleteGradeModal": {
+      "title": "Delete Grade Packages",
+      "description": "This will delete all packages in the selected grade. This action cannot be undone.",
+      "selectGrade": "Select Grade",
+      "gradePlaceholder": "Select grade to delete packages",
+      "confirm": "Delete All",
+      "deleting": "Deleting..."
     },
     "dialog": {
       "detailsTitle": "Package Details"
@@ -973,7 +1006,7 @@
   },
   "Notifications": {
     "title": "Notifications",
-    "SendNotification":"Send Notification",
+    "SendNotification": "Send Notification",
     "loading-notifications": "Loading notifications",
     "no-contacts-available": "No notifications available",
     "searchStudent": "Search Student",
@@ -2823,8 +2856,17 @@
   },
   "Packages": {
     "title": "Packages",
+    "onlinePackages": {
+      "title": "Online Packages"
+    },
     "EditPackages": {
       "title": "Edit Package"
+    },
+    "vipPackages": {
+      "title": "VIP Packages"
+    },
+    "dahehPackages": {
+      "title": "Daheh Packages"
     },
     "StorePackages": {
       "title": "Add Package",
@@ -2879,10 +2921,13 @@
       "courses": "Courses",
       "books": "Books",
       "none": "None",
+      "name": "Name",
       "ActionCenter": {
         "title": "Action Center",
         "edit": "Edit",
-        "delete": "Delete"
+        "delete": "Delete",
+        "activate": "Activate",
+        "deactivate": "Deactivate"
       }
     },
     "options": {
@@ -3567,6 +3612,7 @@
   },
   "PrivateClasses": {
     "title": "Private Classes Bookings",
+    "titleApproved": "Approved Private Classes Bookings",
     "noData": "No private class bookings available.",
     "searchPlaceholder": "Search private class bookings...",
     "table": {
@@ -3581,9 +3627,11 @@
       "address": "Address",
       "governorate": "Governorate",
       "actions": "Actions",
+      "package_name": "Package Name",
       "actionCenter": {
         "title": "Action Center",
-        "delete": "Delete"
+        "delete": "Delete",
+        "approve": "Approve"
       }
     },
     "toast": {
@@ -3591,24 +3639,22 @@
     }
   },
   "NoItemFound": "No item found",
-  "select":"Select",
-"PackagesReservations":{
-  "title":"Packages Reservations",
-  "noData":"No packages reservations available.",
-  "searchPlaceholder":"Search packages reservations...",
-  "selectType":"Select Type",
-  "typeOptions":{
-    "course":"Course",
-    "book":"Book",
-    "vip":"VIP",
-    "daheh":"Daheh",
-    "diamond":"Diamond"
-  },
-  "table":{
-
-  },
-  "toast":{
-    "fetchError":"Failed to fetch packages reservations data"
+  "select": "Select",
+  "PackagesReservations": {
+    "title": "Packages Reservations",
+    "noData": "No packages reservations available.",
+    "searchPlaceholder": "Search packages reservations...",
+    "selectType": "Select Type",
+    "typeOptions": {
+      "course": "Course",
+      "book": "Book",
+      "vip": "VIP",
+      "daheh": "Daheh",
+      "diamond": "Diamond"
+    },
+    "table": {},
+    "toast": {
+      "fetchError": "Failed to fetch packages reservations data"
+    }
   }
-}
 }

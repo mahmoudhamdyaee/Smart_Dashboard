@@ -28,8 +28,13 @@ import CommonPagination from "@/components/CommonPagination";
 import { useEffect, useState } from "react";
 import Select from "react-select";
 import { useDebounce } from "@/hooks/useDebounce";
+import { useSearchParams } from "next/navigation";
+import DeleteGradePackagesModal from "./DeleteGradePackagesModal";
+import DuplicateGradePackagesModal from "./DuplicateGradePackagesModal";
 
-export default function OnlinePackageTable() {
+export default function OnlinePackageTable({
+  searchParams: currentSearchParams,
+}) {
   const {
     data,
     loading,
@@ -44,39 +49,86 @@ export default function OnlinePackageTable() {
     fetchCoursesByGrades,
     fetchGrades,
     duplicatePackage,
+    deletePackagesInGrade,
+    duplicatePackagesToGrade,
+    isPending,
   } = useOnlinePackageHook();
   const t = useTranslations();
   const router = useRouter();
+  const {
+    page: searchPage,
+    searchQuery: searchSearchQuery,
+    typeValue: searchTypeValue,
+    selectedGrade: searchSelectedGrade,
+    selectedCourse: searchSelectedCourse,
+    weekDayValue: searchWeekDayValue,
+  } = currentSearchParams;
+  const searchParams = useSearchParams();
 
-  const [page, setPage] = useState(1);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [typeValue, setTypeValue] = useState(null);
-  const [selectedGrade, setSelectedGrade] = useState(null);
-  const [selectedCourse, setSelectedCourse] = useState(null);
+  const [page, setPage] = useState(Number(searchPage) || 1);
+  const [searchQuery, setSearchQuery] = useState(searchSearchQuery || "");
+  const [typeValue, setTypeValue] = useState(
+    searchTypeValue != null ? searchTypeValue : null,
+  );
+  const [selectedGrade, setSelectedGrade] = useState(
+    Number(searchSelectedGrade) || null,
+  );
+  const [selectedCourse, setSelectedCourse] = useState(
+    Number(searchSelectedCourse) || null,
+  );
+  const [weekDayValue, setWeekDayValue] = useState(
+    searchWeekDayValue != null ? searchWeekDayValue : null,
+  );
   const [duplicateId, setDuplicateId] = useState(null);
   const [duplicateCount, setDuplicateCount] = useState(1);
 
+  const [showDuplicateGradeModal, setShowDuplicateGradeModal] = useState(false);
+  const [showDeleteGradeModal, setShowDeleteGradeModal] = useState(false);
+
   const debouncedSearch = useDebounce(searchQuery, 500);
 
-  // Reset page to 1 on search
-  useEffect(() => {
-    if (
-      debouncedSearch !== "" ||
-      typeValue !== null ||
-      selectedGrade !== null ||
-      selectedCourse !== null
-    ) {
+  const changeSearchParams = (updates) => {
+    const params = new URLSearchParams(searchParams.toString());
+
+    Object.entries(updates).forEach(([key, value]) => {
+      if (value == null || value === "") {
+        params.delete(key);
+      } else {
+        params.set(key, String(value));
+      }
+    });
+    if (!updates.page) {
+      params.delete("page");
       setPage(1);
     }
-  }, [debouncedSearch, typeValue, selectedGrade, selectedCourse]);
+
+    router.replace(`?${params.toString()}`);
+  };
 
   useEffect(() => {
     fetchGrades();
+    if (selectedGrade) {
+      fetchCoursesByGrades(selectedGrade);
+    }
   }, []);
 
   useEffect(() => {
-    getData(debouncedSearch, page, typeValue, selectedGrade, selectedCourse);
-  }, [debouncedSearch, page, typeValue, selectedGrade, selectedCourse]);
+    getData(
+      debouncedSearch,
+      page,
+      typeValue,
+      selectedGrade,
+      selectedCourse,
+      weekDayValue,
+    );
+  }, [
+    debouncedSearch,
+    page,
+    typeValue,
+    selectedGrade,
+    selectedCourse,
+    weekDayValue,
+  ]);
 
   const columns = [
     { key: "name", label: t("OnlinePackage.table.packageName") },
@@ -105,16 +157,44 @@ export default function OnlinePackageTable() {
     { value: "multiple", label: t("Packages.options.multiple") },
   ];
 
+  const weekDayOptions = [
+    { value: "Saturday", label: t("Packages.options.saturday") },
+    { value: "Sunday", label: t("Packages.options.sunday") },
+    { value: "Monday", label: t("Packages.options.monday") },
+    { value: "Tuesday", label: t("Packages.options.tuesday") },
+    { value: "Wednesday", label: t("Packages.options.wednesday") },
+    { value: "Thursday", label: t("Packages.options.thursday") },
+    { value: "Friday", label: t("Packages.options.friday") },
+  ];
+
   return (
     <>
-      <div className="mb-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-4">
+      <div className="flex gap-3 -mt-3 mb-4">
+        <Button
+          onClick={() => {
+            setShowDuplicateGradeModal(true);
+          }}
+        >
+          {t("OnlinePackage.table.ActionCenter.duplicateGrade")}
+        </Button>
+        <Button
+          variant="destructive"
+          onClick={() => {
+            setShowDeleteGradeModal(true);
+          }}
+        >
+          {t("OnlinePackage.table.ActionCenter.deleteGrade")}
+        </Button>
+      </div>
+
+      <div className="mb-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-4">
         <Select
           isClearable
           isSearchable={false}
           name="grade_id"
           className="react-select"
           placeholder={t(
-            "Packages.StoreOnlinePackages.placeholders.selectGrade"
+            "Packages.StoreOnlinePackages.placeholders.selectGrade",
           )}
           classNamePrefix="select"
           options={allGradeOptions}
@@ -122,6 +202,10 @@ export default function OnlinePackageTable() {
             setSelectedGrade(selectedOption ? selectedOption.value : null);
             setSelectedCourse(null);
             fetchCoursesByGrades(selectedOption?.value);
+            changeSearchParams({
+              selectedGrade: selectedOption?.value,
+              selectedCourse: null,
+            });
           }}
           value={
             allGradeOptions.find((option) => option.value === selectedGrade) ||
@@ -139,6 +223,9 @@ export default function OnlinePackageTable() {
           options={coursesOptions}
           onChange={(selectedOption) => {
             setSelectedCourse(selectedOption ? selectedOption.value : null);
+            changeSearchParams({
+              selectedCourse: selectedOption?.value,
+            });
           }}
           value={
             coursesOptions.find((option) => option.value === selectedCourse) ||
@@ -146,7 +233,7 @@ export default function OnlinePackageTable() {
           }
           isDisabled={loadingCourses || !selectedGrade}
           placeholder={t(
-            "Packages.StoreOnlinePackages.placeholders.selectCoursesPlaceholder"
+            "Packages.StoreOnlinePackages.placeholders.selectCoursesPlaceholder",
           )}
         />
         <Select
@@ -159,9 +246,31 @@ export default function OnlinePackageTable() {
           options={typeOptions}
           onChange={(selectedOption) => {
             setTypeValue(selectedOption ? selectedOption.value : null);
+            changeSearchParams({
+              typeValue: selectedOption?.value,
+            });
           }}
           value={
             typeOptions.find((option) => option.value === typeValue) || null
+          }
+        />
+        <Select
+          isClearable
+          isSearchable={false}
+          name="week_day"
+          className="react-select"
+          classNamePrefix="select"
+          placeholder={t("OnlinePackage.weekDay")}
+          options={weekDayOptions}
+          onChange={(selectedOption) => {
+            setWeekDayValue(selectedOption ? selectedOption.value : null);
+            changeSearchParams({
+              weekDayValue: selectedOption?.value,
+            });
+          }}
+          value={
+            weekDayOptions.find((option) => option.value === weekDayValue) ||
+            null
           }
         />
       </div>
@@ -170,7 +279,12 @@ export default function OnlinePackageTable() {
           <input
             type="text"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              changeSearchParams({
+                searchQuery: e.target.value,
+              });
+            }}
             placeholder={t("OnlinePackage.searchPlaceholder")}
             className="flex-1 p-2 border rounded outline-none"
           />
@@ -299,7 +413,18 @@ export default function OnlinePackageTable() {
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             onClick={() =>
-                              router.push(`edit-online-package/${item.id}`)
+                              router.push(
+                                `edit-online-package/${item.id}?${new URLSearchParams(
+                                  {
+                                    page,
+                                    searchQuery,
+                                    typeValue,
+                                    selectedGrade,
+                                    selectedCourse,
+                                    weekDayValue,
+                                  },
+                                ).toString()}`,
+                              )
                             }
                           >
                             <Icon
@@ -329,7 +454,12 @@ export default function OnlinePackageTable() {
           <CommonPagination
             pagination={pagination}
             page={page}
-            setPage={setPage}
+            setPage={(value) => {
+              setPage(value);
+              changeSearchParams({
+                page: value,
+              });
+            }}
           />
         </div>
         {duplicateId && (
@@ -338,7 +468,9 @@ export default function OnlinePackageTable() {
               <h3 className="text-lg font-semibold mb-4">
                 {t("OnlinePackage.popup.title")}
               </h3>
-<label className="block mb-2">{t("OnlinePackage.popup.count")}</label>
+              <label className="block mb-2">
+                {t("OnlinePackage.popup.count")}
+              </label>
               <input
                 type="number"
                 min={1}
@@ -359,7 +491,7 @@ export default function OnlinePackageTable() {
                   onClick={async () => {
                     const success = await duplicatePackage(
                       duplicateId,
-                      duplicateCount
+                      duplicateCount,
                     );
                     if (success) {
                       getData(
@@ -367,7 +499,7 @@ export default function OnlinePackageTable() {
                         page,
                         typeValue,
                         selectedGrade,
-                        selectedCourse
+                        selectedCourse,
                       );
                     }
                     setDuplicateId(null);
@@ -379,6 +511,50 @@ export default function OnlinePackageTable() {
             </Card>
           </div>
         )}
+        <DeleteGradePackagesModal
+          isOpen={showDeleteGradeModal}
+          onClose={() => setShowDeleteGradeModal(false)}
+          onConfirm={async (gradeId) => {
+            const success = await deletePackagesInGrade(gradeId);
+            if (success) {
+              getData(
+                debouncedSearch,
+                page,
+                typeValue,
+                selectedGrade,
+                selectedCourse,
+                weekDayValue,
+              );
+            }
+            return success;
+          }}
+          gradeOptions={allGradeOptions}
+          isPending={isPending}
+        />
+
+        <DuplicateGradePackagesModal
+          isOpen={showDuplicateGradeModal}
+          onClose={() => setShowDuplicateGradeModal(false)}
+          onConfirm={async (fromGradeId, toGradeId) => {
+            const success = await duplicatePackagesToGrade(
+              fromGradeId,
+              toGradeId,
+            );
+            if (success) {
+              getData(
+                debouncedSearch,
+                page,
+                typeValue,
+                selectedGrade,
+                selectedCourse,
+                weekDayValue,
+              );
+            }
+            return success;
+          }}
+          gradeOptions={allGradeOptions}
+          isPending={isPending}
+        />
 
         <ToastContainer />
       </Card>

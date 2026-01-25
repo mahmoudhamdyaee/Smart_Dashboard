@@ -6,6 +6,7 @@ const PaginationSection = ({ pagination, page, setPage }) => {
   const totalPages = pagination?.last_page || 1;
 
   const handlePageChange = (event, value) => {
+
     setPage(value);
   };
 
