@@ -36,8 +36,8 @@ export const usePrivateClassesHook = () => {
       const response = await res.json();
       setData(response.data);
       setPagination({
-        last_page: response.data.last_page,
-        total: response.data.total,
+        last_page: response.meta.last_page,
+        total: response.meta.total,
       });
     } catch (error) {
       console.log(error);
