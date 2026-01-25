@@ -393,11 +393,72 @@ export const useOnlinePackageHook = () => {
     }
   };
 
-    // Delete Data
   async function deletePackagesInGrade(gradeId) {
     try {
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/remove-grade/online-packages/${gradeId}`,
+        {
+          method: "DELETE",
+          headers: { authorization: `Bearer ${token}` },
+        }
+      );
+
+      const data = await res.json();
+      if (res.ok) {
+        toast.success(data?.message || t("OnlinePackage.toast.deleteSuccess"));
+        return true;
+      } else {
+        toast.error(data?.message || "Deletion failed");
+        return false;
+      }
+    } catch (error) {
+      console.error("Deletion failed:", error);
+      toast.error("An error occurred during deletion");
+    } finally {
+      setDeletingId(null);
+    }
+  }
+
+  const duplicatePackagesCourse = async (from_course, to_course,grade_id) => {
+    const formData = new FormData();
+    formData.append("from_course", from_course);
+    formData.append("to_course", to_course);
+    formData.append("grade_id", grade_id);
+    try {
+      setIsPending(true);
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/duplicate-course/online-packages`,
+        {
+          method: "POST",
+          headers: {
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+          },
+          body: formData,
+        }
+      );
+      const data = await res.json();
+      if (!res.ok) {
+        if (data?.message) {
+          toast.error(data?.message);
+          throw Error(data?.message);
+        }
+        throw new Error("Failed to update online packages");
+      } else {
+        toast.success(data?.message);
+        return true;
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setIsPending(false);
+    }
+  };
+
+    async function deletePackageCourse(courseId, gradeId) {
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/remove-course/online-packages/${courseId}/${gradeId}`,
         {
           method: "DELETE",
           headers: { authorization: `Bearer ${token}` },
@@ -444,5 +505,7 @@ export const useOnlinePackageHook = () => {
     duplicatePackage,
     deletePackagesInGrade,
     duplicatePackagesToGrade,
+    deletePackageCourse,
+    duplicatePackagesCourse,
   };
 };

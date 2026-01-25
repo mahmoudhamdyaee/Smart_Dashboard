@@ -31,6 +31,8 @@ import { useDebounce } from "@/hooks/useDebounce";
 import { useSearchParams } from "next/navigation";
 import DeleteGradePackagesModal from "./DeleteGradePackagesModal";
 import DuplicateGradePackagesModal from "./DuplicateGradePackagesModal";
+import DeleteCoursePackagesModal from "./DeleteCoursePackagesModal";
+import DuplicateCoursePackagesModal from "./DuplicateCoursePackagesModal";
 
 export default function OnlinePackageTable({
   searchParams: currentSearchParams,
@@ -52,6 +54,8 @@ export default function OnlinePackageTable({
     deletePackagesInGrade,
     duplicatePackagesToGrade,
     isPending,
+    deletePackageCourse,
+    duplicatePackagesCourse,
   } = useOnlinePackageHook();
   const t = useTranslations();
   const router = useRouter();
@@ -84,6 +88,9 @@ export default function OnlinePackageTable({
 
   const [showDuplicateGradeModal, setShowDuplicateGradeModal] = useState(false);
   const [showDeleteGradeModal, setShowDeleteGradeModal] = useState(false);
+  const [showDuplicateCourseModal, setShowDuplicateCourseModal] =
+    useState(false);
+  const [showDeleteCourseModal, setShowDeleteCourseModal] = useState(false);
 
   const debouncedSearch = useDebounce(searchQuery, 500);
 
@@ -184,6 +191,21 @@ export default function OnlinePackageTable({
           }}
         >
           {t("OnlinePackage.table.ActionCenter.deleteGrade")}
+        </Button>
+        <Button
+          onClick={() => {
+            setShowDuplicateCourseModal(true);
+          }}
+        >
+          {t("OnlinePackage.table.ActionCenter.duplicateCourse")}
+        </Button>
+        <Button
+          variant="destructive"
+          onClick={() => {
+            setShowDeleteCourseModal(true);
+          }}
+        >
+          {t("OnlinePackage.table.ActionCenter.deleteCourse")}
         </Button>
       </div>
 
@@ -539,6 +561,52 @@ export default function OnlinePackageTable({
             const success = await duplicatePackagesToGrade(
               fromGradeId,
               toGradeId,
+            );
+            if (success) {
+              getData(
+                debouncedSearch,
+                page,
+                typeValue,
+                selectedGrade,
+                selectedCourse,
+                weekDayValue,
+              );
+            }
+            return success;
+          }}
+          gradeOptions={allGradeOptions}
+          isPending={isPending}
+        />
+
+        <DeleteCoursePackagesModal
+          isOpen={showDeleteCourseModal}
+          onClose={() => setShowDeleteCourseModal(false)}
+          onConfirm={async (courseId, gradeId) => {
+            const success = await deletePackageCourse(courseId, gradeId);
+            if (success) {
+              getData(
+                debouncedSearch,
+                page,
+                typeValue,
+                selectedGrade,
+                selectedCourse,
+                weekDayValue,
+              );
+            }
+            return success;
+          }}
+          gradeOptions={allGradeOptions}
+          isPending={isPending}
+        />
+
+        <DuplicateCoursePackagesModal
+          isOpen={showDuplicateCourseModal}
+          onClose={() => setShowDuplicateCourseModal(false)}
+          onConfirm={async (fromCourse, toCourse, gradeId) => {
+            const success = await duplicatePackagesCourse(
+              fromCourse,
+              toCourse,
+              gradeId,
             );
             if (success) {
               getData(
