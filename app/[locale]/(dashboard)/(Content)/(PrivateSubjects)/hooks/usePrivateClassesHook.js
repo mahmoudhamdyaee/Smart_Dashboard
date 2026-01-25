@@ -12,7 +12,7 @@ export const usePrivateClassesHook = () => {
 
   const t = useTranslations();
   const locale = t("locale");
-  const PER_PAGE = 1;
+  const PER_PAGE = 15;
   // Get Data
   const getData = async (search = "", page = 1, startDate, endDate, status) => {
     setLoading(true);
