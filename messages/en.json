@@ -228,7 +228,9 @@
         "delete": "Delete",
         "duplicate": "Duplicate",
         "duplicateGrade": "Duplicate Grade Packages",
-        "deleteGrade": "Delete Grade Packages"
+        "deleteGrade": "Delete Grade Packages",
+        "duplicateCourse": "Duplicate Course Packages",
+        "deleteCourse": "Delete Course Packages"
       }
     },
     "popup": {
@@ -252,6 +254,28 @@
       "description": "This will delete all packages in the selected grade. This action cannot be undone.",
       "selectGrade": "Select Grade",
       "gradePlaceholder": "Select grade to delete packages",
+      "confirm": "Delete All",
+      "deleting": "Deleting..."
+    },
+    "duplicateCourseModal": {
+      "title": "Duplicate Packages to Course",
+      "description": "Copy all packages from one course to another course within the same grade",
+      "selectGrade": "Select Grade",
+      "gradePlaceholder": "Select grade",
+      "fromCourse": "From Course",
+      "toCourse": "To Course",
+      "fromCoursePlaceholder": "Select source course",
+      "toCoursePlaceholder": "Select destination course",
+      "confirm": "Duplicate",
+      "duplicating": "Duplicating..."
+    },
+    "deleteCourseModal": {
+      "title": "Delete Course Packages",
+      "description": "This will delete all packages in the selected course within the selected grade. This action cannot be undone.",
+      "selectGrade": "Select Grade",
+      "gradePlaceholder": "Select grade",
+      "selectCourse": "Select Course",
+      "coursePlaceholder": "Select course to delete packages",
       "confirm": "Delete All",
       "deleting": "Deleting..."
     },
