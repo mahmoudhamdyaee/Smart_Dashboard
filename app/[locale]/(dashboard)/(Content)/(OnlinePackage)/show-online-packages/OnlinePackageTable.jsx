@@ -29,8 +29,12 @@ import { useEffect, useState } from "react";
 import Select from "react-select";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useSearchParams } from "next/navigation";
+import DeleteGradePackagesModal from "./DeleteGradePackagesModal";
+import DuplicateGradePackagesModal from "./DuplicateGradePackagesModal";
 
-export default function OnlinePackageTable({ searchParams:currentSearchParams }) {
+export default function OnlinePackageTable({
+  searchParams: currentSearchParams,
+}) {
   const {
     data,
     loading,
@@ -45,6 +49,9 @@ export default function OnlinePackageTable({ searchParams:currentSearchParams })
     fetchCoursesByGrades,
     fetchGrades,
     duplicatePackage,
+    deletePackagesInGrade,
+    duplicatePackagesToGrade,
+    isPending,
   } = useOnlinePackageHook();
   const t = useTranslations();
   const router = useRouter();
@@ -54,46 +61,74 @@ export default function OnlinePackageTable({ searchParams:currentSearchParams })
     typeValue: searchTypeValue,
     selectedGrade: searchSelectedGrade,
     selectedCourse: searchSelectedCourse,
+    weekDayValue: searchWeekDayValue,
   } = currentSearchParams;
   const searchParams = useSearchParams();
 
   const [page, setPage] = useState(Number(searchPage) || 1);
   const [searchQuery, setSearchQuery] = useState(searchSearchQuery || "");
-  const [typeValue, setTypeValue] = useState(searchTypeValue!=null?searchTypeValue:null);
+  const [typeValue, setTypeValue] = useState(
+    searchTypeValue != null ? searchTypeValue : null,
+  );
   const [selectedGrade, setSelectedGrade] = useState(
     Number(searchSelectedGrade) || null,
   );
   const [selectedCourse, setSelectedCourse] = useState(
     Number(searchSelectedCourse) || null,
   );
+  const [weekDayValue, setWeekDayValue] = useState(
+    searchWeekDayValue != null ? searchWeekDayValue : null,
+  );
   const [duplicateId, setDuplicateId] = useState(null);
   const [duplicateCount, setDuplicateCount] = useState(1);
 
+  const [showDuplicateGradeModal, setShowDuplicateGradeModal] = useState(false);
+  const [showDeleteGradeModal, setShowDeleteGradeModal] = useState(false);
+
   const debouncedSearch = useDebounce(searchQuery, 500);
 
+  const changeSearchParams = (updates) => {
+    const params = new URLSearchParams(searchParams.toString());
 
-const changeSearchParam = (key, value) => {
-  const params = new URLSearchParams(searchParams.toString());
+    Object.entries(updates).forEach(([key, value]) => {
+      if (value == null || value === "") {
+        params.delete(key);
+      } else {
+        params.set(key, String(value));
+      }
+    });
+    if (!updates.page) {
+      params.delete("page");
+      setPage(1);
+    }
 
-  if (value === null || value === "") {
-    params.delete(key);
-  } else {
-    params.set(key, value);
-  }
-
-  router.replace(`?${params.toString()}`);
-};
+    router.replace(`?${params.toString()}`);
+  };
 
   useEffect(() => {
     fetchGrades();
-    if(selectedGrade){
+    if (selectedGrade) {
       fetchCoursesByGrades(selectedGrade);
     }
   }, []);
 
   useEffect(() => {
-    getData(debouncedSearch, page, typeValue, selectedGrade, selectedCourse);
-  }, [debouncedSearch, page, typeValue, selectedGrade, selectedCourse]);
+    getData(
+      debouncedSearch,
+      page,
+      typeValue,
+      selectedGrade,
+      selectedCourse,
+      weekDayValue,
+    );
+  }, [
+    debouncedSearch,
+    page,
+    typeValue,
+    selectedGrade,
+    selectedCourse,
+    weekDayValue,
+  ]);
 
   const columns = [
     { key: "name", label: t("OnlinePackage.table.packageName") },
@@ -122,9 +157,37 @@ const changeSearchParam = (key, value) => {
     { value: "multiple", label: t("Packages.options.multiple") },
   ];
 
+  const weekDayOptions = [
+    { value: "Saturday", label: t("Packages.options.saturday") },
+    { value: "Sunday", label: t("Packages.options.sunday") },
+    { value: "Monday", label: t("Packages.options.monday") },
+    { value: "Tuesday", label: t("Packages.options.tuesday") },
+    { value: "Wednesday", label: t("Packages.options.wednesday") },
+    { value: "Thursday", label: t("Packages.options.thursday") },
+    { value: "Friday", label: t("Packages.options.friday") },
+  ];
+
   return (
     <>
-      <div className="mb-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-4">
+      <div className="flex gap-3 -mt-3 mb-4">
+        <Button
+          onClick={() => {
+            setShowDuplicateGradeModal(true);
+          }}
+        >
+          {t("OnlinePackage.table.ActionCenter.duplicateGrade")}
+        </Button>
+        <Button
+          variant="destructive"
+          onClick={() => {
+            setShowDeleteGradeModal(true);
+          }}
+        >
+          {t("OnlinePackage.table.ActionCenter.deleteGrade")}
+        </Button>
+      </div>
+
+      <div className="mb-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-4">
         <Select
           isClearable
           isSearchable={false}
@@ -138,11 +201,11 @@ const changeSearchParam = (key, value) => {
           onChange={(selectedOption) => {
             setSelectedGrade(selectedOption ? selectedOption.value : null);
             setSelectedCourse(null);
-            setPage(1);
             fetchCoursesByGrades(selectedOption?.value);
-            changeSearchParam("selectedGrade", selectedOption?.value);
-            changeSearchParam("selectedCourse", null);
-            changeSearchParam("page", 1);
+            changeSearchParams({
+              selectedGrade: selectedOption?.value,
+              selectedCourse: null,
+            });
           }}
           value={
             allGradeOptions.find((option) => option.value === selectedGrade) ||
@@ -160,9 +223,9 @@ const changeSearchParam = (key, value) => {
           options={coursesOptions}
           onChange={(selectedOption) => {
             setSelectedCourse(selectedOption ? selectedOption.value : null);
-            changeSearchParam("selectedCourse", selectedOption?.value);
-            setPage(1);
-            changeSearchParam("page", 1);
+            changeSearchParams({
+              selectedCourse: selectedOption?.value,
+            });
           }}
           value={
             coursesOptions.find((option) => option.value === selectedCourse) ||
@@ -183,12 +246,31 @@ const changeSearchParam = (key, value) => {
           options={typeOptions}
           onChange={(selectedOption) => {
             setTypeValue(selectedOption ? selectedOption.value : null);
-            changeSearchParam("typeValue", selectedOption?.value);
-            setPage(1);
-            changeSearchParam("page", 1);
+            changeSearchParams({
+              typeValue: selectedOption?.value,
+            });
           }}
           value={
             typeOptions.find((option) => option.value === typeValue) || null
+          }
+        />
+        <Select
+          isClearable
+          isSearchable={false}
+          name="week_day"
+          className="react-select"
+          classNamePrefix="select"
+          placeholder={t("OnlinePackage.weekDay")}
+          options={weekDayOptions}
+          onChange={(selectedOption) => {
+            setWeekDayValue(selectedOption ? selectedOption.value : null);
+            changeSearchParams({
+              weekDayValue: selectedOption?.value,
+            });
+          }}
+          value={
+            weekDayOptions.find((option) => option.value === weekDayValue) ||
+            null
           }
         />
       </div>
@@ -199,9 +281,9 @@ const changeSearchParam = (key, value) => {
             value={searchQuery}
             onChange={(e) => {
               setSearchQuery(e.target.value);
-              changeSearchParam("searchQuery", e.target.value);
-              setPage(1);
-              changeSearchParam("page", 1);
+              changeSearchParams({
+                searchQuery: e.target.value,
+              });
             }}
             placeholder={t("OnlinePackage.searchPlaceholder")}
             className="flex-1 p-2 border rounded outline-none"
@@ -339,6 +421,7 @@ const changeSearchParam = (key, value) => {
                                     typeValue,
                                     selectedGrade,
                                     selectedCourse,
+                                    weekDayValue,
                                   },
                                 ).toString()}`,
                               )
@@ -373,7 +456,9 @@ const changeSearchParam = (key, value) => {
             page={page}
             setPage={(value) => {
               setPage(value);
-              changeSearchParam("page", value);
+              changeSearchParams({
+                page: value,
+              });
             }}
           />
         </div>
@@ -426,6 +511,50 @@ const changeSearchParam = (key, value) => {
             </Card>
           </div>
         )}
+        <DeleteGradePackagesModal
+          isOpen={showDeleteGradeModal}
+          onClose={() => setShowDeleteGradeModal(false)}
+          onConfirm={async (gradeId) => {
+            const success = await deletePackagesInGrade(gradeId);
+            if (success) {
+              getData(
+                debouncedSearch,
+                page,
+                typeValue,
+                selectedGrade,
+                selectedCourse,
+                weekDayValue,
+              );
+            }
+            return success;
+          }}
+          gradeOptions={allGradeOptions}
+          isPending={isPending}
+        />
+
+        <DuplicateGradePackagesModal
+          isOpen={showDuplicateGradeModal}
+          onClose={() => setShowDuplicateGradeModal(false)}
+          onConfirm={async (fromGradeId, toGradeId) => {
+            const success = await duplicatePackagesToGrade(
+              fromGradeId,
+              toGradeId,
+            );
+            if (success) {
+              getData(
+                debouncedSearch,
+                page,
+                typeValue,
+                selectedGrade,
+                selectedCourse,
+                weekDayValue,
+              );
+            }
+            return success;
+          }}
+          gradeOptions={allGradeOptions}
+          isPending={isPending}
+        />
 
         <ToastContainer />
       </Card>

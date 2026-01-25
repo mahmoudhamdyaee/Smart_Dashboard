@@ -28,7 +28,8 @@ export const useOnlinePackageHook = () => {
     page = 1,
     typeValue,
     gradeId,
-    courseId
+    courseId,
+    weekDayValue
   ) {
     setLoading(true);
     try {
@@ -39,7 +40,7 @@ export const useOnlinePackageHook = () => {
         (typeValue !== "null" && typeValue) ? `&type=${typeValue}` : ""
         }${gradeId ? `&grade_id=${gradeId}` : ""}${
           courseId ? `&course_id=${courseId}` : ""
-        }`,
+        }${weekDayValue ? `&week_day=${weekDayValue}` : ""}`,
         {
           next: { revalidate: 0 },
           headers: {
@@ -361,6 +362,64 @@ export const useOnlinePackageHook = () => {
     }
   };
 
+  const duplicatePackagesToGrade = async (fromGradeId, toGradeId) => {
+    try {
+      setIsPending(true);
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/duplicate-grade/online-packages/${fromGradeId}/${toGradeId}`,
+        {
+          method: "POST",
+          headers: {
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+          },
+        }
+      );
+      const data = await res.json();
+      if (!res.ok) {
+        if (data?.message) {
+          toast.error(data?.message);
+          throw Error(data?.message);
+        }
+        throw new Error("Failed to update online packages");
+      } else {
+        toast.success(data?.message);
+        return true;
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setIsPending(false);
+    }
+  };
+
+    // Delete Data
+  async function deletePackagesInGrade(gradeId) {
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/remove-grade/online-packages/${gradeId}`,
+        {
+          method: "DELETE",
+          headers: { authorization: `Bearer ${token}` },
+        }
+      );
+
+      const data = await res.json();
+      if (res.ok) {
+        toast.success(data?.message || t("OnlinePackage.toast.deleteSuccess"));
+        return true;
+      } else {
+        toast.error(data?.message || "Deletion failed");
+        return false;
+      }
+    } catch (error) {
+      console.error("Deletion failed:", error);
+      toast.error("An error occurred during deletion");
+    } finally {
+      setDeletingId(null);
+    }
+  }
+
   return {
     data,
     loading,
@@ -383,5 +442,7 @@ export const useOnlinePackageHook = () => {
     EditData,
     getCurrentData,
     duplicatePackage,
+    deletePackagesInGrade,
+    duplicatePackagesToGrade,
   };
 };
