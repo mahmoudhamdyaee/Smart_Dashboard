@@ -12,7 +12,7 @@ export const usePrivateSubjectsHook = () => {
   const [deletingId, setDeletingId] = useState(null);
   const [gradesOptions, setGradesOptions] = useState([]);
   const [loadingGrades, setLoadingGrades] = useState(false);
-
+const [pagination,setPagination] = useState(null);
   const token = localStorage.getItem("token");
 
   const t = useTranslations();
@@ -20,11 +20,11 @@ export const usePrivateSubjectsHook = () => {
   const router = useRouter();
 
   // Get Data
-  async function getData(searchQuery) {
+  async function getData(searchQuery,page=1) {
     setLoading(true);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/private-subjects?search=${searchQuery}`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/private-subjects?search=${searchQuery}&page=${page}`,
         {
           next: { revalidate: 0 },
           headers: {
@@ -41,6 +41,10 @@ export const usePrivateSubjectsHook = () => {
 
       const response = await res.json();
       setData(response.data);
+          setPagination({
+        last_page: response.meta.last_page,
+        total: response.meta.total,
+      });
     } catch (error) {
       console.log(error);
       toast.error(t("PrivateSubjects.toast.fetchError"));
@@ -251,5 +255,6 @@ export const usePrivateSubjectsHook = () => {
     storeData,
     fetchGrades,
     deleteData,
+    pagination,
   };
 };
