@@ -7,6 +7,15 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Icon } from "@iconify/react";
 import { Card } from "@/components/ui/card";
 import { CircularProgress } from "@/components/ui/progress";
 import { useTranslations } from "next-intl";
@@ -26,14 +35,25 @@ import { Button } from "@/components/ui/button";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useAllUsersHook } from "../../hooks/useAllUsersHook";
 import CommonPagination from "@/components/CommonPagination";
+import { useRouter } from "next/navigation";
+import { useLocale } from "next-intl";
 
 export default function AllusersTypeTable({ type }) {
-  const { data, loading, getData, page, setPage, pagination } =
-    useAllUsersHook();
+  const {
+    data,
+    loading,
+    getData,
+    page,
+    setPage,
+    pagination,
+    deletingId,
+    deleteData,
+  } = useAllUsersHook();
   const [searchQuery, setSearchQuery] = useState("");
   const [fromDate, setFromDate] = useState(null);
   const [toDate, setToDate] = useState(null);
-
+  const locale = useLocale();
+  const router = useRouter();
   const t = useTranslations();
   const columns = [
     { key: "Index", label: "#" },
@@ -41,6 +61,7 @@ export default function AllusersTypeTable({ type }) {
     { key: "Phone", label: t("Users.table.phone") },
     { key: "password", label: t("Users.table.password") },
     { key: "grade", label: t("Users.table.grade") },
+    { key: "actions", label: t("Students.table.action") },
   ];
 
   const debouncedSearch = useDebounce(searchQuery, 500);
@@ -66,8 +87,8 @@ export default function AllusersTypeTable({ type }) {
             : type === "branch"
               ? t("Users.allUsers.branchUsersTitle")
               : type === "home"
-                  ? t("Users.allUsers.homeeUsersTitle")
-                  : t("Users.allUsers.recordedUsersTitle")}
+                ? t("Users.allUsers.homeeUsersTitle")
+                : t("Users.allUsers.recordedUsersTitle")}
         </div>
         {/* Show total users */}
         <div className="text-2xl font-medium text-default-800 py-8">
@@ -183,7 +204,71 @@ export default function AllusersTypeTable({ type }) {
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.grade}
                   </TableCell>
-                  <TableCell></TableCell>
+                  <TableCell className="ltr:pr-5 rtl:pl-5">
+                    {deletingId === item.id ? (
+                      <div>
+                        <CircularProgress
+                          value="50"
+                          color="primary"
+                          loading
+                          size="xs"
+                          className="w-8 h-8"
+                        />
+                      </div>
+                    ) : (
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            size="icon"
+                            color="secondary"
+                            className="h-7 rounded-full bg-transparent dark:bg-secondary w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
+                          >
+                            <Icon
+                              icon="heroicons:ellipsis-horizontal"
+                              className="h-6 w-6"
+                            />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end" avoidCollisions>
+                          <DropdownMenuLabel>
+                            {t("Students.table.ActionCenter.title")}
+                          </DropdownMenuLabel>
+                          <DropdownMenuSeparator />
+                          <DropdownMenuItem
+                            onClick={() =>
+                              router.push(`/${locale}/edit-student/${item.id}`)
+                            }
+                          >
+                            <Icon
+                              icon="heroicons:pencil"
+                              className="h-4 w-4 mx-2"
+                            />
+                            {t("Students.table.ActionCenter.edit")}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onClick={() =>
+                              router.push(
+                                `/${locale}/subscribe-student/${item.id}`,
+                              )
+                            }
+                          >
+                            <Icon
+                              icon="heroicons:pencil"
+                              className="h-4 w-4 mx-2"
+                            />
+                            {t("Students.table.ActionCenter.subscribe")}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => deleteData(item.id)}>
+                            <Icon
+                              icon="heroicons:trash"
+                              className="h-4 w-4 mx-2"
+                            />
+                            {t("Students.table.ActionCenter.delete")}
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    )}
+                  </TableCell>
                 </TableRow>
               ))
             )}

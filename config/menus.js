@@ -120,7 +120,7 @@ export const menusConfig = {
               },
             ],
             nested: [
-              { title: "ShowStudents", href: "/show-students" },
+              // { title: "ShowStudents", href: "/show-students" },
               { title: "AddStudent", href: "/store-student" },
             ],
           },
