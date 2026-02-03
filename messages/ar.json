@@ -2205,7 +2205,9 @@
       "deleteError": "فشل في حذف الحجز.",
       "completed": "تم وضع علامة على الحجز كمكتمل.",
       "error": "حدث خطأ.",
-      "cancel": "تم إلغاء الحجز بنجاح."
+      "cancel": "تم إلغاء الحجز بنجاح.",
+      "updateSuccess": "تم تحديث الحجز بنجاح.",
+      "updateError": "فشل في تحديث الحجز."
     },
     "table": {
       "startDate": "تاريخ البدء",
@@ -2227,13 +2229,31 @@
       "status": "الحالة",
       "time": "الوقت",
       "action": "الإجراء",
+      "actions": "الإجراءات",
       "ActionCenter": {
+        "title": "الإجراءات",
         "name": "الإجراءات",
         "show": "عرض التفاصيل",
         "markascompleted": "وضع علامة كمكتمل",
         "cancel": "إلغاء الحجز",
-        "delete": "حذف الحجز"
+        "delete": "حذف الحجز",
+        "updateUrlTeacher": "تحديث الرابط/المعلم"
       }
+    },
+    "dialog": {
+      "title": "تحديث الحجز",
+      "meetingUrl": "رابط الاجتماع",
+      "meetingUrlPlaceholder": "أدخل رابط الاجتماع",
+      "teacher": "المعلم الأونلاين",
+      "selectTeacher": "اختر معلم",
+      "searchTeacher": "ابحث عن معلم...",
+      "currentTeacher": "المعلم الحالي",
+      "currentUrl": "الرابط الحالي",
+      "noTeacher": "لا يوجد معلم مخصص",
+      "noUrl": "لا يوجد رابط",
+      "cancel": "إلغاء",
+      "update": "تحديث",
+      "updating": "جاري التحديث..."
     },
     "tabs": {
       "details": "التفاصيل"
