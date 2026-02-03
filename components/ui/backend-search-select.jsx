@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import * as React from "react";
 import { Check, ChevronsUpDown, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -32,7 +32,7 @@ const BackendSearchSelect = React.forwardRef(
       inputClass,
       ...props
     },
-    ref
+    ref,
   ) => {
     const [open, setOpen] = React.useState(false);
     const [value, setValue] = React.useState("");
@@ -46,7 +46,7 @@ const BackendSearchSelect = React.forwardRef(
       setSelectedLabel(newLabel);
       if (onValueChange) onValueChange(newValue);
       setOpen(false);
-      setSearch(""); 
+      setSearch("");
     };
 
     return (
@@ -55,14 +55,17 @@ const BackendSearchSelect = React.forwardRef(
           <Button
             variant="outline"
             role="combobox"
-            className={cn("w-full min-w-[115px] justify-between font-normal", labelClass)}
+            className={cn(
+              "w-full min-w-[115px] justify-between font-normal",
+              labelClass,
+            )}
           >
             <span className="truncate">{selectedLabel}</span>
             <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50 ltr:ml-2 rtl:mr-2" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent
-          className="w-[var(--radix-dropdown-menu-trigger-width)] min-w-[300px] p-0"
+          className="w-[var(--radix-dropdown-menu-trigger-width)] min-w-[300px] p-0 z-[9999]"
           align="start"
         >
           <Command shouldFilter={false}>
@@ -75,11 +78,14 @@ const BackendSearchSelect = React.forwardRef(
               <Loader2
                 className={cn(
                   "ltr:mr-2 rtl:ml-2 h-4 w-4 shrink-0 opacity-50",
-                  !loading && "hidden"
+                  !loading && "hidden",
                 )}
               />
               <input
-                className={cn("flex h-11 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50", inputClass)}
+                className={cn(
+                  "flex h-11 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
+                  inputClass,
+                )}
                 placeholder={searchPlaceholder}
                 value={search}
                 onChange={(e) => {
@@ -119,7 +125,7 @@ const BackendSearchSelect = React.forwardRef(
                             "ml-auto h-4 w-4 ltr:ml-auto rtl:mr-auto",
                             String(value) === itemValue
                               ? "opacity-100"
-                              : "opacity-0"
+                              : "opacity-0",
                           )}
                         />
                       </CommandItem>
@@ -132,7 +138,7 @@ const BackendSearchSelect = React.forwardRef(
         </DropdownMenuContent>
       </DropdownMenu>
     );
-  }
+  },
 );
 BackendSearchSelect.displayName = "BackendSearchSelect";
 
