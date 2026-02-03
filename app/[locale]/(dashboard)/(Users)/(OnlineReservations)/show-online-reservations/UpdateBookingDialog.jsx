@@ -120,14 +120,14 @@ export default function UpdateBookingDialog({
                   className="w-4 h-4 mr-2"
                 />
                 {t("Reservations.dialog.updating")}
-                <Button variant="outline" onClick={onClose} disabled={updating}>
-                  {t("Reservations.dialog.cancel")}
-                </Button>
               </>
             ) : (
               t("Reservations.dialog.update")
             )}
           </Button>
+                <Button variant="outline" onClick={onClose} disabled={updating}>
+                  {t("Reservations.dialog.cancel")}
+                </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
