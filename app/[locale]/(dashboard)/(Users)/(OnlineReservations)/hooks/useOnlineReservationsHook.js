@@ -1,17 +1,26 @@
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { toast } from "react-toastify";
 
 export const useOnlineReservationsHook = () => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [pagination, setPagination] = useState(null);
   const [page, setPage] = useState(1);
+  const [teachers, setTeachers] = useState([]);
+  const [loadingTeachers, setLoadingTeachers] = useState(false);
 
   const token = localStorage.getItem("token");
   const t = useTranslations();
   const locale = t("locale");
 
-  async function getData(locale, searchQuery = "", page = 1, startDate = null, endDate = null) {
+  async function getData(
+    locale,
+    searchQuery = "",
+    page = 1,
+    startDate = null,
+    endDate = null,
+  ) {
     setLoading(true);
     try {
       const res = await fetch(
@@ -45,6 +54,65 @@ export const useOnlineReservationsHook = () => {
     }
   }
 
+  async function updateBooking(bookingId, teacherId = null, url = null) {
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/update-urls/bookings`,
+        {
+          method: "POST",
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+            authorization: `Bearer ${token}`,
+            "Accept-Language": locale,
+          },
+          body: JSON.stringify({
+            booking_id: bookingId,
+            teacher_id: teacherId,
+            url: url,
+          }),
+        },
+      );
+
+      if (!res.ok) {
+        throw new Error("Failed to update booking");
+      }
+
+      const response = await res.json();
+      toast.success(response.message || t("Reservations.toast.updateSuccess"));
+      return { success: true, data: response };
+    } catch (error) {
+      console.log(error);
+      toast.error(error.message || t("Reservations.toast.updateError"));
+      return { success: false, error };
+    }
+  }
+
+  async function fetchTeachers(searchQuery = "") {
+    setLoadingTeachers(true);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-teachers?search=${searchQuery}`,
+        {
+          headers: {
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+            "Accept-Language": locale,
+          },
+        },
+      );
+
+      if (res.ok) {
+        const response = await res.json();
+        setTeachers(response.data || []);
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoadingTeachers(false);
+    }
+  }
+
   return {
     pagination,
     data,
@@ -52,5 +120,9 @@ export const useOnlineReservationsHook = () => {
     getData,
     page,
     setPage,
+    updateBooking,
+    teachers,
+    loadingTeachers,
+    fetchTeachers,
   };
 };

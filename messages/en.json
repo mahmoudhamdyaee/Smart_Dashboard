@@ -2205,7 +2205,9 @@
       "deleteError": "Failed to delete reservation.",
       "completed": "Reservation marked as completed.",
       "error": "An error occurred.",
-      "cancel": "Reservation canceled successfully."
+      "cancel": "Reservation canceled successfully.",
+      "updateSuccess": "Booking updated successfully.",
+      "updateError": "Failed to update booking."
     },
     "table": {
       "startDate": "Start Date",
@@ -2227,13 +2229,31 @@
       "status": "Status",
       "time": "Time",
       "action": "Action",
+      "actions": "Actions",
       "ActionCenter": {
+        "title": "Actions",
         "name": "Actions",
         "show": "Show Details",
         "markascompleted": "Mark as Completed",
         "cancel": "Cancel Reservation",
-        "delete": "Delete Reservation"
+        "delete": "Delete Reservation",
+        "updateUrlTeacher": "Update URL/Teacher"
       }
+    },
+    "dialog": {
+      "title": "Update Booking",
+      "meetingUrl": "Meeting URL",
+      "meetingUrlPlaceholder": "Enter meeting URL",
+      "teacher": "Online Teacher",
+      "selectTeacher": "Select a teacher",
+      "searchTeacher": "Search for teacher...",
+      "currentTeacher": "Current Teacher",
+      "currentUrl": "Current URL",
+      "noTeacher": "No teacher assigned",
+      "noUrl": "No URL set",
+      "cancel": "Cancel",
+      "update": "Update",
+      "updating": "Updating..."
     },
     "tabs": {
       "details": "Details"

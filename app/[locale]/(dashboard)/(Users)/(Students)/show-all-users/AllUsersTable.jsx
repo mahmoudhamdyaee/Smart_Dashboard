@@ -7,6 +7,14 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Card } from "@/components/ui/card";
 import { CircularProgress } from "@/components/ui/progress";
 import { useTranslations } from "next-intl";
@@ -25,14 +33,20 @@ import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useDebounce } from "@/hooks/useDebounce";
+import { Icon } from "@iconify/react";
+import { useRouter } from "next/navigation";
+import { useLocale } from "next-intl";
 
 export default function AllUsersTable({ allUsersHook }) {
-  const { data, loading, getData, page, setPage } = allUsersHook;
+  const { data, loading, getData, page, setPage, deletingId, deleteData } =
+    allUsersHook;
   const [searchQuery, setSearchQuery] = useState("");
   const [typeValue, setTypeValue] = useState(null);
   const [fromDate, setFromDate] = useState(null);
   const [toDate, setToDate] = useState(null);
 
+  const locale = useLocale();
+  const router = useRouter();
   const t = useTranslations();
   const columns = [
     { key: "Index", label: "#" },
@@ -44,6 +58,7 @@ export default function AllUsersTable({ allUsersHook }) {
     { key: "OnlineBooking", label: "كورسات اونلاين" },
     { key: "BranchSubscription", label: "كورسات الحضوري" },
     { key: "homePackage", label: "كورسات المنزلية" },
+    { key: "actions", label: "الاجراءات" },
   ];
 
   const debouncedSearch = useDebounce(searchQuery, 500);
@@ -265,7 +280,7 @@ export default function AllUsersTable({ allUsersHook }) {
                       </span>
                     </div>
                   </TableCell>
-                           <TableCell className="text-card-foreground/80">
+                  <TableCell className="text-card-foreground/80">
                     <div className="flex items-center gap-2">
                       <div
                         className={`w-3 h-3 rounded-full ${
@@ -286,6 +301,71 @@ export default function AllUsersTable({ allUsersHook }) {
                           : t("Users.status.inactive")}
                       </span>
                     </div>
+                  </TableCell>
+                  <TableCell className="ltr:pr-5 rtl:pl-5">
+                    {deletingId === item.id ? (
+                      <div>
+                        <CircularProgress
+                          value="50"
+                          color="primary"
+                          loading
+                          size="xs"
+                          className="w-8 h-8"
+                        />
+                      </div>
+                    ) : (
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            size="icon"
+                            color="secondary"
+                            className="h-7 rounded-full bg-transparent dark:bg-secondary w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
+                          >
+                            <Icon
+                              icon="heroicons:ellipsis-horizontal"
+                              className="h-6 w-6"
+                            />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end" avoidCollisions>
+                          <DropdownMenuLabel>
+                            {t("Students.table.ActionCenter.title")}
+                          </DropdownMenuLabel>
+                          <DropdownMenuSeparator />
+                          <DropdownMenuItem
+                            onClick={() =>
+                              router.push(`/${locale}/edit-student/${item.id}`)
+                            }
+                          >
+                            <Icon
+                              icon="heroicons:pencil"
+                              className="h-4 w-4 mx-2"
+                            />
+                            {t("Students.table.ActionCenter.edit")}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onClick={() =>
+                              router.push(
+                                `/${locale}/subscribe-student/${item.id}`,
+                              )
+                            }
+                          >
+                            <Icon
+                              icon="heroicons:pencil"
+                              className="h-4 w-4 mx-2"
+                            />
+                            {t("Students.table.ActionCenter.subscribe")}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => deleteData(item.id)}>
+                            <Icon
+                              icon="heroicons:trash"
+                              className="h-4 w-4 mx-2"
+                            />
+                            {t("Students.table.ActionCenter.delete")}
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    )}
                   </TableCell>
                 </TableRow>
               ))

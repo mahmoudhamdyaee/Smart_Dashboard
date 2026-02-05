@@ -16,21 +16,47 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { useTranslations } from "next-intl";
 import { useState, useEffect } from "react";
 import { ExternalLink, CalendarIcon } from "lucide-react";
+import { Icon } from "@iconify/react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useDebounce } from "@/hooks/useDebounce";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import UpdateBookingDialog from "./UpdateBookingDialog";
 
 export default function ReservationsTable({ reservationsHook }) {
-  const { data, loading, getData, page, setPage } = reservationsHook;
+  const {
+    data,
+    loading,
+    getData,
+    page,
+    setPage,
+    updateBooking,
+    teachers,
+    loadingTeachers,
+    fetchTeachers,
+  } = reservationsHook;
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
   const [search, setSearch] = useState("");
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [selectedBooking, setSelectedBooking] = useState(null);
 
   const t = useTranslations();
   const locale = t("locale");
+
+  const debouncedSearch = useDebounce(search, 500);
 
   const columns = [
     {
@@ -69,9 +95,11 @@ export default function ReservationsTable({ reservationsHook }) {
       key: "meeting",
       label: t("Reservations.table.meeting"),
     },
+    {
+      key: "actions",
+      label: t("Reservations.table.actions"),
+    },
   ];
-
-  const debouncedSearch = useDebounce(search, 500);
 
   // Reset page to 1 on search
   useEffect(() => {
@@ -81,8 +109,36 @@ export default function ReservationsTable({ reservationsHook }) {
   useEffect(() => {
     const formattedStartDate = startDate ? format(startDate, "yyyy-MM-dd") : "";
     const formattedEndDate = endDate ? format(endDate, "yyyy-MM-dd") : "";
-    getData(locale, debouncedSearch, page, formattedStartDate, formattedEndDate);
+    getData(
+      locale,
+      debouncedSearch,
+      page,
+      formattedStartDate,
+      formattedEndDate,
+    );
   }, [locale, debouncedSearch, page, startDate, endDate]);
+
+  const handleOpenDialog = (booking) => {
+    setSelectedBooking(booking);
+    setIsDialogOpen(true);
+  };
+
+  const handleCloseDialog = () => {
+    setIsDialogOpen(false);
+    setSelectedBooking(null);
+  };
+
+  const handleSuccess = () => {
+    const formattedStartDate = startDate ? format(startDate, "yyyy-MM-dd") : "";
+    const formattedEndDate = endDate ? format(endDate, "yyyy-MM-dd") : "";
+    getData(
+      locale,
+      debouncedSearch,
+      page,
+      formattedStartDate,
+      formattedEndDate,
+    );
+  };
 
   const handleMeetingClick = (meetingUrl) => {
     window.open(meetingUrl, "_blank", "noopener,noreferrer");
@@ -100,60 +156,59 @@ export default function ReservationsTable({ reservationsHook }) {
           className="flex-1 p-2 border rounded outline-none"
         />
         <div className="flex gap-2 flex-wrap items-center">
-
-        <Popover>
-          <PopoverTrigger asChild>
-            <Button
-              variant="outline"
-              className={cn(
-                "justify-start text-left font-normal min-w-[200px]",
-                !startDate && "text-muted-foreground",
-              )}
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button
+                variant="outline"
+                className={cn(
+                  "justify-start text-left font-normal min-w-[200px]",
+                  !startDate && "text-muted-foreground",
+                )}
               >
-              <CalendarIcon className="mr-2 h-4 w-4" />
-              {startDate ? (
-                format(startDate, "PPP")
-              ) : (
-                <span>{t("Reservations.table.startDate")}</span>
-              )}
-            </Button>
-          </PopoverTrigger>
-          <PopoverContent className="w-auto p-0" align="start">
-            <Calendar
-              mode="single"
-              selected={startDate}
-              onSelect={setStartDate}
-              initialFocus
+                <CalendarIcon className="mr-2 h-4 w-4" />
+                {startDate ? (
+                  format(startDate, "PPP")
+                ) : (
+                  <span>{t("Reservations.table.startDate")}</span>
+                )}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-0" align="start">
+              <Calendar
+                mode="single"
+                selected={startDate}
+                onSelect={setStartDate}
+                initialFocus
               />
-          </PopoverContent>
-        </Popover>
-        <Popover>
-          <PopoverTrigger asChild>
-            <Button
-              variant="outline"
-              className={cn(
-                "justify-start text-left font-normal min-w-[200px]",
-                !endDate && "text-muted-foreground",
-              )}
+            </PopoverContent>
+          </Popover>
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button
+                variant="outline"
+                className={cn(
+                  "justify-start text-left font-normal min-w-[200px]",
+                  !endDate && "text-muted-foreground",
+                )}
               >
-              <CalendarIcon className="mr-2 h-4 w-4" />
-              {endDate ? (
-                format(endDate, "PPP")
-              ) : (
-                <span>{t("Reservations.table.endDate")}</span>
-              )}
-            </Button>
-          </PopoverTrigger>
-          <PopoverContent className="w-auto p-0" align="start">
-            <Calendar
-              mode="single"
-              selected={endDate}
-              onSelect={setEndDate}
-              initialFocus
+                <CalendarIcon className="mr-2 h-4 w-4" />
+                {endDate ? (
+                  format(endDate, "PPP")
+                ) : (
+                  <span>{t("Reservations.table.endDate")}</span>
+                )}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-0" align="start">
+              <Calendar
+                mode="single"
+                selected={endDate}
+                onSelect={setEndDate}
+                initialFocus
               />
-          </PopoverContent>
-        </Popover>
-            </div>
+            </PopoverContent>
+          </Popover>
+        </div>
       </div>
       <Table>
         <TableHeader>
@@ -224,11 +279,56 @@ export default function ReservationsTable({ reservationsHook }) {
                     {t("Reservations.table.joinMeeting")}
                   </Button>
                 </TableCell>
+                <TableCell className="text-card-foreground/80">
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        size="icon"
+                        color="secondary"
+                        className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
+                      >
+                        <Icon
+                          icon="heroicons:ellipsis-horizontal"
+                          className="h-6 w-6"
+                        />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" avoidCollisions>
+                      <DropdownMenuLabel>
+                        {t("Reservations.table.ActionCenter.title")}
+                      </DropdownMenuLabel>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem
+                        className="cursor-pointer"
+                        onClick={() => handleOpenDialog(item)}
+                      >
+                        <Icon
+                          icon="heroicons:pencil"
+                          className="h-4 w-4 mx-2"
+                        />
+                        {t("Reservations.table.ActionCenter.updateUrlTeacher")}
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </TableCell>
               </TableRow>
             ))
           )}
         </TableBody>
       </Table>
+
+      {/* Update Dialog */}
+      <UpdateBookingDialog
+        isOpen={isDialogOpen}
+        onClose={handleCloseDialog}
+        booking={selectedBooking}
+        updateBooking={updateBooking}
+        teachers={teachers}
+        loadingTeachers={loadingTeachers}
+        fetchTeachers={fetchTeachers}
+        onSuccess={handleSuccess}
+      />
+      <ToastContainer />
     </Card>
   );
 }

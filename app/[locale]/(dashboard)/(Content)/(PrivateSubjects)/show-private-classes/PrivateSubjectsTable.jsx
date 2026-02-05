@@ -26,11 +26,14 @@ import "react-toastify/dist/ReactToastify.css";
 import { useEffect, useState } from "react";
 import { usePrivateSubjectsHook } from "../hooks/usePrivateSubjectsHook";
 import { useDebounce } from "@/hooks/useDebounce";
+import CommonPagination from "@/components/CommonPagination";
 
 export default function PrivateSubjectsTable() {
-  const { data, loading, getData, deleteData, deletingId } =
+  const { data, loading, getData, deleteData, deletingId, pagination } =
     usePrivateSubjectsHook();
   const [searchQuery, setSearchQuery] = useState("");
+    const [page, setPage] = useState(1);
+
   const t = useTranslations();
   const router = useRouter();
   const locale = t("locale");
@@ -48,10 +51,12 @@ export default function PrivateSubjectsTable() {
   ];
 
   useEffect(() => {
-    getData(denounceSearch);
+    getData(denounceSearch, page);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [denounceSearch]);
-
+  }, [denounceSearch, page]);
+  useEffect(() => {
+    setPage(1);
+  }, [searchQuery]);
   return (
     <Card>
       <div className="p-4 flex justify-between items-center gap-4">
@@ -172,6 +177,13 @@ export default function PrivateSubjectsTable() {
           )}
         </TableBody>
       </Table>
+      <div className="pagination my-4">
+        <CommonPagination
+          pagination={pagination}
+          page={page}
+          setPage={setPage}
+        />
+      </div>
       <ToastContainer />
     </Card>
   );

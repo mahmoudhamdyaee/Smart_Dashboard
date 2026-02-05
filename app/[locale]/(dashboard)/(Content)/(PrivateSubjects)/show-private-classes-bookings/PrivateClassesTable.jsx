@@ -61,6 +61,7 @@ export default function PrivateClassesTable() {
 
   const debouncedSearch = useDebounce(searchQuery, 500);
 
+  
   // reset page to 1 on search
   useEffect(() => {
     setPage(1);
