@@ -55,7 +55,8 @@ export default function AllUsersTable({ allUsersHook }) {
     { key: "password", label: t("Users.table.password") },
     { key: "grade", label: t("Users.table.grade") },
     { key: "CourseSubscription", label: "كورسات مسجلة" },
-    { key: "OnlineBooking", label: "كورسات اونلاين" },
+    { key: "OnlinePackage", label: t("Users.table.onlinePackage") },
+    { key: "OnlineLesson", label: t("Users.table.onlineLesson") },
     { key: "BranchSubscription", label: "كورسات الحضوري" },
     { key: "homePackage", label: "كورسات المنزلية" },
     { key: "actions", label: "الاجراءات" },
@@ -253,6 +254,28 @@ export default function AllUsersTable({ allUsersHook }) {
                         }`}
                       >
                         {item.has_paid_online_booking
+                          ? t("Users.status.active")
+                          : t("Users.status.inactive")}
+                      </span>
+                    </div>
+                  </TableCell>
+                  <TableCell className="text-card-foreground/80">
+                    <div className="flex items-center gap-2">
+                      <div
+                        className={`w-3 h-3 rounded-full ${
+                          item.has_paid_online_package
+                            ? "bg-green-500"
+                            : "bg-red-500"
+                        }`}
+                      ></div>
+                      <span
+                        className={`text-sm ${
+                          item.has_paid_online_package
+                            ? "text-green-600"
+                            : "text-red-600"
+                        }`}
+                      >
+                        {item.has_paid_online_package
                           ? t("Users.status.active")
                           : t("Users.status.inactive")}
                       </span>

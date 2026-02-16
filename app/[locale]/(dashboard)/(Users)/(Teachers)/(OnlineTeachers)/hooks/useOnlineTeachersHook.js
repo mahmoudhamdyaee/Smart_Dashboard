@@ -359,7 +359,7 @@ export const useOnlineTeachersHook = () => {
   }
 
   // POST /api/admin/teachers/settlement (settle all)
-  async function settleAllAccounts() {
+  async function settleAllAccounts(searchQuery, dateQuery) {
     setLoading(true);
     try {
       const res = await fetch(
@@ -375,7 +375,33 @@ export const useOnlineTeachersHook = () => {
       const result = await res.json();
       if (res.ok) {
         toast.success(t("settlements.toast.success"));
-        fetchSettlementAccounts(settlementsPage, "", "");
+        fetchSettlementAccounts(settlementsPage, searchQuery, dateQuery);
+      } else {
+        toast.error(result.message || t("settlements.toast.failed"));
+      }
+    } catch (err) {
+      toast.error(t("settlements.toast.failed"));
+    } finally {
+      setLoading(false);
+    }
+  }
+  async function settleOneAccount(id, searchQuery, dateQuery) {
+    setLoading(true);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/single-settlement/${id}`,
+        {
+          method: "POST",
+          headers: {
+            authorization: `Bearer ${token}`,
+            Accept: "application/json",
+          },
+        },
+      );
+      const result = await res.json();
+      if (res.ok) {
+        toast.success(result.message || t("settlements.toast.success"));
+        fetchSettlementAccounts(settlementsPage, searchQuery, dateQuery);
       } else {
         toast.error(result.message || t("settlements.toast.failed"));
       }
@@ -413,5 +439,6 @@ export const useOnlineTeachersHook = () => {
     page,
     setPage,
     loginAsTeacher,
+    settleOneAccount,
   };
 };
