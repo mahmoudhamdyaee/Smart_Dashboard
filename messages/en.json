@@ -2786,6 +2786,7 @@
     "total": "Total",
     "table": {
       "onlinePackage": "Online Package",
+      "onlineLesson":"Online Lesson",
       "selectDate": "Select Date",
       "course": "Course",
       "package": "Package",
@@ -3564,6 +3565,7 @@
     "confirmMessageAll": "Are you sure you want to settle all pending teacher accounts?",
     "confirm": "Yes, Settle",
     "cancel": "Cancel",
+    "confirmMessage": "Are you sure you want to settle this account?",
     "filters": {
       "name": "Name",
       "date": "Date",
@@ -3579,7 +3581,9 @@
       "teacherName": "Teacher Name",
       "userName": "User Name",
       "status": "Status",
-      "salary": "Salary"
+      "salary": "Salary",
+      "settle": "Settle",
+      "actions":"Action"
     },
     "toast": {
       "success": "All settlements processed successfully.",

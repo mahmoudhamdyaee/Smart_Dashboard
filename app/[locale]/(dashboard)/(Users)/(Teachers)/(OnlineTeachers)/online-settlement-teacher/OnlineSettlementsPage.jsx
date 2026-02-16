@@ -32,7 +32,8 @@ export default function OnlineSettlementsPage({ hook, session }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [debouncedDate, setDebouncedDate] = useState("");
-
+const [allopen,setallopen]=useState(false)
+const [oneopen,setoneopen]=useState(false)
   const {
     settlements,
     fetchSettlementAccounts,
@@ -42,6 +43,7 @@ export default function OnlineSettlementsPage({ hook, session }) {
     setSettlementsPage,
     settlementsPagination,
     settlementOptions,
+    settleOneAccount,
   } = hook;
 
   const allowedRoles = ["super_admin"];
@@ -111,7 +113,7 @@ export default function OnlineSettlementsPage({ hook, session }) {
 
         {/* Settle Button & Dialog - Restricted */}
         {userHasAccess && (
-          <Dialog>
+          <Dialog open={allopen} onOpenChange={setallopen}>
             <DialogTrigger asChild>
               <Button color="primary">{t("settlements.settleAll")}</Button>
             </DialogTrigger>
@@ -121,8 +123,8 @@ export default function OnlineSettlementsPage({ hook, session }) {
               </h3>
               <p className="py-2">{t("settlements.confirmMessageAll")}</p>
               <div className="flex justify-end gap-4 pt-2">
-                <Button variant="outline">{t("settlements.cancel")}</Button>
-                <Button color="success" onClick={settleAllAccounts}>
+                <Button variant="outline" onClick={()=>setallopen(false)}>{t("settlements.cancel")}</Button>
+                <Button color="success" onClick={()=>settleAllAccounts(debouncedSearch,debouncedDate)}>
                   {t("settlements.confirm")}
                 </Button>
               </div>
@@ -196,6 +198,7 @@ export default function OnlineSettlementsPage({ hook, session }) {
               <TableHead>{t("settlements.table.teacherName")}</TableHead>
               <TableHead>{t("settlements.table.userName")}</TableHead>
               <TableHead>{t("settlements.table.salary")}</TableHead>
+              <TableHead>{t("settlements.table.actions")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -224,6 +227,25 @@ export default function OnlineSettlementsPage({ hook, session }) {
                   <TableCell>{item.teacher}</TableCell>
                   <TableCell>{item.user}</TableCell>
                   <TableCell>${item.salary}</TableCell>
+                  <TableCell>
+                    <Dialog open={oneopen} onOpenChange={setoneopen}>
+                      <DialogTrigger asChild>
+                        <Button>{t("settlements.table.settle")}</Button>
+                      </DialogTrigger>
+                      <DialogContent dir="rtl">
+                        <h3 className="text-lg font-bold">
+                          {t("settlements.confirmTitle")}
+                        </h3>
+                        <p className="py-2">{t("settlements.confirmMessage")}</p>
+                        <div className="flex justify-end gap-4 pt-2">
+                          <Button onClick={()=>settleOneAccount(item.id,debouncedSearch,debouncedDate)}>
+                            {t("settlements.confirm")}
+                          </Button>
+                          <Button variant="outline" onClick={()=>setoneopen(false)}>{t("settlements.cancel")}</Button>
+                        </div>
+                      </DialogContent>
+                    </Dialog>
+                  </TableCell>
                 </TableRow>
               ))
             )}
