@@ -2808,7 +2808,17 @@
         "edit": "Edit",
         "delete": "Delete",
         "viewDetails": "View Details"
-      }
+      },
+      "viewSubscriptions": "View Subscriptions",
+      "subscriptionsTitle": "Student Subscriptions",
+      "packageType": "Package Type",
+      "subscriptionDetailsTitle": "Subscription Details",
+      "viewPackageContent": "View Package Content",
+      "includedCourses": "Included Courses",
+      "includedBooks": "Included Books",
+      "coursesCount": "Courses Count",
+      "booksCount": "Books Count",
+      "noSubscriptions": "No current subscriptions for this student"
     },
     "status": {
       "active": "Active",

@@ -21,7 +21,7 @@ import { CircularProgress } from "@/components/ui/progress";
 import { useTranslations } from "next-intl";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Calendar } from "@/components/ui/calendar";
 import {
   Popover,
@@ -37,6 +37,7 @@ import { useAllUsersHook } from "../../hooks/useAllUsersHook";
 import CommonPagination from "@/components/CommonPagination";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
+import SubscriptionsPopup from "./SubscriptionsPopup";
 
 export default function AllusersTypeTable({ type }) {
   const {
@@ -49,20 +50,24 @@ export default function AllusersTypeTable({ type }) {
     deletingId,
     deleteData,
   } = useAllUsersHook();
+  console.log("type", type ,"data",data)
   const [searchQuery, setSearchQuery] = useState("");
   const [fromDate, setFromDate] = useState(null);
   const [toDate, setToDate] = useState(null);
   const locale = useLocale();
   const router = useRouter();
   const t = useTranslations();
-  const columns = [
+  const columns = useMemo(()=>[
     { key: "Index", label: "#" },
     { key: "Name", label: t("Users.table.name") },
     { key: "Phone", label: t("Users.table.phone") },
     { key: "password", label: t("Users.table.password") },
     { key: "grade", label: t("Users.table.grade") },
+    ...(type === "recorded"
+      ? [{ key: "subscriptions", label: t("Users.table.recordedCourse") }]
+      : []),
     { key: "actions", label: t("Students.table.action") },
-  ];
+  ],[type]);
 
   const debouncedSearch = useDebounce(searchQuery, 500);
 
@@ -204,6 +209,11 @@ export default function AllusersTypeTable({ type }) {
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.grade}
                   </TableCell>
+                  {type === "recorded" && (
+                    <TableCell>
+                      <SubscriptionsPopup item={item} locale={locale} />
+                    </TableCell>
+                  )}
                   <TableCell className="ltr:pr-5 rtl:pl-5">
                     {deletingId === item.id ? (
                       <div>

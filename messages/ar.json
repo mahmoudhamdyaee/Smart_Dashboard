@@ -2809,7 +2809,19 @@
         "edit": "تعديل",
         "delete": "حذف",
         "viewDetails": "عرض التفاصيل"
-      }
+      },
+      "viewSubscriptions": "عرض الاشتراكات",
+      "subscriptionsTitle": "اشتراكات الطالب",
+      "course": "مادة",
+      "package": "باقة",
+      "packageType": "نوع الباقة",
+      "subscriptionDetailsTitle": "تفاصيل الاشتراك",
+      "viewPackageContent": "عرض محتويات الباقة",
+      "includedCourses": "المواد",
+      "includedBooks": "المذكرات",
+      "coursesCount": "عدد المواد",
+      "booksCount": "عدد المذكرات",
+      "noSubscriptions": "لا يوجد اشتراكات حالية لهذا الطالب"
     },
     "status": {
       "active": "نشط",
