@@ -18,6 +18,12 @@ const DeleteConfirmationDialog = ({
   onConfirm,
   defaultToast = true,
   toastMessage = "Successfully deleted",
+  title = "Are you absolutely sure?",
+  description = "This action cannot be undone. This will permanently delete your account and remove your data from our servers.",
+  actionText = "Continue",
+  cancelText = "Cancel",
+  loadingText = "Deleting...",
+  dir = "ltr",
 }) => {
   const [isPending, startTransition] = useTransition();
 
@@ -33,22 +39,19 @@ const DeleteConfirmationDialog = ({
 
   return (
     <AlertDialog open={open}>
-      <AlertDialogContent>
+      <AlertDialogContent dir={dir}>
         <AlertDialogHeader>
-          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
-          <AlertDialogDescription>
-            This action cannot be undone. This will permanently delete your
-            account and remove your data from our servers.
-          </AlertDialogDescription>
+          <AlertDialogTitle>{title}</AlertDialogTitle>
+          <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel onClick={onClose}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel onClick={onClose}>{cancelText}</AlertDialogCancel>
           <AlertDialogAction
             className={isPending && "pointer-events-none"}
             onClick={() => startTransition(handleConfirm)}
           >
             {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            {isPending ? "Deleting.." : "Continue"}
+            {isPending ? loadingText : actionText}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

@@ -84,7 +84,7 @@ DialogContent.displayName = DialogPrimitive.Content.displayName;
 const DialogHeader = ({ className, children, ...props }) => (
   <div
     className={cn(
-      "flex flex-col space-y-1.5 text-center sm:text-left  relative",
+      "flex flex-col space-y-1.5 text-center sm:text-start relative",
       className
     )}
     {...props}

@@ -1,5 +1,4 @@
 "use client";
-import React, { memo } from "react";
 import {
   Dialog,
   DialogContent,
@@ -15,10 +14,31 @@ import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 
 import { useRouter } from "next/navigation";
+import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
+import { Loader2 } from "lucide-react";
+import { useState } from "react";
 
-const SubscriptionsPopup = ({ item, locale }) => {
+const SubscriptionsPopup = ({
+  item,
+  locale,
+  removeSubscription,
+  deleteSubscriptionId,
+}) => {
   const t = useTranslations();
   const router = useRouter();
+  const [selectedSubId, setSelectedSubId] = useState(null);
+  const [subName, setSubName] = useState(null);
+
+  const handleDeleteClick = (subId, subName) => {
+    setSelectedSubId(subId);
+    setSubName(subName);
+  };
+
+  const handleConfirmDelete = async () => {
+    if (selectedSubId) {
+      await removeSubscription(selectedSubId);
+    }
+  };
 
   return (
     <Dialog>
@@ -44,7 +64,9 @@ const SubscriptionsPopup = ({ item, locale }) => {
           <Button
             size="sm"
             className="bg-primary hover:bg-primary/90 text-primary-foreground flex items-center gap-1"
-            onClick={() => router.push(`/${locale}/subscribe-student/${item.id}`)}
+            onClick={() =>
+              router.push(`/${locale}/subscribe-student/${item.id}`)
+            }
           >
             <Icon icon="heroicons:plus" className="w-4 h-4" />
             {t("Students.table.ActionCenter.subscribe")}
@@ -54,18 +76,37 @@ const SubscriptionsPopup = ({ item, locale }) => {
         <div className="space-y-4 pt-4">
           {item.subscriptions?.length > 0 ? (
             item.subscriptions.map((sub) => (
-              <SubscriptionCard key={sub.id} sub={sub} t={t} />
+              <SubscriptionCard
+                key={sub.id}
+                sub={sub}
+                t={t}
+                onDelete={handleDeleteClick}
+                isDeleting={deleteSubscriptionId === sub.id}
+              />
             ))
           ) : (
             <EmptyState t={t} />
           )}
         </div>
       </DialogContent>
+
+      <DeleteConfirmationDialog
+        open={selectedSubId}
+        onClose={() => setSelectedSubId(null)}
+        onConfirm={handleConfirmDelete}
+        title={t("Users.modal.removeSubscriptionTitle") + " " + subName}
+        description={t("Users.modal.removeSubscriptionDescription")}
+        dir={locale === "ar" ? "rtl" : "ltr"}
+        defaultToast={false}
+        actionText={t("Users.modal.confirm")}
+        cancelText={t("Users.modal.cancel")}
+        loadingText={t("Users.modal.deleting")}
+      />
     </Dialog>
   );
 };
 
-const SubscriptionCard = ({ sub, t }) => {
+const SubscriptionCard = ({ sub, t, onDelete, isDeleting }) => {
   return (
     <Card className="p-3 flex flex-col shadow-sm border-gray-200 hover:border-primary/50 transition-all duration-300">
       <div className="flex items-center justify-between w-full">
@@ -103,14 +144,20 @@ const SubscriptionCard = ({ sub, t }) => {
           </div>
         </div>
         <div className="flex gap-2">
-          <Button
-            variant="ghost"
-            size="icon"
-            className="text-red-500 hover:text-red-700 hover:bg-red-50 rounded-full h-10 w-10 transition-colors"
-            // onClick={() => console.log("Remove subscription:", sub.id)}
-          >
-            <Icon icon="heroicons:trash" className="w-5 h-5" />
-          </Button>
+          {isDeleting ? (
+            <div className="h-10 w-10 flex items-center justify-center">
+              <Loader2 className="h-5 w-5 animate-spin text-primary" />
+            </div>
+          ) : (
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-red-500 hover:text-red-700 hover:bg-red-50 rounded-full h-10 w-10 transition-colors"
+              onClick={() => onDelete(sub.id, sub.details?.name)}
+            >
+              <Icon icon="heroicons:trash" className="w-5 h-5" />
+            </Button>
+          )}
         </div>
       </div>
 
@@ -180,7 +227,6 @@ const PackageDetails = ({ details, t }) => {
     </div>
   );
 };
-
 
 const EmptyState = ({ t }) => (
   <div className="text-center py-12 bg-gray-50 rounded-2xl border-2 border-dashed">

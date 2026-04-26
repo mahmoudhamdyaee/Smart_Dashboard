@@ -49,8 +49,9 @@ export default function AllusersTypeTable({ type }) {
     pagination,
     deletingId,
     deleteData,
+    removeSubscription,
+    deleteSubscriptionId,
   } = useAllUsersHook();
-  console.log("type", type ,"data",data)
   const [searchQuery, setSearchQuery] = useState("");
   const [fromDate, setFromDate] = useState(null);
   const [toDate, setToDate] = useState(null);
@@ -211,7 +212,12 @@ export default function AllusersTypeTable({ type }) {
                   </TableCell>
                   {type === "recorded" && (
                     <TableCell>
-                      <SubscriptionsPopup item={item} locale={locale} />
+                      <SubscriptionsPopup
+                        item={item}
+                        locale={locale}
+                        removeSubscription={removeSubscription}
+                        deleteSubscriptionId={deleteSubscriptionId}
+                      />
                     </TableCell>
                   )}
                   <TableCell className="ltr:pr-5 rtl:pl-5">

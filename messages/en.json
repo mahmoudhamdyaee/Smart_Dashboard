@@ -2825,7 +2825,17 @@
       "inactive": "Inactive"
     },
     "toast": {
-      "delete": "User deleted successfully"
+      "delete": "User deleted successfully",
+      "removeSubscription": "Subscription removed successfully"
+    },
+    "modal": {
+      "deleteTitle": "Confirm Deletion",
+      "deleteDescription": "This action cannot be undone. This will permanently delete the data.",
+      "removeSubscriptionTitle": "Confirm Subscription Deletion",
+      "removeSubscriptionDescription": "Are you sure you want to delete this subscription? The student will lose access to this content.",
+      "cancel": "Cancel",
+      "confirm": "Confirm Delete",
+      "deleting": "Deleting..."
     }
   },
   "Books": {

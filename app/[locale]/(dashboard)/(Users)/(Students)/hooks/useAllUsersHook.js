@@ -7,6 +7,7 @@ export const useAllUsersHook = () => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
+  const [deleteSubscriptionId, setDeleteSubscriptionId] = useState(null);
   const [pagination, setPagination] = useState(null);
   const [page, setPage] = useState(1);
 
@@ -83,12 +84,47 @@ export const useAllUsersHook = () => {
     }
   }
 
+    // remove subscription for user
+  async function removeSubscription(subscriptionId) {
+    setDeleteSubscriptionId(subscriptionId);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/subscriptions/${subscriptionId}`,
+        {
+          method: "DELETE",
+          headers: { authorization: `Bearer ${token}` },
+        },
+      );
+
+      if (res.ok) {
+        setData((prevData) =>
+          prevData.map((user) => ({
+            ...user,
+            subscriptions: user.subscriptions?.filter(
+              (sub) => sub.id !== subscriptionId,
+            ),
+          })),
+        );
+        toast.success(t("Users.toast.removeSubscription"), {
+          position: "top-right",
+          autoClose: 3000,
+        });
+      }
+    } catch (error) {
+      console.error("Deletion failed:", error);
+    } finally {
+      setDeleteSubscriptionId(null);
+    }
+  }
+
   return {
     pagination,
     data,
     deletingId,
     loading,
     deleteData,
+    removeSubscription,
+    deleteSubscriptionId,
     getData,
     page,
     setPage,

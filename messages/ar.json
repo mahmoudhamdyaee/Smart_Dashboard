@@ -2828,7 +2828,17 @@
       "inactive": "غير نشط"
     },
     "toast": {
-      "delete": "تم حذف المستخدم بنجاح"
+      "delete": "تم حذف المستخدم بنجاح",
+      "removeSubscription": "تم حذف الاشتراك بنجاح"
+    },
+    "modal": {
+      "deleteTitle": "تأكيد الحذف",
+      "deleteDescription": "هذا الإجراء لا يمكن التراجع عنه. سيتم حذف البيانات بشكل نهائي.",
+      "removeSubscriptionTitle": "تأكيد حذف اشتراك",
+      "removeSubscriptionDescription": "هل أنت متأكد أنك تريد حذف هذا الاشتراك؟ سيتم إزالة وصول الطالب إلى هذا المحتوى.",
+      "cancel": "إلغاء",
+      "confirm": "تأكيد الحذف",
+      "deleting": "جاري الحذف..."
     }
   },
   "Books": {
