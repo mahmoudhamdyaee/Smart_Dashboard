@@ -159,6 +159,7 @@
     "Notifications": "الاشعارات",
     "ShowNotifications": "عرض الاشعارات",
     "SendNotification": "ارسال اشعار",
+    "LateReplies": "الردود المتأخرة",
     "Articles": "المقالات",
     "ShowArticles": "عرض المقالات",
     "AddArticle": "إضافة مقال",
@@ -804,6 +805,16 @@
         "title": "مركز الإجراءات",
         "edit": "تعديل",
         "delete": "حذف"
+      }
+    },
+    "lateReplies": {
+      "title": "الردود المتأخرة",
+      "table": {
+        "student": "الطالب",
+        "teacher": "المدرس",
+        "lesson": "الدرس",
+        "content": "التعليق",
+        "date": "التاريخ"
       }
     },
     "toast": {

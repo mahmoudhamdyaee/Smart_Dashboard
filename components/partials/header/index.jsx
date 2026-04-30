@@ -13,6 +13,7 @@ import { useMediaQuery } from "@/hooks/use-media-query";
 import MobileMenuHandler from "./mobile-menu-handler";
 import ClassicHeader from "./layout/classic-header";
 import FullScreen from "./full-screen";
+import LateRepliesNotification from "./late-replies-notification";
 
 const NavTools = ({ isDesktop, isMobile, sidebarType, locale }) => {
   return (
@@ -25,7 +26,7 @@ const NavTools = ({ isDesktop, isMobile, sidebarType, locale }) => {
       <ThemeButton />
       {/* <Inbox />
       <NotificationMessage /> */}
-
+      <LateRepliesNotification locale={locale} />
       <div className="ltr:pl-2 rtl:pr-2">
         <ProfileInfo locale={locale} />
       </div>

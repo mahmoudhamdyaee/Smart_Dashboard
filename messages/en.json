@@ -163,6 +163,7 @@
     "Notifications": "Notifications",
     "ShowNotifications": "Show Notifications",
     "SendNotification": "Send Notification",
+    "LateReplies": "Late Replies",
     "Articles": "Articles",
     "ShowArticles": "Show Articles",
     "AddArticle": "Add Article",
@@ -1047,6 +1048,16 @@
         "title": "Action Center",
         "edit": "Edit",
         "delete": "Delete"
+      }
+    },
+    "lateReplies": {
+      "title": "Late Replies",
+      "table": {
+        "student": "Student",
+        "teacher": "Teacher",
+        "lesson": "Lesson",
+        "content": "Content",
+        "date": "Date"
       }
     },
     "toast": {
@@ -2786,7 +2797,7 @@
     "total": "Total",
     "table": {
       "onlinePackage": "Online Package",
-      "onlineLesson":"Online Lesson",
+      "onlineLesson": "Online Lesson",
       "selectDate": "Select Date",
       "course": "Course",
       "package": "Package",
@@ -3603,7 +3614,7 @@
       "status": "Status",
       "salary": "Salary",
       "settle": "Settle",
-      "actions":"Action"
+      "actions": "Action"
     },
     "toast": {
       "success": "All settlements processed successfully.",
