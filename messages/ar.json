@@ -2570,7 +2570,8 @@
       "coursesTitle": "كورسات المعلم",
       "selectCourseToViewDetails": "اختر كورس لعرض الوحدات والدروس",
       "noComments": "لا توجد تعليقات بعد",
-      "noDataFound": "لا توجد بيانات متاحة لهذا المعلم"
+      "noDataFound": "لا توجد بيانات متاحة لهذا المعلم",
+      "noVideoAvailable": "لم يتم رفع الفيديو"
     },
     "EditSuperTeachers": {
       "title": "تعديل معلم متميز",

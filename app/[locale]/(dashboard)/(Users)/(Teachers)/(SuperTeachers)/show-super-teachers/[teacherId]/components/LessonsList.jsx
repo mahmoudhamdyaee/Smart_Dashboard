@@ -4,6 +4,7 @@ import { Icon } from "@iconify/react";
 import { useTranslations } from "next-intl";
 import LessonComments from "./LessonComments";
 import { Card } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 export default function LessonsList({ lessons }) {
   const t = useTranslations();
@@ -23,27 +24,19 @@ export default function LessonsList({ lessons }) {
                   </Badge>
                 )}
               </div>
-              {lesson?.url && (
-                <a 
-                  href={lesson?.url} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="text-sm text-primary flex items-center gap-1 hover:underline w-fit"
-                >
-                  <Icon icon="heroicons:play" className="h-4 w-4" />
-                  {t("SuperTeachers.ShowSuperTeachers.watchLesson")}
-                </a>
+              {!lesson?.url && (
+                <span className="text-sm text-destructive">{t("SuperTeachers.ShowSuperTeachers.noVideoAvailable")}</span>
               )}
             </div>
 
             <div className="flex flex-wrap items-center gap-4">
               <div className="flex gap-4 text-sm text-muted-foreground">
-                <span className="flex items-center gap-1">
-                  <Icon icon="heroicons:square-3-stack-3d" className="h-4 w-4" />
+                <span className={cn("flex items-center gap-1", lesson?.cards_count ===0 && "text-destructive")}>
+                  <Icon icon="heroicons:square-3-stack-3d" className="w-5 h-5" />
                   {lesson?.cards_count} {t("SuperTeachers.ShowSuperTeachers.cards")}
                 </span>
-                <span className="flex items-center gap-1">
-                  <Icon icon="heroicons:light-bulb" className="h-4 w-4" />
+                <span className={cn("flex items-center gap-1", lesson?.reasoning_cards_count ===0 && "text-destructive")}>
+                  <Icon icon="heroicons:light-bulb" className="w-5 h-5" />
                   {lesson?.reasoning_cards_count} {t("SuperTeachers.ShowSuperTeachers.reasoning")}
                 </span>
               </div>

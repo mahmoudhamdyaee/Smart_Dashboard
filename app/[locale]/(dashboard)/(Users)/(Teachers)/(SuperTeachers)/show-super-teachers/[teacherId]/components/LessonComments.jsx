@@ -18,7 +18,7 @@ export default function LessonComments({ lesson }) {
   if (!hasComments) {
     return (
       <div className="flex items-center gap-1 text-sm text-muted-foreground">
-        <Icon icon="heroicons:chat-bubble-left-right" className="h-4 w-4" />
+        <Icon icon="heroicons:chat-bubble-left-right" className="w-5 h-5" />
         {lesson?.comments_count} {t("SuperTeachers.ShowSuperTeachers.comments")}
       </div>
     );
@@ -28,7 +28,7 @@ export default function LessonComments({ lesson }) {
     <Dialog>
       <DialogTrigger asChild>
         <button className="flex items-center gap-1 text-sm text-primary hover:underline">
-          <Icon icon="heroicons:chat-bubble-left-right" className="h-4 w-4" />
+          <Icon icon="heroicons:chat-bubble-left-right" className="w-5 h-5" />
           {lesson?.comments_count} {t("SuperTeachers.ShowSuperTeachers.comments")}
         </button>
       </DialogTrigger>
