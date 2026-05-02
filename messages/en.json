@@ -2538,6 +2538,7 @@
       "ActionCenter": {
         "title": "Actions",
         "edit": "Edit",
+        "show": "Show Details",
         "delete": "Delete"
       }
     },
@@ -2551,6 +2552,26 @@
     "total": "Total Number of Super Teachers",
     "searchPlaceholder": "Search Super Teacher",
     "title": "Super Teachers",
+    "ShowSuperTeachers": {
+      "detailsTitle": "Teacher Details",
+      "units": "Units",
+      "lessons": "Lessons",
+      "free": "Free",
+      "watchLesson": "Watch Lesson",
+      "cards": "Cards",
+      "reasoning": "Reasoning",
+      "comments": "Comments",
+      "cardsList": "Cards List",
+      "reasoningList": "Reasoning Cards List",
+      "commentsList": "Comments List",
+      "noUnits": "No units available for this course",
+      "noCoursesFound": "No courses found for this teacher",
+      "courses": "Courses",
+      "coursesTitle": "Teacher Courses",
+      "selectCourseToViewDetails": "Select a course to view units and lessons",
+      "noComments": "No comments yet",
+      "noDataFound": "No data found for this teacher"
+    },
     "EditSuperTeachers": {
       "title": "Edit Super Teacher",
       "selectKey": "Select a course",

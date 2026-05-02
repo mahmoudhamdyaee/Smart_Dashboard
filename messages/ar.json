@@ -2538,6 +2538,7 @@
       "ActionCenter": {
         "title": "الإجراءات",
         "edit": "تعديل",
+        "show": "عرض التفاصيل",
         "delete": "حذف"
       }
     },
@@ -2551,6 +2552,26 @@
     "total": "اجمالي عدد المدرسين المتميزين",
     "searchPlaceholder": "ابحث عن اسم المعلم المتميز",
     "title": "المعلمين المتميزين",
+    "ShowSuperTeachers": {
+      "detailsTitle": "تفاصيل المعلم",
+      "units": "وحدات",
+      "lessons": "دروس",
+      "free": "مجاني",
+      "watchLesson": "مشاهدة الدرس",
+      "cards": "كروت الحفظ",
+      "reasoning": "كروت التعليل",
+      "comments": "تعليقات",
+      "cardsList": "قائمة البطاقات",
+      "reasoningList": "بطاقات الاستنتاج",
+      "commentsList": "التعليقات",
+      "noUnits": "لا توجد وحدات متاحة لهذا الكورس",
+      "noCoursesFound": "لا توجد كورسات مسندة لهذا المعلم",
+      "courses": "الكورسات",
+      "coursesTitle": "كورسات المعلم",
+      "selectCourseToViewDetails": "اختر كورس لعرض الوحدات والدروس",
+      "noComments": "لا توجد تعليقات بعد",
+      "noDataFound": "لا توجد بيانات متاحة لهذا المعلم"
+    },
     "EditSuperTeachers": {
       "title": "تعديل معلم متميز",
       "selectKey": "اختر مادة",
