@@ -44,3 +44,12 @@ export const useSidebar = create((set) => ({
   mobileMenu: false,
   setMobileMenu: (value) => set({ mobileMenu: value }),
 }));
+
+export const useNotificationsStore = create((set) => ({
+  allComments: [],
+  setAllComments: (comments) => set({ allComments: comments }),
+  removeUnreadComment: (id) =>
+    set((state) => ({
+      allComments: state.allComments.filter((c) => c.id !== id),
+    })),
+}));

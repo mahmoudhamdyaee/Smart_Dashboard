@@ -24,7 +24,6 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { useSuperTeachersHook } from '../hooks/useSuperTeachersHook';
 import { useState, useEffect } from 'react';
 
 export default function TeachersTable({ superTeacherHook }) {
@@ -190,6 +189,18 @@ export default function TeachersTable({ superTeacherHook }) {
                           {t('Teachers.table.ActionCenter.title')}
                         </DropdownMenuLabel>
                         <DropdownMenuSeparator />
+                        <DropdownMenuItem
+                          className='cursor-pointer'
+                          onClick={() =>
+                            router.push(`show-super-teachers/${item.id}`)
+                          }
+                        >
+                          <Icon
+                            icon='heroicons:eye'
+                            className='h-4 w-4 mx-2'
+                          />
+                          {t('Teachers.table.ActionCenter.show')}
+                        </DropdownMenuItem>
                         <DropdownMenuItem
                           className='cursor-pointer'
                           onClick={() =>
