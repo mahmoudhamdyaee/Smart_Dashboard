@@ -36,6 +36,7 @@ import { useDebounce } from "@/hooks/useDebounce";
 import { Icon } from "@iconify/react";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
+import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 
 export default function AllUsersTable({ allUsersHook }) {
   const { data, loading, getData, page, setPage, deletingId, deleteData } =
@@ -44,6 +45,14 @@ export default function AllUsersTable({ allUsersHook }) {
   const [typeValue, setTypeValue] = useState(null);
   const [fromDate, setFromDate] = useState(null);
   const [toDate, setToDate] = useState(null);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [deletedData, setDeletedData] = useState(null);
+
+  const handleDeleteConfirmed = async (id) => {
+    await deleteData(id);
+    setIsDeleteDialogOpen(false);
+    setDeletedData(null);
+  };
 
   const locale = useLocale();
   const router = useRouter();
@@ -379,7 +388,12 @@ export default function AllUsersTable({ allUsersHook }) {
                             />
                             {t("Students.table.ActionCenter.subscribe")}
                           </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => deleteData(item.id)}>
+                          <DropdownMenuItem
+                            onClick={() => {
+                              setDeletedData(item);
+                              setIsDeleteDialogOpen(true);
+                            }}
+                          >
                             <Icon
                               icon="heroicons:trash"
                               className="h-4 w-4 mx-2"
@@ -397,6 +411,22 @@ export default function AllUsersTable({ allUsersHook }) {
         </Table>
         <ToastContainer />
       </Card>
+
+      <DeleteConfirmationDialog
+        open={isDeleteDialogOpen}
+        onClose={() => {
+          setIsDeleteDialogOpen(false);
+          setDeletedData(null);
+        }}
+        onConfirm={() => handleDeleteConfirmed(deletedData?.id)}
+        title={t("Students.table.DeleteConfirmationDialog.title")}
+        description={t("Students.table.DeleteConfirmationDialog.description", { name: deletedData?.name })}
+        cancelText={t("Students.table.DeleteConfirmationDialog.cancelButtonText")}
+        actionText={t("Students.table.DeleteConfirmationDialog.confirmButtonText")}
+        loadingText={t("Students.table.DeleteConfirmationDialog.loadingText")}
+        defaultToast={false}
+        dir={locale === "ar" ? "rtl" : "ltr"}
+      />
     </>
   );
 }

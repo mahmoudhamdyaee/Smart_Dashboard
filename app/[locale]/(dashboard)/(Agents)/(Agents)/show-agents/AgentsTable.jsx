@@ -20,21 +20,29 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Card } from "@/components/ui/card";
 import { CircularProgress } from "@/components/ui/progress";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import "react-toastify/dist/ReactToastify.css";
 import { useState, useEffect } from "react";
+import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 
 export default function AgentsTable({ agentsHook }) {
   const { data, deleteData, loading, deletingId, getData, page, setPage } =
     agentsHook;
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [deletedData, setDeletedData] = useState(null);
 
   const t = useTranslations();
-  const locale = t("locale");
+  const locale = useLocale();
+
+  const handleDeleteConfirmed = async (id) => {
+    await deleteData(id);
+    setIsDeleteDialogOpen(false);
+    setDeletedData(null);
+  };
 
   const columns = [
     {
@@ -85,7 +93,8 @@ export default function AgentsTable({ agentsHook }) {
   }, [locale, debouncedSearch, page]);
 
   return (
-    <Card>
+    <>
+      <Card>
       {/*  Search Input */}
       <div className="p-4">
         <input
@@ -226,7 +235,12 @@ export default function AgentsTable({ agentsHook }) {
                           />
                           {t("Agents.table.ActionCenter.edit")}
                         </DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => deleteData(item.id)}>
+                        <DropdownMenuItem
+                          onClick={() => {
+                            setDeletedData(item);
+                            setIsDeleteDialogOpen(true);
+                          }}
+                        >
                           <Icon
                             icon="heroicons:trash"
                             className="h-4 w-4 mx-2"
@@ -244,5 +258,22 @@ export default function AgentsTable({ agentsHook }) {
       </Table>
       <ToastContainer />
     </Card>
+
+    <DeleteConfirmationDialog
+      open={isDeleteDialogOpen}
+      onClose={() => {
+        setIsDeleteDialogOpen(false);
+        setDeletedData(null);
+      }}
+      onConfirm={() => handleDeleteConfirmed(deletedData?.id)}
+      title={t("Agents.DeleteConfirmationDialog.title")}
+      description={t("Agents.DeleteConfirmationDialog.description", { name: deletedData?.name })}
+      cancelText={t("Agents.DeleteConfirmationDialog.cancelButtonText")}
+      actionText={t("Agents.DeleteConfirmationDialog.confirmButtonText")}
+      loadingText={t("Agents.DeleteConfirmationDialog.loadingText")}
+      defaultToast={false}
+      dir={locale === "ar" ? "rtl" : "ltr"}
+    />
+  </>
   );
 }

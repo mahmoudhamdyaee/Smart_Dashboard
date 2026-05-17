@@ -27,6 +27,8 @@ import 'react-toastify/dist/ReactToastify.css';
 import { useOnlineTeachersHook } from '../hooks/useOnlineTeachersHook';
 import { useState, useEffect } from 'react';
 
+import DeleteConfirmationDialog from '@/components/delete-confirmation-dialog';
+
 export default function TeachersTable({ superTeacherHook }) {
   const {
     data,
@@ -40,6 +42,8 @@ export default function TeachersTable({ superTeacherHook }) {
   } = superTeacherHook;
   const [searchQuery, setSearchQuery] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [deletedData, setDeletedData] = useState(null);
 
   const t = useTranslations();
   const locale = t('locale');
@@ -52,6 +56,12 @@ export default function TeachersTable({ superTeacherHook }) {
     { key: 'Password', label: t('Teachers.table.password') },
     { key: 'Action', label: t('Teachers.table.action') },
   ];
+
+  const handleDeleteConfirmed = async (id) => {
+    await deleteData(id);
+    setIsDeleteDialogOpen(false);
+    setDeletedData(null);
+  };
 
   //  debouncedSearch
   useEffect(() => {
@@ -71,154 +81,173 @@ export default function TeachersTable({ superTeacherHook }) {
   useEffect(() => {
     getData(locale, debouncedSearch, page);
   }, [locale, debouncedSearch, page]);
-
   const router = useRouter();
   return (
-    <Card>
-      {/*  Search Input */}
-      <div className='p-4'>
-        <input
-          dir='rtl'
-          type='text'
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder={t('onlineTeacher.searchPlaceholder')}
-          className='w-full p-2 border rounded outline-none'
-        />
-      </div>
-      <Table>
-        <TableHeader>
-          <TableRow>
-            {columns.map((column) => (
-              <TableHead key={column.key}>{column.label}</TableHead>
-            ))}
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {loading ? (
+    <>
+      <Card>
+        {/*  Search Input */}
+        <div className='p-4'>
+          <input
+            dir='rtl'
+            type='text'
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder={t('onlineTeacher.searchPlaceholder')}
+            className='w-full p-2 border rounded outline-none'
+          />
+        </div>
+        <Table>
+          <TableHeader>
             <TableRow>
-              <TableCell colSpan={columns.length} className='text-center'>
-                <div className='flex justify-center items-center h-[277px]'>
-                  <CircularProgress
-                    value='50'
-                    color='primary'
-                    loading
-                    size='xs'
-                    className='w-8 h-8'
-                  />
-                </div>
-              </TableCell>
+              {columns.map((column) => (
+                <TableHead key={column.key}>{column.label}</TableHead>
+              ))}
             </TableRow>
-          ) : (
-            data?.map((item, index) => (
-              <TableRow key={item.id}>
-                <TableCell className="font-medium">
-                  {(page - 1) * 10 + index + 1}
-                </TableCell>
-                <TableCell>
-                  <Avatar>
-                    <AvatarImage
-                      src={item.image || '/images/placeholder.jpg'}
+          </TableHeader>
+          <TableBody>
+            {loading ? (
+              <TableRow>
+                <TableCell colSpan={columns.length} className='text-center'>
+                  <div className='flex justify-center items-center h-[277px]'>
+                    <CircularProgress
+                      value='50'
+                      color='primary'
+                      loading
+                      size='xs'
+                      className='w-8 h-8'
                     />
-                    <AvatarFallback>NA</AvatarFallback>
-                  </Avatar>
-                </TableCell>
-                <TableCell className='font-medium'>{item.name}</TableCell>
-                <TableCell className='font-medium'>{item.phone}</TableCell>
-                <TableCell>
-                  {item.courses && item.courses.length > 0 ? (
-                    item.courses.map((course, index) => (
-                      <div key={index} className='mb-2'>
-                        <strong>{course.course_name}</strong>
-                        <ul className='list-disc pl-4'>
-                          {course.grades && course.grades.length > 0 ? (
-                            course.grades.map((grade) => (
-                              <li key={grade.id}>{grade.grade}</li>
-                            ))
-                          ) : (
-                            <li>{t('Teachers.table.noGrades')}</li>
-                          )}
-                        </ul>
-                      </div>
-                    ))
-                  ) : (
-                    <span>{t('Teachers.table.noCourses')}</span>
-                  )}
-                </TableCell>
-
-                <TableCell className='font-medium'>{item.password}</TableCell>
-                <TableCell className='ltr:pr-5 rtl:pl-5'>
-                  {deletingId === item.id ? (
-                    <div>
-                      <CircularProgress
-                        value='50'
-                        color='primary'
-                        loading
-                        size='xs'
-                        className='w-8 h-8'
-                      />
-                    </div>
-                  ) : (
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button
-                          size='icon'
-                          color='secondary'
-                          className='h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground'
-                        >
-                          <Icon
-                            icon='heroicons:ellipsis-horizontal'
-                            className='h-6 w-6'
-                          />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align='end' avoidCollisions>
-                        <DropdownMenuLabel>
-                          {t('Teachers.table.ActionCenter.title')}
-                        </DropdownMenuLabel>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem
-                          className='cursor-pointer'
-                          onClick={() =>
-                            router.push(`edit-online-teacher/${item.id}`)
-                          }
-                        >
-                          <Icon
-                            icon='heroicons:pencil'
-                            className='h-4 w-4 mx-2'
-                          />
-                          {t('Teachers.table.ActionCenter.edit')}
-                        </DropdownMenuItem>
-                        <DropdownMenuItem
-                          className='cursor-pointer'
-                          onClick={() => deleteData(item.id)}
-                        >
-                          <Icon
-                            icon='heroicons:trash'
-                            className='h-4 w-4 mx-2'
-                          />
-                          {t('Teachers.table.ActionCenter.delete')}
-                        </DropdownMenuItem>
-                        <DropdownMenuItem
-                          className='cursor-pointer'
-                          onClick={() => loginAsTeacher(item.phone,item.password)}
-                        >
-                          <Icon
-                            icon='streamline-freehand:login-logout-key'
-                            className='h-4 w-4 mx-2'
-                          />
-                          {t('Teachers.loginAsTeacher')}
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  )}
+                  </div>
                 </TableCell>
               </TableRow>
-            ))
-          )}
-        </TableBody>
-      </Table>
-      <ToastContainer />
-    </Card>
+            ) : (
+              data?.map((item, index) => (
+                <TableRow key={item.id}>
+                <TableCell className="font-medium">
+                  {(page - 1) * 10 + index + 1}
+                  </TableCell>
+                  <TableCell>
+                    <Avatar>
+                      <AvatarImage
+                        src={item.image || '/images/placeholder.jpg'}
+                      />
+                      <AvatarFallback>NA</AvatarFallback>
+                    </Avatar>
+                  </TableCell>
+                  <TableCell className='font-medium'>{item.name}</TableCell>
+                  <TableCell className='font-medium'>{item.phone}</TableCell>
+                  <TableCell>
+                    {item.courses && item.courses.length > 0 ? (
+                      item.courses.map((course, index) => (
+                        <div key={index} className='mb-2'>
+                          <strong>{course.course_name}</strong>
+                          <ul className='list-disc pl-4'>
+                            {course.grades && course.grades.length > 0 ? (
+                              course.grades.map((grade) => (
+                                <li key={grade.id}>{grade.grade}</li>
+                              ))
+                            ) : (
+                              <li>{t('Teachers.table.noGrades')}</li>
+                            )}
+                          </ul>
+                        </div>
+                      ))
+                    ) : (
+                      <span>{t('Teachers.table.noCourses')}</span>
+                    )}
+                  </TableCell>
+                  <TableCell className='font-medium'>{item.password}</TableCell>
+                  <TableCell className='ltr:pr-5 rtl:pl-5'>
+                    {deletingId === item.id ? (
+                      <div>
+                        <CircularProgress
+                          value='50'
+                          color='primary'
+                          loading
+                          size='xs'
+                          className='w-8 h-8'
+                        />
+                      </div>
+                    ) : (
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            size='icon'
+                            color='secondary'
+                            className='h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground'
+                          >
+                            <Icon
+                              icon='heroicons:ellipsis-horizontal'
+                              className='h-6 w-6'
+                            />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align='end' avoidCollisions>
+                          <DropdownMenuLabel>
+                            {t('Teachers.table.ActionCenter.title')}
+                          </DropdownMenuLabel>
+                          <DropdownMenuSeparator />
+                          <DropdownMenuItem
+                            className='cursor-pointer'
+                            onClick={() =>
+                              router.push(`edit-online-teacher/${item.id}`)
+                            }
+                          >
+                            <Icon
+                              icon='heroicons:pencil'
+                              className='h-4 w-4 mx-2'
+                            />
+                            {t('Teachers.table.ActionCenter.edit')}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            className='cursor-pointer'
+                            onClick={() => {
+                              setDeletedData(item);
+                              setIsDeleteDialogOpen(true);
+                            }}
+                          >
+                            <Icon
+                              icon='heroicons:trash'
+                              className='h-4 w-4 mx-2'
+                            />
+                            {t('Teachers.table.ActionCenter.delete')}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            className='cursor-pointer'
+                            onClick={() => loginAsTeacher(item.phone,item.password)}
+                          >
+                            <Icon
+                              icon='streamline-freehand:login-logout-key'
+                              className='h-4 w-4 mx-2'
+                            />
+                            {t('Teachers.loginAsTeacher')}
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    )}
+                  </TableCell>
+                </TableRow>
+              ))
+            )}
+          </TableBody>
+        </Table>
+        <ToastContainer />
+      </Card>
+
+      <DeleteConfirmationDialog
+        open={isDeleteDialogOpen}
+        onClose={() => {
+          setIsDeleteDialogOpen(false);
+          setDeletedData(null);
+        }}
+        onConfirm={() => handleDeleteConfirmed(deletedData?.id)}
+        title={t("onlineTeacher.DeleteConfirmationDialog.title")}
+        description={t("onlineTeacher.DeleteConfirmationDialog.description", { name: deletedData?.name })}
+        cancelText={t("onlineTeacher.DeleteConfirmationDialog.cancelButtonText")}
+        actionText={t("onlineTeacher.DeleteConfirmationDialog.confirmButtonText")}
+        loadingText={t("onlineTeacher.DeleteConfirmationDialog.loadingText")}
+        defaultToast={false}
+        dir={locale === "ar" ? "rtl" : "ltr"}
+      />
+    </>
   );
 }
