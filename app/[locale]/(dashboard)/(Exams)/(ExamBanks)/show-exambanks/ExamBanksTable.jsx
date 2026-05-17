@@ -20,7 +20,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Card } from "@/components/ui/card";
 import { CircularProgress } from "@/components/ui/progress";
-import { useTranslations } from "next-intl";
+import { useState } from "react";
+import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -28,6 +29,7 @@ import { useExamBanksHook } from "../hooks/useExamBanksHook";
 import { Label } from "@/components/ui/label";
 import { Controller, useForm } from "react-hook-form";
 import Select from "react-select";
+import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 
 export default function ExamsTable() {
   const {
@@ -42,7 +44,17 @@ export default function ExamsTable() {
     deleteAllPreviousExams,
   } = useExamBanksHook();
   const t = useTranslations();
+  const locale = useLocale();
   const router = useRouter();
+
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [deletedData, setDeletedData] = useState(null);
+
+  const handleDeleteConfirmed = async (id) => {
+    await deleteData(id);
+    setIsDeleteDialogOpen(false);
+    setDeletedData(null);
+  };
 
   const {
     formState: { errors },
@@ -258,7 +270,10 @@ export default function ExamsTable() {
                             />
                             {t("ExamBanks.table.ActionCenter.edit")}
                           </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => deleteData(item.id)}>
+                          <DropdownMenuItem onClick={() => {
+                            setDeletedData(item);
+                            setIsDeleteDialogOpen(true);
+                          }}>
                             <Icon
                               icon="heroicons:trash"
                               className="h-4 w-4 mx-2"
@@ -276,6 +291,22 @@ export default function ExamsTable() {
         </Table>
         <ToastContainer />
       </Card>
+
+      <DeleteConfirmationDialog
+        open={isDeleteDialogOpen}
+        onClose={() => {
+          setIsDeleteDialogOpen(false);
+          setDeletedData(null);
+        }}
+        onConfirm={() => handleDeleteConfirmed(deletedData?.id)}
+        title={t("ExamBanks.DeleteConfirmationDialog.title")}
+        description={t("ExamBanks.DeleteConfirmationDialog.description", { name: deletedData?.course })}
+        cancelText={t("ExamBanks.DeleteConfirmationDialog.cancelButtonText")}
+        actionText={t("ExamBanks.DeleteConfirmationDialog.confirmButtonText")}
+        loadingText={t("ExamBanks.DeleteConfirmationDialog.loadingText")}
+        defaultToast={false}
+        dir={locale === "ar" ? "rtl" : "ltr"}
+      />
     </div>
   );
 }

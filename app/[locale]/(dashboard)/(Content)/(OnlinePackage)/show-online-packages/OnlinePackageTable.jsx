@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Card } from "@/components/ui/card";
 import { CircularProgress } from "@/components/ui/progress";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -33,6 +33,7 @@ import DeleteGradePackagesModal from "./DeleteGradePackagesModal";
 import DuplicateGradePackagesModal from "./DuplicateGradePackagesModal";
 import DeleteCoursePackagesModal from "./DeleteCoursePackagesModal";
 import DuplicateCoursePackagesModal from "./DuplicateCoursePackagesModal";
+import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 
 export default function OnlinePackageTable({
   searchParams: currentSearchParams,
@@ -85,6 +86,15 @@ export default function OnlinePackageTable({
   );
   const [duplicateId, setDuplicateId] = useState(null);
   const [duplicateCount, setDuplicateCount] = useState(1);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [deletedData, setDeletedData] = useState(null);
+  const locale = useLocale();
+
+  const handleDeleteConfirmed = async (id) => {
+    await deleteData(id);
+    setIsDeleteDialogOpen(false);
+    setDeletedData(null);
+  };
 
   const [showDuplicateGradeModal, setShowDuplicateGradeModal] = useState(false);
   const [showDeleteGradeModal, setShowDeleteGradeModal] = useState(false);
@@ -456,7 +466,12 @@ export default function OnlinePackageTable({
                             {t("OnlinePackage.table.ActionCenter.edit")}
                           </DropdownMenuItem>
 
-                          <DropdownMenuItem onClick={() => deleteData(item.id)}>
+                          <DropdownMenuItem
+                            onClick={() => {
+                              setDeletedData(item);
+                              setIsDeleteDialogOpen(true);
+                            }}
+                          >
                             <Icon
                               icon="heroicons:trash"
                               className="h-4 w-4 mx-2"
@@ -622,6 +637,22 @@ export default function OnlinePackageTable({
           }}
           gradeOptions={allGradeOptions}
           isPending={isPending}
+        />
+
+        <DeleteConfirmationDialog
+          open={isDeleteDialogOpen}
+          onClose={() => {
+            setIsDeleteDialogOpen(false);
+            setDeletedData(null);
+          }}
+          onConfirm={() => handleDeleteConfirmed(deletedData?.id)}
+          title={t("OnlinePackage.DeleteConfirmationDialog.title")}
+          description={t("OnlinePackage.DeleteConfirmationDialog.description", { name: deletedData?.description })}
+          cancelText={t("OnlinePackage.DeleteConfirmationDialog.cancelButtonText")}
+          actionText={t("OnlinePackage.DeleteConfirmationDialog.confirmButtonText")}
+          loadingText={t("OnlinePackage.DeleteConfirmationDialog.loadingText")}
+          defaultToast={false}
+          dir={locale === "ar" ? "rtl" : "ltr"}
         />
 
         <ToastContainer />

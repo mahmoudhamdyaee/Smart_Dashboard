@@ -83,7 +83,7 @@ export default function CurrentOrdersTable() {
             "Content-Type": "application/json",
             "Accept-Language": locale,
           },
-        }
+        },
       );
 
       const result = await res.json();
@@ -110,7 +110,7 @@ export default function CurrentOrdersTable() {
           headers: {
             Authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       if (res.ok) {
@@ -243,7 +243,7 @@ export default function CurrentOrdersTable() {
                       req.custom_from &&
                         req.custom_from.toLowerCase() !== "unknown"
                         ? req.custom_from
-                        : "student"
+                        : "student",
                     )}`}
                   >
                     {t(
@@ -252,7 +252,7 @@ export default function CurrentOrdersTable() {
                         req.custom_from.toLowerCase() !== "unknown"
                           ? req.custom_from.toLowerCase()
                           : "student"
-                      }`
+                      }`,
                     )}
                   </TableCell>
 
@@ -266,7 +266,7 @@ export default function CurrentOrdersTable() {
                       ? t(
                           `Orders.source.${req.details[0].book_data[0].source
                             .toLowerCase()
-                            .replace(/\s+/g, "")}`
+                            .replace(/\s+/g, "")}`,
                         )
                       : "-"}
                   </TableCell>
@@ -423,7 +423,7 @@ export default function CurrentOrdersTable() {
                                         0,
                                         book.book_name
                                           .split(" ")
-                                          .indexOf("Book")
+                                          .indexOf("Book"),
                                       )
                                       .join(" ")
                                   : book.book_name
@@ -431,7 +431,7 @@ export default function CurrentOrdersTable() {
                                       .slice(
                                         book.book_name
                                           .split(" ")
-                                          .indexOf("مذكرة") + 1
+                                          .indexOf("مذكرة") + 1,
                                       )
                                       .join(" ")}
                               </span>

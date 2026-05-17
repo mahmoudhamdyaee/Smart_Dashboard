@@ -20,15 +20,27 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Card } from '@/components/ui/card';
 import { CircularProgress } from '@/components/ui/progress';
-import { useTranslations } from 'next-intl';
+import { useState } from 'react';
+import { useTranslations, useLocale } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { useBookTeachersHook } from '../hooks/useBookTeachersHook';
+import DeleteConfirmationDialog from '@/components/delete-confirmation-dialog';
 
 export default function BookTeachersTable() {
   const { data, deleteData, loading, deletingId } = useBookTeachersHook();
   const t = useTranslations();
+  const locale = useLocale();
+
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [deletedData, setDeletedData] = useState(null);
+
+  const handleDeleteConfirmed = async (id) => {
+    await deleteData(id);
+    setIsDeleteDialogOpen(false);
+    setDeletedData(null);
+  };
   const columns = [
     { key: 'Name', label: t('BookTeachers.table.name') },
     { key: 'Courses', label: t('Teachers.table.courses') },
@@ -39,7 +51,8 @@ export default function BookTeachersTable() {
 
   const router = useRouter();
   return (
-    <Card>
+    <>
+      <Card>
       <Table>
         <TableHeader>
           <TableRow>
@@ -126,7 +139,12 @@ export default function BookTeachersTable() {
                           />
                           {t('BookTeachers.table.ActionCenter.edit')}
                         </DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => deleteData(item.id)}>
+                        <DropdownMenuItem
+                          onClick={() => {
+                            setDeletedData(item);
+                            setIsDeleteDialogOpen(true);
+                          }}
+                        >
                           <Icon
                             icon='heroicons:trash'
                             className='h-4 w-4 mx-2'
@@ -144,5 +162,22 @@ export default function BookTeachersTable() {
       </Table>
       <ToastContainer />
     </Card>
+
+    <DeleteConfirmationDialog
+      open={isDeleteDialogOpen}
+      onClose={() => {
+        setIsDeleteDialogOpen(false);
+        setDeletedData(null);
+      }}
+      onConfirm={() => handleDeleteConfirmed(deletedData?.id)}
+      title={t("BookTeachers.DeleteConfirmationDialog.title")}
+      description={t("BookTeachers.DeleteConfirmationDialog.description", { name: deletedData?.name })}
+      cancelText={t("BookTeachers.DeleteConfirmationDialog.cancelButtonText")}
+      actionText={t("BookTeachers.DeleteConfirmationDialog.confirmButtonText")}
+      loadingText={t("BookTeachers.DeleteConfirmationDialog.loadingText")}
+      defaultToast={false}
+      dir={locale === "ar" ? "rtl" : "ltr"}
+    />
+  </>
   );
 }

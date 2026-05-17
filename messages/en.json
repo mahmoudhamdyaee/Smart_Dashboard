@@ -285,6 +285,13 @@
     },
     "toast": {
       "deleteSuccess": "Package deleted successfully"
+    },
+    "DeleteConfirmationDialog": {
+      "title": "Delete Online Package",
+      "description": "Are you sure you want to delete online package {name}? This action cannot be undone.",
+      "cancelButtonText": "Cancel",
+      "confirmButtonText": "Delete",
+      "loadingText": "Deleting..."
     }
   },
   "OnlinePackageBookings": {
@@ -907,7 +914,7 @@
         },
         "modal": {
           "title": "Cancel Order",
-          "message": "Are you sure you want to cancel this order?",
+          "message": "Are you sure you want to cancel the order for {name}?",
           "yes": "Yes, Cancel",
           "no": "No, Keep It"
         }
@@ -2636,6 +2643,13 @@
     "toast": {
       "update": "Super Teacher updated successfully",
       "delete": "Super Teacher deleted successfully"
+    },
+    "DeleteConfirmationDialog": {
+      "title": "Delete Super Teacher",
+      "description": "Are you sure you want to delete super teacher {name}? This action cannot be undone.",
+      "cancelButtonText": "Cancel",
+      "confirmButtonText": "Delete",
+      "loadingText": "Deleting..."
     }
   },
   "onlineTeacher": {
@@ -2702,6 +2716,13 @@
     "toast": {
       "update": "Online teacher updated successfully",
       "delete": "Online teacher deleted successfully"
+    },
+    "DeleteConfirmationDialog": {
+      "title": "Delete Online Teacher",
+      "description": "Are you sure you want to delete online teacher {name}? This action cannot be undone.",
+      "cancelButtonText": "Cancel",
+      "confirmButtonText": "Delete",
+      "loadingText": "Deleting..."
     }
   },
   "Students": {
@@ -2732,6 +2753,13 @@
         "title": "Action Center",
         "edit": "Edit",
         "delete": "Delete"
+      },
+      "DeleteConfirmationDialog": {
+        "title": "Delete Student",
+        "description": "Are you sure you want to delete this student {name}? This action cannot be undone.",
+        "cancelButtonText": "Cancel",
+        "confirmButtonText": "Delete",
+        "loadingText":"Deleting ..."
       }
     },
     "StoreStudents": {
@@ -3173,6 +3201,13 @@
       "update": "Book Teacher updated successfully!",
       "delete": "Book Teacher deleted successfully!"
     },
+    "DeleteConfirmationDialog": {
+      "title": "Delete Book Teacher",
+      "description": "Are you sure you want to delete book teacher {name}? This action cannot be undone.",
+      "cancelButtonText": "Cancel",
+      "confirmButtonText": "Delete",
+      "loadingText": "Deleting..."
+    },
     "table": {
       "name": "Name",
       "type": "Type",
@@ -3239,6 +3274,13 @@
       "update": "City updated successfully!",
       "delete": "City deleted successfully!"
     },
+    "DeleteConfirmationDialog": {
+      "title": "Delete City",
+      "description": "Are you sure you want to delete city {name}? This action cannot be undone.",
+      "cancelButtonText": "Cancel",
+      "confirmButtonText": "Delete",
+      "loadingText": "Deleting..."
+    },
     "modal": {
       "confirmationTitle": "Confirm Deletion",
       "confirmationMessage": "Are you sure you want to delete this city?",
@@ -3297,6 +3339,13 @@
     "toast": {
       "update": "Agent updated successfully!",
       "delete": "Agent deleted successfully!"
+    },
+    "DeleteConfirmationDialog": {
+      "title": "Delete Agent",
+      "description": "Are you sure you want to delete agent {name}? This action cannot be undone.",
+      "cancelButtonText": "Cancel",
+      "confirmButtonText": "Delete",
+      "loadingText": "Deleting..."
     }
   },
   "Branches": {
@@ -3440,6 +3489,13 @@
       "bulkDeleteFail": "Failed to delete data",
       "update": "Exam updated successfully",
       "delete": "Exam deleted successfully"
+    },
+    "DeleteConfirmationDialog": {
+      "title": "Delete Exam",
+      "description": "Are you sure you want to delete exam for {name}? This action cannot be undone.",
+      "cancelButtonText": "Cancel",
+      "confirmButtonText": "Delete",
+      "loadingText": "Deleting..."
     }
   },
   "ExamBanks": {
@@ -3487,6 +3543,13 @@
     "toast": {
       "update": "Exam bank updated successfully",
       "delete": "Exam bank deleted successfully"
+    },
+    "DeleteConfirmationDialog": {
+      "title": "Delete Exam Bank",
+      "description": "Are you sure you want to delete exam bank for {name}? This action cannot be undone.",
+      "cancelButtonText": "Cancel",
+      "confirmButtonText": "Delete",
+      "loadingText": "Deleting..."
     }
   },
   "PreviousExams": {
@@ -3548,6 +3611,13 @@
     "toast": {
       "update": "Previous exam updated successfully",
       "delete": "Previous exam deleted successfully"
+    },
+    "DeleteConfirmationDialog": {
+      "title": "Delete Previous Exam",
+      "description": "Are you sure you want to delete previous exam for {name}? This action cannot be undone.",
+      "cancelButtonText": "Cancel",
+      "confirmButtonText": "Delete",
+      "loadingText": "Deleting..."
     }
   },
   "BookSolutions": {
@@ -3607,6 +3677,13 @@
     "toast": {
       "update": "Book solution updated successfully",
       "delete": "Book solution deleted successfully"
+    },
+    "DeleteConfirmationDialog": {
+      "title": "Delete Book Solution",
+      "description": "Are you sure you want to delete book solution for {name}? This action cannot be undone.",
+      "cancelButtonText": "Cancel",
+      "confirmButtonText": "Delete",
+      "loadingText": "Deleting..."
     }
   },
   "settlements": {
@@ -3686,6 +3763,13 @@
       "delete": "Private subject deleted successfully",
       "deleteError": "Failed to delete private subject",
       "fetchError": "Failed to fetch private subjects data"
+    },
+    "DeleteConfirmationDialog": {
+      "title": "Delete Private Subject",
+      "description": "Are you sure you want to delete private subject {name}? This action cannot be undone.",
+      "cancelButtonText": "Cancel",
+      "confirmButtonText": "Delete",
+      "loadingText": "Deleting..."
     },
     "store": {
       "title": "Create Private Class Course",

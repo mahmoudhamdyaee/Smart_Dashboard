@@ -19,18 +19,27 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Card } from "@/components/ui/card";
 import { CircularProgress } from "@/components/ui/progress";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 import { ToastContainer } from "react-toastify";
 import { useState } from "react";
 import "react-toastify/dist/ReactToastify.css";
 import { useCitiesHook } from "../hooks/useCitiesHook";
+import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 
 export default function ShowCitiesTable() {
   const { data, deleteData, loading, deletingId } = useCitiesHook();
   const t = useTranslations();
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [currentDeleteId, setCurrentDeleteId] = useState(null);
+  const locale = useLocale();
+
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [deletedData, setDeletedData] = useState(null);
+
+  const handleDeleteConfirmed = async (id) => {
+    await deleteData(id);
+    setIsDeleteDialogOpen(false);
+    setDeletedData(null);
+  };
 
   const columns = [
     {
@@ -49,21 +58,9 @@ export default function ShowCitiesTable() {
 
   const router = useRouter();
 
-  const handleDeleteClick = (id) => {
-    setCurrentDeleteId(id);
-    setIsModalOpen(true);
-  };
-
-  const confirmDelete = () => {
-    if (currentDeleteId) {
-      deleteData(currentDeleteId);
-    }
-    setIsModalOpen(false);
-    setCurrentDeleteId(null);
-  };
-
   return (
-    <Card>
+    <>
+      <Card>
       <Table>
         <TableHeader>
           <TableRow>
@@ -139,8 +136,10 @@ export default function ShowCitiesTable() {
                         </DropdownMenuItem>
 
                         <DropdownMenuItem
-                          // onClick={() => handleDeleteClick(item.id)}
-                          onClick={() => deleteData(item.id)}
+                          onClick={() => {
+                            setDeletedData(item);
+                            setIsDeleteDialogOpen(true);
+                          }}
                         >
                           <Icon
                             icon="heroicons:trash"
@@ -157,27 +156,24 @@ export default function ShowCitiesTable() {
           )}
         </TableBody>
       </Table>
-      {/* {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-          <div className="bg-white p-6 rounded-lg shadow-lg max-w-sm w-full">
-            <h2 className="text-red-600 text-lg font-semibold mb-4">
-              {t("Cities.modal.confirmationTitle")}
-            </h2>
-            <p className="text-gray-600 mb-4">
-              {t("Cities.modal.confirmationMessage")}
-            </p>
-            <div className="flex justify-end gap-4">
-              <Button color="secondary" onClick={() => setIsModalOpen(false)}>
-                {t("Cities.modal.cancel")}
-              </Button>
-              <Button color="primary" onClick={confirmDelete}>
-                {t("Cities.modal.confirm")}
-              </Button>
-            </div>
-          </div>
-        </div>
-      )} */}
       <ToastContainer />
     </Card>
+
+    <DeleteConfirmationDialog
+      open={isDeleteDialogOpen}
+      onClose={() => {
+        setIsDeleteDialogOpen(false);
+        setDeletedData(null);
+      }}
+      onConfirm={() => handleDeleteConfirmed(deletedData?.id)}
+      title={t("Cities.DeleteConfirmationDialog.title")}
+      description={t("Cities.DeleteConfirmationDialog.description", { name: locale === "ar" ? deletedData?.name_ar : (deletedData?.name_en || deletedData?.name_ar) })}
+      cancelText={t("Cities.DeleteConfirmationDialog.cancelButtonText")}
+      actionText={t("Cities.DeleteConfirmationDialog.confirmButtonText")}
+      loadingText={t("Cities.DeleteConfirmationDialog.loadingText")}
+      defaultToast={false}
+      dir={locale === "ar" ? "rtl" : "ltr"}
+    />
+  </>
   );
 }

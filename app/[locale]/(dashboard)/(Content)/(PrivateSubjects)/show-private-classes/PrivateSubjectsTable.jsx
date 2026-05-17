@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Card } from "@/components/ui/card";
 import { CircularProgress } from "@/components/ui/progress";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -27,16 +27,25 @@ import { useEffect, useState } from "react";
 import { usePrivateSubjectsHook } from "../hooks/usePrivateSubjectsHook";
 import { useDebounce } from "@/hooks/useDebounce";
 import CommonPagination from "@/components/CommonPagination";
+import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 
 export default function PrivateSubjectsTable() {
   const { data, loading, getData, deleteData, deletingId, pagination } =
     usePrivateSubjectsHook();
   const [searchQuery, setSearchQuery] = useState("");
-    const [page, setPage] = useState(1);
+  const [page, setPage] = useState(1);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [deletedData, setDeletedData] = useState(null);
 
   const t = useTranslations();
+  const locale = useLocale();
   const router = useRouter();
-  const locale = t("locale");
+
+  const handleDeleteConfirmed = async (id) => {
+    await deleteData(id);
+    setIsDeleteDialogOpen(false);
+    setDeletedData(null);
+  };
   const denounceSearch = useDebounce(searchQuery, 500);
   const columns = [
     { key: "name", label: t("PrivateSubjects.table.name") },
@@ -58,7 +67,8 @@ export default function PrivateSubjectsTable() {
     setPage(1);
   }, [searchQuery]);
   return (
-    <Card>
+    <>
+      <Card>
       <div className="p-4 flex justify-between items-center gap-4">
         <input
           type="text"
@@ -160,14 +170,14 @@ export default function PrivateSubjectsTable() {
                         />
                         {t("PrivateSubjects.table.actionCenter.edit")}
                       </DropdownMenuItem>
-                      <DropdownMenuItem
-                        onClick={() => deleteData(item.id)}
-                        disabled={deletingId === item.id}
+                       <DropdownMenuItem
+                        onClick={() => {
+                          setDeletedData(item);
+                          setIsDeleteDialogOpen(true);
+                        }}
                       >
                         <Icon icon="heroicons:trash" className="h-4 w-4 mx-2" />
-                        {deletingId === item.id
-                          ? t("PrivateSubjects.table.actionCenter.deleting")
-                          : t("PrivateSubjects.table.actionCenter.delete")}
+                        {t("PrivateSubjects.table.actionCenter.delete")}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -186,5 +196,22 @@ export default function PrivateSubjectsTable() {
       </div>
       <ToastContainer />
     </Card>
+
+    <DeleteConfirmationDialog
+      open={isDeleteDialogOpen}
+      onClose={() => {
+        setIsDeleteDialogOpen(false);
+        setDeletedData(null);
+      }}
+      onConfirm={() => handleDeleteConfirmed(deletedData?.id)}
+      title={t("PrivateSubjects.DeleteConfirmationDialog.title")}
+      description={t("PrivateSubjects.DeleteConfirmationDialog.description", { name: deletedData?.name })}
+      cancelText={t("PrivateSubjects.DeleteConfirmationDialog.cancelButtonText")}
+      actionText={t("PrivateSubjects.DeleteConfirmationDialog.confirmButtonText")}
+      loadingText={t("PrivateSubjects.DeleteConfirmationDialog.loadingText")}
+      defaultToast={false}
+      dir={locale === "ar" ? "rtl" : "ltr"}
+    />
+  </>
   );
 }

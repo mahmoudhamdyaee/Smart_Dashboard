@@ -23,14 +23,24 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useBranchesHook } from '../hooks/useBranchesHook';
+import DeleteConfirmationDialog from '@/components/delete-confirmation-dialog';
 
 export default function BranchesTable() {
     const { data, deleteData, loading, getData } = useBranchesHook();
     const t = useTranslations();
     const router = useRouter();
     const locale = t('locale');
+
+    const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+    const [deletedData, setDeletedData] = useState(null);
+
+    const handleDeleteConfirmed = async (id) => {
+        await deleteData(id);
+        setIsDeleteDialogOpen(false);
+        setDeletedData(null);
+    };
 
     const columns = [
         { key: 'title', label: t('Branches.ShowBranches.table.title') },
@@ -44,7 +54,8 @@ export default function BranchesTable() {
     }, [locale]);
 
     return (
-        <Card>
+        <>
+            <Card>
             <Table>
                 <TableHeader>
                     <TableRow>
@@ -117,7 +128,12 @@ export default function BranchesTable() {
                                                 />
                                                 {t('Branches.ShowBranches.table.ActionCenter.edit')}
                                             </DropdownMenuItem>
-                                            <DropdownMenuItem onClick={() => deleteData(item.id)}>
+                                            <DropdownMenuItem
+                                                onClick={() => {
+                                                    setDeletedData(item);
+                                                    setIsDeleteDialogOpen(true);
+                                                }}
+                                            >
                                                 <Icon icon='heroicons:trash' className='h-4 w-4 mx-2' />
                                                 {t('Branches.ShowBranches.table.ActionCenter.delete')}
                                             </DropdownMenuItem>
@@ -131,6 +147,23 @@ export default function BranchesTable() {
             </Table>
             <ToastContainer />
         </Card>
+
+        <DeleteConfirmationDialog
+            open={isDeleteDialogOpen}
+            onClose={() => {
+                setIsDeleteDialogOpen(false);
+                setDeletedData(null);
+            }}
+            onConfirm={() => handleDeleteConfirmed(deletedData?.id)}
+            title={t("Branches.ShowBranches.DeleteConfirmationDialog.title")}
+            description={t("Branches.ShowBranches.DeleteConfirmationDialog.description", { name: locale === 'ar' ? deletedData?.title_ar : deletedData?.title_en })}
+            cancelText={t("Branches.ShowBranches.DeleteConfirmationDialog.cancelButtonText")}
+            actionText={t("Branches.ShowBranches.DeleteConfirmationDialog.confirmButtonText")}
+            loadingText={t("Branches.ShowBranches.DeleteConfirmationDialog.loadingText")}
+            defaultToast={false}
+            dir={locale === "ar" ? "rtl" : "ltr"}
+        />
+    </>
     );
 }
 
