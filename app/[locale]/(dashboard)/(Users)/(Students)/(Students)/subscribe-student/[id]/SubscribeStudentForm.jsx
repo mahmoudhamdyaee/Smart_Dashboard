@@ -100,7 +100,7 @@ export default function SubscribeStudentForm() {
     { value: 2, label: t("Students.options.package") },
   ];
 
-  console.log("This is speciality", currentData?.specialty);
+  // console.log("This is speciality", currentData?.specialty);
 
   return (
     <>

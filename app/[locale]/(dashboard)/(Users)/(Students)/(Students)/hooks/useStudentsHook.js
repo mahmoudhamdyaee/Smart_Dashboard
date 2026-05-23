@@ -40,7 +40,7 @@ export const useStudentsHook = () => {
             authorization: `Bearer ${token}`,
             "Accept-Language": locale,
           },
-        }
+        },
       );
 
       if (!res.ok) {
@@ -74,7 +74,7 @@ export const useStudentsHook = () => {
             authorization: `Bearer ${token}`,
             Accept: "application/json",
           },
-        }
+        },
       );
 
       if (!res.ok) {
@@ -103,7 +103,7 @@ export const useStudentsHook = () => {
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       if (!res.ok) {
@@ -115,7 +115,7 @@ export const useStudentsHook = () => {
         response.data.map((grade) => ({
           value: grade.id,
           label: grade.name,
-        }))
+        })),
       );
     } catch (error) {
       console.error("Error fetching grades:", error);
@@ -137,7 +137,7 @@ export const useStudentsHook = () => {
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       if (!res.ok) {
@@ -185,7 +185,7 @@ export const useStudentsHook = () => {
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       const data = await res.json();
@@ -224,7 +224,7 @@ export const useStudentsHook = () => {
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       if (!res.ok) throw new Error("Failed to fetch data");
@@ -249,10 +249,11 @@ export const useStudentsHook = () => {
   // package by grade
   async function getPackages(gradeId, speciality, locale) {
     setLoadingPackages(true);
-
+    const specialityParams =
+      gradeId == 11 || gradeId == 12 ? `&grade_type=${speciality}` : "";
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/user/packages/by-grade?grade_id=${gradeId}&grade_type=${speciality}`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/user/packages/by-grade?grade_id=${gradeId}${specialityParams}`,
         {
           next: { revalidate: 0 },
           headers: {
@@ -260,7 +261,7 @@ export const useStudentsHook = () => {
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       if (!res.ok) throw new Error("Failed to fetch data");
@@ -307,7 +308,7 @@ export const useStudentsHook = () => {
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       const data = await res.json();
@@ -359,7 +360,7 @@ export const useStudentsHook = () => {
             authorization: `Bearer ${token}`,
           },
           next: { revalidate: 0 },
-        }
+        },
       );
       const data = await res.json();
 
@@ -394,7 +395,7 @@ export const useStudentsHook = () => {
         {
           method: "DELETE",
           headers: { authorization: `Bearer ${token}` },
-        }
+        },
       );
 
       if (res.ok) {
