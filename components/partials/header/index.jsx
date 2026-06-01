@@ -19,7 +19,7 @@ const NavTools = ({ isDesktop, isMobile, sidebarType, locale }) => {
   return (
     <div className="nav-tools flex items-center  gap-2">
       {/* --------------------- */}
-      {isDesktop && <Language />}
+       <Language />
       {isDesktop && <FullScreen />}
 
       {/* --------------------- */}

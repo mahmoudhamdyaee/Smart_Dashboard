@@ -29,11 +29,7 @@ const ChangePassword = () => {
 
   const newPassword = watch("newPassword") || "";
 
-  const passwordCriteria = {
-    length: newPassword.length >= 8,
-    lowercase: /[a-z]/.test(newPassword),
-    specialChar: /[\d\W\s]/.test(newPassword),
-  };
+ 
 
   const onSubmit = async (data) => {
     clearErrors();
@@ -57,7 +53,6 @@ const ChangePassword = () => {
           }),
         }
       );
-
       if (response.ok) {
         toast.success(t("userSettings.changePass.success"), {
           position: "top-right",
@@ -156,18 +151,7 @@ const ChangePassword = () => {
                   {...register("newPassword", {
                     required: t(
                       "userSettings.changePass.validation.newPassRequired"
-                    ),
-                    validate: {
-                      length: (value) =>
-                        value.length >= 8 ||
-                        t("userSettings.changePass.validation.minimum"),
-                      lowercase: (value) =>
-                        /[a-z]/.test(value) ||
-                        t("userSettings.changePass.validation.lowercase"),
-                      specialChar: (value) =>
-                        /[\d\W\s]/.test(value) ||
-                        t("userSettings.changePass.validation.symbol"),
-                    },
+                    )
                   })}
                   className={`${cn(
                     errors.newPassword && "border-red-500"
@@ -230,52 +214,7 @@ const ChangePassword = () => {
               </div>
             </div>
           </div>
-
-          <div className="mt-5 text-sm font-medium text-default-800">
-            {t("userSettings.changePass.passwordRequirements")}:
-          </div>
           <div className="mt-3 space-y-1.5">
-            {[
-              t("userSettings.changePass.validation.minimum"),
-              t("userSettings.changePass.validation.lowercase"),
-              t("userSettings.changePass.validation.symbol"),
-            ].map((item, index) => (
-              <div
-                className="flex items-center gap-1.5"
-                key={`requirement-${index}`}
-              >
-                <div
-                  className={cn(
-                    "w-1.5 h-1.5 rounded-full",
-                    passwordCriteria[
-                      index === 0
-                        ? "length"
-                        : index === 1
-                        ? "lowercase"
-                        : "specialChar"
-                    ]
-                      ? "bg-green-500"
-                      : "bg-red-500"
-                  )}
-                ></div>
-                <div
-                  className={cn(
-                    "text-xs",
-                    passwordCriteria[
-                      index === 0
-                        ? "length"
-                        : index === 1
-                        ? "lowercase"
-                        : "specialChar"
-                    ]
-                      ? "text-green-600"
-                      : "text-red-600"
-                  )}
-                >
-                  {item}
-                </div>
-              </div>
-            ))}
           </div>
 
           {collectErrors().length > 0 && (
