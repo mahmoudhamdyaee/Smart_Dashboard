@@ -29,11 +29,11 @@ const PersonalDetails = () => {
       try {
         const token = localStorage.getItem("token");
         const response = await fetch(
-          `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/dashboard/profile`,
+          `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/dashboard/profile`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
-              "ngrok-skip-browser-warning": "skip-browser-warning",
+              // "ngrok-skip-browser-warning": "skip-browser-warning",
             },
           }
         );
@@ -57,13 +57,13 @@ const PersonalDetails = () => {
     const token = localStorage.getItem("token");
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/dashboard/change-info`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/dashboard/change-info`,
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${token}`,
-            "ngrok-skip-browser-warning": "skip-browser-warning",
+            // "ngrok-skip-browser-warning": "skip-browser-warning",
             Accept: "application/json",
           },
           body: JSON.stringify(values),

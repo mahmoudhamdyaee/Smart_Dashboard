@@ -36,11 +36,11 @@ const ProfileInfo = ({ locale }) => {
       try {
         const token = localStorage.getItem("token");
         const response = await fetch(
-          `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/dashboard/profile`,
+          `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/dashboard/profile`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
-              "ngrok-skip-browser-warning": "skip-browser-warning",
+              // "ngrok-skip-browser-warning": "skip-browser-warning",
             },
           }
         );

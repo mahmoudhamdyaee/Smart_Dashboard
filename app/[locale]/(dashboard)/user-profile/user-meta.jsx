@@ -15,11 +15,11 @@ const UserMeta = () => {
     try {
       const token = localStorage.getItem("token");
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/dashboard/profile`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/dashboard/profile`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
-            "ngrok-skip-browser-warning": "skip-browser-warning",
+            // "ngrok-skip-browser-warning": "skip-browser-warning",
           },
         }
       );
@@ -44,12 +44,12 @@ const UserMeta = () => {
       try {
         const token = localStorage.getItem("token");
         const response = await fetch(
-          `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/dashboard/change-image`,
+          `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/dashboard/change-image`,
           {
             method: "POST",
             headers: {
               Authorization: `Bearer ${token}`,
-              "ngrok-skip-browser-warning": "skip-browser-warning",
+              // "ngrok-skip-browser-warning": "skip-browser-warning",
             },
             body: formData,
           }
@@ -79,7 +79,7 @@ const UserMeta = () => {
             width={124}
             height={124}
           />
-          <Button
+          {/* <Button
             asChild
             size="icon"
             className="h-8 w-8 rounded-full cursor-pointer absolute bottom-0 right-0"
@@ -91,7 +91,7 @@ const UserMeta = () => {
                 icon="heroicons:pencil-square"
               />
             </Label>
-          </Button>
+          </Button> */}
           <Input
             type="file"
             className="hidden"

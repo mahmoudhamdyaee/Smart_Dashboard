@@ -1168,7 +1168,7 @@
       "changePassword": "Change Password",
       "success": "Password changed successfully!",
       "validation": {
-        "minimum": "Minimum 8 characters long - the more, the better.",
+        "minimum": "Minimum 4 characters long - the more, the better.",
         "lowercase": "At least one lowercase character.",
         "symbol": "At least one number, symbol, or whitespace character.",
         "incorrectPassword": "The current password you entered is incorrect. Please try again.",
