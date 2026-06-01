@@ -37,13 +37,13 @@ const ChangePassword = () => {
     try {
       const token = localStorage.getItem("token");
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/dashboard/change-password`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/dashboard/change-password`,
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             Authorization: `Bearer ${token}`,
-            "ngrok-skip-browser-warning": "skip-browser-warning",
+            // "ngrok-skip-browser-warning": "skip-browser-warning",
             Accept: "application/json",
           },
           body: JSON.stringify({
@@ -74,7 +74,7 @@ const ChangePassword = () => {
             }
           );
         } else {
-          console.error("Failed to change password:", result.message);
+          toast.error(result.message);
         }
       } else {
         console.error("Failed to change password");
@@ -151,7 +151,11 @@ const ChangePassword = () => {
                   {...register("newPassword", {
                     required: t(
                       "userSettings.changePass.validation.newPassRequired"
-                    )
+                    ),
+                    minLength:{
+                      value:4,
+                      message:t("userSettings.changePass.validation.minimum")
+                    }
                   })}
                   className={`${cn(
                     errors.newPassword && "border-red-500"
