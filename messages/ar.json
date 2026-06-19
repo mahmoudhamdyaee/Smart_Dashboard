@@ -187,7 +187,9 @@
     "CurrnetOrders": "الطلبات الحالية",
     "CompletedOrders": "الطلبات المكتملة",
     "CollectedOrders": "الطلبات المحصلة",
-    "ShowTotalCopies": "الإحصائيات"
+    "ShowTotalCopies": "الإحصائيات",
+    "settlements": "التسويات",
+    "archived_settlements": "أرشيف التسويات"
   },
   "OnlinePackage": {
     "weekDay": "يوم الاسبوع",
@@ -3696,6 +3698,7 @@
     }
   },
   "settlements": {
+    "archive_title": "أرشيف تسويات المعلمين",
     "platformAccount": "حساب المنصة ",
     "academyAccount": "حساب معهد اسنكدرية ",
     "totalPrice": "حساب المدرسين",
@@ -3710,7 +3713,11 @@
       "name": "الاسم",
       "date": "التاريخ",
       "searchByName": "البحث باسم المعلم",
-      "selectDate": "اختر تاريخ"
+      "selectDate": "اختر تاريخ",
+      "fromDate": "من تاريخ",
+      "toDate": "إلى تاريخ",
+      "selectFromDate": "اختر تاريخ البداية",
+      "selectToDate": "اختر تاريخ النهاية"
     },
     "table": {
       "date": "التاريخ",
@@ -3724,7 +3731,12 @@
       "status": "الحالة",
       "salary": "السعر",
       "settle": "تسوية",
-      "actions": "الإجراء"
+      "actions": "الإجراء",
+      "elementary": "الابتدائي",
+      "middle": "المتوسط",
+      "high": "الثانوي",
+      "total": "الإجمالي",
+      "price": "السعر"
     },
     "toast": {
       "success": "تمت معالجة جميع التسويات بنجاح.",

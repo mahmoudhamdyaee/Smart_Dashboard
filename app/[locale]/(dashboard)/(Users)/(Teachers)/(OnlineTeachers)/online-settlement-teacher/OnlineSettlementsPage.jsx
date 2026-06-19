@@ -25,6 +25,7 @@ import { CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import PaginationSection from "./PaginationSection";
+import { ToastContainer } from "react-toastify";
 
 export default function OnlineSettlementsPage({ hook, session }) {
   const t = useTranslations();
@@ -276,6 +277,7 @@ export default function OnlineSettlementsPage({ hook, session }) {
         defaultToast={false}
         dir={locale === "ar" ? "rtl" : "ltr"}
       />
+      <ToastContainer/>
     </section>
   );
 }
