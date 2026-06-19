@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { Button } from "@/components/ui/button";
+import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 import { CircularProgress } from "@/components/ui/progress";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -20,7 +21,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
 import { CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
@@ -28,12 +28,13 @@ import PaginationSection from "./PaginationSection";
 
 export default function OnlineSettlementsPage({ hook, session }) {
   const t = useTranslations();
+  const locale = useLocale();
   const [selectedDate, setSelectedDate] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [debouncedDate, setDebouncedDate] = useState("");
-const [allopen,setallopen]=useState(false)
-const [oneopen,setoneopen]=useState(false)
+  const [oneopen, setoneopen] = useState(false);
+  const [settlementId, setSettlementId] = useState(null);
   const {
     settlements,
     fetchSettlementAccounts,
@@ -108,28 +109,26 @@ const [oneopen,setoneopen]=useState(false)
                 {settlementOptions?.percentage_45 || 0}
               </span>
             </p>
+            <p>
+              {t("settlements.totalPrice")}:{" "}
+              <span className="font-medium text-black">
+                {settlementOptions?.total_price || 0}
+              </span>
+            </p>
           </div>
         </div>
 
         {/* Settle Button & Dialog - Restricted */}
         {userHasAccess && (
-          <Dialog open={allopen} onOpenChange={setallopen}>
-            <DialogTrigger asChild>
-              <Button color="primary">{t("settlements.settleAll")}</Button>
-            </DialogTrigger>
-            <DialogContent>
-              <h3 className="text-lg font-bold">
-                {t("settlements.confirmTitle")}
-              </h3>
-              <p className="py-2">{t("settlements.confirmMessageAll")}</p>
-              <div className="flex justify-end gap-4 pt-2">
-                <Button variant="outline" onClick={()=>setallopen(false)}>{t("settlements.cancel")}</Button>
-                <Button color="success" onClick={()=>settleAllAccounts(debouncedSearch,debouncedDate)}>
-                  {t("settlements.confirm")}
-                </Button>
-              </div>
-            </DialogContent>
-          </Dialog>
+          <Button
+            color="primary"
+            onClick={() => {
+              setSettlementId("all");
+              setoneopen(true);
+            }}
+          >
+            {t("settlements.settleAll")}
+          </Button>
         )}
       </div>
 
@@ -191,14 +190,15 @@ const [oneopen,setoneopen]=useState(false)
           <TableHeader>
             <TableRow>
               <TableHead>{t("settlements.table.date")}</TableHead>
-              <TableHead>{t("settlements.table.time")}</TableHead>
+              {/* <TableHead>{t("settlements.table.time")}</TableHead> */}
               <TableHead>{t("settlements.table.hours")}</TableHead>
+              <TableHead>{t("settlements.table.grade")}</TableHead>
               <TableHead>{t("settlements.table.course")}</TableHead>
               <TableHead>{t("settlements.table.type")}</TableHead>
               <TableHead>{t("settlements.table.teacherName")}</TableHead>
               <TableHead>{t("settlements.table.userName")}</TableHead>
               <TableHead>{t("settlements.table.salary")}</TableHead>
-              <TableHead>{t("settlements.table.actions")}</TableHead>
+              {/* <TableHead>{t("settlements.table.actions")}</TableHead> */}
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -220,32 +220,24 @@ const [oneopen,setoneopen]=useState(false)
               settlements?.map((item) => (
                 <TableRow key={item.id}>
                   <TableCell>{item.date}</TableCell>
-                  <TableCell>{item.start_time}</TableCell>
+                  {/* <TableCell>{item.start_time}</TableCell> */}
                   <TableCell>{item.hours}</TableCell>
+                  <TableCell>{item.grade}</TableCell>
                   <TableCell>{item.course}</TableCell>
                   <TableCell>{item.type}</TableCell>
                   <TableCell>{item.teacher}</TableCell>
                   <TableCell>{item.user}</TableCell>
-                  <TableCell>${item.salary}</TableCell>
-                  <TableCell>
-                    <Dialog open={oneopen} onOpenChange={setoneopen}>
-                      <DialogTrigger asChild>
-                        <Button>{t("settlements.table.settle")}</Button>
-                      </DialogTrigger>
-                      <DialogContent dir="rtl">
-                        <h3 className="text-lg font-bold">
-                          {t("settlements.confirmTitle")}
-                        </h3>
-                        <p className="py-2">{t("settlements.confirmMessage")}</p>
-                        <div className="flex justify-end gap-4 pt-2">
-                          <Button onClick={()=>settleOneAccount(item.id,debouncedSearch,debouncedDate)}>
-                            {t("settlements.confirm")}
-                          </Button>
-                          <Button variant="outline" onClick={()=>setoneopen(false)}>{t("settlements.cancel")}</Button>
-                        </div>
-                      </DialogContent>
-                    </Dialog>
-                  </TableCell>
+                  <TableCell>{item.salary}</TableCell>
+                  {/* <TableCell>
+                    <Button
+                      onClick={() => {
+                        setSettlementId(item.id);
+                        setoneopen(true);
+                      }}
+                    >
+                      {t("settlements.table.settle")}
+                    </Button>
+                  </TableCell> */}
                 </TableRow>
               ))
             )}
@@ -257,6 +249,32 @@ const [oneopen,setoneopen]=useState(false)
         totalPages={settlementsPagination?.last_page}
         currentPage={settlementsPage}
         onPageChange={(val) => setSettlementsPage(val)}
+      />
+
+      <DeleteConfirmationDialog
+        open={oneopen}
+        onClose={() => {
+          setoneopen(false);
+          setSettlementId(null);
+        }}
+        onConfirm={async () => {
+          if (settlementId === "all") {
+            await settleAllAccounts(debouncedSearch, debouncedDate);
+          } else if (settlementId) {
+            await settleOneAccount(settlementId, debouncedSearch, debouncedDate);
+          }
+        }}
+        title={t("settlements.confirmTitle")}
+        description={
+          settlementId === "all"
+            ? t("settlements.confirmMessageAll")
+            : t("settlements.confirmMessage")
+        }
+        cancelText={t("settlements.cancel")}
+        actionText={t("settlements.confirm")}
+        loadingText={t("settlements.confirm")}
+        defaultToast={false}
+        dir={locale === "ar" ? "rtl" : "ltr"}
       />
     </section>
   );

@@ -3698,6 +3698,7 @@
   "settlements": {
     "platformAccount": "حساب المنصة ",
     "academyAccount": "حساب معهد اسنكدرية ",
+    "totalPrice": "حساب المدرسين",
     "title": "تسويات المعلمين ",
     "settleAll": "تسوية جميع الحسابات",
     "confirmTitle": "تأكيد التسوية",
@@ -3715,6 +3716,7 @@
       "date": "التاريخ",
       "time": "الوقت",
       "hours": "الساعات",
+      "grade": "الصف",
       "course": "المادة",
       "type": "النوع",
       "teacherName": "اسم المعلم",

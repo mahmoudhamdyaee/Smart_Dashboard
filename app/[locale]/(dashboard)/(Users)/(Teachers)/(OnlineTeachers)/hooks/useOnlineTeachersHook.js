@@ -342,6 +342,7 @@ export const useOnlineTeachersHook = () => {
           headers: {
             authorization: `Bearer ${token}`,
             Accept: "application/json",
+            "Accept-Language": locale,
           },
         },
       );
@@ -389,7 +390,7 @@ export const useOnlineTeachersHook = () => {
     setLoading(true);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/single-settlement/${id}`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/single-settlement/${id}`,
         {
           method: "POST",
           headers: {

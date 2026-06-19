@@ -3689,6 +3689,7 @@
   "settlements": {
     "platformAccount": "Platform Account ",
     "academyAccount": "Alexandria Institute ",
+    "totalPrice": "Teachers Account",
     "title": "Online Teacher Settlements",
     "settleAll": "Settle All Accounts",
     "confirmTitle": "Confirm Settlement",
@@ -3706,6 +3707,7 @@
       "date": "Date",
       "time": "Time",
       "hours": "Hours",
+      "grade": "Grade",
       "course": "Course",
       "type": "Type",
       "teacherName": "Teacher Name",
