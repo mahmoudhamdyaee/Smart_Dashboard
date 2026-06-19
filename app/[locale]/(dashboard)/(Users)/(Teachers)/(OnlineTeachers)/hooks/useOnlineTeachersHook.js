@@ -321,7 +321,8 @@ export const useOnlineTeachersHook = () => {
   async function fetchSettlementAccounts(
     page = 1,
     searchQuery = "",
-    dateQuery = "",
+    fromDateQuery = "",
+    toDateQuery = "",
   ) {
     setLoading(true);
     try {
@@ -332,8 +333,12 @@ export const useOnlineTeachersHook = () => {
         queryParams += `&name=${encodeURIComponent(searchQuery)}`;
       }
 
-      if (dateQuery) {
-        queryParams += `&date=${dateQuery}`;
+      if (fromDateQuery) {
+        queryParams += `&from_date=${fromDateQuery}`;
+      }
+
+      if (toDateQuery) {
+        queryParams += `&to_date=${toDateQuery}`;
       }
 
       const res = await fetch(
@@ -360,7 +365,7 @@ export const useOnlineTeachersHook = () => {
   }
 
   // POST /api/admin/teachers/settlement (settle all)
-  async function settleAllAccounts(searchQuery, dateQuery) {
+  async function settleAllAccounts(searchQuery, fromDateQuery, toDateQuery) {
     setLoading(true);
     try {
       const res = await fetch(
@@ -376,7 +381,7 @@ export const useOnlineTeachersHook = () => {
       const result = await res.json();
       if (res.ok) {
         toast.success(t("settlements.toast.success"));
-        fetchSettlementAccounts(settlementsPage, searchQuery, dateQuery);
+        fetchSettlementAccounts(settlementsPage, searchQuery, fromDateQuery, toDateQuery);
       } else {
         toast.error(result.message || t("settlements.toast.failed"));
       }
@@ -386,7 +391,7 @@ export const useOnlineTeachersHook = () => {
       setLoading(false);
     }
   }
-  async function settleOneAccount(id, searchQuery, dateQuery) {
+  async function settleOneAccount(id, searchQuery, fromDateQuery, toDateQuery) {
     setLoading(true);
     try {
       const res = await fetch(
@@ -402,7 +407,7 @@ export const useOnlineTeachersHook = () => {
       const result = await res.json();
       if (res.ok) {
         toast.success(result.message || t("settlements.toast.success"));
-        fetchSettlementAccounts(settlementsPage, searchQuery, dateQuery);
+        fetchSettlementAccounts(settlementsPage, searchQuery, fromDateQuery, toDateQuery);
       } else {
         toast.error(result.message || t("settlements.toast.failed"));
       }

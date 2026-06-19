@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
@@ -41,6 +42,7 @@ export default function SettlementsTable({
 }) {
   const t = useTranslations();
   const locale = useLocale();
+  const router = useRouter();
   const [fromDate, setFromDate] = useState(null);
   const [toDate, setToDate] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -267,11 +269,7 @@ export default function SettlementsTable({
               </TableHead>
               <TableHead
                 rowSpan={2}
-                className={cn(
-                  "rtl:text-center border font-semibold align-middle",
-                  !isArchive &&
-                    "border-e-2 border-e-slate-300 dark:border-e-slate-700",
-                )}
+                className="rtl:text-center border font-semibold align-middle border-e-2 border-e-slate-300 dark:border-e-slate-700"
               >
                 {t("settlements.table.total")}
               </TableHead>
@@ -333,18 +331,19 @@ export default function SettlementsTable({
               </TableRow>
             ) : (
               settlements?.map((item) => (
-                <TableRow key={item.teacher_id}>
-                  <TableCell className="font-medium border border-e-2 border-e-slate-300 dark:border-e-slate-700">
-                    <Link
-                      href={
-                        isArchive
-                          ? `/${locale}/archived-settlements/${item.teacher_id}`
-                          : `/${locale}/online-settlements/${item.teacher_id}`
-                      }
-                      className="text-primary block cursor-pointer"
-                    >
-                      {item.teacher_name}
-                    </Link>
+                <TableRow
+                  key={item.teacher_id}
+                  onClick={() =>
+                    router.push(
+                      isArchive
+                        ? `/${locale}/archived-settlements/${item.teacher_id}`
+                        : `/${locale}/online-settlements/${item.teacher_id}`,
+                    )
+                  }
+                  className="cursor-pointer hover:bg-muted/50"
+                >
+                  <TableCell className="rtl:text-center border border-e-2 border-e-slate-300 dark:border-e-slate-700">
+                    {item.teacher_name}
                   </TableCell>
                   <TableCell className="rtl:text-center border">
                     {item.elementary?.hours ?? 0}
@@ -374,9 +373,13 @@ export default function SettlementsTable({
                     {item.total?.price ?? 0}
                   </TableCell>
                   {!isArchive && (
-                    <TableCell className="rtl:text-center border">
+                    <TableCell
+                      className="rtl:text-center border"
+                      onClick={(e) => e.stopPropagation()}
+                    >
                       <Button
-                        onClick={() => {
+                        onClick={(e) => {
+                          e.stopPropagation();
                           setSettlementId(item.teacher_id);
                           setoneopen(true);
                         }}

@@ -30,10 +30,12 @@ import { ToastContainer } from "react-toastify";
 export default function OnlineSettlementsPage({ hook, session }) {
   const t = useTranslations();
   const locale = useLocale();
-  const [selectedDate, setSelectedDate] = useState(null);
+  const [fromDate, setFromDate] = useState(null);
+  const [toDate, setToDate] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
-  const [debouncedDate, setDebouncedDate] = useState("");
+  const [debouncedFromDate, setDebouncedFromDate] = useState("");
+  const [debouncedToDate, setDebouncedToDate] = useState("");
   const [oneopen, setoneopen] = useState(false);
   const [settlementId, setSettlementId] = useState(null);
   const {
@@ -61,29 +63,51 @@ export default function OnlineSettlementsPage({ hook, session }) {
     return () => clearTimeout(timer);
   }, [searchQuery]);
 
-  // Debounced search for date
+  // Debounced search for from date
   useEffect(() => {
     const timer = setTimeout(() => {
-      if (selectedDate) {
-        const formattedDate = format(selectedDate, "yyyy-MM-dd");
-        setDebouncedDate(formattedDate);
+      if (fromDate) {
+        const formattedDate = format(fromDate, "yyyy-MM-dd");
+        setDebouncedFromDate(formattedDate);
       } else {
-        setDebouncedDate("");
+        setDebouncedFromDate("");
       }
     }, 500);
     return () => clearTimeout(timer);
-  }, [selectedDate]);
+  }, [fromDate]);
+
+  // Debounced search for to date
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (toDate) {
+        const formattedDate = format(toDate, "yyyy-MM-dd");
+        setDebouncedToDate(formattedDate);
+      } else {
+        setDebouncedToDate("");
+      }
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [toDate]);
 
   // Reset page to 1 on search
   useEffect(() => {
-    if (debouncedSearch !== "" || debouncedDate !== "") {
+    if (
+      debouncedSearch !== "" ||
+      debouncedFromDate !== "" ||
+      debouncedToDate !== ""
+    ) {
       setSettlementsPage(1);
     }
-  }, [debouncedSearch, debouncedDate, setSettlementsPage]);
+  }, [debouncedSearch, debouncedFromDate, debouncedToDate, setSettlementsPage]);
 
   useEffect(() => {
-    fetchSettlementAccounts(settlementsPage, debouncedSearch, debouncedDate);
-  }, [settlementsPage, debouncedSearch, debouncedDate]);
+    fetchSettlementAccounts(
+      settlementsPage,
+      debouncedSearch,
+      debouncedFromDate,
+      debouncedToDate
+    );
+  }, [settlementsPage, debouncedSearch, debouncedFromDate, debouncedToDate]);
 
   return (
     <section className="py-6">
@@ -137,7 +161,7 @@ export default function OnlineSettlementsPage({ hook, session }) {
       <Card>
         {/* Search Filters */}
         <div className="p-4 space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Name Search */}
             <div>
               <label className="text-sm font-medium mb-2 block">
@@ -152,10 +176,10 @@ export default function OnlineSettlementsPage({ hook, session }) {
               />
             </div>
 
-            {/* Date Picker */}
+            {/* From Date Picker */}
             <div>
               <label className="text-sm font-medium mb-2 block">
-                {t("settlements.filters.date")}
+                {t("settlements.filters.fromDate")}
               </label>
               <Popover>
                 <PopoverTrigger asChild>
@@ -163,22 +187,55 @@ export default function OnlineSettlementsPage({ hook, session }) {
                     variant="outline"
                     className={cn(
                       "w-full justify-start text-left font-normal",
-                      !selectedDate && "text-muted-foreground"
+                      !fromDate && "text-muted-foreground"
                     )}
                   >
                     <CalendarIcon className="mr-2 h-4 w-4" />
-                    {selectedDate ? (
-                      format(selectedDate, "PPP")
+                    {fromDate ? (
+                      format(fromDate, "PPP")
                     ) : (
-                      <span>{t("settlements.filters.selectDate")}</span>
+                      <span>{t("settlements.filters.selectFromDate")}</span>
                     )}
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-0" align="start">
                   <Calendar
                     mode="single"
-                    selected={selectedDate}
-                    onSelect={setSelectedDate}
+                    selected={fromDate}
+                    onSelect={setFromDate}
+                    initialFocus
+                  />
+                </PopoverContent>
+              </Popover>
+            </div>
+
+            {/* To Date Picker */}
+            <div>
+              <label className="text-sm font-medium mb-2 block">
+                {t("settlements.filters.toDate")}
+              </label>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant="outline"
+                    className={cn(
+                      "w-full justify-start text-left font-normal",
+                      !toDate && "text-muted-foreground"
+                    )}
+                  >
+                    <CalendarIcon className="mr-2 h-4 w-4" />
+                    {toDate ? (
+                      format(toDate, "PPP")
+                    ) : (
+                      <span>{t("settlements.filters.selectToDate")}</span>
+                    )}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                  <Calendar
+                    mode="single"
+                    selected={toDate}
+                    onSelect={setToDate}
                     initialFocus
                   />
                 </PopoverContent>
@@ -205,8 +262,8 @@ export default function OnlineSettlementsPage({ hook, session }) {
           <TableBody>
             {loading ? (
               <TableRow>
-                <TableCell colSpan={7} className="text-center">
-                  <CircularProgress loading size="xs" className="w-6 h-6" />
+                <TableCell colSpan={7} className="text-center h-[200px]">
+                  <CircularProgress loading size="xs" className="w-6 h-6 mx-auto" />
                 </TableCell>
               </TableRow>
             ) : settlements?.length === 0 ? (
@@ -260,9 +317,9 @@ export default function OnlineSettlementsPage({ hook, session }) {
         }}
         onConfirm={async () => {
           if (settlementId === "all") {
-            await settleAllAccounts(debouncedSearch, debouncedDate);
+            await settleAllAccounts(debouncedSearch, debouncedFromDate, debouncedToDate);
           } else if (settlementId) {
-            await settleOneAccount(settlementId, debouncedSearch, debouncedDate);
+            await settleOneAccount(settlementId, debouncedSearch, debouncedFromDate, debouncedToDate);
           }
         }}
         title={t("settlements.confirmTitle")}

@@ -78,12 +78,12 @@ export default function TeacherBookingsTable({ loading, teacher, bookings }) {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>{t("settlements.table.course")}</TableHead>
-              <TableHead>{t("settlements.table.grade")}</TableHead>
-              <TableHead>{t("settlements.table.userName")}</TableHead>
               <TableHead>{t("settlements.table.date")}</TableHead>
-              <TableHead>{t("settlements.table.type")}</TableHead>
               <TableHead>{t("settlements.table.hours")}</TableHead>
+              <TableHead>{t("settlements.table.grade")}</TableHead>
+              <TableHead>{t("settlements.table.course")}</TableHead>
+              <TableHead>{t("settlements.table.type")}</TableHead>
+              <TableHead>{t("settlements.table.userName")}</TableHead>
               <TableHead>{t("settlements.table.salary")}</TableHead>
             </TableRow>
           </TableHeader>
@@ -109,16 +109,16 @@ export default function TeacherBookingsTable({ loading, teacher, bookings }) {
             ) : (
               bookings.map((item, index) => (
                 <TableRow key={item.id || index}>
+                  <TableCell>{item.date || "---"}</TableCell>
+                  <TableCell>{item.hours || 0}</TableCell>
+                  <TableCell>{item.grade || "---"}</TableCell>
                   <TableCell className="font-medium">
                     {item.course || "---"}
                   </TableCell>
-                  <TableCell>{item.grade || "---"}</TableCell>
+                  <TableCell>{item.type || "---"}</TableCell>
                   <TableCell className="font-medium">
                     {item.user || "---"}
                   </TableCell>
-                  <TableCell>{item.date || "---"}</TableCell>
-                  <TableCell>{item.type || "---"}</TableCell>
-                  <TableCell>{item.hours || 0}</TableCell>
                   <TableCell className="font-semibold">
                     {item.salary ?? 0}
                   </TableCell>
