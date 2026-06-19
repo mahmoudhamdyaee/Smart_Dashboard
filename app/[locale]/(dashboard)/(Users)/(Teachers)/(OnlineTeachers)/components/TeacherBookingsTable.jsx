@@ -1,0 +1,133 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { Card } from "@/components/ui/card";
+import { CircularProgress } from "@/components/ui/progress";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { cn } from "@/lib/utils";
+
+export default function TeacherBookingsTable({ loading, teacher, bookings }) {
+  const t = useTranslations();
+
+  return (
+    <section className="py-6 space-y-6">
+      {/* Teacher Details Card */}
+      {loading ? (
+        <Card className="p-6 flex justify-center items-center h-[120px]">
+          <CircularProgress loading size="xs" className="w-6 h-6 mx-auto" />
+        </Card>
+      ) : teacher ? (
+        <Card className="p-6">
+          <h3 className="text-xl font-medium text-default-800 mb-4 border-b pb-2">
+            {t("settlements.bookings.teacherDetails")}
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+            <div>
+              <span className="font-semibold text-muted-foreground block mb-1">
+                {t("settlements.table.teacherName")}
+              </span>
+              <span className="font-medium text-black dark:text-white">
+                {teacher.name || "---"}
+              </span>
+            </div>
+            <div>
+              <span className="font-semibold text-muted-foreground block mb-1">
+                {t("settlements.bookings.email")}
+              </span>
+              <span className="font-medium text-black dark:text-white">
+                {teacher.email || "---"}
+              </span>
+            </div>
+            <div>
+              <span className="font-semibold text-muted-foreground block mb-1">
+                {t("Teachers.table.phone")}
+              </span>
+              <span className="font-medium text-black dark:text-white">
+                {teacher.phone || "---"}
+              </span>
+            </div>
+            <div>
+              <span className="font-semibold text-muted-foreground block mb-1">
+                {t("settlements.bookings.gender")}
+              </span>
+              <span className="font-medium text-black dark:text-white">
+                {teacher.gender
+                  ? t(`settlements.bookings.${teacher.gender.toLowerCase()}`)
+                  : "---"}
+              </span>
+            </div>
+          </div>
+        </Card>
+      ) : null}
+
+      {/* Bookings Card */}
+      <Card>
+        <div className="p-4 border-b">
+          <h3 className="text-xl font-medium text-default-800">
+            {t("settlements.bookings.title")}
+          </h3>
+        </div>
+
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>{t("settlements.table.course")}</TableHead>
+              <TableHead>{t("settlements.table.grade")}</TableHead>
+              <TableHead>{t("settlements.table.userName")}</TableHead>
+              <TableHead>{t("settlements.table.date")}</TableHead>
+              <TableHead>{t("settlements.table.type")}</TableHead>
+              <TableHead>{t("settlements.table.hours")}</TableHead>
+              <TableHead>{t("settlements.table.salary")}</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {loading ? (
+              <TableRow>
+                <TableCell colSpan={10} className="text-center h-[200px]">
+                  <CircularProgress
+                    loading
+                    size="xs"
+                    className="w-6 h-6 mx-auto"
+                  />
+                </TableCell>
+              </TableRow>
+            ) : bookings?.length === 0 ? (
+              <TableRow>
+                <TableCell colSpan={10} className="text-center">
+                  <div className="flex justify-center items-center h-[200px] text-muted-foreground">
+                    {t("settlements.noData")}
+                  </div>
+                </TableCell>
+              </TableRow>
+            ) : (
+              bookings.map((item, index) => (
+                <TableRow key={item.id || index}>
+                  <TableCell className="font-medium">
+                    {item.course || "---"}
+                  </TableCell>
+                  <TableCell>{item.grade || "---"}</TableCell>
+                  <TableCell className="font-medium">
+                    {item.user || "---"}
+                  </TableCell>
+                  <TableCell>{item.date || "---"}</TableCell>
+                  <TableCell>{item.type || "---"}</TableCell>
+                  <TableCell>{item.hours || 0}</TableCell>
+                  <TableCell className="font-semibold">
+                    {item.salary ?? 0}
+                  </TableCell>
+                </TableRow>
+              ))
+            )}
+          </TableBody>
+        </Table>
+      </Card>
+    </section>
+  );
+}

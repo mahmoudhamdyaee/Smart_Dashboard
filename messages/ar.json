@@ -188,8 +188,8 @@
     "CompletedOrders": "الطلبات المكتملة",
     "CollectedOrders": "الطلبات المحصلة",
     "ShowTotalCopies": "الإحصائيات",
-    "settlements": "التسويات",
-    "archived_settlements": "أرشيف التسويات"
+    "settlements": "تصفية حساب المعلمين",
+    "archived_settlements": "أرشيف التصفيات"
   },
   "OnlinePackage": {
     "weekDay": "يوم الاسبوع",
@@ -3735,7 +3735,7 @@
       "elementary": "الابتدائي",
       "middle": "المتوسط",
       "high": "الثانوي",
-      "total": "الإجمالي",
+      "total": "السعر الإجمالي",
       "price": "السعر"
     },
     "toast": {
@@ -3743,7 +3743,15 @@
       "failed": "فشلت عملية التسوية. حاول مرة أخرى."
     },
     "loading": "جاري تحميل بيانات التسوية...",
-    "noData": "لا توجد سجلات تسوية حالياً."
+    "noData": "لا توجد سجلات تسوية حالياً.",
+    "bookings": {
+      "title": "حجوزات المعلم",
+      "teacherDetails": "تفاصيل المعلم",
+      "email": "البريد الإلكتروني",
+      "gender": "الجنس",
+      "male": "ذكر",
+      "female": "أنثى"
+    }
   },
   "PrivateSubjects": {
     "title": "مواد التدريس المنزلي",

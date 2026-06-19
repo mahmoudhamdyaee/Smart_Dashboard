@@ -3734,7 +3734,15 @@
       "failed": "Settlement failed. Please try again."
     },
     "loading": "Loading settlement data...",
-    "noData": "No settlement records available."
+    "noData": "No settlement records available.",
+    "bookings": {
+      "title": "Teacher Bookings",
+      "teacherDetails": "Teacher Details",
+      "email": "Email",
+      "gender": "Gender",
+      "male": "Male",
+      "female": "Female"
+    }
   },
   "PrivateSubjects": {
     "title": "Private Subjects",

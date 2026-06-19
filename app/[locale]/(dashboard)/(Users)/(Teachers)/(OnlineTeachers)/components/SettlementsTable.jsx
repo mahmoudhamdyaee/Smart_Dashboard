@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 import { CircularProgress } from "@/components/ui/progress";
@@ -108,9 +109,7 @@ export default function SettlementsTable({
     <section className="py-6">
       {/* Title */}
       <div className="pb-6">
-        <h2 className="text-2xl font-medium text-default-800">
-          {title}
-        </h2>
+        <h2 className="text-2xl font-medium text-default-800">{title}</h2>
       </div>
 
       {/* Percentages - Always visible */}
@@ -242,24 +241,48 @@ export default function SettlementsTable({
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead rowSpan={2} className="border font-semibold align-middle border-e-2 border-e-slate-300 dark:border-e-slate-700">
+              <TableHead
+                rowSpan={2}
+                className="border font-semibold align-middle border-e-2 border-e-slate-300 dark:border-e-slate-700"
+              >
                 {t("settlements.table.teacherName")}
               </TableHead>
-              <TableHead colSpan={2} className="rtl:text-center border font-semibold border-e-2 border-e-slate-300 dark:border-e-slate-700">
+              <TableHead
+                colSpan={2}
+                className="rtl:text-center border font-semibold border-e-2 border-e-slate-300 dark:border-e-slate-700"
+              >
                 {t("settlements.table.elementary")}
               </TableHead>
-              <TableHead colSpan={2} className="rtl:text-center border font-semibold border-e-2 border-e-slate-300 dark:border-e-slate-700">
+              <TableHead
+                colSpan={2}
+                className="rtl:text-center border font-semibold border-e-2 border-e-slate-300 dark:border-e-slate-700"
+              >
                 {t("settlements.table.middle")}
               </TableHead>
-              <TableHead colSpan={2} className="rtl:text-center border font-semibold border-e-2 border-e-slate-300 dark:border-e-slate-700">
+              <TableHead
+                colSpan={2}
+                className="rtl:text-center border font-semibold border-e-2 border-e-slate-300 dark:border-e-slate-700"
+              >
                 {t("settlements.table.high")}
               </TableHead>
-              <TableHead rowSpan={2} className={cn("rtl:text-center border font-semibold align-middle", !isArchive && "border-e-2 border-e-slate-300 dark:border-e-slate-700")}>
+              <TableHead
+                rowSpan={2}
+                className={cn(
+                  "rtl:text-center border font-semibold align-middle",
+                  !isArchive &&
+                    "border-e-2 border-e-slate-300 dark:border-e-slate-700",
+                )}
+              >
                 {t("settlements.table.total")}
               </TableHead>
               {!isArchive && (
-                <TableHead rowSpan={2} className="rtl:text-center border font-semibold align-middle">
-                  <span className="block text-center">{t("settlements.table.actions")}</span>
+                <TableHead
+                  rowSpan={2}
+                  className="rtl:text-center border font-semibold align-middle"
+                >
+                  <span className="block text-center">
+                    {t("settlements.table.actions")}
+                  </span>
                 </TableHead>
               )}
             </TableRow>
@@ -280,15 +303,24 @@ export default function SettlementsTable({
                 {t("settlements.table.hours")}
               </TableHead>
               <TableHead className="rtl:text-center border border-e-2 border-e-slate-300 dark:border-e-slate-700">
-                <span className="block text-center">{t("settlements.table.price")}</span>
+                <span className="block text-center">
+                  {t("settlements.table.price")}
+                </span>
               </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {loading ? (
               <TableRow>
-                <TableCell colSpan={isArchive ? 8 : 9} className="text-center h-[200px]">
-                  <CircularProgress loading size="xs" className="w-6 h-6 mx-auto" />
+                <TableCell
+                  colSpan={isArchive ? 8 : 9}
+                  className="text-center h-[200px]"
+                >
+                  <CircularProgress
+                    loading
+                    size="xs"
+                    className="w-6 h-6 mx-auto"
+                  />
                 </TableCell>
               </TableRow>
             ) : settlements?.length === 0 ? (
@@ -303,7 +335,16 @@ export default function SettlementsTable({
               settlements?.map((item) => (
                 <TableRow key={item.teacher_id}>
                   <TableCell className="font-medium border border-e-2 border-e-slate-300 dark:border-e-slate-700">
-                    {item.teacher_name}
+                    <Link
+                      href={
+                        isArchive
+                          ? `/${locale}/archived-settlements/${item.teacher_id}`
+                          : `/${locale}/online-settlements/${item.teacher_id}`
+                      }
+                      className="text-primary block cursor-pointer"
+                    >
+                      {item.teacher_name}
+                    </Link>
                   </TableCell>
                   <TableCell className="rtl:text-center border">
                     {item.elementary?.hours ?? 0}
@@ -323,7 +364,13 @@ export default function SettlementsTable({
                   <TableCell className="rtl:text-center border border-e-2 border-e-slate-300 dark:border-e-slate-700">
                     {item.high?.price ?? 0}
                   </TableCell>
-                  <TableCell className={cn("rtl:text-center font-semibold border", !isArchive && "border-e-2 border-e-slate-300 dark:border-e-slate-700")}>
+                  <TableCell
+                    className={cn(
+                      "rtl:text-center font-semibold border",
+                      !isArchive &&
+                        "border-e-2 border-e-slate-300 dark:border-e-slate-700",
+                    )}
+                  >
                     {item.total?.price ?? 0}
                   </TableCell>
                   {!isArchive && (
@@ -394,7 +441,7 @@ export default function SettlementsTable({
           dir={locale === "ar" ? "rtl" : "ltr"}
         />
       )}
-      <ToastContainer/>
+      <ToastContainer />
     </section>
   );
 }
