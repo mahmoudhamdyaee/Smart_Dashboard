@@ -187,7 +187,9 @@
     "CurrnetOrders": "الطلبات الحالية",
     "CompletedOrders": "الطلبات المكتملة",
     "CollectedOrders": "الطلبات المحصلة",
-    "ShowTotalCopies": "الإحصائيات"
+    "ShowTotalCopies": "الإحصائيات",
+    "settlements": "تصفية حساب المعلمين",
+    "archived_settlements": "أرشيف التصفيات"
   },
   "OnlinePackage": {
     "weekDay": "يوم الاسبوع",
@@ -3696,8 +3698,10 @@
     }
   },
   "settlements": {
+    "archive_title": "أرشيف تسويات المعلمين",
     "platformAccount": "حساب المنصة ",
-    "academyAccount": "حساب معهد اسنكدرية ",
+    "academyAccount": "حساب معهد اسكندرية ",
+    "totalPrice": "حساب المدرسين",
     "title": "تسويات المعلمين ",
     "settleAll": "تسوية جميع الحسابات",
     "confirmTitle": "تأكيد التسوية",
@@ -3709,12 +3713,17 @@
       "name": "الاسم",
       "date": "التاريخ",
       "searchByName": "البحث باسم المعلم",
-      "selectDate": "اختر تاريخ"
+      "selectDate": "اختر تاريخ",
+      "fromDate": "من تاريخ",
+      "toDate": "إلى تاريخ",
+      "selectFromDate": "اختر تاريخ البداية",
+      "selectToDate": "اختر تاريخ النهاية"
     },
     "table": {
       "date": "التاريخ",
       "time": "الوقت",
       "hours": "الساعات",
+      "grade": "الصف",
       "course": "المادة",
       "type": "النوع",
       "teacherName": "اسم المعلم",
@@ -3722,14 +3731,27 @@
       "status": "الحالة",
       "salary": "السعر",
       "settle": "تسوية",
-      "actions": "الإجراء"
+      "actions": "الإجراء",
+      "elementary": "الابتدائي",
+      "middle": "المتوسط",
+      "high": "الثانوي",
+      "total": "السعر الإجمالي",
+      "price": "السعر"
     },
     "toast": {
       "success": "تمت معالجة جميع التسويات بنجاح.",
       "failed": "فشلت عملية التسوية. حاول مرة أخرى."
     },
     "loading": "جاري تحميل بيانات التسوية...",
-    "noData": "لا توجد سجلات تسوية حالياً."
+    "noData": "لا توجد سجلات تسوية حالياً.",
+    "bookings": {
+      "title": "حجوزات المعلم",
+      "teacherDetails": "تفاصيل المعلم",
+      "email": "البريد الإلكتروني",
+      "gender": "الجنس",
+      "male": "ذكر",
+      "female": "أنثى"
+    }
   },
   "PrivateSubjects": {
     "title": "مواد التدريس المنزلي",

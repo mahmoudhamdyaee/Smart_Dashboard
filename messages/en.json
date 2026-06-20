@@ -192,7 +192,9 @@
     "CurrnetOrders": "Current Orders",
     "CompletedOrders": "Completed Orders",
     "CollectedOrders": "Collected Orders",
-    "ShowTotalCopies": "Statistics"
+    "ShowTotalCopies": "Statistics",
+    "settlements": "Settlements",
+    "archived_settlements": "Archived Settlements"
   },
   "OnlinePackage": {
     "EditOnlinePackage": {
@@ -3687,8 +3689,10 @@
     }
   },
   "settlements": {
+    "archive_title": "Archived Teacher Settlements",
     "platformAccount": "Platform Account ",
     "academyAccount": "Alexandria Institute ",
+    "totalPrice": "Teachers Account",
     "title": "Online Teacher Settlements",
     "settleAll": "Settle All Accounts",
     "confirmTitle": "Confirm Settlement",
@@ -3700,12 +3704,17 @@
       "name": "Name",
       "date": "Date",
       "searchByName": "Search by teacher name",
-      "selectDate": "Select a date"
+      "selectDate": "Select a date",
+      "fromDate": "From Date",
+      "toDate": "To Date",
+      "selectFromDate": "Select From Date",
+      "selectToDate": "Select To Date"
     },
     "table": {
       "date": "Date",
       "time": "Time",
       "hours": "Hours",
+      "grade": "Grade",
       "course": "Course",
       "type": "Type",
       "teacherName": "Teacher Name",
@@ -3713,14 +3722,27 @@
       "status": "Status",
       "salary": "Salary",
       "settle": "Settle",
-      "actions": "Action"
+      "actions": "Action",
+      "elementary": "Elementary",
+      "middle": "Middle",
+      "high": "High",
+      "total": "Total",
+      "price": "Price"
     },
     "toast": {
       "success": "All settlements processed successfully.",
       "failed": "Settlement failed. Please try again."
     },
     "loading": "Loading settlement data...",
-    "noData": "No settlement records available."
+    "noData": "No settlement records available.",
+    "bookings": {
+      "title": "Teacher Bookings",
+      "teacherDetails": "Teacher Details",
+      "email": "Email",
+      "gender": "Gender",
+      "male": "Male",
+      "female": "Female"
+    }
   },
   "PrivateSubjects": {
     "title": "Private Subjects",

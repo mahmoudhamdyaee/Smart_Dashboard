@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { Button } from "@/components/ui/button";
+import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 import { CircularProgress } from "@/components/ui/progress";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -20,20 +21,23 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Dialog, DialogTrigger, DialogContent } from "@/components/ui/dialog";
 import { CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import PaginationSection from "./PaginationSection";
+import { ToastContainer } from "react-toastify";
 
 export default function OnlineSettlementsPage({ hook, session }) {
   const t = useTranslations();
-  const [selectedDate, setSelectedDate] = useState(null);
+  const locale = useLocale();
+  const [fromDate, setFromDate] = useState(null);
+  const [toDate, setToDate] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
-  const [debouncedDate, setDebouncedDate] = useState("");
-const [allopen,setallopen]=useState(false)
-const [oneopen,setoneopen]=useState(false)
+  const [debouncedFromDate, setDebouncedFromDate] = useState("");
+  const [debouncedToDate, setDebouncedToDate] = useState("");
+  const [oneopen, setoneopen] = useState(false);
+  const [settlementId, setSettlementId] = useState(null);
   const {
     settlements,
     fetchSettlementAccounts,
@@ -59,29 +63,51 @@ const [oneopen,setoneopen]=useState(false)
     return () => clearTimeout(timer);
   }, [searchQuery]);
 
-  // Debounced search for date
+  // Debounced search for from date
   useEffect(() => {
     const timer = setTimeout(() => {
-      if (selectedDate) {
-        const formattedDate = format(selectedDate, "yyyy-MM-dd");
-        setDebouncedDate(formattedDate);
+      if (fromDate) {
+        const formattedDate = format(fromDate, "yyyy-MM-dd");
+        setDebouncedFromDate(formattedDate);
       } else {
-        setDebouncedDate("");
+        setDebouncedFromDate("");
       }
     }, 500);
     return () => clearTimeout(timer);
-  }, [selectedDate]);
+  }, [fromDate]);
+
+  // Debounced search for to date
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (toDate) {
+        const formattedDate = format(toDate, "yyyy-MM-dd");
+        setDebouncedToDate(formattedDate);
+      } else {
+        setDebouncedToDate("");
+      }
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [toDate]);
 
   // Reset page to 1 on search
   useEffect(() => {
-    if (debouncedSearch !== "" || debouncedDate !== "") {
+    if (
+      debouncedSearch !== "" ||
+      debouncedFromDate !== "" ||
+      debouncedToDate !== ""
+    ) {
       setSettlementsPage(1);
     }
-  }, [debouncedSearch, debouncedDate, setSettlementsPage]);
+  }, [debouncedSearch, debouncedFromDate, debouncedToDate, setSettlementsPage]);
 
   useEffect(() => {
-    fetchSettlementAccounts(settlementsPage, debouncedSearch, debouncedDate);
-  }, [settlementsPage, debouncedSearch, debouncedDate]);
+    fetchSettlementAccounts(
+      settlementsPage,
+      debouncedSearch,
+      debouncedFromDate,
+      debouncedToDate
+    );
+  }, [settlementsPage, debouncedSearch, debouncedFromDate, debouncedToDate]);
 
   return (
     <section className="py-6">
@@ -108,28 +134,26 @@ const [oneopen,setoneopen]=useState(false)
                 {settlementOptions?.percentage_45 || 0}
               </span>
             </p>
+            <p>
+              {t("settlements.totalPrice")}:{" "}
+              <span className="font-medium text-black">
+                {settlementOptions?.total_price || 0}
+              </span>
+            </p>
           </div>
         </div>
 
         {/* Settle Button & Dialog - Restricted */}
         {userHasAccess && (
-          <Dialog open={allopen} onOpenChange={setallopen}>
-            <DialogTrigger asChild>
-              <Button color="primary">{t("settlements.settleAll")}</Button>
-            </DialogTrigger>
-            <DialogContent>
-              <h3 className="text-lg font-bold">
-                {t("settlements.confirmTitle")}
-              </h3>
-              <p className="py-2">{t("settlements.confirmMessageAll")}</p>
-              <div className="flex justify-end gap-4 pt-2">
-                <Button variant="outline" onClick={()=>setallopen(false)}>{t("settlements.cancel")}</Button>
-                <Button color="success" onClick={()=>settleAllAccounts(debouncedSearch,debouncedDate)}>
-                  {t("settlements.confirm")}
-                </Button>
-              </div>
-            </DialogContent>
-          </Dialog>
+          <Button
+            color="primary"
+            onClick={() => {
+              setSettlementId("all");
+              setoneopen(true);
+            }}
+          >
+            {t("settlements.settleAll")}
+          </Button>
         )}
       </div>
 
@@ -137,7 +161,7 @@ const [oneopen,setoneopen]=useState(false)
       <Card>
         {/* Search Filters */}
         <div className="p-4 space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Name Search */}
             <div>
               <label className="text-sm font-medium mb-2 block">
@@ -152,10 +176,10 @@ const [oneopen,setoneopen]=useState(false)
               />
             </div>
 
-            {/* Date Picker */}
+            {/* From Date Picker */}
             <div>
               <label className="text-sm font-medium mb-2 block">
-                {t("settlements.filters.date")}
+                {t("settlements.filters.fromDate")}
               </label>
               <Popover>
                 <PopoverTrigger asChild>
@@ -163,22 +187,55 @@ const [oneopen,setoneopen]=useState(false)
                     variant="outline"
                     className={cn(
                       "w-full justify-start text-left font-normal",
-                      !selectedDate && "text-muted-foreground"
+                      !fromDate && "text-muted-foreground"
                     )}
                   >
                     <CalendarIcon className="mr-2 h-4 w-4" />
-                    {selectedDate ? (
-                      format(selectedDate, "PPP")
+                    {fromDate ? (
+                      format(fromDate, "PPP")
                     ) : (
-                      <span>{t("settlements.filters.selectDate")}</span>
+                      <span>{t("settlements.filters.selectFromDate")}</span>
                     )}
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-0" align="start">
                   <Calendar
                     mode="single"
-                    selected={selectedDate}
-                    onSelect={setSelectedDate}
+                    selected={fromDate}
+                    onSelect={setFromDate}
+                    initialFocus
+                  />
+                </PopoverContent>
+              </Popover>
+            </div>
+
+            {/* To Date Picker */}
+            <div>
+              <label className="text-sm font-medium mb-2 block">
+                {t("settlements.filters.toDate")}
+              </label>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant="outline"
+                    className={cn(
+                      "w-full justify-start text-left font-normal",
+                      !toDate && "text-muted-foreground"
+                    )}
+                  >
+                    <CalendarIcon className="mr-2 h-4 w-4" />
+                    {toDate ? (
+                      format(toDate, "PPP")
+                    ) : (
+                      <span>{t("settlements.filters.selectToDate")}</span>
+                    )}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                  <Calendar
+                    mode="single"
+                    selected={toDate}
+                    onSelect={setToDate}
                     initialFocus
                   />
                 </PopoverContent>
@@ -191,21 +248,22 @@ const [oneopen,setoneopen]=useState(false)
           <TableHeader>
             <TableRow>
               <TableHead>{t("settlements.table.date")}</TableHead>
-              <TableHead>{t("settlements.table.time")}</TableHead>
+              {/* <TableHead>{t("settlements.table.time")}</TableHead> */}
               <TableHead>{t("settlements.table.hours")}</TableHead>
+              <TableHead>{t("settlements.table.grade")}</TableHead>
               <TableHead>{t("settlements.table.course")}</TableHead>
               <TableHead>{t("settlements.table.type")}</TableHead>
               <TableHead>{t("settlements.table.teacherName")}</TableHead>
               <TableHead>{t("settlements.table.userName")}</TableHead>
               <TableHead>{t("settlements.table.salary")}</TableHead>
-              <TableHead>{t("settlements.table.actions")}</TableHead>
+              {/* <TableHead>{t("settlements.table.actions")}</TableHead> */}
             </TableRow>
           </TableHeader>
           <TableBody>
             {loading ? (
               <TableRow>
-                <TableCell colSpan={7} className="text-center">
-                  <CircularProgress loading size="xs" className="w-6 h-6" />
+                <TableCell colSpan={7} className="text-center h-[200px]">
+                  <CircularProgress loading size="xs" className="w-6 h-6 mx-auto" />
                 </TableCell>
               </TableRow>
             ) : settlements?.length === 0 ? (
@@ -220,32 +278,24 @@ const [oneopen,setoneopen]=useState(false)
               settlements?.map((item) => (
                 <TableRow key={item.id}>
                   <TableCell>{item.date}</TableCell>
-                  <TableCell>{item.start_time}</TableCell>
+                  {/* <TableCell>{item.start_time}</TableCell> */}
                   <TableCell>{item.hours}</TableCell>
+                  <TableCell>{item.grade}</TableCell>
                   <TableCell>{item.course}</TableCell>
                   <TableCell>{item.type}</TableCell>
                   <TableCell>{item.teacher}</TableCell>
                   <TableCell>{item.user}</TableCell>
-                  <TableCell>${item.salary}</TableCell>
-                  <TableCell>
-                    <Dialog open={oneopen} onOpenChange={setoneopen}>
-                      <DialogTrigger asChild>
-                        <Button>{t("settlements.table.settle")}</Button>
-                      </DialogTrigger>
-                      <DialogContent dir="rtl">
-                        <h3 className="text-lg font-bold">
-                          {t("settlements.confirmTitle")}
-                        </h3>
-                        <p className="py-2">{t("settlements.confirmMessage")}</p>
-                        <div className="flex justify-end gap-4 pt-2">
-                          <Button onClick={()=>settleOneAccount(item.id,debouncedSearch,debouncedDate)}>
-                            {t("settlements.confirm")}
-                          </Button>
-                          <Button variant="outline" onClick={()=>setoneopen(false)}>{t("settlements.cancel")}</Button>
-                        </div>
-                      </DialogContent>
-                    </Dialog>
-                  </TableCell>
+                  <TableCell>{item.salary}</TableCell>
+                  {/* <TableCell>
+                    <Button
+                      onClick={() => {
+                        setSettlementId(item.id);
+                        setoneopen(true);
+                      }}
+                    >
+                      {t("settlements.table.settle")}
+                    </Button>
+                  </TableCell> */}
                 </TableRow>
               ))
             )}
@@ -258,6 +308,33 @@ const [oneopen,setoneopen]=useState(false)
         currentPage={settlementsPage}
         onPageChange={(val) => setSettlementsPage(val)}
       />
+
+      <DeleteConfirmationDialog
+        open={oneopen}
+        onClose={() => {
+          setoneopen(false);
+          setSettlementId(null);
+        }}
+        onConfirm={async () => {
+          if (settlementId === "all") {
+            await settleAllAccounts(debouncedSearch, debouncedFromDate, debouncedToDate);
+          } else if (settlementId) {
+            await settleOneAccount(settlementId, debouncedSearch, debouncedFromDate, debouncedToDate);
+          }
+        }}
+        title={t("settlements.confirmTitle")}
+        description={
+          settlementId === "all"
+            ? t("settlements.confirmMessageAll")
+            : t("settlements.confirmMessage")
+        }
+        cancelText={t("settlements.cancel")}
+        actionText={t("settlements.confirm")}
+        loadingText={t("settlements.confirm")}
+        defaultToast={false}
+        dir={locale === "ar" ? "rtl" : "ltr"}
+      />
+      <ToastContainer/>
     </section>
   );
 }

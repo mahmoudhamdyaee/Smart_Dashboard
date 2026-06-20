@@ -354,6 +354,8 @@ export const menusConfig = {
             nested: [
               { title: "ShowTeachers", href: "/show-online-teachers" },
               { title: "AddTeacher", href: "/store-online-teacher" },
+              {title:"settlements", href:"/online-settlements"},
+              {title:"archived_settlements", href:"/archived-settlements"}
             ],
           },
           {
