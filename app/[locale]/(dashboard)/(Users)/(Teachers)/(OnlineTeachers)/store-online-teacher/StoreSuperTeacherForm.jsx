@@ -64,18 +64,21 @@ export default function StoreSuperTeacherForm() {
       return;
     }
 
-    // Create a map of existing salary data by grade_id
+    // Create a map of existing salary and teacher_salary data by grade_id
     const existingSalaryMap = {};
+    const existingTeacherSalaryMap = {};
     currentGradeSalary.forEach(item => {
       if (item.grade_id) {
         existingSalaryMap[item.grade_id] = item.salary || '';
+        existingTeacherSalaryMap[item.grade_id] = item.teacher_salary || '';
       }
     });
 
     // Create new grade_salary array based on selected grades
     const newGradeSalary = selectedGrades.map(grade => ({
       grade_id: grade.value,
-      salary: existingSalaryMap[grade.value] || ''
+      salary: existingSalaryMap[grade.value] || '',
+      teacher_salary: existingTeacherSalaryMap[grade.value] || ''
     }));
 
     setGradeSalaryData(newGradeSalary);
@@ -338,14 +341,15 @@ export default function StoreSuperTeacherForm() {
         {/* Grade Salary per Grade */}
         {gradeSalaryData?.length > 0 && (
           <div className="col-span-2 flex flex-col gap-2">
-            <Label>
+            {/* <Label>
               {t("SuperTeachers.StoreSuperTeachers.salaryPerGrade")}
-            </Label>
+            </Label> */}
             {gradeSalaryData.map((gradeSalary, index) => {
               const grade = watchedGrades?.find(g => g.value === gradeSalary.grade_id);
               return (
                 <div key={gradeSalary.grade_id} className="flex items-center gap-4 mb-2">
-                  <span className="w-[80px]">{grade?.label || 'Unknown'}</span>
+                  <span className="w-[80px] flex-1">{grade?.label || 'Unknown'}</span>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 w-full gap-4">
                   <Input
                     type="number"
                     step="0.01"
@@ -359,6 +363,20 @@ export default function StoreSuperTeacherForm() {
                       setGradeSalaryData(newGradeSalaryData);
                     }}
                   />
+                  <Input
+                    type="number"
+                    step="0.01"
+                    placeholder={t(
+                      "SuperTeachers.StoreSuperTeachers.placeholders.teacher_salary"
+                    )}
+                    value={gradeSalary.teacher_salary || ""}
+                    onChange={(e) => {
+                      const newGradeSalaryData = [...gradeSalaryData];
+                      newGradeSalaryData[index].teacher_salary = e.target.value;
+                      setGradeSalaryData(newGradeSalaryData);
+                    }}
+                  />
+                    </div>
                   <input
                     type="hidden"
                     value={gradeSalary.grade_id}

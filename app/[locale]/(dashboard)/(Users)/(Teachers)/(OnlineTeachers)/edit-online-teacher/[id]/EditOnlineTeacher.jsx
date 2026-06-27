@@ -82,10 +82,12 @@ export default function EditOnlineTeacher() {
           }
         : null;
 
-      const initialGradeSalary = currentData?.courses?.[0]?.grades?.map((grade) => ({
-        grade_id: grade.id,
-        salary: grade.pivot?.salary ?? "",
-      })) || [];
+      const initialGradeSalary =
+        currentData?.courses?.[0]?.grades?.map((grade) => ({
+          grade_id: grade.id,
+          salary: grade.pivot?.salary ?? "",
+          teacher_salary: grade.pivot?.teacher_salary ?? "",
+        })) || [];
 
       reset({
         name: currentData?.name,
@@ -131,18 +133,21 @@ export default function EditOnlineTeacher() {
       return;
     }
 
-    // Create a map of existing salary data by grade_id
+    // Create a map of existing salary and teacher_salary data by grade_id
     const existingSalaryMap = {};
-    currentGradeSalary.forEach(item => {
+    const existingTeacherSalaryMap = {};
+    currentGradeSalary.forEach((item) => {
       if (item.grade_id) {
-        existingSalaryMap[item.grade_id] = item.salary || '';
+        existingSalaryMap[item.grade_id] = item.salary || "";
+        existingTeacherSalaryMap[item.grade_id] = item.teacher_salary || "";
       }
     });
 
     // Create new grade_salary array based on selected grades
-    const newGradeSalary = selectedGrades.map(grade => ({
+    const newGradeSalary = selectedGrades.map((grade) => ({
       grade_id: grade.value,
-      salary: existingSalaryMap[grade.value] || ''
+      salary: existingSalaryMap[grade.value] || "",
+      teacher_salary: existingTeacherSalaryMap[grade.value] || "",
     }));
 
     setGradeSalaryData(newGradeSalary);
@@ -160,7 +165,7 @@ export default function EditOnlineTeacher() {
     // Ensure grade_salary is properly formatted with only selected grades
     const finalValues = {
       ...values,
-      grade_salary: gradeSalaryData
+      grade_salary: gradeSalaryData,
     };
     EditData(id, finalValues, locale);
     console.log(finalValues);
@@ -183,7 +188,7 @@ export default function EditOnlineTeacher() {
           <Input
             type="text"
             placeholder={t(
-              "onlineTeacher.StoreSuperTeachers.placeholders.name"
+              "onlineTeacher.StoreSuperTeachers.placeholders.name",
             )}
             id="name"
             {...register("name", { required: true, minLength: 3 })}
@@ -202,7 +207,7 @@ export default function EditOnlineTeacher() {
           <Input
             type="text"
             placeholder={t(
-              "onlineTeacher.StoreSuperTeachers.placeholders.email"
+              "onlineTeacher.StoreSuperTeachers.placeholders.email",
             )}
             id="email"
             {...register("email", { minLength: 3 })}
@@ -223,7 +228,7 @@ export default function EditOnlineTeacher() {
             min="0"
             step="1"
             placeholder={t(
-              "onlineTeacher.StoreSuperTeachers.placeholders.yearsOfExp"
+              "onlineTeacher.StoreSuperTeachers.placeholders.yearsOfExp",
             )}
             id="years_of_experience"
             {...register("years_of_experience")}
@@ -242,7 +247,7 @@ export default function EditOnlineTeacher() {
             <Input
               type={showPassword ? "text" : "password"}
               placeholder={t(
-                "onlineTeacher.StoreSuperTeachers.placeholders.password"
+                "onlineTeacher.StoreSuperTeachers.placeholders.password",
               )}
               id="password"
               {...register("password", {
@@ -290,7 +295,7 @@ export default function EditOnlineTeacher() {
           <Input
             type="text"
             placeholder={t(
-              "onlineTeacher.StoreSuperTeachers.placeholders.phone"
+              "onlineTeacher.StoreSuperTeachers.placeholders.phone",
             )}
             id="phone"
             {...register("phone", {
@@ -351,7 +356,7 @@ export default function EditOnlineTeacher() {
           {errors["course_name"]?.type === "required" && (
             <Label htmlFor="course_name" className="text-red-600 mt-2">
               {t(
-                "onlineTeacher.StoreSuperTeachers.formErrors.productIdRequired"
+                "onlineTeacher.StoreSuperTeachers.formErrors.productIdRequired",
               )}
             </Label>
           )}
@@ -393,7 +398,7 @@ export default function EditOnlineTeacher() {
             {errors["grades"]?.type === "required" && (
               <Label htmlFor="grades" className="text-red-600 mt-2">
                 {t(
-                  "onlineTeacher.StoreSuperTeachers.formErrors.gradesRequired"
+                  "onlineTeacher.StoreSuperTeachers.formErrors.gradesRequired",
                 )}
               </Label>
             )}
@@ -402,27 +407,64 @@ export default function EditOnlineTeacher() {
         {/* salary per grade */}
         {gradeSalaryData?.length > 0 && (
           <div className="col-span-2 flex flex-col gap-2">
-            <Label className="font-semibold">
+            {/* <Label className="font-semibold">
               {t("SuperTeachers.StoreSuperTeachers.salaryPerGrade")}
-            </Label>
+            </Label> */}
             {gradeSalaryData.map((gradeSalary, index) => {
-              const grade = watchedGrades?.find(g => g.value === gradeSalary.grade_id);
+              const grade = watchedGrades?.find(
+                (g) => g.value === gradeSalary.grade_id,
+              );
               return (
-                <div key={gradeSalary.grade_id} className="flex items-center gap-4 mb-2">
-                  <span className="w-[80px]">{grade?.label || 'Unknown'}</span>
-                  <Input
-                    type="number"
-                    step="0.01"
-                    placeholder={t(
-                      "SuperTeachers.StoreSuperTeachers.placeholders.salary"
-                    )}
-                    value={gradeSalary.salary}
-                    onChange={(e) => {
-                      const newGradeSalaryData = [...gradeSalaryData];
-                      newGradeSalaryData[index].salary = e.target.value;
-                      setGradeSalaryData(newGradeSalaryData);
-                    }}
-                  />
+                <div
+                  key={gradeSalary.grade_id}
+                  className="flex items-center gap-4 mb-2"
+                >
+                  <span className="w-[80px] block">
+                    {grade?.label || "Unknown"}
+                  </span>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 flex-1 gap-4">
+                    <div className="space-y-1">
+                      <Label htmlFor="salary" className="text-xs">
+                        {t(
+                          "SuperTeachers.StoreSuperTeachers.placeholders.salary",
+                        )}
+                      </Label>
+                      <Input
+                        type="number"
+                        step="0.01"
+                        placeholder={t(
+                          "SuperTeachers.StoreSuperTeachers.placeholders.salary",
+                        )}
+                        value={gradeSalary.salary}
+                        onChange={(e) => {
+                          const newGradeSalaryData = [...gradeSalaryData];
+                          newGradeSalaryData[index].salary = e.target.value;
+                          setGradeSalaryData(newGradeSalaryData);
+                        }}
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <Label htmlFor="teacher_salary" className="text-xs">
+                        {t(
+                          "SuperTeachers.StoreSuperTeachers.placeholders.teacher_salary",
+                        )}
+                      </Label>
+                      <Input
+                        type="number"
+                        step="0.01"
+                        placeholder={t(
+                          "SuperTeachers.StoreSuperTeachers.placeholders.teacher_salary",
+                        )}
+                        value={gradeSalary.teacher_salary || ""}
+                        onChange={(e) => {
+                          const newGradeSalaryData = [...gradeSalaryData];
+                          newGradeSalaryData[index].teacher_salary =
+                            e.target.value;
+                          setGradeSalaryData(newGradeSalaryData);
+                        }}
+                      />
+                    </div>
+                  </div>
                   <input
                     type="hidden"
                     value={gradeSalary.grade_id}
