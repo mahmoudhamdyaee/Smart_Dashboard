@@ -16,6 +16,9 @@ export const useAllUsersHook = () => {
   const t = useTranslations();
   const locale = t("locale");
 
+  const [deletingAll, setDeletingAll] = useState(false);
+  const [exportingExcel, setExportingExcel] = useState(false);
+
   // Get Data
   async function getData(
     searchQuery = "",
@@ -84,7 +87,100 @@ export const useAllUsersHook = () => {
     }
   }
 
-    // remove subscription for user
+  // Delete All Students
+  async function deleteAllStudents(password) {
+    setDeletingAll(true);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/users/delete-all`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            authorization: `Bearer ${token}`,
+            "Accept-Language": locale,
+          },
+          body: JSON.stringify({ password }),
+        }
+      );
+
+      const response = await res.json();
+
+      if (res.ok) {
+        toast.success(response.message || t("Students.toast.deleteAllSuccess"), {
+          position: "top-right",
+          autoClose: 3000,
+        });
+        // Refresh the list
+        getData("", 1);
+        setPage(1);
+        return { success: true };
+      } else {
+        toast.error(response.message || t("Students.toast.deleteAllError"), {
+          position: "top-right",
+          autoClose: 3000,
+        });
+        return { success: false, message: response.message };
+      }
+    } catch (error) {
+      console.error("Delete all students failed:", error);
+      toast.error(t("Students.toast.deleteAllError"), {
+        position: "top-right",
+        autoClose: 3000,
+      });
+      return { success: false, message: error.message };
+    } finally {
+      setDeletingAll(false);
+    }
+  }
+
+  // Export Students to Excel
+  async function exportExcel() {
+    setExportingExcel(true);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/users/export-excel`,
+        {
+          method: "GET",
+          headers: {
+            authorization: `Bearer ${token}`,
+            "Accept-Language": locale,
+          },
+        }
+      );
+
+      if (!res.ok) {
+        throw new Error("Failed to export excel file");
+      }
+
+      const blob = await res.blob();
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "students.xlsx";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+
+      toast.success(t("Students.toast.exportSuccess"), {
+        position: "top-right",
+        autoClose: 3000,
+      });
+      return { success: true };
+    } catch (error) {
+      console.error("Excel export failed:", error);
+      toast.error(t("Students.toast.exportError"), {
+        position: "top-right",
+        autoClose: 3000,
+      });
+      return { success: false, message: error.message };
+    } finally {
+      setExportingExcel(false);
+    }
+  }
+
+  // remove subscription for user
   async function removeSubscription(subscriptionId) {
     setDeleteSubscriptionId(subscriptionId);
     try {
@@ -128,5 +224,9 @@ export const useAllUsersHook = () => {
     getData,
     page,
     setPage,
+    deletingAll,
+    exportingExcel,
+    deleteAllStudents,
+    exportExcel,
   };
 };
