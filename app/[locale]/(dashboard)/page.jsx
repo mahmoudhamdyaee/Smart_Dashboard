@@ -1,35 +1,11 @@
 "use client";
 import { useTranslations } from "next-intl";
-import React, { useEffect, useState } from "react";
+import { useProfileStore } from "@/store";
 
 const page = () => {
   const t = useTranslations();
-  const token = localStorage.getItem("token");
-  const [userData, setUserData] = useState(null);
+  const { profile: userData } = useProfileStore();
 
-  const getUser = async () => {
-    try {
-      const req = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/dashboard/profile`,
-        {
-          next: { revalidate: 0 },
-          headers: {
-            Accept: "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-
-      const data = await req.json();
-      setUserData(data.data);
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
-  useEffect(() => {
-    getUser();
-  }, []);
   return (
     <div className="text-2xl font-semibold h-[90vh] w-full flex justify-center items-center">
       {userData && (
@@ -53,3 +29,4 @@ const page = () => {
 };
 
 export default page;
+

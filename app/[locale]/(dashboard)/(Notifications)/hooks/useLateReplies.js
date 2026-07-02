@@ -3,6 +3,7 @@ import { useState } from "react";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useNotificationsStore } from "@/store";
+import { signOut } from "next-auth/react";
 
 let isFetching = false;
 
@@ -33,9 +34,16 @@ export const useLateRepliesHook = () => {
           },
         },
       );
+      if (res.status === 401) {
+        localStorage.removeItem("token");
+        signOut({ callbackUrl: `/${locale}/auth/login` });
+        return null;
+      }
       if (!res.ok) {
         throw new Error("Failed to fetch notifications");
       }
+
+      
 
       const response = await res.json();
       setAllComments(response.data || []);

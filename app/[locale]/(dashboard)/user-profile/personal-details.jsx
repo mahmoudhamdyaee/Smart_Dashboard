@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { ToastContainer, toast } from "react-toastify";
+import { useProfileStore } from "@/store";
 
 import "react-toastify/dist/ReactToastify.css";
 
@@ -19,39 +20,23 @@ const PersonalDetails = () => {
     reset,
   } = useForm();
 
-  const [loading, setLoading] = useState(true);
   const t = useTranslations();
 
   const router = useRouter();
+  const { profile, setProfile } = useProfileStore();
+  const [loading, setLoading] = useState(!profile);
 
   useEffect(() => {
-    const fetchProfileData = async () => {
-      try {
-        const token = localStorage.getItem("token");
-        const response = await fetch(
-          `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/dashboard/profile`,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-              // "ngrok-skip-browser-warning": "skip-browser-warning",
-            },
-          }
-        );
-        const data = await response.json();
-        reset({
-          name: data.data.name,
-          phone: data.data.phone,
-          email: data.data.email,
-        });
-      } catch (error) {
-        console.log(error);
-      } finally {
-        setLoading(false);
-      }
-    };
+    if (profile) {
+      reset({
+        name: profile.name,
+        phone: profile.phone,
+        email: profile.email,
+      });
+      setLoading(false);
+    }
+  }, [profile, reset]);
 
-    fetchProfileData();
-  }, [reset]);
 
   const onSubmit = async (values) => {
     const token = localStorage.getItem("token");
@@ -75,6 +60,7 @@ const PersonalDetails = () => {
           position: "top-right",
           autoClose: 3000,
         });
+        setProfile({ ...profile, name: values.name, phone: values.phone, email: values.email });
       } else {
         toast.error(t("userSettings.userPersonalDetails.failed"), {
           position: "top-right",
@@ -85,6 +71,8 @@ const PersonalDetails = () => {
       console.error("Error submitting form:", error);
     }
   };
+
+
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>

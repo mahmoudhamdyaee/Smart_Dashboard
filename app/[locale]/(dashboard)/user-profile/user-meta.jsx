@@ -6,34 +6,16 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Icon } from "@iconify/react";
 
+import { useProfileStore } from "@/store";
+
 const UserMeta = () => {
-  const [avatar, setAvatar] = useState("/images/avatar/avatar-77.jpg");
-  const [profile, setProfile] = useState({ name: "", role: "" });
-  const [loading, setLoading] = useState(false);
-
-  const fetchProfile = async () => {
-    try {
-      const token = localStorage.getItem("token");
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/dashboard/profile`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            // "ngrok-skip-browser-warning": "skip-browser-warning",
-          },
-        }
-      );
-      const data = await response.json();
-      setAvatar(data.data.image || "/images/avatar/avatar-77.jpg");
-      setProfile({ name: data.data.name, email: data.data.email });
-    } catch (error) {
-      console.error("Failed to fetch profile:", error);
-    }
+  const { profile: storeProfile, setProfile } = useProfileStore();
+  const avatar = storeProfile?.image || "/images/avatar/avatar-77.jpg";
+  const profile = {
+    name: storeProfile?.name || "",
+    email: storeProfile?.email || "",
   };
-
-  useEffect(() => {
-    fetchProfile();
-  }, []);
+  const [loading, setLoading] = useState(false);
 
   const handleFileChange = async (e) => {
     const file = e.target.files[0];
@@ -56,10 +38,18 @@ const UserMeta = () => {
         );
         if (response.ok) {
           // console.log("Avatar updated successfully");
-          await fetchProfile();
+          const resData = await response.json();
+          const newImage = resData?.data?.image || resData?.data || resData?.image;
+          if (newImage && typeof newImage === "string") {
+            setProfile({ ...storeProfile, image: newImage });
+          }
         } else {
           console.error("Failed to update avatar");
         }
+
+
+
+
       } catch (error) {
         console.error("Error uploading avatar:", error);
       } finally {

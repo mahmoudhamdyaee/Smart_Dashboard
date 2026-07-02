@@ -62,11 +62,23 @@ export const useAllUsersHook = () => {
   }
 
   // Delete Data
-  async function deleteData(id) {
+  async function deleteData(
+    id,
+    isHomeCourse,
+    searchQuery = "",
+    page = 1,
+    fromDate = null,
+    toDate = null,
+    typeValue = null,
+  ) {
     setDeletingId(id);
     try {
+      const query = new URLSearchParams();
+      if (isHomeCourse) {
+        query.append("type", "home");
+      }
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/users/${id}`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/users/${id}?${query.toString()}`,
         {
           method: "DELETE",
           headers: { authorization: `Bearer ${token}` },
@@ -74,8 +86,9 @@ export const useAllUsersHook = () => {
       );
 
       if (res.ok) {
-        setData((prev) => prev.filter((data) => data.id !== id));
-        toast.success(t("Users.toast.delete"), {
+        const response = await res.json();
+        getData(searchQuery, page, fromDate, toDate, typeValue);
+        toast.success(response.message || t("Users.toast.delete"), {
           position: "top-right",
           autoClose: 3000,
         });
@@ -86,6 +99,7 @@ export const useAllUsersHook = () => {
       setDeletingId(null);
     }
   }
+
 
   // Delete All Students
   async function deleteAllStudents(password) {
@@ -101,16 +115,19 @@ export const useAllUsersHook = () => {
             "Accept-Language": locale,
           },
           body: JSON.stringify({ password }),
-        }
+        },
       );
 
       const response = await res.json();
 
       if (res.ok) {
-        toast.success(response.message || t("Students.toast.deleteAllSuccess"), {
-          position: "top-right",
-          autoClose: 3000,
-        });
+        toast.success(
+          response.message || t("Students.toast.deleteAllSuccess"),
+          {
+            position: "top-right",
+            autoClose: 3000,
+          },
+        );
         // Refresh the list
         getData("", 1);
         setPage(1);
@@ -146,7 +163,7 @@ export const useAllUsersHook = () => {
             authorization: `Bearer ${token}`,
             "Accept-Language": locale,
           },
-        }
+        },
       );
 
       if (!res.ok) {

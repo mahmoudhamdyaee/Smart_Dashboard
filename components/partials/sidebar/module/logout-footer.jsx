@@ -1,43 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Icon } from "@iconify/react";
 import { signOut } from "next-auth/react";
 import { useTranslations } from "next-intl";
+import { useProfileStore } from "@/store";
 
-const LogoutFooter = () => {
+const LogoutFooter = ({ locale }) => {
   const t = useTranslations();
-  const [profile, setProfile] = useState({ name: "", company: "" });
+  const { profile: storeProfile } = useProfileStore();
+  
+  const profile = {
+    name: storeProfile?.name || "ACE",
+    email: storeProfile?.email || "Da3em",
+  };
 
-  useEffect(() => {
-    const fetchProfile = async () => {
-      try {
-        const token = localStorage.getItem("token");
-        const response = await fetch(
-          `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/dashboard/profile`,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-              // "ngrok-skip-browser-warning": "skip-browser-warning",
-            },
-          }
-        );
-        if (response.ok) {
-          const data = await response.json();
-          setProfile({
-            name: data.data.name || "ACE",
-            email: data.data.email || "Da3em",
-          });
-        } else {
-          console.error("Failed to fetch profile data");
-        }
-      } catch (error) {
-        console.error("Error fetching profile data", error);
-      }
-    };
 
-    fetchProfile();
-  }, []);
 
   return (
     <div className="bg-default-50 dark:bg-default-200 items-center flex gap-3 px-4 py-2 mt-5">
@@ -51,7 +29,7 @@ const LogoutFooter = () => {
         <button
           onClick={() =>
             signOut({
-              callbackUrl: `/en/auth/login`,
+              callbackUrl: `/${locale}/auth/login`,
             })
           }
           type="button"
