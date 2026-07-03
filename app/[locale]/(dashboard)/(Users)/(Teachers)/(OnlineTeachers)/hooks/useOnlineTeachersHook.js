@@ -145,6 +145,7 @@ export const useOnlineTeachersHook = () => {
           next: { revalidate: 0 },
           headers: {
             authorization: `Bearer ${token}`,
+            "Accept-Language": locale,
             Accept: "application/json",
           },
         },
@@ -178,6 +179,10 @@ export const useOnlineTeachersHook = () => {
     values["grade_salary"]?.forEach((entry, index) => {
       formData.append(`grade_salary[${index}][grade_id]`, entry.grade_id);
       formData.append(`grade_salary[${index}][salary]`, entry.salary);
+      formData.append(
+        `grade_salary[${index}][teacher_salary]`,
+        entry.teacher_salary,
+      );
     });
 
     formData.append("type", "online_course");
@@ -231,6 +236,10 @@ export const useOnlineTeachersHook = () => {
     values["grade_salary"]?.forEach((entry, index) => {
       formData.append(`grade_salary[${index}][grade_id]`, entry.grade_id);
       formData.append(`grade_salary[${index}][salary]`, entry.salary);
+      formData.append(
+        `grade_salary[${index}][teacher_salary]`,
+        entry.teacher_salary ?? "",
+      );
     });
 
     formData.append("phone", values["phone"] ?? "");
@@ -252,6 +261,7 @@ export const useOnlineTeachersHook = () => {
           method: "POST",
           headers: {
             authorization: `Bearer ${token}`,
+            "Accept-Language": locale,
             Accept: "application/json",
           },
         },
@@ -287,7 +297,10 @@ export const useOnlineTeachersHook = () => {
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/${id}`,
         {
           method: "DELETE",
-          headers: { authorization: `Bearer ${token}` },
+          headers: {
+            authorization: `Bearer ${token}`,
+            "Accept-Language": locale,
+          },
         },
       );
 
@@ -374,6 +387,7 @@ export const useOnlineTeachersHook = () => {
           method: "POST",
           headers: {
             authorization: `Bearer ${token}`,
+            "Accept-Language": locale,
             Accept: "application/json",
           },
         },
@@ -381,7 +395,12 @@ export const useOnlineTeachersHook = () => {
       const result = await res.json();
       if (res.ok) {
         toast.success(t("settlements.toast.success"));
-        fetchSettlementAccounts(settlementsPage, searchQuery, fromDateQuery, toDateQuery);
+        fetchSettlementAccounts(
+          settlementsPage,
+          searchQuery,
+          fromDateQuery,
+          toDateQuery,
+        );
       } else {
         toast.error(result.message || t("settlements.toast.failed"));
       }
@@ -400,6 +419,7 @@ export const useOnlineTeachersHook = () => {
           method: "POST",
           headers: {
             authorization: `Bearer ${token}`,
+            "Accept-Language": locale,
             Accept: "application/json",
           },
         },
@@ -407,7 +427,12 @@ export const useOnlineTeachersHook = () => {
       const result = await res.json();
       if (res.ok) {
         toast.success(result.message || t("settlements.toast.success"));
-        fetchSettlementAccounts(settlementsPage, searchQuery, fromDateQuery, toDateQuery);
+        fetchSettlementAccounts(
+          settlementsPage,
+          searchQuery,
+          fromDateQuery,
+          toDateQuery,
+        );
       } else {
         toast.error(result.message || t("settlements.toast.failed"));
       }

@@ -2609,6 +2609,7 @@
         "email": "Enter teacher's email",
         "phone": "Enter teacher's phone number",
         "salary": "Enter teacher's salary",
+        "teacher_salary": "Enter teacher's salary",
         "bioEn": "Enter biography in English",
         "bioAr": "Enter biography in Arabic",
         "descEn": "Enter description in English",
@@ -2636,6 +2637,7 @@
       "password": "Password",
       "phone": "Phone Number",
       "salary": "For Salary",
+      "teacher_salary": "Teacher Salary",
       "email": "Email Address",
       "name": "Name",
       "image": "Profile Image",
@@ -2737,10 +2739,28 @@
     },
     "title": "Students",
     "total": "Total Number of Students",
+    "deleteAll": {
+      "button": "Delete All Students",
+      "dialogTitle": "Delete All Students",
+      "dialogDescription": "Please enter the password to confirm deleting all students. This action cannot be undone and will permanently remove all student data.",
+      "passwordPlaceholder": "Enter password to confirm",
+      "cancelButtonText": "Cancel",
+      "confirmButtonText": "Delete All",
+      "loadingText": "Deleting all...",
+      "passwordRequired": "Password is required to confirm"
+    },
+    "exportExcel": {
+      "button": "Download Students (Excel)",
+      "loadingText": "Downloading..."
+    },
     "toast": {
       "subscribeupdate": "Subscription updated successfully",
       "update": "Student updated successfully.",
-      "delete": "Student deleted successfully."
+      "delete": "Student deleted successfully.",
+      "deleteAllSuccess": "All students deleted successfully.",
+      "deleteAllError": "Failed to delete students. Please check the password.",
+      "exportSuccess": "Students table exported successfully.",
+      "exportError": "Failed to export students table."
     },
     "table": {
       "searchPlaceholder": "Search Student",

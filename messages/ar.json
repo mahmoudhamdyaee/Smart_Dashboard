@@ -2605,13 +2605,15 @@
       "passwordLength": " ",
       "title": "إضافة معلم متميز جديد",
       "salary": "سعر الساعه",
+      "teacher_salary": "سعر المعلم",
       "salaryPerGrade": "الراتب على حسب الصف",
       "placeholders": {
         "password": "باسورد",
         "name": "أدخل اسم المعلم",
         "email": "أدخل بريد المعلم الإلكتروني",
         "phone": "أدخل رقم هاتف المعلم",
-        "salary": "ادخل راتب المعلم",
+        "salary": "سعر العميل",
+        "teacher_salary": "سعر حصة المدرس",
         "bioEn": "أدخل السيرة الذاتية بالإنجليزية",
         "bioAr": "أدخل السيرة الذاتية بالعربية",
         "descEn": "أدخل الوصف بالإنجليزية",
@@ -2738,10 +2740,28 @@
     },
     "total": "اجمالي عدد الطلاب",
     "title": "الطلاب",
+    "deleteAll": {
+      "button": "حذف جميع الطلاب",
+      "dialogTitle": "حذف جميع الطلاب",
+      "dialogDescription": "يرجى إدخال كلمة السر لتأكيد حذف جميع الطلاب. هذا الإجراء لا يمكن التراجع عنه وسيتم مسح جميع بيانات الطلاب نهائياً.",
+      "passwordPlaceholder": "أدخل كلمة السر للتأكيد",
+      "cancelButtonText": "إلغاء",
+      "confirmButtonText": "حذف الكل",
+      "loadingText": "جاري حذف الجميع...",
+      "passwordRequired": "كلمة السر مطلوبة للتأكيد"
+    },
+    "exportExcel": {
+      "button": "تحميل جدول الطلاب",
+      "loadingText": "جاري التحميل..."
+    },
     "toast": {
       "subscribeupdate": "تم تحديث الاشتراك بنجاح",
       "update": "تم تحديث الطالب بنجاح.",
-      "delete": "تم حذف الطالب بنجاح."
+      "delete": "تم حذف الطالب بنجاح.",
+      "deleteAllSuccess": "تم حذف جميع الطلاب بنجاح",
+      "deleteAllError": "فشل حذف الطلاب. يرجى التحقق من كلمة السر.",
+      "exportSuccess": "تم تحميل جدول الطلاب بنجاح.",
+      "exportError": "فشل تحميل جدول الطلاب."
     },
     "table": {
       "searchPlaceholder": "ابحث عن اسم الطالب",
@@ -3843,7 +3863,7 @@
       "address": "العنوان",
       "governorate": "المحافظة",
       "actions": "الإجراءات",
-      "package_name": "اسم الباق",
+      "package_name": "اسم الباقة",
       "actionCenter": {
         "title": "مركز الإجراءات",
         "delete": "حذف",

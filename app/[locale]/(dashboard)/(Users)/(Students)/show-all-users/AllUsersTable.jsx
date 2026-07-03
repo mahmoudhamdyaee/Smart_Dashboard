@@ -48,11 +48,22 @@ export default function AllUsersTable({ allUsersHook }) {
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [deletedData, setDeletedData] = useState(null);
 
-  const handleDeleteConfirmed = async (id) => {
-    await deleteData(id);
+  const handleDeleteConfirmed = async (id, isHomeCourse) => {
+    const formattedFromDate = fromDate ? format(fromDate, "yyyy-MM-dd") : null;
+    const formattedToDate = toDate ? format(toDate, "yyyy-MM-dd") : null;
+    await deleteData(
+      id,
+      isHomeCourse,
+      debouncedSearch,
+      page,
+      formattedFromDate,
+      formattedToDate,
+      typeValue,
+    );
     setIsDeleteDialogOpen(false);
     setDeletedData(null);
   };
+
 
   const locale = useLocale();
   const router = useRouter();
@@ -418,7 +429,7 @@ export default function AllUsersTable({ allUsersHook }) {
           setIsDeleteDialogOpen(false);
           setDeletedData(null);
         }}
-        onConfirm={() => handleDeleteConfirmed(deletedData?.id)}
+        onConfirm={() => handleDeleteConfirmed(deletedData?.id, deletedData?.has_paid_home_course)}
         title={t("Students.table.DeleteConfirmationDialog.title")}
         description={t("Students.table.DeleteConfirmationDialog.description", { name: deletedData?.name })}
         cancelText={t("Students.table.DeleteConfirmationDialog.cancelButtonText")}

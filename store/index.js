@@ -53,3 +53,12 @@ export const useNotificationsStore = create((set) => ({
       allComments: state.allComments.filter((c) => c.id !== id),
     })),
 }));
+
+export const useProfileStore = create((set) => ({
+  profile: null,
+  setProfile: (profile) => set({ profile }),
+}));
+
+
+
+

@@ -283,7 +283,7 @@ const ModuleSidebar = ({ trans, session }) => {
               </ul>
             </div>
           </ScrollArea>
-          <LogoutFooter />
+          <LogoutFooter locale={t("locale")} />
         </div>
         {/* end main panel */}
       </div>

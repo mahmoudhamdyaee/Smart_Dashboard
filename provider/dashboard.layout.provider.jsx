@@ -3,7 +3,7 @@ import React, { useEffect } from "react";
 import Header from "@/components/partials/header";
 import Sidebar from "@/components/partials/sidebar";
 import { cn } from "@/lib/utils";
-import { useSidebar, useThemeStore } from "@/store";
+import { useSidebar, useThemeStore, useProfileStore } from "@/store";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter, usePathname } from "next/navigation";
 import Footer from "@/components/partials/footer";
@@ -18,10 +18,31 @@ const DashBoardLayoutProvider = ({ children, locale, token, session }) => {
   const [open, setOpen] = React.useState(false);
   const { layout } = useThemeStore();
   const location = usePathname();
+  const { setProfile } = useProfileStore();
 
   useEffect(() => {
     localStorage.setItem("token", token);
-  }, [token]);
+
+    if (!token) return;
+    const fetchProfile = async () => {
+      try {
+        const response = await fetch(
+          `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/dashboard/profile`,
+          {
+            headers: { Authorization: `Bearer ${token}` },
+          }
+        );
+        if (response.ok) {
+          const data = await response.json();
+          setProfile(data.data);
+        }
+      } catch (error) {
+        console.error("Error fetching profile in layout provider:", error);
+      }
+    };
+    fetchProfile();
+  }, [token, setProfile]);
+
 
   const isMobile = useMediaQuery("(min-width: 768px)");
   const mounted = useMounted();

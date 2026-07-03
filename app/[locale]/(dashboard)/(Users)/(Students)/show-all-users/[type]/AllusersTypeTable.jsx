@@ -62,22 +62,36 @@ export default function AllusersTypeTable({ type }) {
   const router = useRouter();
   const t = useTranslations();
 
-  const handleDeleteConfirmed = async (id) => {
-    await deleteData(id);
+  const handleDeleteConfirmed = async (id, isHomeCourse) => {
+    const formattedFromDate = fromDate ? format(fromDate, "yyyy-MM-dd") : null;
+    const formattedToDate = toDate ? format(toDate, "yyyy-MM-dd") : null;
+    await deleteData(
+      id,
+      isHomeCourse,
+      debouncedSearch,
+      page,
+      formattedFromDate,
+      formattedToDate,
+      type,
+    );
     setIsDeleteDialogOpen(false);
     setDeletedData(null);
   };
-  const columns = useMemo(()=>[
-    { key: "Index", label: "#" },
-    { key: "Name", label: t("Users.table.name") },
-    { key: "Phone", label: t("Users.table.phone") },
-    { key: "password", label: t("Users.table.password") },
-    { key: "grade", label: t("Users.table.grade") },
-    ...(type === "recorded"
-      ? [{ key: "subscriptions", label: t("Users.table.recordedCourse") }]
-      : []),
-    { key: "actions", label: t("Students.table.action") },
-  ],[type]);
+
+  const columns = useMemo(
+    () => [
+      { key: "Index", label: "#" },
+      { key: "Name", label: t("Users.table.name") },
+      { key: "Phone", label: t("Users.table.phone") },
+      { key: "password", label: t("Users.table.password") },
+      { key: "grade", label: t("Users.table.grade") },
+      ...(type === "recorded"
+        ? [{ key: "subscriptions", label: t("Users.table.recordedCourse") }]
+        : []),
+      { key: "actions", label: t("Students.table.action") },
+    ],
+    [type],
+  );
 
   const debouncedSearch = useDebounce(searchQuery, 500);
 
@@ -320,11 +334,19 @@ export default function AllusersTypeTable({ type }) {
           setIsDeleteDialogOpen(false);
           setDeletedData(null);
         }}
-        onConfirm={() => handleDeleteConfirmed(deletedData?.id)}
+        onConfirm={() =>
+          handleDeleteConfirmed(deletedData?.id, deletedData.has_paid_home_course)
+        }
         title={t("Students.table.DeleteConfirmationDialog.title")}
-        description={t("Students.table.DeleteConfirmationDialog.description", { name: deletedData?.name })}
-        cancelText={t("Students.table.DeleteConfirmationDialog.cancelButtonText")}
-        actionText={t("Students.table.DeleteConfirmationDialog.confirmButtonText")}
+        description={t("Students.table.DeleteConfirmationDialog.description", {
+          name: deletedData?.name,
+        })}
+        cancelText={t(
+          "Students.table.DeleteConfirmationDialog.cancelButtonText",
+        )}
+        actionText={t(
+          "Students.table.DeleteConfirmationDialog.confirmButtonText",
+        )}
         loadingText={t("Students.table.DeleteConfirmationDialog.loadingText")}
         defaultToast={false}
         dir={locale === "ar" ? "rtl" : "ltr"}

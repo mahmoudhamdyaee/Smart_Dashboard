@@ -16,51 +16,24 @@ import { Icon } from "@iconify/react";
 import Link from "next/link";
 import { signOut } from "next-auth/react";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useProfileStore } from "@/store";
 
 const ProfileInfo = ({ locale }) => {
   function Logout() {
     signOut({
-      callbackUrl: `/en/auth/login`,
+      callbackUrl: `/${locale}/auth/login`,
     });
   }
 
-  const [img, setImg] = useState("/images/avatar/avatar-77.jpg");
-  const [profile, setProfile] = useState({
-    name: "ACE",
-    email: "da3em@gmail.com",
-  });
+  const { profile: storeProfile } = useProfileStore();
+  const img = storeProfile?.image || "/images/avatar/avatar-77.jpg";
+  const profile = {
+    name: storeProfile?.name || "ACE",
+    email: storeProfile?.email || "da3em@gmail.com",
+  };
 
-  useEffect(() => {
-    const fetchProfile = async () => {
-      try {
-        const token = localStorage.getItem("token");
-        const response = await fetch(
-          `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/dashboard/profile`,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-              // "ngrok-skip-browser-warning": "skip-browser-warning",
-            },
-          }
-        );
-        if (response.ok) {
-          const data = await response.json();
-          setImg(data?.data?.image || "/images/avatar/avatar-77.jpg");
-          setProfile({
-            name: data.data.name,
-            email: data.data.email,
-          });
-        } else {
-          console.error("Failed to fetch profile data");
-        }
-      } catch (error) {
-        console.error("Error fetching profile data", error);
-      }
-    };
 
-    fetchProfile();
-  }, []);
 
   const t = useTranslations();
   return (
