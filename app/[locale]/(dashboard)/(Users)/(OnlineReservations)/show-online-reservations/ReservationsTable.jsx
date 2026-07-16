@@ -26,7 +26,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useTranslations } from "next-intl";
 import { useState, useEffect } from "react";
-import { ExternalLink, CalendarIcon } from "lucide-react";
+import { CalendarIcon } from "lucide-react";
 import { Icon } from "@iconify/react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
@@ -92,10 +92,6 @@ export default function ReservationsTable({ reservationsHook }) {
       label: t("Reservations.table.hours"),
     },
     {
-      key: "meeting",
-      label: t("Reservations.table.meeting"),
-    },
-    {
       key: "actions",
       label: t("Reservations.table.actions"),
     },
@@ -140,9 +136,7 @@ export default function ReservationsTable({ reservationsHook }) {
     );
   };
 
-  const handleMeetingClick = (meetingUrl) => {
-    window.open(meetingUrl, "_blank", "noopener,noreferrer");
-  };
+
 
   return (
     <Card>
@@ -268,17 +262,7 @@ export default function ReservationsTable({ reservationsHook }) {
                 <TableCell className="font-medium text-card-foreground/80">
                   {item.hours}
                 </TableCell>
-                <TableCell className="text-card-foreground/80">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => handleMeetingClick(item.meeting)}
-                    className="flex items-center gap-2"
-                  >
-                    <ExternalLink className="w-4 h-4" />
-                    {t("Reservations.table.joinMeeting")}
-                  </Button>
-                </TableCell>
+
                 <TableCell className="text-card-foreground/80">
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>

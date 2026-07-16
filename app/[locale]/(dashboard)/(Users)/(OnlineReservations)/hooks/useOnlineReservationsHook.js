@@ -54,7 +54,7 @@ export const useOnlineReservationsHook = () => {
     }
   }
 
-  async function updateBooking(bookingId, teacherId = null, url = null) {
+  async function updateBooking(bookingId, teacherId = null) {
     try {
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/update-urls/bookings`,
@@ -69,7 +69,6 @@ export const useOnlineReservationsHook = () => {
           body: JSON.stringify({
             booking_id: bookingId,
             teacher_id: teacherId,
-            url: url,
           }),
         },
       );

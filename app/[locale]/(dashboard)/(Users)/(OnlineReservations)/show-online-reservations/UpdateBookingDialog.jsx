@@ -24,7 +24,6 @@ export default function UpdateBookingDialog({
   onSuccess,
 }) {
   const t = useTranslations();
-  const [newUrl, setNewUrl] = useState("");
   const [selectedTeacherId, setSelectedTeacherId] = useState(null);
   const [teacherSearch, setTeacherSearch] = useState("");
   const [updating, setUpdating] = useState(false);
@@ -32,7 +31,6 @@ export default function UpdateBookingDialog({
   // Initialize form when booking changes
   useEffect(() => {
     if (booking) {
-      setNewUrl(booking.meeting || "");
       setSelectedTeacherId(null);
       setTeacherSearch("");
     }
@@ -53,7 +51,6 @@ export default function UpdateBookingDialog({
       const result = await updateBooking(
         booking.id,
         selectedTeacherId,
-        newUrl || null,
       );
 
       if (result.success) {
@@ -75,20 +72,6 @@ export default function UpdateBookingDialog({
         </DialogHeader>
 
         <div className="space-y-4">
-          {/* URL Input */}
-          <div className="space-y-2">
-            <label className="text-sm block text-end font-medium">
-              {t("Reservations.dialog.meetingUrl")}
-            </label>
-            <input
-              type="text"
-              value={newUrl}
-              onChange={(e) => setNewUrl(e.target.value)}
-              placeholder={t("Reservations.dialog.meetingUrlPlaceholder")}
-              className="w-full p-2 border rounded outline-none"
-            />
-          </div>
-
           {/* Teacher Select */}
           <div className="space-y-2">
             <label className="text-sm font-medium text-end block">
