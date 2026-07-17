@@ -316,7 +316,21 @@
       "edit": "تعديل",
       "courseName": "اسم الكورس",
       "editSchedule": "تعديل الحصة",
-      "cancel": "إلغاء"
+      "cancel": "إلغاء",
+      "viewRecordings": "عرض التسجيلات",
+      "recordingsTitle": "تسجيلات الحصة",
+      "noRecordings": "لا توجد تسجيلات لهذه الحصة بعد",
+      "duration": "المدة",
+      "startedAt": "تاريخ البدء",
+      "endedAt": "تاريخ الانتهاء",
+      "play": "تشغيل",
+      "statusProcessing": "جاري تجهيز التسجيل...",
+      "statusCompleted": "مكتمل",
+      "statusFailed": "التسجيل غير متوفر",
+      "recordingId": "التسجيل",
+      "retry": "إعادة المحاولة",
+      "unauthorized": "غير مصرح لك بمشاهدة هذا التسجيل",
+      "playbackError": "فشل التشغيل. جاري التحديث..."
     },
     "form": {
       "editSchedule": "تعديل جدول الحصة",

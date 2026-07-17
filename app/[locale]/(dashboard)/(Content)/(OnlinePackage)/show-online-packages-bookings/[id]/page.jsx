@@ -77,9 +77,18 @@ export default function ShowOnlinePackageBooking({ params }) {
       {!loading && currentData && (
         <Card className="mb-6">
           <div className="px-6 py-8">
-            <h3 className="text-2xl font-medium text-default-800 mb-4">
-              {t("OnlinePackageBookings.view.title")}
-            </h3>
+            <div className="flex justify-between items-center mb-4 flex-wrap gap-2">
+              <h3 className="text-2xl font-medium text-default-800">
+                {t("OnlinePackageBookings.view.title")}
+              </h3>
+              <Button
+                onClick={() => router.push(`/${t("locale")}/show-online-packages-bookings/${id}/recordings`)}
+                className="flex items-center gap-2"
+              >
+                <Icon icon="heroicons:video-camera" className="w-5 h-5" />
+                {t("OnlinePackageBookings.view.recordingsTitle")}
+              </Button>
+            </div>
             <hr className="mb-4" />
             <div className="grid grid-cols-1 gap-4">
               <div className="flex items-center gap-4">
@@ -189,10 +198,10 @@ export default function ShowOnlinePackageBooking({ params }) {
                           onClick={() =>
                             router.push(
                               `/${t(
-                                "locale"
+                                "locale",
                               )}/show-online-packages-bookings/${id}/edit-schedule/${
                                 item.id
-                              }`
+                              }`,
                             )
                           }
                         >

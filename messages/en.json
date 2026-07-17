@@ -321,7 +321,21 @@
       "edit": "Edit",
       "courseName": "Course Name",
       "editSchedule": "Edit Schedule",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "viewRecordings": "View Recordings",
+      "recordingsTitle": "Session Recordings",
+      "noRecordings": "No recordings yet for this session",
+      "duration": "Duration",
+      "startedAt": "Started At",
+      "endedAt": "Ended At",
+      "play": "Play",
+      "statusProcessing": "Preparing recording...",
+      "statusCompleted": "Completed",
+      "statusFailed": "Recording unavailable",
+      "recordingId": "Recording",
+      "retry": "Retry",
+      "unauthorized": "You are not authorized to view this recording",
+      "playbackError": "Playback failed. Trying to refresh..."
     },
     "form": {
       "editSchedule": "Edit Session Schedule",
