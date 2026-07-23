@@ -26,6 +26,7 @@
     "ShowOnlinePackages": "عرض الباقات الاونلاين",
     "AddOnlinePackage": "اضافة باقة اونلاين",
     "ShowOnlinePackagesBookings": "عرض حجوزات الباقات",
+    "AdminMeetings": "اجتماعات خارجية",
     "SendNotifications": "ارسال اشعارات",
     "ShowTeacherStatistics": "عرض إحصائيات المدرسين",
     "BookSolutions": "حل الكتب المدرسية",
@@ -3913,6 +3914,88 @@
     "table": {},
     "toast": {
       "fetchError": "فشل في جلب بيانات حجوزات الباقات"
+    }
+  },
+  "AdminMeetings": {
+    "title": "اجتماعات خارجية",
+    "createMeeting": "إنشاء اجتماع جديد",
+    "editMeeting": "تعديل الاجتماع",
+    "meetingDetails": "تفاصيل الاجتماع",
+    "searchPlaceholder": "ابحث عن اسم الاجتماع...",
+    "selectDate": "اختر التاريخ",
+    "selectStatus": "اختر الحالة",
+    "noData": "لا توجد اجتماعات متاحة.",
+    "table": {
+      "title": "عنوان الاجتماع",
+      "date": "التاريخ",
+      "startTime": "وقت البدء",
+      "endTime": "وقت الانتهاء",
+      "status": "الحالة",
+      "roomName": "اسم الغرفة",
+      "actions": "الإجراءات",
+      "ActionCenter": {
+        "title": "مركز الإجراءات",
+        "view": "عرض التفاصيل",
+        "edit": "تعديل",
+        "delete": "حذف",
+        "joinAsAdmin": "دخول كأدمن",
+        "copyTeacherLink": "نسخ رابط المعلم",
+        "copyStudentLink": "نسخ رابط الطالب"
+      }
+    },
+    "form": {
+      "title": "عنوان الاجتماع",
+      "date": "تاريخ الاجتماع",
+      "startTime": "وقت البدء",
+      "endTime": "وقت الانتهاء",
+      "teachers": "المعلمين المشاركين",
+      "students": "الطلاب المشاركين",
+      "status": "حالة الاجتماع",
+      "placeholders": {
+        "title": "أدخل عنوان الاجتماع",
+        "teachers": "اختر المعلمين",
+        "students": "اختر الطلاب",
+        "status": "اختر الحالة"
+      },
+      "errors": {
+        "titleRequired": "عنوان الاجتماع مطلوب",
+        "dateRequired": "تاريخ الاجتماع مطلوب",
+        "startTimeRequired": "وقت البدء مطلوب",
+        "endTimeRequired": "وقت الانتهاء مطلوب"
+      },
+      "submit": "حفظ الاجتماع",
+      "updating": "جاري التحديث...",
+      "creating": "جاري الإنشاء..."
+    },
+    "details": {
+      "infoTitle": "معلومات الاجتماع",
+      "assignedTeachers": "المعلمون المسندون",
+      "assignedStudents": "الطلاب المسندون",
+      "teacherUrl": "رابط دخول المعلم",
+      "studentUrl": "رابط دخول الطالب",
+      "copyLink": "نسخ الرابط",
+      "copied": "تم النسخ!",
+      "joinAsAdmin": "دخول الاجتماع كـ الأدمن"
+    },
+    "status": {
+      "active": "نشط",
+      "scheduled": "مجدول",
+      "upcoming": "قادم",
+      "completed": "مكتمل",
+      "cancelled": "ملغى"
+    },
+    "toast": {
+      "createSuccess": "تم إنشاء الاجتماع بنجاح.",
+      "updateSuccess": "تم تحديث الاجتماع بنجاح.",
+      "deleteSuccess": "تم حذف الاجتماع بنجاح.",
+      "copySuccess": "تم نسخ الرابط بنجاح."
+    },
+    "deleteDialog": {
+      "title": "حذف الاجتماع",
+      "description": "هل أنت متأكد من أنك تريد حذف هذا الاجتماع؟ لا يمكن التراجع عن هذا الإجراء.",
+      "confirm": "حذف",
+      "cancel": "إلغاء",
+      "loading": "جاري الحذف..."
     }
   }
 }

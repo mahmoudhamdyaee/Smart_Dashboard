@@ -28,6 +28,7 @@ import "react-toastify/dist/ReactToastify.css";
 import CommonPagination from "@/components/CommonPagination";
 import { CircularProgress } from "@/components/ui/progress";
 import UpdatingTeacher from "./UpdatingTeacher";
+import { useLiveClassToken } from "../../hooks/useLiveClassToken";
 
 export default function ShowOnlinePackageBooking({ params }) {
   const { id } = params;
@@ -35,6 +36,15 @@ export default function ShowOnlinePackageBooking({ params }) {
   const router = useRouter();
   const [page, setPage] = useState(1);
   const [isEditTeacher, setIsEditTeacher] = useState(false);
+  const [loadingItemId, setLoadingItemId] = useState(null);
+
+  const { getLiveClassToken } = useLiveClassToken();
+
+  const handleMeetingClick = async (bookingId, bookingType = "package_item") => {
+    setLoadingItemId(bookingId);
+    await getLiveClassToken({ bookingId, bookingType });
+    setLoadingItemId(null);
+  };
 
   const {
     currentData,
@@ -68,10 +78,6 @@ export default function ShowOnlinePackageBooking({ params }) {
     { key: "action", label: t("OnlinePackageBookings.view.action") },
   ];
 
-  const handleMeetingClick = (meetingUrl) => {
-    window.open(meetingUrl, "_blank", "noopener,noreferrer");
-  };
-
   return (
     <section className="py-6">
       {!loading && currentData && (
@@ -82,7 +88,11 @@ export default function ShowOnlinePackageBooking({ params }) {
                 {t("OnlinePackageBookings.view.title")}
               </h3>
               <Button
-                onClick={() => router.push(`/${t("locale")}/show-online-packages-bookings/${id}/recordings`)}
+                onClick={() =>
+                  router.push(
+                    `/${t("locale")}/show-online-packages-bookings/${id}/recordings`,
+                  )
+                }
                 className="flex items-center gap-2"
               >
                 <Icon icon="heroicons:video-camera" className="w-5 h-5" />
@@ -167,10 +177,23 @@ export default function ShowOnlinePackageBooking({ params }) {
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => handleMeetingClick(item.url)}
+                      onClick={() =>
+                        handleMeetingClick(item.id, "package_item")
+                      }
+                      disabled={loadingItemId === item.id}
                       className="flex items-center gap-2"
                     >
-                      <ExternalLink className="w-4 h-4" />
+                      {loadingItemId === item.id ? (
+                        <CircularProgress
+                          value="50"
+                          color="primary"
+                          loading
+                          size="xs"
+                          className="w-4 h-4"
+                        />
+                      ) : (
+                        <ExternalLink className="w-4 h-4" />
+                      )}
                       {t("OnlinePackageBookings.view.url")}
                     </Button>
                   </TableCell>

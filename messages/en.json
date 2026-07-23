@@ -27,6 +27,7 @@
     "ShowOnlinePackages": "Show Online Packages",
     "StoreOnlinePackage": "Store Online Package",
     "ShowOnlinePackagesBookings": "Show Online Packages Bookings",
+    "AdminMeetings": "Admin Meetings (LiveKit)",
     "AddOnlinePackage": "Add Online Package",
     "SendNotifications": "Send Notifications",
     "ShowTeacherStatistics": "Show Teacher Statistics",
@@ -3904,6 +3905,88 @@
     "table": {},
     "toast": {
       "fetchError": "Failed to fetch packages reservations data"
+    }
+  },
+  "AdminMeetings": {
+    "title": "Admin Meetings (LiveKit)",
+    "createMeeting": "Create New Meeting",
+    "editMeeting": "Edit Meeting",
+    "meetingDetails": "Meeting Details",
+    "searchPlaceholder": "Search meeting title...",
+    "selectDate": "Select Date",
+    "selectStatus": "Select Status",
+    "noData": "No meetings available.",
+    "table": {
+      "title": "Meeting Title",
+      "date": "Date",
+      "startTime": "Start Time",
+      "endTime": "End Time",
+      "status": "Status",
+      "roomName": "Room Name",
+      "actions": "Actions",
+      "ActionCenter": {
+        "title": "Actions",
+        "view": "View Details",
+        "edit": "Edit",
+        "delete": "Delete",
+        "joinAsAdmin": "Join as Admin",
+        "copyTeacherLink": "Copy Teacher Link",
+        "copyStudentLink": "Copy Student Link"
+      }
+    },
+    "form": {
+      "title": "Meeting Title",
+      "date": "Meeting Date",
+      "startTime": "Start Time",
+      "endTime": "End Time",
+      "teachers": "Assigned Teachers",
+      "students": "Assigned Students",
+      "status": "Status",
+      "placeholders": {
+        "title": "Enter meeting title",
+        "teachers": "Select teachers",
+        "students": "Select students",
+        "status": "Select status"
+      },
+      "errors": {
+        "titleRequired": "Title is required",
+        "dateRequired": "Date is required",
+        "startTimeRequired": "Start time is required",
+        "endTimeRequired": "End time is required"
+      },
+      "submit": "Save Meeting",
+      "updating": "Updating...",
+      "creating": "Creating..."
+    },
+    "details": {
+      "infoTitle": "Meeting Information",
+      "assignedTeachers": "Assigned Teachers",
+      "assignedStudents": "Assigned Students",
+      "teacherUrl": "Teacher Join Link",
+      "studentUrl": "Student Join Link",
+      "copyLink": "Copy Link",
+      "copied": "Copied!",
+      "joinAsAdmin": "Join Meeting as Admin"
+    },
+    "status": {
+      "active": "Active",
+      "scheduled": "Scheduled",
+      "upcoming": "Upcoming",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "toast": {
+      "createSuccess": "Meeting created successfully.",
+      "updateSuccess": "Meeting updated successfully.",
+      "deleteSuccess": "Meeting deleted successfully.",
+      "copySuccess": "Link copied to clipboard."
+    },
+    "deleteDialog": {
+      "title": "Delete Meeting",
+      "description": "Are you sure you want to delete this meeting? This action cannot be undone.",
+      "confirm": "Delete",
+      "cancel": "Cancel",
+      "loading": "Deleting..."
     }
   }
 }
