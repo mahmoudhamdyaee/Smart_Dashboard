@@ -19,10 +19,21 @@ const DeleteAllStudentsDialog = ({
   onConfirm,
   isPending,
   dir = "rtl",
+  typeValue,
 }) => {
   const t = useTranslations();
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+
+  const typeLabel = typeValue ? t(`Students.deleteAll.types.${typeValue}`) : "";
+
+  const dialogTitle = typeLabel
+    ? t("Students.deleteAll.dialogTitleWithType", { type: typeLabel })
+    : t("Students.deleteAll.dialogTitle");
+
+  const dialogDescription = typeLabel
+    ? t("Students.deleteAll.dialogDescriptionWithType", { type: typeLabel })
+    : t("Students.deleteAll.dialogDescription");
 
   const handleSubmit = async (e) => {
     if (e) e.preventDefault();
@@ -31,7 +42,7 @@ const DeleteAllStudentsDialog = ({
       return;
     }
     setError("");
-    const result = await onConfirm(password);
+    const result = await onConfirm(password, typeValue);
     if (result && result.success) {
       setPassword("");
       onClose();
@@ -48,9 +59,9 @@ const DeleteAllStudentsDialog = ({
     <AlertDialog open={open}>
       <AlertDialogContent dir={dir}>
         <AlertDialogHeader>
-          <AlertDialogTitle>{t("Students.deleteAll.dialogTitle")}</AlertDialogTitle>
+          <AlertDialogTitle>{dialogTitle}</AlertDialogTitle>
           <AlertDialogDescription>
-            {t("Students.deleteAll.dialogDescription")}
+            {dialogDescription}
           </AlertDialogDescription>
         </AlertDialogHeader>
 

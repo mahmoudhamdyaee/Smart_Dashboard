@@ -2271,7 +2271,7 @@
         "markascompleted": "وضع علامة كمكتمل",
         "cancel": "إلغاء الحجز",
         "delete": "حذف الحجز",
-        "updateUrlTeacher": "تحديث الرابط/المعلم"
+        "updateUrlTeacher": "تحديث المعلم"
       }
     },
     "dialog": {
@@ -2757,12 +2757,20 @@
     "deleteAll": {
       "button": "حذف جميع الطلاب",
       "dialogTitle": "حذف جميع الطلاب",
+      "dialogTitleWithType": "حذف جميع طلاب {type}",
       "dialogDescription": "يرجى إدخال كلمة السر لتأكيد حذف جميع الطلاب. هذا الإجراء لا يمكن التراجع عنه وسيتم مسح جميع بيانات الطلاب نهائياً.",
+      "dialogDescriptionWithType": "سيتم حذف جميع طلاب {type}. يرجى إدخال كلمة السر للتأكيد، هذا الإجراء لا يمكن التراجع عنه وسيتم مسح جميع بيانات الطلاب نهائياً.",
       "passwordPlaceholder": "أدخل كلمة السر للتأكيد",
       "cancelButtonText": "إلغاء",
       "confirmButtonText": "حذف الكل",
       "loadingText": "جاري حذف الجميع...",
-      "passwordRequired": "كلمة السر مطلوبة للتأكيد"
+      "passwordRequired": "كلمة السر مطلوبة للتأكيد",
+      "types": {
+        "online": "الكورسات الاونلاين",
+        "recorded": "الكورسات المسجلة",
+        "branch": "الكورسات الحضورية",
+        "home": "الكورسات المنزلية"
+      }
     },
     "exportExcel": {
       "button": "تحميل جدول الطلاب",
