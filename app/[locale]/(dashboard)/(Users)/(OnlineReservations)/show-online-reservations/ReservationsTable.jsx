@@ -26,7 +26,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useTranslations } from "next-intl";
 import { useState, useEffect } from "react";
-import { CalendarIcon } from "lucide-react";
+import { CalendarIcon, ExternalLink } from "lucide-react";
 import { Icon } from "@iconify/react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
@@ -34,6 +34,7 @@ import { useDebounce } from "@/hooks/useDebounce";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import UpdateBookingDialog from "./UpdateBookingDialog";
+import { useLiveClassToken } from "@/app/[locale]/(dashboard)/(Content)/(OnlinePackage)/hooks/useLiveClassToken";
 
 export default function ReservationsTable({ reservationsHook }) {
   const {
@@ -52,6 +53,15 @@ export default function ReservationsTable({ reservationsHook }) {
   const [search, setSearch] = useState("");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [selectedBooking, setSelectedBooking] = useState(null);
+  const [loadingItemId, setLoadingItemId] = useState(null);
+
+  const { getLiveClassToken } = useLiveClassToken();
+
+  const handleMeetingClick = async (bookingId, bookingType = "booking") => {
+    setLoadingItemId(bookingId);
+    await getLiveClassToken({ bookingId, bookingType });
+    setLoadingItemId(null);
+  };
 
   const t = useTranslations();
   const locale = t("locale");
@@ -90,6 +100,10 @@ export default function ReservationsTable({ reservationsHook }) {
     {
       key: "hours",
       label: t("Reservations.table.hours"),
+    },
+    {
+      key: "url",
+      label: t("OnlinePackageBookings.view.url"),
     },
     {
       key: "actions",
@@ -261,6 +275,28 @@ export default function ReservationsTable({ reservationsHook }) {
                 </TableCell>
                 <TableCell className="font-medium text-card-foreground/80">
                   {item.hours}
+                </TableCell>
+                <TableCell className="font-medium text-card-foreground/80">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => handleMeetingClick(item.id, "individual")}
+                    disabled={loadingItemId === item.id}
+                    className="flex items-center gap-2"
+                  >
+                    {loadingItemId === item.id ? (
+                      <CircularProgress
+                        value="50"
+                        color="primary"
+                        loading
+                        size="xs"
+                        className="w-4 h-4"
+                      />
+                    ) : (
+                      <ExternalLink className="w-4 h-4" />
+                    )}
+                    {t("OnlinePackageBookings.view.url")}
+                  </Button>
                 </TableCell>
 
                 <TableCell className="text-card-foreground/80">

@@ -413,7 +413,22 @@ export const menusConfig = {
                 title: "ShowOnlinePackagesBookings",
                 href: "/show-online-packages-bookings",
               },
-              { title: "AdminMeetings", href: "/show-admin-meetings" },
+             
+            ],
+          },
+           {
+            title: "AdminMeetings",
+            href: "/show-admin-meetings",
+            icon: BarTop,
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+              {
+                id: 10,
+                name: "online_teacher",
+              },
             ],
           },
           {
