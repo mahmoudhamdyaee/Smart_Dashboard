@@ -340,28 +340,58 @@ export default function SettlementsTable({
                         : `/${locale}/online-settlements/${item.teacher_id}`,
                     )
                   }
-                  className="cursor-pointer hover:bg-muted/50"
+                  className="cursor-pointer"
                 >
                   <TableCell className="rtl:text-center border border-e-2 border-e-slate-300 dark:border-e-slate-700">
                     {item.teacher_name}
                   </TableCell>
-                  <TableCell className="rtl:text-center border">
-                    {item.elementary?.hours ?? 0}
+                  <TableCell
+                    className={cn(
+                      "rtl:text-center border",
+                      !item.elementary && "opacity-40 text-muted-foreground",
+                    )}
+                  >
+                    {item.elementary?.hours ?? "-"}
                   </TableCell>
-                  <TableCell className="rtl:text-center border border-e-2 border-e-slate-300 dark:border-e-slate-700">
-                    {item.elementary?.price ?? 0}
+                  <TableCell
+                    className={cn(
+                      "rtl:text-center border border-e-2 border-e-slate-300 dark:border-e-slate-700",
+                      !item.elementary && "opacity-40 text-muted-foreground",
+                    )}
+                  >
+                    {item.elementary?.price ?? "-"}
                   </TableCell>
-                  <TableCell className="rtl:text-center border">
-                    {item.middle?.hours ?? 0}
+                  <TableCell
+                    className={cn(
+                      "rtl:text-center border",
+                      !item.middle && "opacity-40 text-muted-foreground",
+                    )}
+                  >
+                    {item.middle?.hours ?? "-"}
                   </TableCell>
-                  <TableCell className="rtl:text-center border border-e-2 border-e-slate-300 dark:border-e-slate-700">
-                    {item.middle?.price ?? 0}
+                  <TableCell
+                    className={cn(
+                      "rtl:text-center border border-e-2 border-e-slate-300 dark:border-e-slate-700",
+                      !item.middle && "opacity-40 text-muted-foreground",
+                    )}
+                  >
+                    {item.middle?.price ?? "-"}
                   </TableCell>
-                  <TableCell className="rtl:text-center border">
-                    {item.high?.hours ?? 0}
+                  <TableCell
+                    className={cn(
+                      "rtl:text-center border",
+                      !item.high && "opacity-40 text-muted-foreground",
+                    )}
+                  >
+                    {item.high?.hours ?? "-"}
                   </TableCell>
-                  <TableCell className="rtl:text-center border border-e-2 border-e-slate-300 dark:border-e-slate-700">
-                    {item.high?.price ?? 0}
+                  <TableCell
+                    className={cn(
+                      "rtl:text-center border border-e-2 border-e-slate-300 dark:border-e-slate-700",
+                      !item.high && "opacity-40 text-muted-foreground",
+                    )}
+                  >
+                    {item.high?.price ?? "-"}
                   </TableCell>
                   <TableCell
                     className={cn(

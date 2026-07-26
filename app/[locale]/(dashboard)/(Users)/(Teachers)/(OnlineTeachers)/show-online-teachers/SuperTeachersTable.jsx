@@ -39,11 +39,17 @@ export default function TeachersTable({ superTeacherHook }) {
     page,
     setPage,
     loginAsTeacher,
+    clearAllOnlineBalances,
+    clearSingleTeacherBalance,
   } = superTeacherHook;
   const [searchQuery, setSearchQuery] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [deletedData, setDeletedData] = useState(null);
+
+  const [isClearAllOpen, setIsClearAllOpen] = useState(false);
+  const [isClearSingleOpen, setIsClearSingleOpen] = useState(false);
+  const [clearSingleData, setClearSingleData] = useState(null);
 
   const t = useTranslations();
   const locale = t('locale');
@@ -61,6 +67,17 @@ export default function TeachersTable({ superTeacherHook }) {
     await deleteData(id);
     setIsDeleteDialogOpen(false);
     setDeletedData(null);
+  };
+
+  const handleClearSingleConfirmed = async (id) => {
+    await clearSingleTeacherBalance(id);
+    setIsClearSingleOpen(false);
+    setClearSingleData(null);
+  };
+
+  const handleClearAllConfirmed = async () => {
+    await clearAllOnlineBalances();
+    setIsClearAllOpen(false);
   };
 
   //  debouncedSearch
@@ -84,6 +101,17 @@ export default function TeachersTable({ superTeacherHook }) {
   const router = useRouter();
   return (
     <>
+      {/* Top Action Bar */}
+      <div className="flex justify-end pb-4">
+        <Button
+          onClick={() => setIsClearAllOpen(true)}
+          color="destructive"
+          className="flex items-center gap-2"
+        >
+          {t("onlineTeacher.clearAllBalances")}
+        </Button>
+      </div>
+
       <Card>
         {/*  Search Input */}
         <div className='p-4'>
@@ -201,6 +229,19 @@ export default function TeachersTable({ superTeacherHook }) {
                           <DropdownMenuItem
                             className='cursor-pointer'
                             onClick={() => {
+                              setClearSingleData(item);
+                              setIsClearSingleOpen(true);
+                            }}
+                          >
+                            <Icon
+                              icon='heroicons:arrow-path'
+                              className='h-4 w-4 mx-2'
+                            />
+                            {t('Teachers.table.ActionCenter.clearBalance')}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            className='cursor-pointer'
+                            onClick={() => {
                               setDeletedData(item);
                               setIsDeleteDialogOpen(true);
                             }}
@@ -245,6 +286,42 @@ export default function TeachersTable({ superTeacherHook }) {
         cancelText={t("onlineTeacher.DeleteConfirmationDialog.cancelButtonText")}
         actionText={t("onlineTeacher.DeleteConfirmationDialog.confirmButtonText")}
         loadingText={t("onlineTeacher.DeleteConfirmationDialog.loadingText")}
+        defaultToast={false}
+        dir={locale === "ar" ? "rtl" : "ltr"}
+      />
+
+      {/* Clear All Online Balances Dialog */}
+      <DeleteConfirmationDialog
+        open={isClearAllOpen}
+        onClose={() => setIsClearAllOpen(false)}
+        onConfirm={handleClearAllConfirmed}
+        title={t("onlineTeacher.clearAllDialog.title")}
+        description={
+          t("onlineTeacher.clearAllDialog.description")
+        }
+        cancelText={t("onlineTeacher.clearAllDialog.cancel")}
+        actionText={t("onlineTeacher.clearAllDialog.confirm")}
+        loadingText={t("onlineTeacher.clearAllDialog.loading")}
+        defaultToast={false}
+        dir={locale === "ar" ? "rtl" : "ltr"}
+      />
+
+      {/* Clear Single Teacher Balance Dialog */}
+      <DeleteConfirmationDialog
+        open={isClearSingleOpen}
+        onClose={() => {
+          setIsClearSingleOpen(false);
+          setClearSingleData(null);
+        }}
+        onConfirm={() => handleClearSingleConfirmed(clearSingleData?.id)}
+        title={t("onlineTeacher.clearSingleDialog.title") || "تصفير رصيد المدرس"}
+        description={
+          t("onlineTeacher.clearSingleDialog.description", { name: clearSingleData?.name }) ||
+          `هل أنت متأكد من تصفير رصيد المدرس (${clearSingleData?.name})؟ سيتم حذف الحجوزات والمبيعات والأرباح التابعة له نهائياً.`
+        }
+        cancelText={t("onlineTeacher.clearSingleDialog.cancel") || "إلغاء"}
+        actionText={t("onlineTeacher.clearSingleDialog.confirm") || "تأكيد التصفير"}
+        loadingText={t("onlineTeacher.clearSingleDialog.loading") || "جاري تصفير الرصيد..."}
         defaultToast={false}
         dir={locale === "ar" ? "rtl" : "ltr"}
       />

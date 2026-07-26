@@ -443,11 +443,70 @@ export const useOnlineTeachersHook = () => {
     }
   }
 
+  // Clear All Online Teachers Balances
+  async function clearAllOnlineBalances() {
+    setLoading(true);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/clear-online-balances`,
+        {
+          method: "POST",
+          headers: {
+            authorization: `Bearer ${token}`,
+            "Accept-Language": locale,
+            Accept: "application/json",
+          },
+        }
+      );
+      const result = await res.json();
+      if (res.ok) {
+        toast.success(result.message);
+        getData(locale, "", page);
+      } else {
+        toast.error(result.message);
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error("حدث خطأ أثناء تصفير أرصدة المدرسين الأونلاين");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  // Clear Single Teacher Balance
+  async function clearSingleTeacherBalance(id) {
+    setLoading(true);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/${id}/clear-balance`,
+        {
+          method: "POST",
+          headers: {
+            authorization: `Bearer ${token}`,
+            "Accept-Language": locale,
+            Accept: "application/json",
+          },
+        }
+      );
+      const result = await res.json();
+      if (res.ok) {
+        toast.success(result.message);
+        getData(locale, "", page);
+      } else {
+        toast.error(result.message);
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error("حدث خطأ أثناء تصفير رصيد المدرس");
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return {
     fetchSettlementAccounts,
     settlementOptions,
     settlements,
-    fetchSettlementAccounts,
     settleAllAccounts,
     settlementsPagination,
     settlementsPage,
@@ -471,5 +530,7 @@ export const useOnlineTeachersHook = () => {
     setPage,
     loginAsTeacher,
     settleOneAccount,
+    clearAllOnlineBalances,
+    clearSingleTeacherBalance,
   };
 };

@@ -2563,6 +2563,7 @@
         "title": "Actions",
         "edit": "Edit",
         "show": "Show Details",
+        "clearBalance": "Clear Balance",
         "delete": "Delete"
       }
     },
@@ -2669,12 +2670,34 @@
       "cancelButtonText": "Cancel",
       "confirmButtonText": "Delete",
       "loadingText": "Deleting..."
+    },
+    "clearSingleDialog": {
+      "title": "Clear Teacher Balance",
+      "description": "Are you sure you want to clear the balance for teacher {name}? All associated bookings, sales, and profits will be permanently deleted.",
+      "cancel": "Cancel",
+      "confirm": "Confirm Clear",
+      "loading": "Clearing balance..."
     }
   },
   "onlineTeacher": {
     "total": "Total Online Teachers",
     "searchPlaceholder": "Search for an online teacher's name",
     "title": "Online Teachers",
+    "clearAllBalances": "Clear All Online Teachers Balances",
+    "clearAllDialog": {
+      "title": "Clear All Online Teachers Balances",
+      "description": "Are you sure you want to clear the balances of all Online Course teachers? This will permanently delete all recorded bookings, sessions, and profits. This action cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Confirm Clear Balances",
+      "loading": "Clearing..."
+    },
+    "clearSingleDialog": {
+      "title": "Clear Teacher Balance",
+      "description": "Are you sure you want to clear the balance for teacher {name}? All associated bookings, sales, and profits will be permanently deleted.",
+      "cancel": "Cancel",
+      "confirm": "Confirm Clear",
+      "loading": "Clearing balance..."
+    },
     "EditSuperTeachers": {
       "title": "Edit Online Teacher",
       "selectKey": "Select Subject",
@@ -3237,6 +3260,21 @@
     "passwordRequired": "Password Required"
   },
   "BookTeachers": {
+    "clearAllBalances": "Clear All Recorded Teachers Balances",
+    "clearAllDialog": {
+      "title": "Clear All Recorded Teachers Balances",
+      "description": "Are you sure you want to clear the balances of all Recorded Course teachers? This will permanently delete all wallet transactions, book sales, and profits. This action cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Confirm Clear Balances",
+      "loading": "Clearing..."
+    },
+    "clearSingleDialog": {
+      "title": "Clear Teacher Balance",
+      "description": "Are you sure you want to clear the balance for teacher {name}? All associated book sales and profits will be permanently deleted.",
+      "cancel": "Cancel",
+      "confirm": "Confirm Clear",
+      "loading": "Clearing balance..."
+    },
     "title": "Book Teachers",
     "EditBookTeachers": {
       "title": "Edit Book Teacher"
