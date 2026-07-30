@@ -513,8 +513,10 @@ export default function SubscribeStudentForm() {
 
               {/* Available Slots */}
               {selectedOnlineTeacher && selectedDate && (
-                <div className="col-span-2 flex flex-col gap-2">
-                  <Label>{t("Students.subscribe.availableSlots")}</Label>
+                <div className="col-span-2 flex flex-col gap-3">
+                  <Label className="text-base font-semibold">
+                    {t("Students.subscribe.availableSlots")}
+                  </Label>
                   {loadingAvailability ? (
                     <div className="flex items-center gap-2 text-sm text-gray-500 py-2">
                       <CircularProgress
@@ -531,36 +533,197 @@ export default function SubscribeStudentForm() {
                       {t("Students.subscribe.noSlotsAvailable")}
                     </div>
                   ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      {generateSlotOptions(availabilitySlots, t).map(
-                        (slotOption) => {
-                          const isSelected = selectedSlot?.id === slotOption.id;
+                    <div className="flex flex-col gap-4">
+                      {(() => {
+                        const allOptions = generateSlotOptions(
+                          availabilitySlots,
+                          t,
+                        );
+
+                        return availabilitySlots.map((rawSlot, slotIndex) => {
+                          const slotOptions = allOptions.filter((opt) =>
+                            opt.id.startsWith(`${slotIndex}-`),
+                          );
+
+                          if (slotOptions.length === 0) return null;
+
+                          const isTwoHours = slotOptions.length === 3;
+
+                          if (!isTwoHours) {
+                            // Single hour slot
+                            const option = slotOptions[0];
+                            const isSelected = selectedSlot?.id === option.id;
+
+                            return (
+                              <div
+                                key={`slot-container-${slotIndex}`}
+                                className={`border rounded-xl p-3 sm:p-4 transition-all bg-white dark:bg-card shadow-sm ${
+                                  isSelected
+                                    ? "border-primary-500 ring-2 ring-primary-500/20 bg-primary-50/20 dark:bg-primary-950/20 dark:border-primary-500"
+                                    : "border-gray-200 dark:border-slate-800 hover:border-primary-300 dark:hover:border-primary-500"
+                                }`}
+                              >
+                                <button
+                                  type="button"
+                                  onClick={() => setSelectedSlot(option)}
+                                  className={`w-full flex items-center justify-between p-3 rounded-lg border transition-all ${
+                                    isSelected
+                                      ? "border-primary-600 bg-primary-600 text-white font-semibold shadow-sm"
+                                      : "border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/60 hover:bg-primary-50 dark:hover:bg-slate-800 hover:border-primary-300 dark:hover:border-primary-500 text-gray-700 dark:text-gray-200"
+                                  }`}
+                                >
+                                  <div className="flex items-center gap-3">
+                                    <Icon
+                                      icon="lucide:clock"
+                                      className={`w-5 h-5 ${
+                                        isSelected
+                                          ? "text-white"
+                                          : "text-primary-600 dark:text-primary-400"
+                                      }`}
+                                    />
+                                    <div className="text-start">
+                                      <span
+                                        dir="ltr"
+                                        className="text-sm font-semibold block"
+                                      >
+                                        {rawSlot.start_time} -{" "}
+                                        {rawSlot.end_time}
+                                      </span>
+                                    </div>
+                                  </div>
+                                  {isSelected ? (
+                                    <Icon
+                                      icon="lucide:check-circle-2"
+                                      className="w-5 h-5 text-white"
+                                    />
+                                  ) : (
+                                    <div className="w-5 h-5 rounded-full border-2 border-gray-300 dark:border-slate-600" />
+                                  )}
+                                </button>
+                              </div>
+                            );
+                          }
+
+                          // 2-Hour Slot (3 options connected together)
+                          const fullOption = slotOptions.find((opt) =>
+                            opt.id.endsWith("-full"),
+                          );
+                          const h1Option = slotOptions.find((opt) =>
+                            opt.id.endsWith("-h1"),
+                          );
+                          const h2Option = slotOptions.find((opt) =>
+                            opt.id.endsWith("-h2"),
+                          );
+                          const isAnySelected = slotOptions.some(
+                            (opt) => selectedSlot?.id === opt.id,
+                          );
+
                           return (
-                            <button
-                              key={slotOption.id}
-                              type="button"
-                              onClick={() => setSelectedSlot(slotOption)}
-                              className={`p-3 text-start border rounded-lg transition-all flex flex-col gap-1 ${
-                                isSelected
-                                  ? "border-primary-600 bg-primary-50 text-primary-900 font-semibold ring-2 ring-primary-500"
-                                  : "border-gray-200 hover:border-primary-400 bg-white"
+                            <div
+                              key={`slot-container-${slotIndex}`}
+                              className={`border rounded-xl p-4 transition-all bg-white dark:bg-card shadow-sm space-y-3 ${
+                                isAnySelected
+                                  ? "border-primary-500 ring-2 ring-primary-500/20 bg-primary-50/10 dark:bg-primary-950/20 dark:border-primary-500"
+                                  : "border-gray-200 dark:border-slate-800 hover:border-primary-300 dark:hover:border-primary-500"
                               }`}
                             >
-                              <div className="flex justify-between items-center w-full">
-                                <span className="text-sm font-medium">
-                                  {slotOption.label}
-                                </span>
-                                {isSelected && (
+                              {/* Header for the 2-Hour slot */}
+                              <div className="flex items-center justify-between pb-2 border-b border-gray-100 dark:border-slate-800">
+                                <div className="flex items-center gap-2">
                                   <Icon
-                                    icon="lucide:check-circle-2"
-                                    className="w-5 h-5 text-primary-600"
+                                    icon="lucide:clock"
+                                    className="w-5 h-5 text-primary-600 dark:text-primary-400"
                                   />
+                                  <span
+                                    dir="ltr"
+                                    className="text-sm font-bold text-gray-800 dark:text-gray-100"
+                                  >
+                                    {rawSlot.start_time} - {rawSlot.end_time}
+                                  </span>
+                                </div>
+                              </div>
+
+                              {/* Connected 3 Options */}
+                              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                                {/* Option 1: Full 2 Hours */}
+                                {fullOption && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setSelectedSlot(fullOption)}
+                                    className={`p-3 rounded-lg border text-center transition-all flex flex-col items-center justify-center gap-1 ${
+                                      selectedSlot?.id === fullOption.id
+                                        ? "border-primary-600 bg-primary-600 text-white font-semibold shadow-md ring-2 ring-primary-600/30"
+                                        : "border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/60 hover:bg-primary-50 dark:hover:bg-slate-800 hover:border-primary-300 dark:hover:border-primary-500 text-gray-700 dark:text-gray-200"
+                                    }`}
+                                  >
+                                    <div className="flex items-center gap-1">
+                                      <span className="text-xs font-bold">
+                                        {t("Students.subscribe.fullTwoHours") ||
+                                          "ساعتين كاملتين"}
+                                      </span>
+                                    </div>
+                                    <span
+                                      dir="ltr"
+                                      className="text-[11px] opacity-90"
+                                    >
+                                      {rawSlot.start_time} - {rawSlot.end_time}
+                                    </span>
+                                  </button>
+                                )}
+
+                                {/* Option 2: First Hour */}
+                                {h1Option && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setSelectedSlot(h1Option)}
+                                    className={`p-3 rounded-lg border text-center transition-all flex flex-col items-center justify-center gap-1 ${
+                                      selectedSlot?.id === h1Option.id
+                                        ? "border-primary-600 bg-primary-600 text-white font-semibold shadow-md ring-2 ring-primary-600/30"
+                                        : "border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/60 hover:bg-primary-50 dark:hover:bg-slate-800 hover:border-primary-300 dark:hover:border-primary-500 text-gray-700 dark:text-gray-200"
+                                    }`}
+                                  >
+                                    <div className="flex items-center gap-1">
+                                      <span className="text-xs font-bold">
+                                        {t("Students.subscribe.firstHour") ||
+                                          "الساعة الأولى"}
+                                      </span>
+                                    </div>
+                                    <span
+                                      dir="ltr"
+                                      className="text-[11px] opacity-90"
+                                    >
+                                      {h1Option.label?.split("(")[0]?.trim()}
+                                    </span>
+                                  </button>
+                                )}
+
+                                {/* Option 3: Second Hour */}
+                                {h2Option && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setSelectedSlot(h2Option)}
+                                    className={`p-3 rounded-lg border text-center transition-all flex flex-col items-center justify-center gap-1 ${
+                                      selectedSlot?.id === h2Option.id
+                                        ? "border-primary-600 bg-primary-600 text-white font-semibold shadow-md ring-2 ring-primary-600/30"
+                                        : "border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/60 hover:bg-primary-50 dark:hover:bg-slate-800 hover:border-primary-300 dark:hover:border-primary-500 text-gray-700 dark:text-gray-200"
+                                    }`}
+                                  >
+                                    <div className="flex items-center gap-1">
+                                      <span className="text-xs font-bold">
+                                        {t("Students.subscribe.secondHour") ||
+                                          "الساعة الثانية"}
+                                      </span>
+                                    </div>
+                                    <span dir="ltr" className="text-[11px] opacity-90">
+                                      {h2Option.label?.split("(")[0]?.trim()}
+                                    </span>
+                                  </button>
                                 )}
                               </div>
-                            </button>
+                            </div>
                           );
-                        },
-                      )}
+                        });
+                      })()}
                     </div>
                   )}
                 </div>

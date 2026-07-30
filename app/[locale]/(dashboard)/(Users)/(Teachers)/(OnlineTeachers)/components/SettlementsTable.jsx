@@ -348,7 +348,7 @@ export default function SettlementsTable({
                   <TableCell
                     className={cn(
                       "rtl:text-center border",
-                      !item.elementary && "opacity-40 text-muted-foreground",
+                      !item.elementary && "bg-gray-100",
                     )}
                   >
                     {item.elementary?.hours ?? "-"}
@@ -356,7 +356,7 @@ export default function SettlementsTable({
                   <TableCell
                     className={cn(
                       "rtl:text-center border border-e-2 border-e-slate-300 dark:border-e-slate-700",
-                      !item.elementary && "opacity-40 text-muted-foreground",
+                      !item.elementary && "bg-gray-100",
                     )}
                   >
                     {item.elementary?.price ?? "-"}
@@ -364,7 +364,7 @@ export default function SettlementsTable({
                   <TableCell
                     className={cn(
                       "rtl:text-center border",
-                      !item.middle && "opacity-40 text-muted-foreground",
+                      !item.middle && "bg-gray-100",
                     )}
                   >
                     {item.middle?.hours ?? "-"}
@@ -372,7 +372,7 @@ export default function SettlementsTable({
                   <TableCell
                     className={cn(
                       "rtl:text-center border border-e-2 border-e-slate-300 dark:border-e-slate-700",
-                      !item.middle && "opacity-40 text-muted-foreground",
+                      !item.middle && "bg-gray-100",
                     )}
                   >
                     {item.middle?.price ?? "-"}
@@ -380,7 +380,7 @@ export default function SettlementsTable({
                   <TableCell
                     className={cn(
                       "rtl:text-center border",
-                      !item.high && "opacity-40 text-muted-foreground",
+                      !item.high && "bg-gray-100",
                     )}
                   >
                     {item.high?.hours ?? "-"}
@@ -388,7 +388,7 @@ export default function SettlementsTable({
                   <TableCell
                     className={cn(
                       "rtl:text-center border border-e-2 border-e-slate-300 dark:border-e-slate-700",
-                      !item.high && "opacity-40 text-muted-foreground",
+                      !item.high && "bg-gray-100",
                     )}
                   >
                     {item.high?.price ?? "-"}
