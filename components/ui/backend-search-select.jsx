@@ -16,7 +16,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useTranslations } from "next-intl";
 
-
 const BackendSearchSelect = React.forwardRef(
   (
     {
@@ -30,23 +29,90 @@ const BackendSearchSelect = React.forwardRef(
       onValueChange,
       labelClass,
       inputClass,
+      value: propValue,
+      isMulti = false,
       ...props
     },
     ref,
   ) => {
     const [open, setOpen] = React.useState(false);
-    const [value, setValue] = React.useState("");
-    const [selectedLabel, setSelectedLabel] = React.useState(placeholder);
+    const [internalValue, setInternalValue] = React.useState(isMulti ? [] : "");
+    const [search, setSearch] = React.useState("");
     const t = useTranslations();
 
-    const [search, setSearch] = React.useState("");
+    const currentValue = propValue !== undefined ? propValue : internalValue;
 
-    const handleSelect = (newValue, newLabel) => {
-      setValue(newValue);
-      setSelectedLabel(newLabel);
-      if (onValueChange) onValueChange(newValue);
-      setOpen(false);
-      setSearch("");
+    const handleSelect = (optionId, optionLabel) => {
+      const stringId = String(optionId);
+      if (isMulti) {
+        const currentArr = Array.isArray(currentValue)
+          ? currentValue.map(String)
+          : [];
+        let newArr;
+        if (currentArr.includes(stringId)) {
+          newArr = (Array.isArray(currentValue) ? currentValue : []).filter(
+            (val) => String(val) !== stringId,
+          );
+        } else {
+          newArr = [
+            ...(Array.isArray(currentValue) ? currentValue : []),
+            optionId,
+          ];
+        }
+        setInternalValue(newArr);
+        onValueChange?.(newArr);
+      } else {
+        setInternalValue(optionId);
+        onValueChange?.(optionId);
+        setOpen(false);
+        setSearch("");
+      }
+    };
+
+    const getDisplayLabel = () => {
+      if (isMulti) {
+        const selectedArr = Array.isArray(currentValue)
+          ? currentValue.map(String)
+          : [];
+        if (selectedArr.length === 0) return placeholder;
+
+        const selectedOptions = (options || []).filter((opt) =>
+          selectedArr.includes(
+            String(opt.id !== undefined ? opt.id : opt.value),
+          ),
+        );
+
+        if (selectedOptions.length === 0) {
+          return `${selectedArr.length} selected`;
+        }
+
+        return selectedOptions
+          .map((opt) => opt.name || opt.label || "---")
+          .join(", ");
+      } else {
+        if (
+          currentValue === undefined ||
+          currentValue === null ||
+          currentValue === ""
+        )
+          return placeholder;
+        const selectedOpt = (options || []).find(
+          (opt) =>
+            String(opt.id !== undefined ? opt.id : opt.value) ===
+            String(currentValue),
+        );
+        return selectedOpt
+          ? selectedOpt.name || selectedOpt.label
+          : placeholder;
+      }
+    };
+
+    const isItemSelected = (itemValue) => {
+      if (isMulti) {
+        const arr = Array.isArray(currentValue) ? currentValue.map(String) : [];
+        return arr.includes(String(itemValue));
+      }
+      return String(currentValue) === String(itemValue);
     };
 
     return (
@@ -58,9 +124,10 @@ const BackendSearchSelect = React.forwardRef(
             className={cn(
               "w-full min-w-[115px] justify-between font-normal",
               labelClass,
+              className,
             )}
           >
-            <span className="truncate">{selectedLabel}</span>
+            <span className="truncate">{getDisplayLabel()}</span>
             <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50 ltr:ml-2 rtl:mr-2" />
           </Button>
         </DropdownMenuTrigger>
@@ -108,24 +175,23 @@ const BackendSearchSelect = React.forwardRef(
               ) : (
                 <CommandGroup>
                   {(options || []).map((option) => {
-                    const itemValue = String(option.id || option.value);
+                    const rawId =
+                      option.id !== undefined ? option.id : option.value;
+                    const itemValue = String(rawId);
                     const itemLabel = option.name || option.label || "---";
+                    const selected = isItemSelected(itemValue);
 
                     return (
                       <CommandItem
                         key={itemValue}
                         value={itemValue}
-                        onSelect={() =>
-                          handleSelect(option.id || option.value, itemLabel)
-                        }
+                        onSelect={() => handleSelect(rawId, itemLabel)}
                       >
                         {itemLabel}
                         <Check
                           className={cn(
                             "ml-auto h-4 w-4 ltr:ml-auto rtl:mr-auto",
-                            String(value) === itemValue
-                              ? "opacity-100"
-                              : "opacity-0",
+                            selected ? "opacity-100" : "opacity-0",
                           )}
                         />
                       </CommandItem>

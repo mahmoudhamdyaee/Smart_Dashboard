@@ -11,6 +11,9 @@ import { useOnlineTeachersHook } from "../hooks/useOnlineTeachersHook";
 import Select from "react-select";
 import { Icon } from "@iconify/react";
 import { ToastContainer } from "react-toastify";
+import BackendSearchSelect from "@/components/ui/backend-search-select";
+import { useDebounce } from "@/hooks/useDebounce";
+import { Badge } from "@/components/ui/badge";
 
 export default function StoreSuperTeacherForm() {
   const {
@@ -30,6 +33,9 @@ export default function StoreSuperTeacherForm() {
     fetchGradesByCourse,
     loadingGrades,
     loadingCourses,
+    getData: getTeachers,
+    data: teachers,
+    loading: loadingTeachers,
   } = useOnlineTeachersHook();
   const locale = t("locale");
   const isRTL = locale === "ar";
@@ -39,6 +45,12 @@ export default function StoreSuperTeacherForm() {
   const [selectedCourse, setSelectedCourse] = useState(null);
   const [showPassword, setShowPassword] = useState(false);
   const [gradeSalaryData, setGradeSalaryData] = useState([]);
+  const [teacherSearch, setTeacherSearch] = useState("");
+  const debouncedTeacherSearch = useDebounce(teacherSearch, 500);
+
+  useEffect(() => {
+    getTeachers(locale, debouncedTeacherSearch, 1,100);
+  }, [debouncedTeacherSearch]);
 
   const img = watch("image");
 
@@ -387,6 +399,71 @@ export default function StoreSuperTeacherForm() {
             })}
           </div>
         )}
+
+        {/* Supervised Teachers Select */}
+        <div className="col-span-2 flex flex-col gap-2">
+          <Label htmlFor="supervised_teachers">
+            {t("onlineTeacher.StoreSuperTeachers.supervisedTeachers") || "المدرسين المشرف عليهم"}
+          </Label>
+          <Controller
+            control={control}
+            name="supervised_teachers"
+            defaultValue={[]}
+            render={({ field: { onChange, value } }) => {
+              const selectedIds = Array.isArray(value) ? value : [];
+              return (
+                <div className="flex flex-col gap-2">
+                  <BackendSearchSelect
+                    placeholder={
+                      t("onlineTeacher.StoreSuperTeachers.placeholders.supervisedTeachers") ||
+                      "اختر المدرسين المشرف عليهم"
+                    }
+                    searchPlaceholder={
+                      t("onlineTeacher.searchPlaceholder") || "ابحث عن اسم المعلم الأونلاين"
+                    }
+                    options={teachers || []}
+                    loading={loadingTeachers}
+                    onSearchChange={(val) => setTeacherSearch(val)}
+                    onValueChange={(val) => onChange(val)}
+                    value={selectedIds}
+                    isMulti={true}
+                  />
+                  {selectedIds.length > 0 && (
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {selectedIds.map((idVal) => {
+                        const teacherObj = (teachers || []).find(
+                          (t) => String(t.id) === String(idVal),
+                        );
+                        const teacherName = teacherObj?.name || String(idVal);
+
+                        return (
+                          <Badge
+                            key={idVal}
+                            variant="soft"
+                            color="primary"
+                            className="flex items-center gap-1.5 px-2.5 py-1 text-xs bg-primary/10 text-primary border border-primary/20 rounded-md font-medium"
+                          >
+                            <span>{teacherName}</span>
+                            <Icon
+                              icon="lucide:x"
+                              className="h-3.5 w-3.5 cursor-pointer opacity-70 hover:opacity-100 hover:text-destructive transition-opacity"
+                              onClick={() => {
+                                const updated = selectedIds.filter(
+                                  (item) => String(item) !== String(idVal),
+                                );
+                                onChange(updated);
+                              }}
+                            />
+                          </Badge>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            }}
+          />
+        </div>
 
         {/* Main Image */}
         <div className="col-span-2  flex flex-col gap-2">

@@ -2730,7 +2730,8 @@
         "descEn": "Enter description in English",
         "descAr": "Enter description in Arabic",
         "yearsOfExp": "Enter years of experience",
-        "videoProfitRate": "Enter video profit rate"
+        "videoProfitRate": "Enter video profit rate",
+        "supervisedTeachers": "Select Supervised Teachers"
       },
       "formErrors": {
         "passwordLength": "Password must be at least 8 characters",
@@ -2753,7 +2754,8 @@
       "name": "Name",
       "image": "Profile Image",
       "yearsOfExp": "Years of Experience",
-      "videoProfitRate": "Video Profit Rate"
+      "videoProfitRate": "Video Profit Rate",
+      "supervisedTeachers": "Supervised Teachers"
     },
     "toast": {
       "update": "Online teacher updated successfully",
