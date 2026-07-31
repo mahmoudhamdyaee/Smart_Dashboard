@@ -31,6 +31,7 @@ const BackendSearchSelect = React.forwardRef(
       inputClass,
       value: propValue,
       isMulti = false,
+      maxDisplay = 4,
       ...props
     },
     ref,
@@ -86,6 +87,16 @@ const BackendSearchSelect = React.forwardRef(
           return `${selectedArr.length} selected`;
         }
 
+        const maxDisplayed = maxDisplay && maxDisplay > 0 ? maxDisplay : 2;
+        if (selectedOptions.length > maxDisplayed) {
+          return (
+            selectedOptions
+              .slice(0, maxDisplayed)
+              .map((opt) => opt.name || opt.label || "---")
+              .join(", ") + "..."
+          );
+        }
+
         return selectedOptions
           .map((opt) => opt.name || opt.label || "---")
           .join(", ");
@@ -122,12 +133,12 @@ const BackendSearchSelect = React.forwardRef(
             variant="outline"
             role="combobox"
             className={cn(
-              "w-full min-w-[115px] justify-between font-normal",
+              "w-full min-w-[115px] justify-between font-normal text-start",
               labelClass,
               className,
             )}
           >
-            <span className="truncate">{getDisplayLabel()}</span>
+            <span className="truncate flex-1 min-w-0 text-start">{getDisplayLabel()}</span>
             <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50 ltr:ml-2 rtl:mr-2" />
           </Button>
         </DropdownMenuTrigger>
