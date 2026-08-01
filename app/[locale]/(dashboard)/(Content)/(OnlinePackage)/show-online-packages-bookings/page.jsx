@@ -251,7 +251,7 @@ export default function ShowOnlinePackagesBookings() {
                           {t("OnlinePackage.table.ActionCenter.view")}
                         </DropdownMenuItem>
 
-                        <DropdownMenuItem
+                        {/* <DropdownMenuItem
                           onClick={() =>
                             router.push(
                               `show-online-packages-bookings/${item.id}/recordings`
@@ -260,7 +260,7 @@ export default function ShowOnlinePackagesBookings() {
                         >
                           <Icon icon="heroicons:video-camera" className="h-4 w-4 mx-2" />
                           {t("OnlinePackageBookings.view.recordingsTitle")}
-                        </DropdownMenuItem>
+                        </DropdownMenuItem> */}
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>
