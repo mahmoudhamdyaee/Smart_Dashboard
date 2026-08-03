@@ -87,7 +87,7 @@ export default function ShowOnlinePackageBooking({ params }) {
               <h3 className="text-2xl font-medium text-default-800">
                 {t("OnlinePackageBookings.view.title")}
               </h3>
-              {/* <Button
+              <Button
                 onClick={() =>
                   router.push(
                     `/${t("locale")}/show-online-packages-bookings/${id}/recordings`,
@@ -97,7 +97,7 @@ export default function ShowOnlinePackageBooking({ params }) {
               >
                 <Icon icon="heroicons:video-camera" className="w-5 h-5" />
                 {t("OnlinePackageBookings.view.recordingsTitle")}
-              </Button> */}
+              </Button>
             </div>
             <hr className="mb-4" />
             <div className="grid grid-cols-1 gap-4">
