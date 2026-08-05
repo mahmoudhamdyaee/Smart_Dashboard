@@ -14,7 +14,6 @@ import {
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Icon } from "@iconify/react";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import CommonPagination from "@/components/CommonPagination";
@@ -73,10 +72,6 @@ export default function ShowAllRecordingsPage() {
       {/* Title */}
       <div className="flex items-center justify-between">
         <h3 className="text-2xl font-medium text-default-800 flex items-center gap-3">
-          <Icon
-            icon="heroicons:video-camera-solid"
-            className="w-8 h-8 text-primary"
-          />
           {t("AllRecordings.title")}
         </h3>
       </div>

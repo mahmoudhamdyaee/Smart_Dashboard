@@ -36,7 +36,6 @@ export default function StoreBookSolutionsForm() {
 
   const onSubmit = (values) => {
     storeData(values, locale);
-    console.log(values);
   };
 
   // Updated handleGradeChange function

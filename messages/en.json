@@ -4066,7 +4066,7 @@
   },
   "AllRecordings": {
     "title": "Session Recordings",
-    "searchPlaceholder": "Search by Session ID / Egress ID...",
+    "searchPlaceholder": "Search by teacher or student name...",
     "selectType": "Filter by Session Type",
     "selectDate": "Filter by Date",
     "downloadVideo": "Download Video",

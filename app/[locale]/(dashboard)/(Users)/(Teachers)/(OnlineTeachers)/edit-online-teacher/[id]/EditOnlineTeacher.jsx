@@ -89,7 +89,6 @@ export default function EditOnlineTeacher() {
   // Reset form values with fetched data
   useEffect(() => {
     if (currentData) {
-      console.log(currentData);
       const selectedCourseData = currentData?.courses?.[0]
         ? {
             value: currentData.courses[0].course_name,
@@ -196,7 +195,6 @@ export default function EditOnlineTeacher() {
       grade_salary: gradeSalaryData,
     };
     EditData(id, finalValues, locale);
-    console.log(finalValues);
   };
 
   return (

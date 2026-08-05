@@ -77,9 +77,9 @@ export const useSettingsHook = () => {
       );
 
       if (!res.ok) {
-        if (res.status === 401) {
-          console.log("Unauthenticated");
-        }
+        // if (res.status === 401) {
+        //   console.log("Unauthenticated");
+        // }
         throw new Error("Failed to fetch data");
       } else {
         toast.success(t("Settings.toast.update"), {

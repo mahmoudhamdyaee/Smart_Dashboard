@@ -4075,7 +4075,7 @@
   },
   "AllRecordings": {
     "title": "جميع التسجيلات",
-    "searchPlaceholder": "البحث برقم الجلسة أو معرف التسجيل...",
+    "searchPlaceholder": "البحث باسم المدرس أو الطالب...",
     "selectType": "تصفية حسب نوع الجلسة",
     "selectDate": "تصفية حسب التاريخ",
     "downloadVideo": "تحميل الفيديو",
