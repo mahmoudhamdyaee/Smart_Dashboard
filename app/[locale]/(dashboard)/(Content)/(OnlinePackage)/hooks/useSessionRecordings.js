@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "react-toastify";
 
@@ -8,34 +8,39 @@ export const useSessionRecordings = () => {
   const [recordings, setRecordings] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [pollingIds, setPollingIds] = useState({}); // Map of recordingId -> intervalId
+  const [pagination, setPagination] = useState({});
 
   const t = useTranslations();
   const locale = t("locale");
-  const pollingIntervals = useRef({});
 
   // Helper to get authorization headers
-  const getHeaders = useCallback(() => {
-    const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
+  const getHeaders = () => {
+    const token =
+      typeof window !== "undefined" ? localStorage.getItem("token") : null;
     return {
       Accept: "application/json",
       authorization: token ? `Bearer ${token}` : "",
       "Accept-Language": locale,
     };
-  }, [locale]);
+  };
 
   // Fetch all recordings for a session
-  const fetchRecordings = useCallback(async (sessionId, bookingType = "individual") => {
+  const fetchRecordings = async (
+    sessionId,
+    bookingType = "package_item",
+    page = 1,
+    perPage = 15,
+  ) => {
     if (!sessionId) return;
     setLoading(true);
     setError(null);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/sessions/${sessionId}/recordings?type=${bookingType}`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/sessions/${sessionId}/recordings?type=${bookingType}&page=${page}&per_page=${perPage}`,
         {
           next: { revalidate: 0 },
           headers: getHeaders(),
-        }
+        },
       );
 
       if (res.status === 401 || res.status === 403) {
@@ -47,23 +52,19 @@ export const useSessionRecordings = () => {
       }
 
       const response = await res.json();
-      // Handle potential pagination structure gracefully (if response.data.data exists)
       const data = response.data?.data || response.data || [];
       setRecordings(Array.isArray(data) ? data : []);
+      setPagination(response.meta);
     } catch (err) {
       console.error("Error fetching recordings:", err);
-      if (err.message === "unauthorized") {
-        setError(t("Reservations.toast.unauthorized") || "You are not authorized to view this recording");
-      } else {
-        setError(t("Reservations.toast.error") || "An error occurred while fetching recordings");
-      }
+      setError(t("Reservations.toast.error"));
     } finally {
       setLoading(false);
     }
-  }, [getHeaders, t]);
+  };
 
   // Fetch a single recording with temporary playback URL
-  const fetchSingleRecording = useCallback(async (recordingId) => {
+  const fetchSingleRecording = async (recordingId) => {
     if (!recordingId) return null;
     try {
       const res = await fetch(
@@ -71,7 +72,7 @@ export const useSessionRecordings = () => {
         {
           next: { revalidate: 0 },
           headers: getHeaders(),
-        }
+        },
       );
 
       if (res.status === 401 || res.status === 403) {
@@ -87,80 +88,185 @@ export const useSessionRecordings = () => {
     } catch (err) {
       console.error(`Error fetching recording ${recordingId}:`, err);
       if (err.message === "unauthorized") {
-        toast.error(t("Reservations.toast.unauthorized") || "You are not authorized to view this recording");
+        toast.error(t("Reservations.toast.unauthorized"));
       }
       throw err;
     }
-  }, [getHeaders, t]);
+  };
 
-  // Stop polling for a specific recording
-  const stopPolling = useCallback((recordingId) => {
-    if (pollingIntervals.current[recordingId]) {
-      clearInterval(pollingIntervals.current[recordingId]);
-      delete pollingIntervals.current[recordingId];
-      setPollingIds((prev) => {
-        const next = { ...prev };
-        delete next[recordingId];
-        return next;
+  // Fetch all recordings globally across all sessions with optional filters
+  const fetchAllRecordings = async (
+    page = 1,
+    perPage = 15,
+    search = "",
+    type = null,
+    date = null,
+  ) => {
+    setLoading(true);
+    setError(null);
+    try {
+      let url = `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/recordings?page=${page}&per_page=${perPage}`;
+      if (search) url += `&search=${encodeURIComponent(search)}`;
+      if (type) url += `&type=${encodeURIComponent(type)}`;
+      if (date) url += `&date=${encodeURIComponent(date)}`;
+
+      const res = await fetch(url, {
+        next: { revalidate: 0 },
+        headers: getHeaders(),
       });
-    }
-  }, []);
 
-  // Update a single recording item in the list state
-  const updateRecordingInList = useCallback((updatedRecording) => {
-    if (!updatedRecording) return;
-    setRecordings((prev) =>
-      prev.map((rec) => (rec.id === updatedRecording.id ? updatedRecording : rec))
-    );
-  }, []);
-
-  // Start polling status of a single processing recording
-  const startPolling = useCallback((recordingId) => {
-    // Avoid duplicate polling for the same recording
-    if (pollingIntervals.current[recordingId]) return;
-
-    const poll = async () => {
-      try {
-        const recordingData = await fetchSingleRecording(recordingId);
-        if (recordingData) {
-          updateRecordingInList(recordingData);
-          if (recordingData.status === "completed" || recordingData.status === "failed") {
-            stopPolling(recordingId);
-          }
-        }
-      } catch (err) {
-        console.error(`Polling failed for recording ${recordingId}:`, err);
+      if (res.status === 401 || res.status === 403) {
+        throw new Error("unauthorized");
       }
-    };
 
-    // Run immediately first, then start interval
-    poll();
-    const intervalId = setInterval(poll, 30000); // Poll every 30 seconds
+      if (!res.ok) {
+        throw new Error("failed_fetch");
+      }
 
-    pollingIntervals.current[recordingId] = intervalId;
-    setPollingIds((prev) => ({
-      ...prev,
-      [recordingId]: intervalId,
-    }));
-  }, [fetchSingleRecording, updateRecordingInList, stopPolling]);
+      const response = await res.json();
+      setRecordings(Array.isArray(response.data) ? response.data : []);
+      setPagination(response.meta);
+    } catch (err) {
+      console.error("Error fetching all recordings:", err);
+      if (err.message === "unauthorized") {
+        setError(t("Reservations.toast.unauthorized"));
+      } else {
+        setError(t("Reservations.toast.error"));
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
 
-  // Cleanup all intervals on unmount
-  useEffect(() => {
-    return () => {
-      Object.keys(pollingIntervals.current).forEach((id) => {
-        clearInterval(pollingIntervals.current[id]);
-      });
-    };
-  }, []);
+  // Delete a recording by ID
+  const deleteRecording = async (recordingId) => {
+    if (!recordingId) return false;
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/recordings/${recordingId}`,
+        {
+          method: "DELETE",
+          headers: getHeaders(),
+        },
+      );
+
+      if (res.status === 401 || res.status === 403) {
+        throw new Error("unauthorized");
+      }
+
+      if (!res.ok) {
+        throw new Error("failed_delete");
+      }
+
+      const response = await res.json();
+      toast.success(response.message);
+
+      // Remove deleted recording from list state
+      setRecordings((prev) => prev.filter((r) => r.id !== recordingId));
+      return true;
+    } catch (err) {
+      console.error(`Error deleting recording ${recordingId}:`, err);
+      if (err.message === "unauthorized") {
+        toast.error(t("Reservations.toast.unauthorized"));
+      } else {
+        toast.error(t("Reservations.toast.error"));
+      }
+      return false;
+    }
+  };
+
+  // Download recording video URL
+  const downloadRecordingVideo = async (recordingId) => {
+    if (!recordingId) return;
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/recordings/${recordingId}/download`,
+        {
+          next: { revalidate: 0 },
+          headers: getHeaders(),
+        },
+      );
+      if (!res.ok) throw new Error("failed_download");
+      const response = await res.json();
+      const url = response.data?.download_url;
+      if (url) {
+        window.open(url, "_blank");
+      } else {
+        toast.error(t("Reservations.toast.error"));
+      }
+    } catch (err) {
+      console.error(`Error downloading recording video ${recordingId}:`, err);
+      toast.error(t("Reservations.toast.error"));
+    }
+  };
+
+  // Download recording audio URL
+  const downloadRecordingAudio = async (recordingId) => {
+    if (!recordingId) return;
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/recordings/${recordingId}/download-audio`,
+        {
+          next: { revalidate: 0 },
+          headers: getHeaders(),
+        },
+      );
+      if (!res.ok) throw new Error("failed_download");
+      const response = await res.json();
+      const url =
+        response.data?.download_url ||
+        response.data?.url ||
+        response.download_url;
+      if (url) {
+        window.open(url, "_blank");
+      } else {
+        toast.error(t("Reservations.toast.error"));
+      }
+    } catch (err) {
+      console.error(`Error downloading recording audio ${recordingId}:`, err);
+      toast.error(t("Reservations.toast.error"));
+    }
+  };
+
+  // Download recording transcript URL
+  const downloadRecordingTranscript = async (recordingId) => {
+    if (!recordingId) return;
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/recordings/${recordingId}/transcript`,
+        {
+          next: { revalidate: 0 },
+          headers: getHeaders(),
+        },
+      );
+      if (!res.ok) throw new Error("failed_download");
+      const response = await res.json();
+      const url = response.data?.download_url;
+      if (url) {
+        window.open(url, "_blank");
+      } else {
+        toast.error(t("Reservations.toast.error"));
+      }
+    } catch (err) {
+      console.error(
+        `Error downloading recording transcript ${recordingId}:`,
+        err,
+      );
+      toast.error(t("Reservations.toast.error"));
+    }
+  };
 
   return {
     recordings,
     loading,
     error,
-    pollingIds,
+    pagination,
     fetchRecordings,
+    fetchAllRecordings,
     fetchSingleRecording,
-    startPolling,
-    stopPolling,
+    deleteRecording,
+    downloadRecordingVideo,
+    downloadRecordingAudio,
+    downloadRecordingTranscript,
   };
 };

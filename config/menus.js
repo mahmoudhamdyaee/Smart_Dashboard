@@ -432,6 +432,21 @@ export const menusConfig = {
             ],
           },
           {
+            title: "AllRecordings",
+            href: "/show-all-recordings",
+            icon: BarTop,
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+              {
+                id: 10,
+                name: "online_teacher",
+              },
+            ],
+          },
+          {
             title: "TeacherStatistics",
             href: "/show-teacher-statistics",
             icon: ChartBar,

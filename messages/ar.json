@@ -27,6 +27,7 @@
     "AddOnlinePackage": "اضافة باقة اونلاين",
     "ShowOnlinePackagesBookings": "عرض حجوزات الباقات",
     "AdminMeetings": "اجتماعات خارجية",
+    "AllRecordings": "تسجيلات الحصص",
     "SendNotifications": "ارسال اشعارات",
     "ShowTeacherStatistics": "عرض إحصائيات المدرسين",
     "BookSolutions": "حل الكتب المدرسية",
@@ -320,7 +321,7 @@
       "cancel": "إلغاء",
       "viewRecordings": "عرض التسجيلات",
       "recordingsTitle": "تسجيلات الحصة",
-      "noRecordings": "لا توجد تسجيلات لهذه الحصة بعد",
+      "noRecordings": "لا توجد تسجيلات متوفرة حالياً",
       "duration": "المدة",
       "startedAt": "تاريخ البدء",
       "endedAt": "تاريخ الانتهاء",
@@ -2272,8 +2273,23 @@
         "markascompleted": "وضع علامة كمكتمل",
         "cancel": "إلغاء الحجز",
         "delete": "حذف الحجز",
-        "updateUrlTeacher": "تحديث المعلم"
+        "updateUrlTeacher": "تحديث المعلم",
+        "changeSchedule": "تغيير الميعاد"
       }
+    },
+    "scheduleDialog": {
+      "title": "تغيير الميعاد",
+      "date": "التاريخ",
+      "startTime": "وقت البدء",
+      "endTime": "وقت الانتهاء",
+      "hours": "عدد الساعات",
+      "oneHour": "ساعة واحدة",
+      "twoHours": "ساعتان",
+      "save": "حفظ",
+      "updating": "جاري التحديث...",
+      "cancel": "إلغاء",
+      "dateRequired": "التاريخ مطلوب",
+      "startTimeRequired": "وقت البدء مطلوب"
     },
     "dialog": {
       "title": "تحديث الحجز",
@@ -4055,6 +4071,40 @@
       "confirm": "حذف",
       "cancel": "إلغاء",
       "loading": "جاري الحذف..."
+    }
+  },
+  "AllRecordings": {
+    "title": "جميع التسجيلات",
+    "searchPlaceholder": "البحث برقم الجلسة أو معرف التسجيل...",
+    "selectType": "تصفية حسب نوع الجلسة",
+    "selectDate": "تصفية حسب التاريخ",
+    "downloadVideo": "تحميل الفيديو",
+    "downloadAudio": "تحميل الصوت",
+    "downloadTranscript": "تحميل النص",
+    "noRecordings": "لا توجد تسجيلات تطابق خيارات البحث",
+    "selectStatus": "تصفية حسب الحالة",
+    "types": {
+      "all": "جميع الأنواع",
+      "package_item": "حصة باقة أونلاين",
+      "individual": "حجز فردي أونلاين",
+      "admin_meeting": "اجتماع خارجى"
+    },
+    "status": {
+      "all": "جميع الحالات",
+      "completed": "مكتمل",
+      "processing": "جاري التصدير",
+      "failed": "فشل"
+    },
+    "table": {
+      "id": "#",
+      "type": "نوع الجلسة",
+      "bookingId": "رقم الجلسة",
+      "duration": "المدة",
+      "status": "الحالة",
+      "date": "تاريخ التسجيل",
+      "actions": "العمليات",
+      "teacher": "المدرس",
+      "students": "الطلاب"
     }
   }
 }

@@ -28,6 +28,7 @@
     "StoreOnlinePackage": "Store Online Package",
     "ShowOnlinePackagesBookings": "Show Online Packages Bookings",
     "AdminMeetings": "Admin Meetings (LiveKit)",
+    "AllRecordings": "Session Recordings",
     "AddOnlinePackage": "Add Online Package",
     "SendNotifications": "Send Notifications",
     "ShowTeacherStatistics": "Show Teacher Statistics",
@@ -325,7 +326,7 @@
       "cancel": "Cancel",
       "viewRecordings": "View Recordings",
       "recordingsTitle": "Session Recordings",
-      "noRecordings": "No recordings yet for this session",
+      "noRecordings": "No recordings available",
       "duration": "Duration",
       "startedAt": "Started At",
       "endedAt": "Ended At",
@@ -2272,8 +2273,23 @@
         "markascompleted": "Mark as Completed",
         "cancel": "Cancel Reservation",
         "delete": "Delete Reservation",
-        "updateUrlTeacher": "Update Teacher"
+        "updateUrlTeacher": "Update Teacher",
+        "changeSchedule": "Change Schedule"
       }
+    },
+    "scheduleDialog": {
+      "title": "Change Schedule",
+      "date": "Date",
+      "startTime": "Start Time",
+      "endTime": "End Time",
+      "hours": "Duration (Hours)",
+      "oneHour": "1 Hour",
+      "twoHours": "2 Hours",
+      "save": "Save",
+      "updating": "Updating...",
+      "cancel": "Cancel",
+      "dateRequired": "Date is required",
+      "startTimeRequired": "Start time is required"
     },
     "dialog": {
       "title": "Update Booking",
@@ -4046,6 +4062,40 @@
       "confirm": "Delete",
       "cancel": "Cancel",
       "loading": "Deleting..."
+    }
+  },
+  "AllRecordings": {
+    "title": "Session Recordings",
+    "searchPlaceholder": "Search by Session ID / Egress ID...",
+    "selectType": "Filter by Session Type",
+    "selectDate": "Filter by Date",
+    "downloadVideo": "Download Video",
+    "downloadAudio": "Download Audio",
+    "downloadTranscript": "Download Transcript",
+    "noRecordings": "No recordings found matching search filters",
+    "selectStatus": "Filter by Status",
+    "types": {
+      "all": "All Types",
+      "package_item": "Online Package Item",
+      "individual": "Individual Reservation",
+      "admin_meeting": "Admin Meeting"
+    },
+    "status": {
+      "all": "All Statuses",
+      "completed": "Completed",
+      "processing": "Processing",
+      "failed": "Failed"
+    },
+    "table": {
+      "id": "#",
+      "type": "Session Type",
+      "bookingId": "Session ID",
+      "duration": "Duration",
+      "status": "Status",
+      "date": "Recording Date",
+      "actions": "Actions",
+      "teacher": "Teacher",
+      "students": "Students"
     }
   }
 }

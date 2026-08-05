@@ -260,6 +260,12 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
                             {t("AdminMeetings.table.ActionCenter.joinAsAdmin")}
                           </DropdownMenuItem>
                           <DropdownMenuItem
+                            onClick={() => router.push(`/${locale}/show-admin-meetings/${item.id}/recordings?title=${encodeURIComponent(item.title || "")}`)}
+                          >
+                            <Icon icon="heroicons:video-camera-solid" className="h-4 w-4 mx-2" />
+                            {t("OnlinePackageBookings.view.recordingsTitle")}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
                             onClick={() => copyToClipboard(item.teacher_join_url || item.teacher_url)}
                           >
                             <Icon icon="heroicons:clipboard-document" className="h-4 w-4 mx-2" />

@@ -86,18 +86,7 @@ export default function ShowOnlinePackageBooking({ params }) {
             <div className="flex justify-between items-center mb-4 flex-wrap gap-2">
               <h3 className="text-2xl font-medium text-default-800">
                 {t("OnlinePackageBookings.view.title")}
-              </h3>
-              <Button
-                onClick={() =>
-                  router.push(
-                    `/${t("locale")}/show-online-packages-bookings/${id}/recordings`,
-                  )
-                }
-                className="flex items-center gap-2"
-              >
-                <Icon icon="heroicons:video-camera" className="w-5 h-5" />
-                {t("OnlinePackageBookings.view.recordingsTitle")}
-              </Button>
+              </h3>         
             </div>
             <hr className="mb-4" />
             <div className="grid grid-cols-1 gap-4">
@@ -216,6 +205,22 @@ export default function ShowOnlinePackageBooking({ params }) {
                           {t("OnlinePackage.table.ActionCenter.title")}
                         </DropdownMenuLabel>
                         <DropdownMenuSeparator />
+
+                        <DropdownMenuItem
+                          onClick={() =>
+                            router.push(
+                              `/${t(
+                                "locale",
+                              )}/show-online-packages-bookings/${id}/recordings/${item.id}`,
+                            )
+                          }
+                        >
+                          <Icon
+                            icon="heroicons:video-camera"
+                            className="h-4 w-4 mx-2"
+                          />
+                          {t("OnlinePackageBookings.view.recordingsTitle") || "Recordings"}
+                        </DropdownMenuItem>
 
                         <DropdownMenuItem
                           onClick={() =>
