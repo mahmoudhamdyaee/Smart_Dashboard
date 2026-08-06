@@ -4072,6 +4072,9 @@
     "downloadVideo": "Download Video",
     "downloadAudio": "Download Audio",
     "downloadTranscript": "Download Transcript",
+    "transcriptTitle": "Audio Transcript",
+    "copiedSuccess": "Text copied successfully",
+    "noTranscript": "No transcript available.",
     "noRecordings": "No recordings found matching search filters",
     "selectStatus": "Filter by Status",
     "types": {

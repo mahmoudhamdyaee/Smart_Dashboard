@@ -4081,6 +4081,9 @@
     "downloadVideo": "تحميل الفيديو",
     "downloadAudio": "تحميل الصوت",
     "downloadTranscript": "تحميل النص",
+    "transcriptTitle": "التفريغ الصوتي",
+    "copiedSuccess": "تم نسخ النص بنجاح",
+    "noTranscript": "لا يوجد نص تفريغ متاح.",
     "noRecordings": "لا توجد تسجيلات تطابق خيارات البحث",
     "selectStatus": "تصفية حسب الحالة",
     "types": {

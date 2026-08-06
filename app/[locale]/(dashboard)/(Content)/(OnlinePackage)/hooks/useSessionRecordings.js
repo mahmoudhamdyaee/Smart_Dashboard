@@ -213,24 +213,19 @@ export const useSessionRecordings = () => {
       );
       if (!res.ok) throw new Error("failed_download");
       const response = await res.json();
-      const url =
-        response.data?.download_url ||
-        response.data?.url ||
-        response.download_url;
+      const url = response.data?.download_url;
       if (url) {
         window.open(url, "_blank");
-      } else {
-        toast.error(t("Reservations.toast.error"));
       }
     } catch (err) {
       console.error(`Error downloading recording audio ${recordingId}:`, err);
-      toast.error(t("Reservations.toast.error"));
+      toast.error( err.message || t("Reservations.toast.error"));
     }
   };
 
   // Download recording transcript URL
   const downloadRecordingTranscript = async (recordingId) => {
-    if (!recordingId) return;
+    if (!recordingId) return null;
     try {
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/recordings/${recordingId}/transcript`,
@@ -244,15 +239,14 @@ export const useSessionRecordings = () => {
       const url = response.data?.download_url;
       if (url) {
         window.open(url, "_blank");
-      } else {
-        toast.error(t("Reservations.toast.error"));
       }
+      return response.data;
     } catch (err) {
       console.error(
         `Error downloading recording transcript ${recordingId}:`,
         err,
       );
-      toast.error(t("Reservations.toast.error"));
+      toast.error( err.message || t("Reservations.toast.error"));
     }
   };
 

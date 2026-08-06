@@ -6,10 +6,11 @@ import {
   Dialog,
   DialogContent,
   DialogHeader,
+  DialogClose,
 } from "@/components/ui/dialog";
 import { CircularProgress } from "@/components/ui/progress";
 import { useSessionRecordings } from "../../../../hooks/useSessionRecordings";
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, X } from "lucide-react";
 
 export default function PlaybackModal({ isOpen, onClose, recordingId }) {
   const t = useTranslations();
@@ -62,8 +63,13 @@ export default function PlaybackModal({ isOpen, onClose, recordingId }) {
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent
         size="xl"
-        className="p-0 overflow-hidden bg-black/95 border-none max-w-4xl"
+        hiddenCloseIcon
+        className="p-0 overflow-hidden bg-black/95 border-none max-w-4xl relative"
       >
+        <DialogClose className="absolute end-4 top-4 z-50 rounded-full bg-white/20 p-2 text-white hover:bg-white/40 transition-colors focus:outline-none ring-2 ring-white/30">
+          <X className="h-5 w-5 text-white" />
+          <span className="sr-only">Close</span>
+        </DialogClose>
         <DialogHeader className="p-4 bg-default-900 border-b border-default-800 flex flex-row items-center justify-between">
         </DialogHeader>
 
