@@ -236,17 +236,13 @@ export const useSessionRecordings = () => {
       );
       if (!res.ok) throw new Error("failed_download");
       const response = await res.json();
-      const url = response.data?.download_url;
-      if (url) {
-        window.open(url, "_blank");
-      }
       return response.data;
     } catch (err) {
       console.error(
         `Error downloading recording transcript ${recordingId}:`,
         err,
       );
-      toast.error( err.message || t("Reservations.toast.error"));
+      return null;
     }
   };
 

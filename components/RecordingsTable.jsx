@@ -38,7 +38,9 @@ export default function RecordingsTable({
     setTranscriptLoading(true);
     setTranscriptText("");
     const result = await downloadRecordingTranscript(recordingId);
-    setTranscriptText(result.transcript);
+    if (result) {
+      setTranscriptText(result.transcript);
+    }
     setTranscriptLoading(false);
   };
 
@@ -155,7 +157,8 @@ export default function RecordingsTable({
                       size="sm"
                       disabled={item.status !== "completed"}
                       onClick={() =>
-                        downloadRecordingVideo && downloadRecordingVideo(item.id)
+                        downloadRecordingVideo &&
+                        downloadRecordingVideo(item.id)
                       }
                       className="flex items-center text-xs p-2"
                       title={t("AllRecordings.downloadVideo")}
@@ -167,7 +170,8 @@ export default function RecordingsTable({
                       size="sm"
                       disabled={item.status !== "completed"}
                       onClick={() =>
-                        downloadRecordingAudio && downloadRecordingAudio(item.id)
+                        downloadRecordingAudio &&
+                        downloadRecordingAudio(item.id)
                       }
                       className="flex items-center text-xs p-2"
                       title={t("AllRecordings.downloadAudio")}

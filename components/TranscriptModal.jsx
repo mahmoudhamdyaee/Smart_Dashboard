@@ -45,7 +45,7 @@ export default function TranscriptModal({
             variant="outline"
             size="sm"
             onClick={handleCopy}
-            disabled={!transcript || loading}
+            disabled={loading}
             className="flex items-center gap-2 text-xs font-medium border-primary/20 hover:bg-primary/10 transition-colors"
           >
             {copied ? (

@@ -62,11 +62,11 @@ export default function PlaybackModal({ isOpen, onClose, recordingId }) {
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent
-        size="xl"
+        size="4xl"
         hiddenCloseIcon
-        className="p-0 overflow-hidden bg-black/95 border-none max-w-4xl relative"
+        className="p-0 overflow-hidden bg-black/95 border border-default-800 shadow-2xl z-[99999]"
       >
-        <DialogClose className="absolute end-4 top-4 z-50 rounded-full bg-white/20 p-2 text-white hover:bg-white/40 transition-colors focus:outline-none ring-2 ring-white/30">
+        <DialogClose className="absolute end-2 top-2 z-50 rounded-full text-white">
           <X className="h-5 w-5 text-white" />
           <span className="sr-only">Close</span>
         </DialogClose>
