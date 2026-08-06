@@ -19,18 +19,6 @@ export default function PlaybackModal({ isOpen, onClose, recordingId }) {
   const [hasError, setHasError] = useState(false);
   const videoRef = useRef(null);
 
-  // Helper to format full video URL if backend returns relative path
-  const getFullVideoUrl = (rawUrl) => {
-    if (!rawUrl) return "";
-    if (rawUrl.startsWith("http://") || rawUrl.startsWith("https://")) {
-      return rawUrl;
-    }
-    const baseUrl = process.env.NEXT_PUBLIC_BACKEND_BASE_URL || "";
-    const cleanBase = baseUrl.replace(/\/$/, "");
-    const cleanPath = rawUrl.replace(/^\//, "");
-    return `${cleanBase}/${cleanPath}`;
-  };
-
   // Fetch the playback URL when the modal opens
   useEffect(() => {
     if (!isOpen || !recordingId) return;
@@ -45,9 +33,10 @@ export default function PlaybackModal({ isOpen, onClose, recordingId }) {
         const recordingData = await fetchSingleRecording(recordingId);
         if (!isMounted) return;
 
-        if (recordingData?.playback_url) {
-          const finalUrl = getFullVideoUrl(recordingData.playback_url);
-          setVideoUrl(finalUrl);
+        const rawUrl = recordingData?.playback_url;
+
+        if (rawUrl) {
+          setVideoUrl(rawUrl);
         } else {
           setHasError(true);
         }
@@ -106,20 +95,21 @@ export default function PlaybackModal({ isOpen, onClose, recordingId }) {
               <video
                 key={videoUrl}
                 ref={videoRef}
+                src={videoUrl}
                 controls
                 autoPlay
                 playsInline
                 preload="metadata"
                 className="w-full h-full object-contain aspect-video rounded-lg"
-                onError={() => {
+                onError={(e) => {
                   console.error(
                     "Video player failed to load media source:",
                     videoUrl,
+                    e
                   );
                   setHasError(true);
                 }}
               >
-                <source src={videoUrl} type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
             </div>
