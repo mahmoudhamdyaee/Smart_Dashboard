@@ -43,7 +43,7 @@ export default function ChangeScheduleDialog({
   const [errorMsg, setErrorMsg] = useState("");
 
   useEffect(() => {
-    setDate(booking?.date);
+    setDate(booking?.date_value);
     const time = convertTo24Hour(booking?.time);
     setStartTime(time);
     setHours(Number(booking?.hours) || 1);

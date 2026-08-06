@@ -173,7 +173,7 @@ export default function RecordingsTable({
                     <FileText className="w-4 h-4" />
                   </Button>
                   <Button
-                    variant="destructive"
+                    color="destructive"
                     size="sm"
                     onClick={() => onDelete && onDelete(item)}
                     className="flex items-center text-xs p-2"
