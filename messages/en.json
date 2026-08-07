@@ -2227,6 +2227,8 @@
     "NoImages": "No images found."
   },
   "Reservations": {
+    "reschedule": "Reschedule",
+    "cannotReschedulePassed": "Cannot reschedule a booking that has already passed",
     "total": "Total Reservations",
     "propertyMap": "Property Link",
     "title": "Reservation Requests",
@@ -3808,6 +3810,11 @@
   },
   "settlements": {
     "archive_title": "Archived Teacher Settlements",
+    "subtitle": "Manage online teachers monthly settlements and balances",
+    "teachingProfit": "Teaching Profit",
+    "supervisorProfit": "Supervision Profit",
+    "supervisorBadge": "Supervisor",
+    "monthWarning": "Settlement will strictly apply to month [{month}] only",
     "platformAccount": "Platform Account ",
     "academyAccount": "Alexandria Institute ",
     "totalPrice": "Teachers Account",
@@ -3819,6 +3826,7 @@
     "cancel": "Cancel",
     "confirmMessage": "Are you sure you want to settle this account?",
     "filters": {
+      "month": "Settlement Month",
       "name": "Name",
       "date": "Date",
       "searchByName": "Search by teacher name",
@@ -3845,7 +3853,27 @@
       "middle": "Middle",
       "high": "High",
       "total": "Total",
-      "price": "Price"
+      "price": "Price",
+      "teachingProfit": "Teaching Profit",
+      "supervisorProfit": "Supervision",
+      "totalDue": "Total Due",
+      "advancePaid": "Advance Paid",
+      "netDue": "Net Due",
+      "addAdvance": "Advance"
+    },
+    "advances": {
+      "title": "Add Teacher Advance",
+      "amount": "Advance Amount",
+      "amountPlaceholder": "Enter amount...",
+      "notes": "Notes (Optional)",
+      "notesPlaceholder": "Reason for advance...",
+      "monthNotice": "This advance will be recorded for month",
+      "save": "Save Advance",
+      "cancel": "Cancel",
+      "submitting": "Saving...",
+      "amountRequired": "Please enter a valid advance amount greater than zero",
+      "errorExceedLimit": "Advance amount cannot exceed the net available balance for the month.",
+      "failed": "An unexpected error occurred while adding advance."
     },
     "toast": {
       "success": "All settlements processed successfully.",

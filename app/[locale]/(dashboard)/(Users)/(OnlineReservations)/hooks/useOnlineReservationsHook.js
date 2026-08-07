@@ -143,6 +143,37 @@ export const useOnlineReservationsHook = () => {
     }
   }
 
+  async function rescheduleAdminBooking(bookingId, payload) {
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/bookings/${bookingId}/reschedule`,
+        {
+          method: "PATCH",
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+            authorization: `Bearer ${token}`,
+            "Accept-Language": locale,
+          },
+          body: JSON.stringify(payload),
+        },
+      );
+
+      const response = await res.json();
+      if (!res.ok) {
+        toast.error(response.message || t("Reservations.toast.updateError"));
+        return { success: false, error: response.message };
+      }
+
+      toast.success(response.message || t("Reservations.toast.updateSuccess"));
+      return { success: true, data: response };
+    } catch (error) {
+      console.log(error);
+      toast.error(error.message || t("Reservations.toast.updateError"));
+      return { success: false, error };
+    }
+  }
+
   return {
     pagination,
     data,
@@ -152,6 +183,7 @@ export const useOnlineReservationsHook = () => {
     setPage,
     updateBooking,
     changeSchedule,
+    rescheduleAdminBooking,
     teachers,
     loadingTeachers,
     fetchTeachers,

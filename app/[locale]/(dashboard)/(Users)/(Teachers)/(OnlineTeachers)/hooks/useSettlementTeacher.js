@@ -22,6 +22,7 @@ export const useSettlementTeacherHook = () => {
     searchQuery = "",
     fromDateQuery = "",
     toDateQuery = "",
+    monthQuery = ""
   ) {
     setLoading(true);
     try {
@@ -38,6 +39,10 @@ export const useSettlementTeacherHook = () => {
 
       if (toDateQuery) {
         queryParams += `&to_date=${toDateQuery}`;
+      }
+
+      if (monthQuery) {
+        queryParams += `&month=${monthQuery}`;
       }
 
       const res = await fetch(
@@ -64,23 +69,24 @@ export const useSettlementTeacherHook = () => {
   }
 
   // POST /api/admin/teachers/settlement (settle all)
-  async function settleAllAccounts(page = 1, searchQuery = "", fromDateQuery = "", toDateQuery = "") {
+  async function settleAllAccounts(page = 1, searchQuery = "", fromDateQuery = "", toDateQuery = "", monthQuery = "") {
     setLoading(true);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/second-settlement`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/second-settlement${monthQuery ? `?month=${monthQuery}` : ""}`,
         {
           method: "POST",
           headers: {
             authorization: `Bearer ${token}`,
             Accept: "application/json",
+            "Content-Type": "application/json",
           },
         },
       );
       const result = await res.json();
       if (res.ok) {
         toast.success(t("settlements.toast.success"));
-        fetchSettlementAccounts(page, searchQuery, fromDateQuery, toDateQuery);
+        fetchSettlementAccounts(page, searchQuery, fromDateQuery, toDateQuery, monthQuery);
       } else {
         toast.error(result.message || t("settlements.toast.failed"));
       }
@@ -90,23 +96,24 @@ export const useSettlementTeacherHook = () => {
       setLoading(false);
     }
   }
-  async function settleOneAccount(id, page = 1, searchQuery = "", fromDateQuery = "", toDateQuery = "") {
+  async function settleOneAccount(id, page = 1, searchQuery = "", fromDateQuery = "", toDateQuery = "", monthQuery = "") {
     setLoading(true);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/second-single-settlement/${id}`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/second-single-settlement/${id}${monthQuery ? `?month=${monthQuery}` : ""}`,
         {
           method: "POST",
           headers: {
             authorization: `Bearer ${token}`,
             Accept: "application/json",
+            "Content-Type": "application/json",
           },
         },
       );
       const result = await res.json();
       if (res.ok) {
         toast.success(result.message || t("settlements.toast.success"));
-        fetchSettlementAccounts(page, searchQuery, fromDateQuery, toDateQuery);
+        fetchSettlementAccounts(page, searchQuery, fromDateQuery, toDateQuery, monthQuery);
       } else {
         toast.error(result.message || t("settlements.toast.failed"));
       }

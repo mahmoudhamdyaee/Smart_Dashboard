@@ -2226,6 +2226,8 @@
     "NoImages": "لا توجد صور."
   },
   "Reservations": {
+    "reschedule": "تعديل الميعاد",
+    "cannotReschedulePassed": "لا يمكن تعديل ميعاد حجز انتهى",
     "total": "إجمالي الحجوزات",
 
     "propertyMap": "لينك العقار",
@@ -3817,6 +3819,11 @@
   },
   "settlements": {
     "archive_title": "أرشيف تسويات المعلمين",
+    "subtitle": "إدارة تسويات وأرصدة المدرسين الأونلاين شهرياً",
+    "teachingProfit": "ربح التدريس",
+    "supervisorProfit": "أرباح الإشراف",
+    "supervisorBadge": "مشرف",
+    "monthWarning": "سيتم تسوية بيانات شهر [{month}] فقط",
     "platformAccount": "حساب المنصة ",
     "academyAccount": "حساب معهد اسكندرية ",
     "totalPrice": "حساب المدرسين",
@@ -3828,6 +3835,7 @@
     "cancel": "إلغاء",
     "confirmMessage": "هل أنت متأكد أنك تريد تسوية هذا الحساب؟",
     "filters": {
+      "month": "شهر التسوية",
       "name": "الاسم",
       "date": "التاريخ",
       "searchByName": "البحث باسم المعلم",
@@ -3854,7 +3862,27 @@
       "middle": "المتوسط",
       "high": "الثانوي",
       "total": "السعر الإجمالي",
-      "price": "السعر"
+      "price": "السعر",
+      "teachingProfit": "ربح التدريس",
+      "supervisorProfit": "الإشراف",
+      "totalDue": "المستحق الكلي",
+      "advancePaid": "السلفة",
+      "netDue": "الصافي",
+      "addAdvance": "سلفة"
+    },
+    "advances": {
+      "title": "إضافة سلفة للمدرس",
+      "amount": "مبلغ السلفة",
+      "amountPlaceholder": "أدخل المبلغ...",
+      "notes": "ملاحظات (اختياري)",
+      "notesPlaceholder": "سبب السلفة...",
+      "monthNotice": "ستُسجّل هذه السلفة لشهر",
+      "save": "حفظ السلفة",
+      "cancel": "إلغاء",
+      "submitting": "جاري الحفظ...",
+      "amountRequired": "يرجى إدخال مبلغ سلفة صحيح أكبر من صفر",
+      "errorExceedLimit": "مبلغ السلفة يقتطع من الصافي المتاح لنفس الشهر ولا يمكن تجاوزه.",
+      "failed": "حدث خطأ غير متوقع أثناء إضافة السلفة."
     },
     "toast": {
       "success": "تمت معالجة جميع التسويات بنجاح.",
