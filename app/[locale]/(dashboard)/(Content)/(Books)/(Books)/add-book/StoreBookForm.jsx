@@ -6,7 +6,7 @@ import { Controller, useForm } from "react-hook-form";
 import { CircularProgress } from "@/components/ui/progress";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import { useBooksHook } from "../hooks/useBooksHook";
+import { useStoreBookHook } from "../hooks/useStoreBookHook";
 import Select from "react-select";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -29,15 +29,10 @@ export default function StoreBookForm({ grade }) {
     teacherOptions,
     loadingTeachers,
     fetchTeachers,
-    gradesOptions,
-    loadingGrades,
-    fetchGrades,
-  } = useBooksHook();
+  } = useStoreBookHook();
 
   const [imagePreview, setImagePreview] = useState(null);
   const [selectedType, setSelectedType] = useState(null);
-  const [selectedStage, setSelectedStage] = useState(null);
-  const [selectedGrade, setSelectedGrade] = useState(null);
   const [selectedTerm, setSelectedTerm] = useState(null);
 
   const imageWatch = watch("image");
@@ -60,47 +55,10 @@ export default function StoreBookForm({ grade }) {
     { value: "book_teacher", label: t("Books.options.bookteacher") },
   ];
 
-  const stageOptions = [
-    { value: 1, label: t("Books.options.primarySchool") },
-    { value: 2, label: t("Books.options.preparatorySchool") },
-    { value: 3, label: t("Books.options.highSchool") },
-  ];
-
   const termOptions = [
     { value: 1, label: t("Books.options.termOne") },
     { value: 2, label: t("Books.options.termTwo") },
   ];
-
-  useEffect(() => {
-    fetchGrades(locale);
-  }, [locale]);
-
-  // If grade prop is passed from URL, prefill grade and auto-detect stage
-  useEffect(() => {
-    if (grade) {
-      const numGrade = Number(grade);
-      setValue("grade_id", numGrade);
-      let calculatedStage = 1;
-      if (numGrade <= 5) calculatedStage = 1;
-      else if (numGrade <= 9) calculatedStage = 2;
-      else calculatedStage = 3;
-
-      setValue("stage_id", calculatedStage);
-      setSelectedStage(
-        stageOptions.find((s) => s.value === calculatedStage) || null
-      );
-    }
-  }, [grade]);
-
-  // Match grade once gradesOptions load
-  useEffect(() => {
-    if (grade && gradesOptions.length > 0) {
-      const foundGrade = gradesOptions.find((g) => g.value === Number(grade));
-      if (foundGrade) {
-        setSelectedGrade(foundGrade);
-      }
-    }
-  }, [grade, gradesOptions]);
 
   const handleTypeChange = (selectedOption) => {
     setSelectedType(selectedOption);
@@ -110,31 +68,10 @@ export default function StoreBookForm({ grade }) {
     }
   };
 
-  const handleStageChange = (selectedOption) => {
-    setSelectedStage(selectedOption);
-    setValue("stage_id", selectedOption ? selectedOption.value : null);
-    setValue("grade_id", null);
-    setSelectedGrade(null);
-  };
-
-  const handleGradeSelectChange = (selectedOption) => {
-    setSelectedGrade(selectedOption);
-    setValue("grade_id", selectedOption ? selectedOption.value : null);
-  };
-
   const handleTermChange = (selectedOption) => {
     setSelectedTerm(selectedOption);
     setValue("term_id", selectedOption ? selectedOption.value : null);
   };
-
-  const filteredGradesOptions = selectedStage
-    ? gradesOptions?.filter((g) => {
-        if (selectedStage.value === 1) return g.value >= 1 && g.value <= 5;
-        if (selectedStage.value === 2) return g.value >= 6 && g.value <= 9;
-        if (selectedStage.value === 3) return g.value >= 10 && g.value <= 12;
-        return true;
-      })
-    : gradesOptions;
 
   const onSubmit = (values) => {
     storeData(values, locale, grade);
@@ -163,81 +100,6 @@ export default function StoreBookForm({ grade }) {
               {t("Books.StoreBooks.formErrors.nameMinL")}
             </Label>
           )}
-        </div>
-
-        {/* Name English */}
-        <div className="col-span-2 flex flex-col gap-2">
-          <Label
-            htmlFor="name_en"
-            className={errors["name_en"] ? "text-red-600" : ""}
-          >
-            {t("Books.StoreBooks.nameEn")}{" "}
-            {errors["name_en"]?.type === "required" && "*"}
-          </Label>
-          <Input
-            type="text"
-            placeholder={t("Books.StoreBooks.placeholders.nameEn")}
-            id="name_en"
-            {...register("name_en", { required: true, minLength: 3 })}
-          />
-          {errors["name_en"] && (
-            <Label htmlFor="name_en" className="text-red-600 mt-2">
-              {t("Books.StoreBooks.formErrors.nameMinL")}
-            </Label>
-          )}
-        </div>
-
-        {/* Stage */}
-        <div className="col-span-2 flex flex-col gap-2">
-          <Label
-            htmlFor="stage_id"
-            className={errors.stage_id ? "text-red-600" : ""}
-          >
-            {t("Books.EditBooks.stageSelectKey")} {errors.stage_id && "*"}
-          </Label>
-          <Controller
-            name="stage_id"
-            control={control}
-            rules={{ required: true }}
-            render={({ field: { ref } }) => (
-              <Select
-                inputRef={ref}
-                className="react-select"
-                classNamePrefix="select"
-                options={stageOptions}
-                onChange={handleStageChange}
-                value={selectedStage}
-                placeholder={t("Books.EditBooks.stageSelectKey")}
-              />
-            )}
-          />
-        </div>
-
-        {/* Grade */}
-        <div className="col-span-2 flex flex-col gap-2">
-          <Label
-            htmlFor="grade_id"
-            className={errors.grade_id ? "text-red-600" : ""}
-          >
-            {t("Books.EditBooks.gradeSelectKey")} {errors.grade_id && "*"}
-          </Label>
-          <Controller
-            name="grade_id"
-            control={control}
-            rules={{ required: true }}
-            render={({ field: { ref } }) => (
-              <Select
-                inputRef={ref}
-                className="react-select"
-                classNamePrefix="select"
-                options={filteredGradesOptions}
-                onChange={handleGradeSelectChange}
-                value={selectedGrade}
-                isDisabled={loadingGrades}
-                placeholder={t("Books.EditBooks.gradeSelectKey")}
-              />
-            )}
-          />
         </div>
 
         {/* Term */}

@@ -8,7 +8,7 @@ import { CircularProgress } from "@/components/ui/progress";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { useBooksHook } from "../../hooks/useBooksHook";
+import { useEditBookHook } from "../../hooks/useEditBookHook";
 import Select from "react-select";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -34,7 +34,7 @@ export default function EditBookForm({ grade }) {
     teacherOptions,
     loadingTeachers,
     fetchTeachers,
-  } = useBooksHook();
+  } = useEditBookHook();
 
   const [filePreview, setFilePreview] = useState(null);
   const [selectedType, setSelectedType] = useState(null);
