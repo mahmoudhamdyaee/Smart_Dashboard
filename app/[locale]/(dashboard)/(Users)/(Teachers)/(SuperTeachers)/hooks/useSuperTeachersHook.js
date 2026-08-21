@@ -297,7 +297,6 @@ export const useSuperTeachersHook = () => {
 
   }
 
-  Clear Single Teacher Balance
   async function clearSingleTeacherBalance(id) {
     setLoading(true);
     try {
