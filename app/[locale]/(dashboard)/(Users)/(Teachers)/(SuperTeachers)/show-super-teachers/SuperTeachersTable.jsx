@@ -38,18 +38,18 @@ export default function TeachersTable({ superTeacherHook }) {
     page,
     setPage,
     loginAsTeacher,
-    // clearSingleTeacherBalance,
-    // clearAllRecordedBalances,
+    clearSingleTeacherBalance,
+    clearAllRecordedBalances,
   } = superTeacherHook;
   const [searchQuery, setSearchQuery] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [deletedData, setDeletedData] = useState(null);
 
-  // const [isClearSingleOpen, setIsClearSingleOpen] = useState(false);
-  // const [clearSingleData, setClearSingleData] = useState(null);
+  const [isClearSingleOpen, setIsClearSingleOpen] = useState(false);
+  const [clearSingleData, setClearSingleData] = useState(null);
 
-  // const [isClearAllOpen, setIsClearAllOpen] = useState(false);
+  const [isClearAllOpen, setIsClearAllOpen] = useState(false);
 
   const t = useTranslations();
   const locale = t('locale');
@@ -70,20 +70,20 @@ export default function TeachersTable({ superTeacherHook }) {
     setDeletedData(null);
   };
 
-  // const handleClearSingleConfirmed = async (id) => {
-  //   if (clearSingleTeacherBalance) {
-  //     await clearSingleTeacherBalance(id);
-  //   }
-  //   setIsClearSingleOpen(false);
-  //   setClearSingleData(null);
-  // };
+  const handleClearSingleConfirmed = async (id) => {
+    if (clearSingleTeacherBalance) {
+      await clearSingleTeacherBalance(id);
+    }
+    setIsClearSingleOpen(false);
+    setClearSingleData(null);
+  };
 
-  // const handleClearAllConfirmed = async () => {
-  //   if (clearAllRecordedBalances) {
-  //     await clearAllRecordedBalances();
-  //   }
-  //   setIsClearAllOpen(false);
-  // };
+  const handleClearAllConfirmed = async () => {
+    if (clearAllRecordedBalances) {
+      await clearAllRecordedBalances();
+    }
+    setIsClearAllOpen(false);
+  };
 
   //  debouncedSearch
   useEffect(() => {
@@ -107,7 +107,7 @@ export default function TeachersTable({ superTeacherHook }) {
   return (
     <>
       {/* Top Action Bar */}
-      {/* <div className="flex justify-end pb-4">
+      <div className="flex justify-end pb-4">
         <Button
           onClick={() => setIsClearAllOpen(true)}
           color="destructive"
@@ -115,7 +115,7 @@ export default function TeachersTable({ superTeacherHook }) {
         >
           {t("BookTeachers.clearAllBalances")}
         </Button>
-      </div> */}
+      </div>
 
       <Card>
         {/*  Search Input */}
@@ -257,7 +257,7 @@ export default function TeachersTable({ superTeacherHook }) {
                             />
                             {t('Teachers.table.ActionCenter.edit')}
                           </DropdownMenuItem>
-                          {/* <DropdownMenuItem
+                          <DropdownMenuItem
                             className='cursor-pointer'
                             onClick={() => {
                               setClearSingleData(item);
@@ -269,7 +269,7 @@ export default function TeachersTable({ superTeacherHook }) {
                               className='h-4 w-4 mx-2'
                             />
                             {t('Teachers.table.ActionCenter.clearBalance')}
-                          </DropdownMenuItem> */}
+                          </DropdownMenuItem>
                           <DropdownMenuItem
                             className='cursor-pointer'
                             onClick={() => {
@@ -322,7 +322,7 @@ export default function TeachersTable({ superTeacherHook }) {
       />
 
       {/* Clear Single Teacher Balance Dialog */}
-      {/* <DeleteConfirmationDialog
+      <DeleteConfirmationDialog
         open={isClearSingleOpen}
         onClose={() => {
           setIsClearSingleOpen(false);
@@ -338,10 +338,10 @@ export default function TeachersTable({ superTeacherHook }) {
         loadingText={t("SuperTeachers.clearSingleDialog.loading")}
         defaultToast={false}
         dir={locale === "ar" ? "rtl" : "ltr"}
-      /> */}
+      />
 
       {/* Clear All Recorded Teachers Balances Dialog */}
-      {/* <DeleteConfirmationDialog
+      <DeleteConfirmationDialog
         open={isClearAllOpen}
         onClose={() => setIsClearAllOpen(false)}
         onConfirm={handleClearAllConfirmed}
@@ -352,7 +352,7 @@ export default function TeachersTable({ superTeacherHook }) {
         loadingText={t("BookTeachers.clearAllDialog.loading")}
         defaultToast={false}
         dir={locale === "ar" ? "rtl" : "ltr"}
-      /> */}
+      />
     </>
   );
 }

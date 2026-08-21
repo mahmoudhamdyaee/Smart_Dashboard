@@ -8,6 +8,7 @@ import { CircularProgress } from "@/components/ui/progress";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useSettingsHook } from "./hooks/useSettingsHook";
+import { formatDateForInput } from "@/lib/utils";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "react-toastify/dist/ReactToastify.css";
@@ -78,6 +79,8 @@ export default function Settings() {
       footer_description_ar: data?.footer_description_ar,
       address_en: data?.address_en,
       address_ar: data?.address_ar,
+      first_term_end_date: formatDateForInput(data?.first_term_end_date),
+      second_term_end_date: formatDateForInput(data?.second_term_end_date),
     });
   }, [data]);
 
@@ -330,6 +333,30 @@ export default function Settings() {
                   {t("Settings.errors.footer_description_ar")}
                 </Label>
               )}
+            </div>
+
+            {/* first term end date */}
+            <div className="col-span-2 flex flex-col gap-2">
+              <Label htmlFor="first_term_end_date">
+                {t("Settings.form.first_term_end_date")}
+              </Label>
+              <Input
+                type="date"
+                id="first_term_end_date"
+                {...register("first_term_end_date")}
+              />
+            </div>
+
+            {/* second term end date */}
+            <div className="col-span-2 flex flex-col gap-2">
+              <Label htmlFor="second_term_end_date">
+                {t("Settings.form.second_term_end_date")}
+              </Label>
+              <Input
+                type="date"
+                id="second_term_end_date"
+                {...register("second_term_end_date")}
+              />
             </div>
 
             {/* light logo */}

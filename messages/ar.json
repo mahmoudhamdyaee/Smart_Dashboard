@@ -1497,6 +1497,11 @@
       }
     }
   },
+  "CurrentTerm": {
+    "firstTerm": "الترم الأول",
+    "secondTerm": "الترم الثاني",
+    "endsOn": "ينتهي في"
+  },
   "Settings": {
     "title": "الإعدادات",
     "form": {
@@ -1520,6 +1525,8 @@
       "footer_description_ar": "الوصف (العربية)",
       "logo": "الشعار",
       "logo_mobile": "شعار الهاتف",
+      "first_term_end_date": "تاريخ انتهاء الترم الأول",
+      "second_term_end_date": "تاريخ انتهاء الترم الثاني",
       "placeholders": {
         "primary_phone": "رقم التليفون الاول",
         "secondary_phone": "رقم التليفون الثاني",
@@ -1536,7 +1543,9 @@
         "x": "أدخل رابط إكس...",
         "whatsapp": "أدخل رقم الواتس اب...",
         "footer_description": "أدخل الوصف بالإنجليزية...",
-        "footer_description_ar": "أدخل الوصف بالعربية..."
+        "footer_description_ar": "أدخل الوصف بالعربية...",
+        "first_term_end_date": "أدخل تاريخ انتهاء الترم الأول...",
+        "second_term_end_date": "أدخل تاريخ انتهاء الترم الثاني..."
       }
     },
     "toast": {
@@ -3067,6 +3076,7 @@
       }
     },
     "toast": {
+      "store": "تم إضافة المذكرة بنجاح!",
       "update": "تم تحديث المذكرة بنجاح!",
       "delete": "تم حذف المذكرة بنجاح!"
     },

@@ -1588,6 +1588,11 @@
       }
     }
   },
+  "CurrentTerm": {
+    "firstTerm": "First Term",
+    "secondTerm": "Second Term",
+    "endsOn": "Ends on"
+  },
   "Settings": {
     "title": "Settings",
     "form": {
@@ -1611,6 +1616,8 @@
       "footer_description_ar": "Footer Description (Arabic)",
       "logo": "Main Logo",
       "logo_mobile": "Mobile Logo",
+      "first_term_end_date": "First Term End Date",
+      "second_term_end_date": "Second Term End Date",
       "placeholders": {
         "primary_phone": "Primary Phone",
         "secondary_phone": "Secondary Phone",
@@ -1627,7 +1634,9 @@
         "x": "Enter X Link...",
         "whatsapp": "Enter What's App Number...",
         "footer_description": "Enter English Footer Decription...",
-        "footer_description_ar": "Enter Arabic Footer Decription..."
+        "footer_description_ar": "Enter Arabic Footer Decription...",
+        "first_term_end_date": "Enter First Term End Date...",
+        "second_term_end_date": "Enter Second Term End Date..."
       }
     },
     "toast": {
@@ -2865,7 +2874,7 @@
         "description": "Are you sure you want to delete this student {name}? This action cannot be undone.",
         "cancelButtonText": "Cancel",
         "confirmButtonText": "Delete",
-        "loadingText":"Deleting ..."
+        "loadingText": "Deleting ..."
       }
     },
     "StoreStudents": {
@@ -3065,6 +3074,7 @@
       }
     },
     "toast": {
+      "store": "Book added successfully!",
       "update": "Book updated successfully!",
       "delete": "Book deleted successfully!"
     },
