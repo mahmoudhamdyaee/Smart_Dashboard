@@ -55,7 +55,12 @@ export const useEditBookHook = () => {
     formData.append("price", values["price"] ?? "");
     formData.append("teacher_id", values["teacher_id"] ?? "");
     formData.append("teacher_profit", values["teacher_profit"] ?? "");
-    formData.append("file_sample", values["file_sample"]?.[0] ?? "");
+    if (values["image"]?.[0]) {
+      formData.append("image", values["image"][0]);
+    }
+    if (values["file_sample"]?.[0]) {
+      formData.append("file_sample", values["file_sample"][0]);
+    }
 
     try {
       setLoading(true);

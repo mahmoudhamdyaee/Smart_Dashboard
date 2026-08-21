@@ -38,8 +38,23 @@ export default function EditBookForm({ grade }) {
 
   const [filePreview, setFilePreview] = useState(null);
   const [selectedType, setSelectedType] = useState(null);
+  const [imagePreview, setImagePreview] = useState(null);
 
+  const imageWatch = watch("image");
   const locale = t("locale");
+
+  useEffect(() => {
+    if (imageWatch && imageWatch.length > 0) {
+      const file = imageWatch[0];
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setImagePreview(reader.result);
+      };
+      if (file) {
+        reader.readAsDataURL(file);
+      }
+    }
+  }, [imageWatch]);
 
   // Fetch Current Book Data
   useEffect(() => {
@@ -61,6 +76,9 @@ export default function EditBookForm({ grade }) {
       });
 
       setFilePreview(currentData.file_sample);
+      if (currentData?.image) {
+        setImagePreview(currentData.image);
+      }
 
       if (currentData?.teacher_type) {
         fetchTeachers(currentData?.teacher_type);
@@ -230,9 +248,27 @@ export default function EditBookForm({ grade }) {
           )}
         </div>
 
+        {/* Image */}
+        <div className="col-span-2 flex flex-col gap-2">
+          <Label htmlFor="image">{t("Books.StoreBooks.image")}</Label>
+          {imagePreview && (
+            <img
+              src={imagePreview}
+              alt="Book Preview"
+              className="w-20 h-20 object-cover rounded-md border"
+            />
+          )}
+          <Input
+            type="file"
+            id="image"
+            accept="image/*"
+            {...register("image")}
+          />
+        </div>
+
         {/* filePreview */}
-        <div className="flex flex-col gap-2">
-          <Label htmlFor="solved">{t("Books.EditBooks.fileSample")}</Label>
+        <div className="col-span-2 flex flex-col gap-2">
+          <Label htmlFor="file_sample">{t("Books.EditBooks.fileSample")}</Label>
           {filePreview && (
             <a
               href={filePreview}

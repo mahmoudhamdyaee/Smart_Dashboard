@@ -297,8 +297,11 @@ export const useSuperTeachersHook = () => {
 
   }
 
-  async function clearSingleTeacherBalance(id) {
-    setLoading(true);
+  const [clearingBalance, setClearingBalance] = useState(false);
+
+  // Clear Single Teacher Balance
+  async function clearSingleTeacherBalance(id, password) {
+    setClearingBalance(true);
     try {
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/${id}/clear-balance`,
@@ -306,29 +309,34 @@ export const useSuperTeachersHook = () => {
           method: "POST",
           headers: {
             authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
             "Accept-Language": locale,
             Accept: "application/json",
           },
+          body: JSON.stringify({ password }),
         }
       );
       const result = await res.json();
       if (res.ok) {
         toast.success(result.message);
         getData(locale, "", page);
+        return { success: true };
       } else {
         toast.error(result.message);
+        return { success: false, message: result.message };
       }
     } catch (err) {
       console.error(err);
       toast.error("حدث خطأ أثناء تصفير رصيد المدرس");
+      return { success: false, message: err.message };
     } finally {
-      setLoading(false);
+      setClearingBalance(false);
     }
   }
 
   // Clear All Recorded Teachers Balances
-  async function clearAllRecordedBalances() {
-    setLoading(true);
+  async function clearAllRecordedBalances(password) {
+    setClearingBalance(true);
     try {
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/clear-recorded-balances`,
@@ -336,23 +344,28 @@ export const useSuperTeachersHook = () => {
           method: "POST",
           headers: {
             authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
             "Accept-Language": locale,
             Accept: "application/json",
           },
+          body: JSON.stringify({ password }),
         }
       );
       const result = await res.json();
       if (res.ok) {
         toast.success(result.message);
         getData(locale, "", page);
+        return { success: true };
       } else {
         toast.error(result.message);
+        return { success: false, message: result.message };
       }
     } catch (err) {
       console.error(err);
       toast.error("حدث خطأ أثناء تصفير أرصدة مدرسين الكورسات المسجلة");
+      return { success: false, message: err.message };
     } finally {
-      setLoading(false);
+      setClearingBalance(false);
     }
   }
 
@@ -361,6 +374,7 @@ export const useSuperTeachersHook = () => {
     data,
     deletingId,
     loading,
+    clearingBalance,
     storeData,
     EditData,
     deleteData,

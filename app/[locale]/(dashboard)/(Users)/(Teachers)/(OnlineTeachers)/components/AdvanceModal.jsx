@@ -41,7 +41,7 @@ export default function AdvanceModal({
     setInlineError("");
 
     if (!amount || Number(amount) <= 0) {
-      setInlineError(t("settlements.advances.amountRequired") || "يرجى إدخال مبلغ سلفة صحيح أكبر من صفر");
+      setInlineError(t("settlements.advances.amountRequired"));
       return;
     }
 
@@ -63,7 +63,7 @@ export default function AdvanceModal({
             notes: notes.trim(),
             month: selectedMonth,
           }),
-        }
+        },
       );
 
       const result = await res.json();
@@ -73,8 +73,7 @@ export default function AdvanceModal({
         const errorMsg =
           result?.errors?.amount?.[0] ||
           result?.message ||
-          t("settlements.advances.errorExceedLimit") ||
-          "مبلغ السلفة يقتطع من الصافي المتاح لنفس الشهر ولا يمكن تجاوزه.";
+          t("settlements.advances.errorExceedLimit");
         setInlineError(errorMsg);
       } else {
         handleClose();
@@ -82,7 +81,7 @@ export default function AdvanceModal({
       }
     } catch (err) {
       console.error("Advance submit error:", err);
-      setInlineError(t("settlements.advances.failed") || "حدث خطأ غير متوقع أثناء إضافة السلفة.");
+      setInlineError(t("settlements.advances.failed"));
     } finally {
       setSubmitting(false);
     }
@@ -90,22 +89,23 @@ export default function AdvanceModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent size="sm" className="sm:max-w-[450px]">
+      <DialogContent dir={locale === "ar" ? "rtl" : "ltr"} size="sm" className="sm:max-w-[450px]">
         <DialogHeader>
           <DialogTitle className="text-start text-lg font-semibold">
-            {t("settlements.advances.title") || "إضافة سلفة للمدرس"} ({teacher?.name || teacher?.teacher_name || ""})
+            {t("settlements.advances.title")} (
+            {teacher?.name || teacher?.teacher_name || ""})
           </DialogTitle>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4 py-2">
           {/* Amount Field */}
           <div className="space-y-1">
-            <CommonLabel label={t("settlements.advances.amount") || "مبلغ السلفة"}>
+            <CommonLabel label={t("settlements.advances.amount")}>
               <Input
                 type="number"
                 step="any"
                 min="1"
-                placeholder={t("settlements.advances.amountPlaceholder") || "أدخل المبلغ..."}
+                placeholder={t("settlements.advances.amountPlaceholder")}
                 value={amount}
                 onChange={(e) => {
                   setAmount(e.target.value);
@@ -124,10 +124,14 @@ export default function AdvanceModal({
 
           {/* Notes Field */}
           <div className="space-y-1">
-            <CommonLabel label={t("settlements.advances.notes") || "ملاحظات (اختياري)"}>
+            <CommonLabel
+              label={t("settlements.advances.notes") || "ملاحظات (اختياري)"}
+            >
               <Input
                 type="text"
-                placeholder={t("settlements.advances.notesPlaceholder") || "سبب السلفة..."}
+                placeholder={
+                  t("settlements.advances.notesPlaceholder") || "سبب السلفة..."
+                }
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 className="bg-background"
@@ -137,11 +141,14 @@ export default function AdvanceModal({
 
           {selectedMonth && (
             <div className="text-xs text-muted-foreground bg-muted/50 p-2 rounded">
-              {t("settlements.advances.monthNotice") || "ستُسجّل هذه السلفة لشهر"}: <strong>{selectedMonth}</strong>
+              {t("settlements.advances.monthNotice")}
+              : <strong>{selectedMonth}</strong>
             </div>
           )}
-
-          <DialogFooter dir={locale === "ar" ? "rtl" : "ltr"} className="pt-4 flex gap-2">
+          <DialogFooter
+            dir={locale === "ar" ? "rtl" : "ltr"}
+            className="pt-4 flex gap-2"
+          >
             <Button type="submit" disabled={submitting}>
               {submitting ? (
                 <>

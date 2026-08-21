@@ -27,12 +27,14 @@ import 'react-toastify/dist/ReactToastify.css';
 import { useState, useEffect } from 'react';
 
 import DeleteConfirmationDialog from '@/components/delete-confirmation-dialog';
+import ClearTeacherBalanceDialog from './ClearTeacherBalanceDialog';
 
 export default function TeachersTable({ superTeacherHook }) {
   const {
     data,
     deleteData,
     loading,
+    clearingBalance,
     deletingId,
     getData,
     page,
@@ -70,19 +72,18 @@ export default function TeachersTable({ superTeacherHook }) {
     setDeletedData(null);
   };
 
-  const handleClearSingleConfirmed = async (id) => {
-    if (clearSingleTeacherBalance) {
-      await clearSingleTeacherBalance(id);
+  const handleClearSingleConfirmed = async (password) => {
+    if (clearSingleTeacherBalance && clearSingleData?.id) {
+      const result = await clearSingleTeacherBalance(clearSingleData.id, password);
+      return result;
     }
-    setIsClearSingleOpen(false);
-    setClearSingleData(null);
   };
 
-  const handleClearAllConfirmed = async () => {
+  const handleClearAllConfirmed = async (password) => {
     if (clearAllRecordedBalances) {
-      await clearAllRecordedBalances();
+      const result = await clearAllRecordedBalances(password);
+      return result;
     }
-    setIsClearAllOpen(false);
   };
 
   //  debouncedSearch
@@ -322,35 +323,35 @@ export default function TeachersTable({ superTeacherHook }) {
       />
 
       {/* Clear Single Teacher Balance Dialog */}
-      <DeleteConfirmationDialog
+      <ClearTeacherBalanceDialog
         open={isClearSingleOpen}
         onClose={() => {
           setIsClearSingleOpen(false);
           setClearSingleData(null);
         }}
-        onConfirm={() => handleClearSingleConfirmed(clearSingleData?.id)}
+        onConfirm={handleClearSingleConfirmed}
+        isPending={clearingBalance}
         title={t("SuperTeachers.clearSingleDialog.title")}
-        description={
-          t("SuperTeachers.clearSingleDialog.description", { name: clearSingleData?.name }) 
-        }
+        description={t("SuperTeachers.clearSingleDialog.description", {
+          name: clearSingleData?.name,
+        })}
         cancelText={t("SuperTeachers.clearSingleDialog.cancel")}
-        actionText={t("SuperTeachers.clearSingleDialog.confirm")}
+        confirmText={t("SuperTeachers.clearSingleDialog.confirm")}
         loadingText={t("SuperTeachers.clearSingleDialog.loading")}
-        defaultToast={false}
         dir={locale === "ar" ? "rtl" : "ltr"}
       />
 
       {/* Clear All Recorded Teachers Balances Dialog */}
-      <DeleteConfirmationDialog
+      <ClearTeacherBalanceDialog
         open={isClearAllOpen}
         onClose={() => setIsClearAllOpen(false)}
         onConfirm={handleClearAllConfirmed}
+        isPending={clearingBalance}
         title={t("BookTeachers.clearAllDialog.title")}
         description={t("BookTeachers.clearAllDialog.description")}
         cancelText={t("BookTeachers.clearAllDialog.cancel")}
-        actionText={t("BookTeachers.clearAllDialog.confirm")}
+        confirmText={t("BookTeachers.clearAllDialog.confirm")}
         loadingText={t("BookTeachers.clearAllDialog.loading")}
-        defaultToast={false}
         dir={locale === "ar" ? "rtl" : "ltr"}
       />
     </>

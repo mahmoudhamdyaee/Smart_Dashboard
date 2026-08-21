@@ -108,6 +108,7 @@ export const menusConfig = {
             nested: [
               { title: "ShowSuperTeachers", href: "/show-super-teachers" },
               { title: "AddSuperTeacher", href: "/store-super-teacher" },
+              { title: "ProfitArchive", href: "/profit-archive" },
             ],
           },
           {

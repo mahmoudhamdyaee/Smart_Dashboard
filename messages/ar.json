@@ -88,6 +88,7 @@
     "SuperTeachers": "معلمين الكورسات المسجله",
     "ShowSuperTeachers": "عرض  معلمين الكورسات المسجله",
     "AddSuperTeacher": "اضافة معلم متميز",
+    "ProfitArchive": "أرشيف الأرباح",
     "PrivateTeachers": "المعلمين الحضوري",
     "ShowPrivateTeachers": "عرض المعلمين الحضوري",
     "AddPrivateTeacher": "اضافة معلم حضوري",
@@ -2705,6 +2706,19 @@
       "cancel": "إلغاء",
       "confirm": "تأكيد التصفير",
       "loading": "جاري تصفير الرصيد..."
+    }
+  },
+  "ProfitArchive": {
+    "title": "أرشيف أرباح الكورسات المسجلة",
+    "total": "إجمالي المعلمين",
+    "searchPlaceholder": "ابحث عن اسم المعلم",
+    "table": {
+      "name": "اسم المعلم",
+      "courses_profit": "أرباح الكورسات",
+      "books_profit": "أرباح المذكرات",
+      "total": "إجمالي الأرباح",
+      "cleared_at": "تاريخ التصفير",
+      "noArchives": "لا يوجد أرشيف"
     }
   },
   "onlineTeacher": {

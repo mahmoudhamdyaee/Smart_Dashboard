@@ -92,6 +92,7 @@
     "SuperTeachers": "Super Teachers",
     "ShowSuperTeachers": "Show Super Teachers",
     "AddSuperTeacher": "Add Super Teacher",
+    "ProfitArchive": "Profit Archive",
     "PrivateTeachers": "Private Teachers",
     "ShowPrivateTeachers": "Show Private Teachers",
     "AddPrivateTeacher": "Add Private Teacher",
@@ -2704,6 +2705,19 @@
       "cancel": "Cancel",
       "confirm": "Confirm Clear",
       "loading": "Clearing balance..."
+    }
+  },
+  "ProfitArchive": {
+    "title": "Recorded Courses Profit Archive",
+    "total": "Total Teachers",
+    "searchPlaceholder": "Search for teacher name",
+    "table": {
+      "name": "Teacher Name",
+      "courses_profit": "Courses Profit",
+      "books_profit": "Books Profit",
+      "total": "Total Profit",
+      "cleared_at": "Cleared At",
+      "noArchives": "No archive"
     }
   },
   "onlineTeacher": {
