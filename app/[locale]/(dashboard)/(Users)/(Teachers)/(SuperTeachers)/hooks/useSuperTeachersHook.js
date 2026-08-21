@@ -297,65 +297,65 @@ export const useSuperTeachersHook = () => {
 
   }
 
-  // Clear Single Teacher Balance
-  // async function clearSingleTeacherBalance(id) {
-  //   setLoading(true);
-  //   try {
-  //     const res = await fetch(
-  //       `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/${id}/clear-balance`,
-  //       {
-  //         method: "POST",
-  //         headers: {
-  //           authorization: `Bearer ${token}`,
-  //           "Accept-Language": locale,
-  //           Accept: "application/json",
-  //         },
-  //       }
-  //     );
-  //     const result = await res.json();
-  //     if (res.ok) {
-  //       toast.success(result.message);
-  //       getData(locale, "", page);
-  //     } else {
-  //       toast.error(result.message);
-  //     }
-  //   } catch (err) {
-  //     console.error(err);
-  //     toast.error("حدث خطأ أثناء تصفير رصيد المدرس");
-  //   } finally {
-  //     setLoading(false);
-  //   }
-  // }
+  Clear Single Teacher Balance
+  async function clearSingleTeacherBalance(id) {
+    setLoading(true);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/${id}/clear-balance`,
+        {
+          method: "POST",
+          headers: {
+            authorization: `Bearer ${token}`,
+            "Accept-Language": locale,
+            Accept: "application/json",
+          },
+        }
+      );
+      const result = await res.json();
+      if (res.ok) {
+        toast.success(result.message);
+        getData(locale, "", page);
+      } else {
+        toast.error(result.message);
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error("حدث خطأ أثناء تصفير رصيد المدرس");
+    } finally {
+      setLoading(false);
+    }
+  }
 
-  // // Clear All Recorded Teachers Balances
-  // async function clearAllRecordedBalances() {
-  //   setLoading(true);
-  //   try {
-  //     const res = await fetch(
-  //       `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/clear-recorded-balances`,
-  //       {
-  //         method: "POST",
-  //         headers: {
-  //           authorization: `Bearer ${token}`,
-  //           "Accept-Language": locale,
-  //           Accept: "application/json",
-  //         },
-  //       }
-  //     );
-  //     const result = await res.json();
-  //     if (res.ok) {
-  //       toast.success(result.message);
-  //       getData(locale, "", page);
-  //     } else {
-  //       toast.error(result.message);
-  //     }
-  //   } catch (err) {
-  //     console.error(err);
-  //     toast.error("حدث خطأ أثناء تصفير أرصدة مدرسين الكورسات المسجلة");
-  //   } finally {
-  //     setLoading(false);
-  //   }
-  // }
+  // Clear All Recorded Teachers Balances
+  async function clearAllRecordedBalances() {
+    setLoading(true);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/clear-recorded-balances`,
+        {
+          method: "POST",
+          headers: {
+            authorization: `Bearer ${token}`,
+            "Accept-Language": locale,
+            Accept: "application/json",
+          },
+        }
+      );
+      const result = await res.json();
+      if (res.ok) {
+        toast.success(result.message);
+        getData(locale, "", page);
+      } else {
+        toast.error(result.message);
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error("حدث خطأ أثناء تصفير أرصدة مدرسين الكورسات المسجلة");
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return {
     pagination,
@@ -376,7 +376,7 @@ export const useSuperTeachersHook = () => {
     page,
     setPage,
     loginAsTeacher,
-    // clearSingleTeacherBalance,
-    // clearAllRecordedBalances,
+    clearSingleTeacherBalance,
+    clearAllRecordedBalances,
   };
 };
