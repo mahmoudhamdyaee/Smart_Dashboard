@@ -97,6 +97,9 @@
     "ShowPrivateTeachers": "Show Private Teachers",
     "AddPrivateTeacher": "Add Private Teacher",
     "Content": "Content",
+    "Courses": "Courses",
+    "ShowCourses": "Show Courses",
+    "AddCourse": "Add Course",
     "grades": "Courses",
     "Rent": "Rent Page",
     "Sale": "Sale Page",
@@ -2523,10 +2526,25 @@
       "teacher": "Teacher",
       "teacherearnings": "Teacher Earnings",
       "title": "Title",
+      "name_ar": "Arabic Name",
+      "name_en": "English Name",
+      "stage": "Stage",
+      "grade": "Grade",
+      "term": "Term",
+      "type": "Type",
+      "scientific": "Scientific",
+      "literary": "Literary",
+      "general": "General",
+      "image": "Cover Image",
+      "icon": "Icon",
+      "offer": "Offer / Discount",
       "toggle": "Toggle Status",
       "monthly_price": "Monthly Price",
       "term_price": "Term Price",
-      "action": "Action"
+      "action": "Actions",
+      "noCourses": "No recorded courses available",
+      "addCourse": "Add New Course",
+      "searchPlaceholder": "Search by course name..."
     },
     "status": {
       "active": "Active",
@@ -2537,18 +2555,86 @@
       "edit": "Edit",
       "delete": "Delete"
     },
-    "EditCourses": {
-      "submit": "Submit",
-      "title": "Edit Courses",
+    "DeleteConfirmationDialog": {
+      "title": "Delete Course",
+      "description": "Are you sure you want to delete this course? This action cannot be undone.",
+      "cancelButtonText": "Cancel",
+      "confirmButtonText": "Delete",
+      "loadingText": "Deleting..."
+    },
+    "StoreCourses": {
+      "title": "Add New Course",
+      "nameAr": "Course Name (Arabic)",
+      "nameEn": "Course Name (English)",
+      "stage": "Educational Stage",
+      "grade": "Grade",
+      "type": "Type (Optional)",
+      "typeSelect": "Select Type",
+      "scientific": "Scientific",
+      "literary": "Literary",
       "termPrice": "Term Price",
       "monthlyPrice": "Monthly Price",
+      "offer": "Discount / Offer (Optional)",
+      "image": "Course Cover Image",
+      "icon": "Course Icon",
+      "submit": "Create Course",
       "placeholders": {
-        "termPrice": "Term Price",
-        "monthlyPrice": "Monthly Price"
+        "nameAr": "Enter course name in Arabic",
+        "nameEn": "Enter course name in English",
+        "termPrice": "Enter term price",
+        "monthlyPrice": "Enter monthly price",
+        "offer": "Enter offer value if any"
+      },
+      "formErrors": {
+        "nameArRequired": "Arabic course name is required",
+        "nameEnRequired": "English course name is required",
+        "nameMinL": "Name must be at least 3 characters",
+        "stageRequired": "Stage is required",
+        "gradeRequired": "Grade is required",
+        "termPriceRequired": "Term price is required",
+        "monthlyPriceRequired": "Monthly price is required"
+      }
+    },
+    "EditCourses": {
+      "title": "Edit Course",
+      "nameAr": "Course Name (Arabic)",
+      "nameEn": "Course Name (English)",
+      "stage": "Educational Stage",
+      "grade": "Grade",
+      "type": "Type (Optional)",
+      "typeSelect": "Select Type",
+      "scientific": "Scientific",
+      "literary": "Literary",
+      "termPrice": "Term Price",
+      "monthlyPrice": "Monthly Price",
+      "offer": "Discount / Offer (Optional)",
+      "image": "Change Cover Image",
+      "icon": "Change Icon",
+      "currentImage": "Current Cover Image",
+      "currentIcon": "Current Icon",
+      "submit": "Save Changes",
+      "placeholders": {
+        "nameAr": "Enter course name in Arabic",
+        "nameEn": "Enter course name in English",
+        "termPrice": "Enter term price",
+        "monthlyPrice": "Enter monthly price",
+        "offer": "Enter offer value if any"
+      },
+      "formErrors": {
+        "nameArRequired": "Arabic course name is required",
+        "nameEnRequired": "English course name is required",
+        "nameMinL": "Name must be at least 3 characters",
+        "stageRequired": "Stage is required",
+        "gradeRequired": "Grade is required",
+        "termPriceRequired": "Term price is required",
+        "monthlyPriceRequired": "Monthly price is required"
       }
     },
     "toast": {
-      "update": "Course Updated Successfully"
+      "store": "Course Created Successfully",
+      "update": "Course Updated Successfully",
+      "delete": "Course Deleted Successfully",
+      "toggle": "Course Status Updated Successfully"
     }
   },
   "Teachers": {
@@ -2633,34 +2719,36 @@
       "noDataFound": "No data found for this teacher",
       "noVideoAvailable": "No video available"
     },
-    "EditSuperTeachers": {
-      "title": "Edit Super Teacher",
-      "selectKey": "Select a course",
+    "form": {
+      "name": "Name",
       "gender": "Gender",
       "male": "Male",
       "female": "Female",
-      "gradesSelectGrades": "Select grades",
-      "formErrors": {
-        "gradesRequired": "Grades are required",
-        "productIdRequired": "A course is required",
-        "descMinL": "Description must be at least 3 characters",
-        "passwordLength": "Password must be 4 characters long",
-        "titleMinL": "Name must be at least 3 characters"
-      },
-      "toast": {
-        "update": "Super Teacher updated successfully",
-        "delete": "Super Teacher deleted successfully"
-      }
-    },
-    "StoreSuperTeachers": {
-      "title": "Add New Super Teacher",
+      "email": "Email Address",
+      "password": "Password",
+      "phone": "Phone Number",
+      "bioEn": "Biography (English)",
+      "bioAr": "Biography (Arabic)",
+      "descEn": "Description (English)",
+      "descAr": "Description (Arabic)",
+      "yearsOfExp": "Years of Experience",
+      "videoProfitRate": "Video Profit Rate",
+      "grade": "Grade",
+      "gradeSelectKey": "Select Grade",
+      "type": "Section / Branch",
+      "typeSelect": "Select Section",
+      "course": "Course",
+      "courseSelectKey": "Select a course to add",
+      "selectedCourses": "Selected Courses",
+      "image": "Profile Image",
+      "submitSave": "Save",
+      "submitUpdate": "Update",
       "placeholders": {
-        "password": "Password",
         "name": "Enter teacher's name",
         "email": "Enter teacher's email",
+        "password": "Enter password",
+        "passwordEdit": "Enter new password (optional)",
         "phone": "Enter teacher's phone number",
-        "salary": "Enter teacher's salary",
-        "teacher_salary": "Enter teacher's salary",
         "bioEn": "Enter biography in English",
         "bioAr": "Enter biography in Arabic",
         "descEn": "Enter description in English",
@@ -2669,33 +2757,36 @@
         "videoProfitRate": "Enter profit rate"
       },
       "formErrors": {
-        "passwordLength": "Password must be at least  8 characters long",
-        "phoneRequired": "Phone Required",
-        "salaryRequired": "Salary is required",
-        "phoneLength": "Phone Must be 8 Digits",
-        "titleMinL": "Name must be at least 3 characters",
-        "gradesRequired": "Grades are required",
-        "productIdRequired": "A course is required",
-        "descMinL": "Description must be at least 3 characters"
-      },
-      "salaryPerGrade": "Salary Per Grade",
-      "courseSelectKey": "Select a course",
-      "gradesSelectGrades": "Select grades",
-      "bioEn": "Biography (English)",
-      "bioAr": "Biography (Arabic)",
-      "descEn": "Description (English)",
-      "descAr": "Description (Arabic)",
-      "password": "Password",
-      "phone": "Phone Number",
-      "salary": "For Salary",
-      "teacher_salary": "Teacher Salary",
-      "email": "Email Address",
-      "name": "Name",
-      "image": "Profile Image",
-      "yearsOfExp": "Years of Experience",
-      "videoProfitRate": "Video Profit"
+        "nameRequired": "Name is required",
+        "nameMinL": "Name must be at least 3 characters",
+        "genderRequired": "Gender is required",
+        "emailMinL": "Email must be at least 3 characters",
+        "passwordRequired": "Password is required",
+        "passwordMinL": "Password must be at least 6 characters",
+        "phoneRequired": "Phone number is required",
+        "phoneMinL": "Phone must be at least 8 digits",
+        "phoneMaxL": "Phone must not exceed 11 digits",
+        "bioEnRequired": "Biography in English is required",
+        "bioEnMinL": "Biography must be at least 3 characters",
+        "bioArRequired": "Biography in Arabic is required",
+        "bioArMinL": "Biography must be at least 3 characters",
+        "descEnRequired": "Description in English is required",
+        "descEnMinL": "Description must be at least 3 characters",
+        "descArRequired": "Description in Arabic is required",
+        "descArMinL": "Description must be at least 3 characters",
+        "videoProfitRateRequired": "Video profit rate is required",
+        "gradeRequired": "Grade is required",
+        "coursesRequired": "At least one course must be selected"
+      }
+    },
+    "StoreSuperTeachers": {
+      "title": "Add New Super Teacher"
+    },
+    "EditSuperTeachers": {
+      "title": "Edit Super Teacher"
     },
     "toast": {
+      "store": "Super Teacher added successfully",
       "update": "Super Teacher updated successfully",
       "delete": "Super Teacher deleted successfully"
     },
@@ -2951,6 +3042,8 @@
       },
       "formErrors": {
         "passwordRequired": "Password Required",
+        "phoneRequired": "Phone number is required.",
+        "phoneLength": "Phone must be 8 digits.",
         "titleMinL": "Name must be at least 3 characters.",
         "invalidEmail": "Please enter a valid email address.",
         "emailRequired": "Email is required.",
@@ -2959,6 +3052,8 @@
       }
     },
     "options": {
+      "male": "Male",
+      "female": "Female",
       "perSimister": "Per Semester",
       "perMonth": "Per Month",
       "course": "Course",

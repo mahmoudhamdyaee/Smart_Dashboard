@@ -93,6 +93,9 @@
     "ShowPrivateTeachers": "عرض المعلمين الحضوري",
     "AddPrivateTeacher": "اضافة معلم حضوري",
     "Content": "الكورسات المسجلة",
+    "Courses": "المواد والكورسات",
+    "ShowCourses": "عرض المواد",
+    "AddCourse": "إضافة مادة",
     "grades": "المواد",
     "Rent": "صفحة الايجار",
     "Sale": "صفحة البيع",
@@ -2523,10 +2526,25 @@
       "teacher": "المدرس",
       "teacherearnings": "ارباح المدرس من المادة",
       "title": "العنوان",
+      "name_ar": "الاسم (بالعربية)",
+      "name_en": "الاسم (بالإنجليزية)",
+      "stage": "المرحلة",
+      "grade": "الصف",
+      "term": "الترم",
+      "type": "الشعبة",
+      "scientific": "علمي",
+      "literary": "أدبي",
+      "general": "عام",
+      "image": "الغلاف",
+      "icon": "الأيقونة",
+      "offer": "العرض / الخصم",
       "toggle": "تبديل الحالة",
       "monthly_price": "سعر الشهر",
       "term_price": "سعر الترم",
-      "action": "الإجراءات"
+      "action": "الإجراءات",
+      "noCourses": "لا توجد مواد مسجلة حالياً",
+      "addCourse": "إضافة مادة جديدة",
+      "searchPlaceholder": "بحث باسم المادة..."
     },
     "status": {
       "active": "نشط",
@@ -2537,18 +2555,86 @@
       "edit": "تعديل",
       "delete": "حذف"
     },
-    "EditCourses": {
-      "submit": "تعديل المادة",
-      "placeholders": {
-        "termPrice": "سعر الترم",
-        "monthlyPrice": "سعر الشهر"
-      },
-      "title": "تعديل المادة",
+    "DeleteConfirmationDialog": {
+      "title": "حذف المادة",
+      "description": "هل أنت متأكد من حذف هذه المادة؟ لا يمكن التراجع عن هذا الإجراء.",
+      "cancelButtonText": "إلغاء",
+      "confirmButtonText": "حذف",
+      "loadingText": "جاري الحذف..."
+    },
+    "StoreCourses": {
+      "title": "إضافة مادة جديدة",
+      "nameAr": "اسم المادة (بالعربية)",
+      "nameEn": "اسم المادة (بالإنجليزية)",
+      "stage": "المرحلة الدراسية",
+      "grade": "الصف الدراسي",
+      "type": "الشعبة (اختياري)",
+      "typeSelect": "اختر الشعبة",
+      "scientific": "علمي",
+      "literary": "أدبي",
       "termPrice": "سعر الترم",
-      "monthlyPrice": "سعر الشهر"
+      "monthlyPrice": "سعر الشهر",
+      "offer": "قيمة الخصم / العرض (اختياري)",
+      "image": "صورة غلاف المادة",
+      "icon": "أيقونة المادة",
+      "submit": "إضافة المادة",
+      "placeholders": {
+        "nameAr": "أدخل اسم المادة بالعربية",
+        "nameEn": "أدخل اسم المادة بالإنجليزية",
+        "termPrice": "أدخل سعر الترم",
+        "monthlyPrice": "أدخل سعر الشهر",
+        "offer": "أدخل قيمة العرض إن وجدت"
+      },
+      "formErrors": {
+        "nameArRequired": "اسم المادة بالعربية مطلوب",
+        "nameEnRequired": "اسم المادة بالإنجليزية مطلوب",
+        "nameMinL": "يجب ألا يقل الاسم عن 3 أحرف",
+        "stageRequired": "المرحلة مطلوبة",
+        "gradeRequired": "الصف مطلوب",
+        "termPriceRequired": "سعر الترم مطلوب",
+        "monthlyPriceRequired": "سعر الشهر مطلوب"
+      }
+    },
+    "EditCourses": {
+      "title": "تعديل المادة",
+      "nameAr": "اسم المادة (بالعربية)",
+      "nameEn": "اسم المادة (بالإنجليزية)",
+      "stage": "المرحلة الدراسية",
+      "grade": "الصف الدراسي",
+      "type": "الشعبة (اختياري)",
+      "typeSelect": "اختر الشعبة",
+      "scientific": "علمي",
+      "literary": "أدبي",
+      "termPrice": "سعر الترم",
+      "monthlyPrice": "سعر الشهر",
+      "offer": "قيمة الخصم / العرض (اختياري)",
+      "image": "تغيير صورة الغلاف",
+      "icon": "تغيير الأيقونة",
+      "currentImage": "صورة الغلاف الحالية",
+      "currentIcon": "الأيقونة الحالية",
+      "submit": "حفظ التعديلات",
+      "placeholders": {
+        "nameAr": "أدخل اسم المادة بالعربية",
+        "nameEn": "أدخل اسم المادة بالإنجليزية",
+        "termPrice": "أدخل سعر الترم",
+        "monthlyPrice": "أدخل سعر الشهر",
+        "offer": "أدخل قيمة العرض إن وجدت"
+      },
+      "formErrors": {
+        "nameArRequired": "اسم المادة بالعربية مطلوب",
+        "nameEnRequired": "اسم المادة بالإنجليزية مطلوب",
+        "nameMinL": "يجب ألا يقل الاسم عن 3 أحرف",
+        "stageRequired": "المرحلة مطلوبة",
+        "gradeRequired": "الصف مطلوب",
+        "termPriceRequired": "سعر الترم مطلوب",
+        "monthlyPriceRequired": "سعر الشهر مطلوب"
+      }
     },
     "toast": {
-      "update": "تم تعديل المادة بنجاح"
+      "store": "تم إضافة المادة بنجاح",
+      "update": "تم تعديل المادة بنجاح",
+      "delete": "تم حذف المادة بنجاح",
+      "toggle": "تم تحديث حالة المادة بنجاح"
     }
   },
   "Teachers": {
@@ -2633,70 +2719,74 @@
       "noDataFound": "لا توجد بيانات متاحة لهذا المعلم",
       "noVideoAvailable": "لم يتم رفع الفيديو"
     },
-    "EditSuperTeachers": {
-      "title": "تعديل معلم متميز",
-      "selectKey": "اختر مادة",
-      "gender": "اختر النوع",
+    "form": {
+      "name": "الاسم",
+      "gender": "النوع",
       "male": "ذكر",
-      "female": "أنثي",
-      "gradesSelectGrades": "اختر المرحلة",
-      "formErrors": {
-        "gradesRequired": "المواد مطلوبة",
-        "productIdRequired": "المادة مطلوبة",
-        "descMinL": "يجب أن يكون الوصف 3 أحرف على الأقل",
-        "passwordLength": "يجب أن تكون كلمة المرور 8 أحرف",
-        "titleMinL": "يجب أن يكون الاسم 3 أحرف على الأقل"
-      },
-      "toast": {
-        "update": "تم تحديث المعلم المتميز بنجاح",
-        "delete": "تم حذف المعلم المتميز بنجاح"
-      }
-    },
-    "StoreSuperTeachers": {
-      "passwordLength": " ",
-      "title": "إضافة معلم متميز جديد",
-      "salary": "سعر الساعه",
-      "teacher_salary": "سعر المعلم",
-      "salaryPerGrade": "الراتب على حسب الصف",
+      "female": "أنثى",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "phone": "رقم الهاتف",
+      "bioEn": "السيرة الذاتية (بالإنجليزية)",
+      "bioAr": "السيرة الذاتية (بالعربية)",
+      "descEn": "الوصف (بالإنجليزية)",
+      "descAr": "الوصف (بالعربية)",
+      "yearsOfExp": "سنوات الخبرة",
+      "videoProfitRate": "معدل أرباح الفيديو",
+      "grade": "الصف",
+      "gradeSelectKey": "اختر الصف",
+      "type": "الشعبة",
+      "typeSelect": "اختر الشعبة",
+      "course": "المادة",
+      "courseSelectKey": "اختر المادة للإضافة",
+      "selectedCourses": "المواد المختارة",
+      "image": "الصورة الشخصية",
+      "submitSave": "حفظ",
+      "submitUpdate": "تعديل",
       "placeholders": {
-        "password": "باسورد",
         "name": "أدخل اسم المعلم",
         "email": "أدخل بريد المعلم الإلكتروني",
+        "password": "أدخل كلمة المرور",
+        "passwordEdit": "أدخل كلمة المرور الجديدة (اختياري)",
         "phone": "أدخل رقم هاتف المعلم",
-        "salary": "سعر العميل",
-        "teacher_salary": "سعر حصة المدرس",
         "bioEn": "أدخل السيرة الذاتية بالإنجليزية",
         "bioAr": "أدخل السيرة الذاتية بالعربية",
         "descEn": "أدخل الوصف بالإنجليزية",
         "descAr": "أدخل الوصف بالعربية",
         "yearsOfExp": "أدخل سنوات الخبرة",
-        "videoProfitRate": "أدخل معدل أرباح "
+        "videoProfitRate": "أدخل معدل أرباح الفيديو"
       },
       "formErrors": {
-        "passwordLength": " يجب أن تكون كلمة المرور 8 أحرف على الاقل",
-        "phoneRequired": "الرقم مطلوب",
-        "salaryRequired": "الراتب مطلوب",
-        "phoneLength": "الرقم يجب ان بكون 8 ارقام",
-        "titleMinL": "يجب أن يكون الاسم 3 أحرف على الأقل",
-        "gradesRequired": "المواد مطلوبة",
-        "productIdRequired": "المادة مطلوبة",
-        "descMinL": "يجب أن يكون الوصف 3 أحرف على الأقل"
-      },
-      "courseSelectKey": "اختر مادة",
-      "gradesSelectGrades": "اختر المرحلة",
-      "bioEn": "السيرة الذاتية (بالإنجليزية)",
-      "bioAr": "السيرة الذاتية (بالعربية)",
-      "descEn": "الوصف (بالإنجليزية)",
-      "descAr": "الوصف (بالعربية)",
-      "password": "كلمة المرور",
-      "phone": "رقم الهاتف",
-      "email": "البريد الإلكتروني",
-      "name": "الاسم",
-      "image": "الصورة الشخصية",
-      "yearsOfExp": "سنوات الخبرة",
-      "videoProfitRate": "معدل أرباح "
+        "nameRequired": "الاسم مطلوب",
+        "nameMinL": "يجب أن يكون الاسم 3 أحرف على الأقل",
+        "genderRequired": "النوع مطلوب",
+        "emailMinL": "يجب أن يكون البريد الإلكتروني 3 أحرف على الأقل",
+        "passwordRequired": "كلمة المرور مطلوبة",
+        "passwordMinL": "يجب أن تكون كلمة المرور 6 أحرف على الأقل",
+        "phoneRequired": "رقم الهاتف مطلوب",
+        "phoneMinL": "يجب ألا يقل رقم الهاتف عن 8 أرقام",
+        "phoneMaxL": "يجب ألا يزيد رقم الهاتف عن 11 رقماً",
+        "bioEnRequired": "السيرة الذاتية بالإنجليزية مطلوبة",
+        "bioEnMinL": "يجب أن تكون السيرة الذاتية 3 أحرف على الأقل",
+        "bioArRequired": "السيرة الذاتية بالعربية مطلوبة",
+        "bioArMinL": "يجب أن تكون السيرة الذاتية 3 أحرف على الأقل",
+        "descEnRequired": "الوصف بالإنجليزية مطلوب",
+        "descEnMinL": "يجب أن يكون الوصف 3 أحرف على الأقل",
+        "descArRequired": "الوصف بالعربية مطلوب",
+        "descArMinL": "يجب أن يكون الوصف 3 أحرف على الأقل",
+        "videoProfitRateRequired": "معدل أرباح الفيديو مطلوب",
+        "gradeRequired": "الصف مطلوب",
+        "coursesRequired": "يجب اختيار مادة واحدة على الأقل"
+      }
+    },
+    "StoreSuperTeachers": {
+      "title": "إضافة معلم متميز جديد"
+    },
+    "EditSuperTeachers": {
+      "title": "تعديل معلم متميز"
     },
     "toast": {
+      "store": "تم إضافة المعلم المتميز بنجاح",
       "update": "تم تحديث المعلم المتميز بنجاح",
       "delete": "تم حذف المعلم المتميز بنجاح"
     },
@@ -2952,6 +3042,8 @@
       },
       "formErrors": {
         "passwordRequired": "الباسورد مطلوب",
+        "phoneRequired": "رقم الهاتف مطلوب.",
+        "phoneLength": "يجب أن يتكون رقم الهاتف من 8 أرقام.",
         "titleMinL": "يجب أن يكون الاسم 3 أحرف على الأقل.",
         "invalidEmail": "يرجى إدخال بريد إلكتروني صالح.",
         "emailRequired": "البريد الإلكتروني مطلوب.",
@@ -2960,6 +3052,8 @@
       }
     },
     "options": {
+      "male": "ذكر",
+      "female": "أنثى",
       "perSimister": " فصل دراسي",
       "perMonth": "لكل شهر",
       "course": "مادة",

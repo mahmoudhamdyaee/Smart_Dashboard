@@ -196,13 +196,13 @@ export default function EditStudentForm() {
               errors["phone"]?.type === "required" && "text-red-600"
             }`}
           >
-            {t("SuperTeachers.StoreSuperTeachers.phone")}{" "}
+            {t("Students.EditStudents.phone")}{" "}
             {errors["phone"]?.type === "required" && "*"}
           </Label>
           <Input
             type="text"
             placeholder={t(
-              "SuperTeachers.StoreSuperTeachers.placeholders.phone"
+              "Students.EditStudents.placeholders.phone"
             )}
             id="phone"
             {...register("phone", {
@@ -210,19 +210,19 @@ export default function EditStudentForm() {
               pattern: {
                 value: /^[0-9]{8}$/,
                 message: t(
-                  "SuperTeachers.StoreSuperTeachers.formErrors.phoneLength"
+                  "Students.EditStudents.formErrors.phoneLength"
                 ),
               },
             })}
           />
           {errors["phone"]?.type === "required" && (
             <Label htmlFor="phone" className="text-red-600 mt-2">
-              {t("SuperTeachers.StoreSuperTeachers.formErrors.phoneRequired")}
+              {t("Students.EditStudents.formErrors.phoneRequired")}
             </Label>
           )}
           {errors["phone"]?.type === "pattern" && (
             <Label htmlFor="phone" className="text-red-600 mt-2">
-              {t("SuperTeachers.StoreSuperTeachers.formErrors.phoneLength")}
+              {t("Students.EditStudents.formErrors.phoneLength")}
             </Label>
           )}
         </div>
@@ -233,14 +233,14 @@ export default function EditStudentForm() {
             htmlFor="password"
             className={`${errors["password"]?.type && "text-red-600"}`}
           >
-            {t("SuperTeachers.StoreSuperTeachers.password")}{" "}
+            {t("Students.EditStudents.password")}{" "}
             {errors["password"]?.type && "*"}
           </Label>
           <div className="relative flex items-center">
             <Input
               type={showPassword ? "text" : "password"}
               placeholder={t(
-                "SuperTeachers.StoreSuperTeachers.placeholders.password"
+                "Students.EditStudents.placeholders.password"
               )}
               id="password"
               {...register("password", {

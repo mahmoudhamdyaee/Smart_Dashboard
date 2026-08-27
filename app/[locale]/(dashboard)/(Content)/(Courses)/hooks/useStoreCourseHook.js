@@ -1,0 +1,155 @@
+"use client";
+import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
+export const useStoreCourseHook = () => {
+  const [loading, setLoading] = useState(false);
+  const [gradesOptions, setGradesOptions] = useState([]);
+  const [loadingGrades, setLoadingGrades] = useState(false);
+
+  const token =
+    typeof window !== "undefined" ? localStorage.getItem("token") : null;
+
+  const t = useTranslations();
+  const locale = t("locale");
+  const router = useRouter();
+
+  // Fetch Grades
+  const fetchGrades = async (currentLocale = locale) => {
+    try {
+      setLoadingGrades(true);
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/grades`,
+        {
+          headers: {
+            "Accept-Language": currentLocale || locale,
+            authorization: `Bearer ${token}`,
+            Accept: "application/json",
+          },
+        },
+      );
+
+      if (!res.ok) {
+        throw new Error("Failed to fetch grades");
+      }
+
+      const response = await res.json();
+      const resData = response.data
+        ? Array.isArray(response.data)
+          ? response.data
+          : response.data.data || []
+        : Array.isArray(response)
+          ? response
+          : [];
+
+      setGradesOptions(
+        resData.map((grade) => ({
+          value: grade.id,
+          label: grade.name || grade.grade || `الصف ${grade.id}`,
+          stage_id: grade.stage_id,
+        })),
+      );
+    } catch (error) {
+      console.error("Error fetching grades:", error);
+    } finally {
+      setLoadingGrades(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchGrades(locale);
+  }, []);
+
+  // Store Course
+  const storeData = async (values, currentLocale = locale) => {
+    const activeLocale = currentLocale || locale;
+    const formData = new FormData();
+
+    formData.append("name_ar", values["name_ar"] ?? "");
+    formData.append("name_en", values["name_en"] ?? "");
+
+    const stageId = values["stage_id"]?.value ?? values["stage_id"] ?? "";
+    const gradeId = values["grade_id"]?.value ?? values["grade_id"] ?? "";
+
+    if (stageId) formData.append("stage_id", stageId);
+    if (gradeId) formData.append("grade_id", gradeId);
+
+    if (values["type"]) {
+      const typeVal = values["type"]?.value ?? values["type"];
+      if (typeVal) formData.append("type", typeVal);
+    }
+
+    formData.append("term_price", values["term_price"] ?? "");
+    formData.append("monthly_price", values["monthly_price"] ?? "");
+
+    if (
+      values["offer"] !== undefined &&
+      values["offer"] !== null &&
+      values["offer"] !== ""
+    ) {
+      formData.append("offer", values["offer"]);
+    }
+
+    if (
+      values["image"] &&
+      values["image"].length > 0 &&
+      typeof values["image"] !== "string"
+    ) {
+      formData.append("image", values["image"][0]);
+    }
+
+    if (
+      values["icon"] &&
+      values["icon"].length > 0 &&
+      typeof values["icon"] !== "string"
+    ) {
+      formData.append("icon", values["icon"][0]);
+    }
+
+    try {
+      setLoading(true);
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/courses`,
+        {
+          body: formData,
+          method: "POST",
+          headers: {
+            "Accept-Language": activeLocale,
+            authorization: `Bearer ${token}`,
+            Accept: "application/json",
+          },
+        },
+      );
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        const errorMsg = data?.message || "Failed to create course";
+        toast.error(errorMsg);
+        throw new Error(errorMsg);
+      }
+
+      toast.success(t("Courses.toast.store"));
+
+      if (gradeId) {
+        router.push(`/${activeLocale}/show-courses/${gradeId}`);
+      }
+      return data;
+    } catch (error) {
+      console.error("Error creating course:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return {
+    storeData,
+    loading,
+    gradesOptions,
+    loadingGrades,
+    fetchGrades,
+  };
+};
