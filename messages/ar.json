@@ -805,6 +805,13 @@
       "products": "المنتجات",
       "status": "الحالة",
       "no-data-available": "لا توجد طلبات متاحة.",
+      "exportExcel": {
+        "button": "تحميل الطلاب",
+        "loadingText": "جاري التحميل..."
+      },
+      "toast": {
+        "exportError": "فشل تحميل الطلبات المحصلة."
+      },
       "pagination": {
         "prev": "السابق",
         "next": "التالي"

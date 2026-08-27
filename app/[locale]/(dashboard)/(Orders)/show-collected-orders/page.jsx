@@ -17,15 +17,9 @@ import Pagination from "@mui/material/Pagination";
 import { CircularProgress } from "@/components/ui/progress";
 import Select from "react-select";
 import { useForm, Controller } from "react-hook-form";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Icon } from "@iconify/react";
+import ExportCollectedOrdersButton from "./ExportCollectedOrdersButton";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 export default function CollectedOrdersTable() {
   const [data, setData] = useState([]);
@@ -200,8 +194,15 @@ export default function CollectedOrdersTable() {
 
   return (
     <>
-      <div className="text-2xl font-medium text-default-800 py-8">
-        {t("Orders.collected.title")}
+      <div className="flex items-center justify-between flex-wrap gap-4 py-8">
+        <div className="text-2xl font-medium text-default-800">
+          {t("Orders.collected.title")}
+        </div>
+
+        <div className="flex items-center gap-4 flex-wrap">
+          {/* Export Excel Button */}
+          <ExportCollectedOrdersButton />
+        </div>
       </div>
       <Card>
         {/* Agent Select */}
@@ -508,6 +509,7 @@ export default function CollectedOrdersTable() {
           </div>
         </Modal>
       </Card>
+      <ToastContainer />
     </>
   );
 }

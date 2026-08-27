@@ -1049,6 +1049,13 @@
       "products": "Products",
       "status": "Status",
       "no-data-available": "No orders available.",
+      "exportExcel": {
+        "button": "Download Collected Orders",
+        "loadingText": "Downloading..."
+      },
+      "toast": {
+        "exportError": "Failed to export collected orders."
+      },
       "pagination": {
         "prev": "Previous",
         "next": "Next"
