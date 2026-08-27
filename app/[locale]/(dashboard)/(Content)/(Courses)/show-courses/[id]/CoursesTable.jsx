@@ -9,7 +9,6 @@ import {
 } from "@/components/ui/table";
 import { Icon } from "@iconify/react";
 import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -166,11 +165,19 @@ export default function CoursesTable({ locale }) {
                       </DropdownMenuLabel>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem
-                        onClick={() =>
+                        onClick={() => {
+                          const itemType = item.type || type || "";
+                          const titleParam = searchParams.get("title") || "";
                           router.push(
-                            `/${locale}/edit-course/${item.id}?course=${item.name}&grade_id=${id}`
-                          )
-                        }
+                            `/${locale}/edit-course/${item.id}?course=${encodeURIComponent(
+                              item.name || ""
+                            )}&grade_id=${id}${
+                              itemType ? `&type=${encodeURIComponent(itemType)}` : ""
+                            }${
+                              titleParam ? `&title=${encodeURIComponent(titleParam)}` : ""
+                            }`
+                          );
+                        }}
                         className="cursor-pointer"
                       >
                         <Icon

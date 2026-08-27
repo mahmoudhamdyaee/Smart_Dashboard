@@ -2959,6 +2959,7 @@
       "loadingText": "جاري التحميل..."
     },
     "toast": {
+      "store": "تم إضافة الطالب بنجاح.",
       "subscribeupdate": "تم تحديث الاشتراك بنجاح",
       "update": "تم تحديث الطالب بنجاح.",
       "delete": "تم حذف الطالب بنجاح.",
@@ -3003,7 +3004,13 @@
       "phone": "الهاتف",
       "password": "كلمة المرور",
       "stageSelectKey": "اختر المرحلة",
+      "gradesSelectKey": "اختر الصف",
       "gradesSelectGrades": "اختر الصف",
+      "specialitySelectKey": "حدد التخصص",
+      "scientific": "علمي",
+      "literary": "أدبي",
+      "lilerary": "أدبي",
+      "image": "الصورة الشخصية",
       "placeholders": {
         "customPrice": "أدخل السعر المخصص",
         "name": "أدخل اسم الطالب",
@@ -3013,16 +3020,24 @@
       },
       "formErrors": {
         "required": "هذا الحقل مطلوب",
+        "nameRequired": "الاسم مطلوب.",
         "priceMin": "يجب أن يكون السعر 0 على الأقل",
         "titleMinL": "يجب أن يكون الاسم 3 أحرف على الأقل.",
         "invalidEmail": "يرجى إدخال بريد إلكتروني صالح.",
         "emailRequired": "البريد الإلكتروني مطلوب.",
+        "phoneRequired": "رقم الهاتف مطلوب.",
+        "phoneLength": "يجب أن يتكون رقم الهاتف من 8 أرقام.",
+        "passwordRequired": "كلمة المرور مطلوبة.",
+        "passwordLength": "يجب أن تكون كلمة المرور 4 أحرف على الأقل.",
         "gradesRequired": "الصف مطلوب.",
-        "offerTypeRequired": "المرحلة مطلوبة."
+        "stageRequired": "المرحلة مطلوبة.",
+        "offerTypeRequired": "المرحلة مطلوبة.",
+        "specialityRequired": "التخصص مطلوب."
       }
     },
     "EditStudents": {
       "scientific": "علمي",
+      "literary": "أدبي",
       "lilerary": "ادبي",
       "specialitySelectKey": "حدد التخصص",
       "selectKey": "حدد المادة",
@@ -3034,6 +3049,8 @@
       "password": "كلمة المرور",
       "stageSelectKey": "اختر المرحلة",
       "gradesSelectKey": "اختر الصف",
+      "gradesSelectGrades": "اختر الصف",
+      "image": "الصورة الشخصية",
       "placeholders": {
         "name": "أدخل اسم الطالب",
         "email": "أدخل البريد الإلكتروني للطالب",
@@ -3041,14 +3058,18 @@
         "password": "أدخل كلمة المرور"
       },
       "formErrors": {
+        "nameRequired": "الاسم مطلوب.",
         "passwordRequired": "الباسورد مطلوب",
+        "passwordLength": "يجب أن تكون كلمة المرور 4 أحرف على الأقل.",
         "phoneRequired": "رقم الهاتف مطلوب.",
         "phoneLength": "يجب أن يتكون رقم الهاتف من 8 أرقام.",
         "titleMinL": "يجب أن يكون الاسم 3 أحرف على الأقل.",
         "invalidEmail": "يرجى إدخال بريد إلكتروني صالح.",
         "emailRequired": "البريد الإلكتروني مطلوب.",
         "gradesRequired": "الصف مطلوب.",
-        "offerTypeRequired": "المرحلة مطلوبة."
+        "stageRequired": "المرحلة مطلوبة.",
+        "offerTypeRequired": "المرحلة مطلوبة.",
+        "specialityRequired": "التخصص مطلوب."
       }
     },
     "options": {

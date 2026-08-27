@@ -73,9 +73,9 @@ export default function StoreStudentForm() {
   const specialityOptions = [
     {
       value: "Scientific",
-      label: t("Students.EditStudents.scientific"),
+      label: t("Students.StoreStudents.scientific"),
     },
-    { value: "Literary", label: t("Students.EditStudents.lilerary") },
+    { value: "Literary", label: t("Students.StoreStudents.literary") },
   ];
 
   const handleStageChange = (selectedOption, onChange) => {
@@ -95,32 +95,32 @@ export default function StoreStudentForm() {
               errors["name"]?.type === "required" && "text-red-600"
             }`}
           >
-            {t("Students.EditStudents.name")}{" "}
+            {t("Students.StoreStudents.name")}{" "}
             {errors["name"]?.type === "required" && "*"}
           </Label>
           <Input
             type="text"
-            placeholder={t("Students.EditStudents.placeholders.name")}
+            placeholder={t("Students.StoreStudents.placeholders.name")}
             id="name"
             {...register("name", { required: true, minLength: 3 })}
           />
           {errors["name"]?.type === "minLength" && (
             <Label htmlFor="name" className="text-red-600 mt-2">
-              {t("Students.EditStudents.formErrors.titleMinL")}
+              {t("Students.StoreStudents.formErrors.titleMinL")}
             </Label>
           )}
         </div>
         {/* Email */}
         <div className="col-span-2 flex flex-col gap-2">
-          <Label htmlFor="email">{t("Students.EditStudents.email")}</Label>
+          <Label htmlFor="email">{t("Students.StoreStudents.email")}</Label>
           <Input
             type="email"
-            placeholder={t("Students.EditStudents.placeholders.email")}
+            placeholder={t("Students.StoreStudents.placeholders.email")}
             id="email"
             {...register("email", {
               pattern: {
                 value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                message: t("Students.EditStudents.formErrors.invalidEmail"),
+                message: t("Students.StoreStudents.formErrors.invalidEmail"),
               },
             })}
           />
@@ -138,13 +138,13 @@ export default function StoreStudentForm() {
               errors["phone"]?.type === "required" && "text-red-600"
             }`}
           >
-            {t("SuperTeachers.StoreSuperTeachers.phone")}{" "}
+            {t("Students.StoreStudents.phone")}{" "}
             {errors["phone"]?.type === "required" && "*"}
           </Label>
           <Input
             type="text"
             placeholder={t(
-              "SuperTeachers.StoreSuperTeachers.placeholders.phone"
+              "Students.StoreStudents.placeholders.phone"
             )}
             id="phone"
             {...register("phone", {
@@ -152,19 +152,19 @@ export default function StoreStudentForm() {
               pattern: {
                 value: /^[0-9]{8}$/,
                 message: t(
-                  "SuperTeachers.StoreSuperTeachers.formErrors.phoneLength"
+                  "Students.StoreStudents.formErrors.phoneLength"
                 ),
               },
             })}
           />
           {errors["phone"]?.type === "required" && (
             <Label htmlFor="phone" className="text-red-600 mt-2">
-              {t("SuperTeachers.StoreSuperTeachers.formErrors.phoneRequired")}
+              {t("Students.StoreStudents.formErrors.phoneRequired")}
             </Label>
           )}
           {errors["phone"]?.type === "pattern" && (
             <Label htmlFor="phone" className="text-red-600 mt-2">
-              {t("SuperTeachers.StoreSuperTeachers.formErrors.phoneLength")}
+              {t("Students.StoreStudents.formErrors.phoneLength")}
             </Label>
           )}
         </div>
@@ -174,21 +174,21 @@ export default function StoreStudentForm() {
             htmlFor="password"
             className={`${errors["password"]?.type && "text-red-600"}`}
           >
-            {t("SuperTeachers.StoreSuperTeachers.password")}{" "}
+            {t("Students.StoreStudents.password")}{" "}
             {errors["password"]?.type && "*"}
           </Label>
           <div className="relative flex items-center">
             <Input
               type={showPassword ? "text" : "password"}
               placeholder={t(
-                "SuperTeachers.StoreSuperTeachers.placeholders.password"
+                "Students.StoreStudents.placeholders.password"
               )}
               id="password"
               {...register("password", {
-                required: t("formErrors.passwordRequired"),
+                required: t("Students.StoreStudents.formErrors.passwordRequired"),
                 minLength: {
                   value: 4,
-                  message: t("formErrors.passwordLength"),
+                  message: t("Students.StoreStudents.formErrors.passwordLength"),
                 },
               })}
               className={`${isRTL ? "pl-10" : "pr-10"}`}
@@ -201,7 +201,7 @@ export default function StoreStudentForm() {
               onClick={() => setShowPassword(!showPassword)}
             >
               <Icon
-                icon={showPassword ? "heroicons:eye" : "heroicons:eye"}
+                icon={showPassword ? "heroicons:eye-slash" : "heroicons:eye"}
                 className="h-4 w-4 mx-2"
               />
             </button>
@@ -221,7 +221,7 @@ export default function StoreStudentForm() {
               errors["stage_id"]?.type === "required" && "text-red-600"
             }`}
           >
-            {t("Students.EditStudents.stageSelectKey")}{" "}
+            {t("Students.StoreStudents.stageSelectKey")}{" "}
             {errors["stage_id"]?.type === "required" && "*"}
           </Label>
           <Controller
@@ -246,7 +246,7 @@ export default function StoreStudentForm() {
           />
           {errors["stage_id"]?.type === "required" && (
             <Label htmlFor="stage_id" className="text-red-600 mt-2">
-              {t("Students.EditStudents.formErrors.offerTypeRequired")}
+              {t("Students.StoreStudents.formErrors.stageRequired")}
             </Label>
           )}
         </div>
@@ -258,7 +258,7 @@ export default function StoreStudentForm() {
               errors["grade_id"]?.type === "required" && "text-red-600"
             }`}
           >
-            {t("Students.EditStudents.gradesSelectKey")}{" "}
+            {t("Students.StoreStudents.gradesSelectKey")}{" "}
             {errors["grade_id"]?.type === "required" && "*"}
           </Label>
           <Controller
@@ -282,7 +282,7 @@ export default function StoreStudentForm() {
           />
           {errors["grade_id"]?.type === "required" && (
             <Label htmlFor="grade_id" className="text-red-600 mt-2">
-              {t("Students.EditStudents.formErrors.gradesRequired")}
+              {t("Students.StoreStudents.formErrors.gradesRequired")}
             </Label>
           )}
         </div>
@@ -295,7 +295,7 @@ export default function StoreStudentForm() {
                 errors["speciality"]?.type === "required" && "text-red-600"
               }`}
             >
-              {t("Students.EditStudents.specialitySelectKey")}{" "}
+              {t("Students.StoreStudents.specialitySelectKey")}{" "}
               {errors["speciality"]?.type === "required" && "*"}
             </Label>
             <Controller
@@ -319,7 +319,7 @@ export default function StoreStudentForm() {
             />
             {errors["speciality"]?.type === "required" && (
               <Label htmlFor="speciality" className="text-red-600 mt-2">
-                {t("Students.EditStudents.formErrors.specialityRequired")}
+                {t("Students.StoreStudents.formErrors.specialityRequired")}
               </Label>
             )}
           </div>
@@ -331,7 +331,7 @@ export default function StoreStudentForm() {
               errors["image"]?.type === "required" && "text-red-600"
             }`}
           >
-            {t("Students.EditStudents.image")}{" "}
+            {t("Students.StoreStudents.image")}{" "}
             {errors["image"]?.type === "required" && "*"}
           </Label>
           <Input

@@ -233,16 +233,11 @@ export default function EditSuperTeacherForm() {
             type="text"
             placeholder={t("SuperTeachers.form.placeholders.name")}
             id="name"
-            {...register("name", { required: true, minLength: 3 })}
+            {...register("name", { required: true })}
           />
           {errors["name"]?.type === "required" && (
             <Label htmlFor="name" className="text-red-600 mt-2">
               {t("SuperTeachers.form.formErrors.nameRequired")}
-            </Label>
-          )}
-          {errors["name"]?.type === "minLength" && (
-            <Label htmlFor="name" className="text-red-600 mt-2">
-              {t("SuperTeachers.form.formErrors.nameMinL")}
             </Label>
           )}
         </div>
@@ -298,13 +293,8 @@ export default function EditSuperTeacherForm() {
             type="text"
             placeholder={t("SuperTeachers.form.placeholders.email")}
             id="email"
-            {...register("email", { minLength: 3 })}
+            {...register("email")}
           />
-          {errors["email"]?.type === "minLength" && (
-            <Label htmlFor="email" className="text-red-600 mt-2">
-              {t("SuperTeachers.form.formErrors.emailMinL")}
-            </Label>
-          )}
         </div>
 
         {/* Password */}
@@ -322,9 +312,7 @@ export default function EditSuperTeacherForm() {
               type={showPassword ? "text" : "password"}
               placeholder={t("SuperTeachers.form.placeholders.passwordEdit")}
               id="password"
-              {...register("password", {
-                minLength: 6,
-              })}
+              {...register("password")}
             />
             <button
               type="button"
@@ -339,11 +327,6 @@ export default function EditSuperTeacherForm() {
               />
             </button>
           </div>
-          {errors["password"]?.type === "minLength" && (
-            <Label htmlFor="password" className="text-red-600 mt-2">
-              {t("SuperTeachers.form.formErrors.passwordMinL")}
-            </Label>
-          )}
         </div>
 
         {/* Phone */}
@@ -361,25 +344,11 @@ export default function EditSuperTeacherForm() {
             type="text"
             placeholder={t("SuperTeachers.form.placeholders.phone")}
             id="phone"
-            {...register("phone", {
-              required: true,
-              minLength: 8,
-              maxLength: 11,
-            })}
+            {...register("phone", { required: true })}
           />
           {errors["phone"]?.type === "required" && (
             <Label htmlFor="phone" className="text-red-600 mt-2">
               {t("SuperTeachers.form.formErrors.phoneRequired")}
-            </Label>
-          )}
-          {errors["phone"]?.type === "minLength" && (
-            <Label htmlFor="phone" className="text-red-600 mt-2">
-              {t("SuperTeachers.form.formErrors.phoneMinL")}
-            </Label>
-          )}
-          {errors["phone"]?.type === "maxLength" && (
-            <Label htmlFor="phone" className="text-red-600 mt-2">
-              {t("SuperTeachers.form.formErrors.phoneMaxL")}
             </Label>
           )}
         </div>
@@ -399,16 +368,11 @@ export default function EditSuperTeacherForm() {
             placeholder={t("SuperTeachers.form.placeholders.bioEn")}
             id="bio_en"
             rows="3"
-            {...register("bio_en", { required: true, minLength: 3 })}
+            {...register("bio_en", { required: true })}
           />
           {errors["bio_en"]?.type === "required" && (
             <Label htmlFor="bio_en" className="text-red-600 mt-2">
               {t("SuperTeachers.form.formErrors.bioEnRequired")}
-            </Label>
-          )}
-          {errors["bio_en"]?.type === "minLength" && (
-            <Label htmlFor="bio_en" className="text-red-600 mt-2">
-              {t("SuperTeachers.form.formErrors.bioEnMinL")}
             </Label>
           )}
         </div>
@@ -428,16 +392,11 @@ export default function EditSuperTeacherForm() {
             placeholder={t("SuperTeachers.form.placeholders.bioAr")}
             id="bio_ar"
             rows="3"
-            {...register("bio_ar", { required: true, minLength: 3 })}
+            {...register("bio_ar", { required: true })}
           />
           {errors["bio_ar"]?.type === "required" && (
             <Label htmlFor="bio_ar" className="text-red-600 mt-2">
               {t("SuperTeachers.form.formErrors.bioArRequired")}
-            </Label>
-          )}
-          {errors["bio_ar"]?.type === "minLength" && (
-            <Label htmlFor="bio_ar" className="text-red-600 mt-2">
-              {t("SuperTeachers.form.formErrors.bioArMinL")}
             </Label>
           )}
         </div>
@@ -457,16 +416,11 @@ export default function EditSuperTeacherForm() {
             placeholder={t("SuperTeachers.form.placeholders.descEn")}
             id="description_en"
             rows="3"
-            {...register("description_en", { required: true, minLength: 3 })}
+            {...register("description_en", { required: true })}
           />
           {errors["description_en"]?.type === "required" && (
             <Label htmlFor="description_en" className="text-red-600 mt-2">
               {t("SuperTeachers.form.formErrors.descEnRequired")}
-            </Label>
-          )}
-          {errors["description_en"]?.type === "minLength" && (
-            <Label htmlFor="description_en" className="text-red-600 mt-2">
-              {t("SuperTeachers.form.formErrors.descEnMinL")}
             </Label>
           )}
         </div>
@@ -486,16 +440,11 @@ export default function EditSuperTeacherForm() {
             placeholder={t("SuperTeachers.form.placeholders.descAr")}
             id="description_ar"
             rows="3"
-            {...register("description_ar", { required: true, minLength: 3 })}
+            {...register("description_ar", { required: true })}
           />
           {errors["description_ar"]?.type === "required" && (
             <Label htmlFor="description_ar" className="text-red-600 mt-2">
               {t("SuperTeachers.form.formErrors.descArRequired")}
-            </Label>
-          )}
-          {errors["description_ar"]?.type === "minLength" && (
-            <Label htmlFor="description_ar" className="text-red-600 mt-2">
-              {t("SuperTeachers.form.formErrors.descArMinL")}
             </Label>
           )}
         </div>
@@ -533,7 +482,7 @@ export default function EditSuperTeacherForm() {
           </Label>
           <Input
             type="number"
-            step="0.01"
+            step="0.1"
             min="0"
             placeholder={t("SuperTeachers.form.placeholders.videoProfitRate")}
             id="video_profit_rate"

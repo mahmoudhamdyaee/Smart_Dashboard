@@ -11,19 +11,23 @@ export default function ShowGrades({ params, searchParams }) {
   const router = useRouter();
   const locale = params.locale;
   const gradeId = params.id;
+  const type = searchParams?.type;
+  const title = searchParams?.title || "";
 
   return (
     <section className="py-6">
       <div className="flex items-center justify-between py-8">
         <div className="text-2xl font-medium text-default-800">
-          {searchParams.title}
+          {title}
         </div>
         <Button
           onClick={() =>
             router.push(
               `/${locale}/store-course?grade_id=${gradeId}&title=${encodeURIComponent(
-                searchParams?.title || ""
-              )}`
+                title
+              )}${type ? `&type=${encodeURIComponent(type)}` : ""}${
+                searchParams?.stage_id ? `&stage_id=${encodeURIComponent(searchParams.stage_id)}` : ""
+              }`
             )
           }
           className="flex items-center gap-2"

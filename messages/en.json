@@ -2959,6 +2959,7 @@
       "loadingText": "Downloading..."
     },
     "toast": {
+      "store": "Student created successfully.",
       "subscribeupdate": "Subscription updated successfully",
       "update": "Student updated successfully.",
       "delete": "Student deleted successfully.",
@@ -3003,7 +3004,13 @@
       "phone": "Phone",
       "password": "Password",
       "stageSelectKey": "Select Stage",
+      "gradesSelectKey": "Select Grade",
       "gradesSelectGrades": "Select Grade",
+      "specialitySelectKey": "Select Speciality",
+      "scientific": "Scientific",
+      "literary": "Literary",
+      "lilerary": "Literary",
+      "image": "Profile Picture",
       "placeholders": {
         "customPrice": "Enter custom price",
         "name": "Enter student's name",
@@ -3013,16 +3020,24 @@
       },
       "formErrors": {
         "required": "This field is required",
+        "nameRequired": "Name is required.",
         "priceMin": "Price must be at least 0",
         "titleMinL": "Name must be at least 3 characters.",
         "invalidEmail": "Please enter a valid email address.",
         "emailRequired": "Email is required.",
+        "phoneRequired": "Phone number is required.",
+        "phoneLength": "Phone must be 8 digits.",
+        "passwordRequired": "Password is required.",
+        "passwordLength": "Password must be at least 4 characters.",
         "gradesRequired": "Grade is required.",
-        "offerTypeRequired": "Stage is required."
+        "stageRequired": "Stage is required.",
+        "offerTypeRequired": "Stage is required.",
+        "specialityRequired": "Speciality is required."
       }
     },
     "EditStudents": {
       "scientific": "Scientific",
+      "literary": "Literary",
       "lilerary": "Literary",
       "specialitySelectKey": "Select Speciality",
       "selectKey": "Select Course",
@@ -3034,6 +3049,8 @@
       "password": "Password",
       "stageSelectKey": "Select Stage",
       "gradesSelectKey": "Select Grade",
+      "gradesSelectGrades": "Select Grade",
+      "image": "Profile Picture",
       "placeholders": {
         "name": "Enter student's name",
         "email": "Enter student's email",
@@ -3041,14 +3058,18 @@
         "password": "Enter a password"
       },
       "formErrors": {
+        "nameRequired": "Name is required.",
         "passwordRequired": "Password Required",
+        "passwordLength": "Password must be at least 4 characters.",
         "phoneRequired": "Phone number is required.",
         "phoneLength": "Phone must be 8 digits.",
         "titleMinL": "Name must be at least 3 characters.",
         "invalidEmail": "Please enter a valid email address.",
         "emailRequired": "Email is required.",
         "gradesRequired": "Grade is required.",
-        "offerTypeRequired": "Stage is required."
+        "stageRequired": "Stage is required.",
+        "offerTypeRequired": "Stage is required.",
+        "specialityRequired": "Speciality is required."
       }
     },
     "options": {

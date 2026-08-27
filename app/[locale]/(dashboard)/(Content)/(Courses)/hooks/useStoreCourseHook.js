@@ -135,7 +135,9 @@ export const useStoreCourseHook = () => {
       toast.success(t("Courses.toast.store"));
 
       if (gradeId) {
-        router.push(`/${activeLocale}/show-courses/${gradeId}`);
+        const typeVal = values["type"]?.value ?? values["type"];
+        const typeQuery = typeVal ? `?type=${encodeURIComponent(typeVal)}` : "";
+        router.push(`/${activeLocale}/show-courses/${gradeId}${typeQuery}`);
       }
       return data;
     } catch (error) {
