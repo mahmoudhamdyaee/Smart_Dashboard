@@ -2780,10 +2780,75 @@
       }
     },
     "StoreSuperTeachers": {
-      "title": "Add New Super Teacher"
+      "title": "Add New Super Teacher",
+      "name": "Name",
+      "email": "Email Address",
+      "password": "Password",
+      "phone": "Phone Number",
+      "courseSelectKey": "Select Subject",
+      "gradesSelectGrades": "Select Grade",
+      "salaryPerGrade": "Session Price & Teacher Rate per Grade",
+      "image": "Profile Image",
+      "supervisedTeachers": "Supervised Teachers",
+      "yearsOfExp": "Years of Experience",
+      "videoProfitRate": "Video Profit Rate",
+      "placeholders": {
+        "name": "Enter teacher name",
+        "email": "Enter teacher email",
+        "password": "Enter password",
+        "phone": "Enter teacher phone number",
+        "salary": "Session price",
+        "teacher_salary": "Teacher rate",
+        "yearsOfExp": "Enter years of experience",
+        "videoProfitRate": "Enter profit rate",
+        "supervisedTeachers": "Select supervised teachers"
+      },
+      "formErrors": {
+        "titleMinL": "Name must be at least 3 characters",
+        "phoneRequired": "Phone number is required",
+        "productIdRequired": "Subject is required",
+        "gradesRequired": "Grades are required",
+        "passwordRequired": "Password is required",
+        "passwordLength": "Password must be at least 4 characters"
+      }
     },
     "EditSuperTeachers": {
-      "title": "Edit Super Teacher"
+      "title": "Edit Super Teacher",
+      "name": "Name",
+      "email": "Email Address",
+      "password": "Password",
+      "phone": "Phone Number",
+      "selectKey": "Select Subject",
+      "courseSelectKey": "Select Subject",
+      "gender": "Select Gender",
+      "male": "Male",
+      "female": "Female",
+      "gradesSelectGrades": "Select Grade",
+      "salaryPerGrade": "Session Price & Teacher Rate per Grade",
+      "image": "Profile Image",
+      "supervisedTeachers": "Supervised Teachers",
+      "yearsOfExp": "Years of Experience",
+      "videoProfitRate": "Video Profit Rate",
+      "placeholders": {
+        "name": "Enter teacher name",
+        "email": "Enter teacher email",
+        "password": "Enter password",
+        "phone": "Enter teacher phone number",
+        "salary": "Session price",
+        "teacher_salary": "Teacher rate",
+        "yearsOfExp": "Enter years of experience",
+        "videoProfitRate": "Enter profit rate",
+        "supervisedTeachers": "Select supervised teachers"
+      },
+      "formErrors": {
+        "titleMinL": "Name must be at least 3 characters",
+        "phoneRequired": "Phone number is required",
+        "productIdRequired": "Subject is required",
+        "gradesRequired": "Grades are required",
+        "passwordRequired": "Password is required",
+        "passwordLength": "Password must be at least 4 characters",
+        "descMinL": "Description must be at least 3 characters"
+      }
     },
     "toast": {
       "store": "Super Teacher added successfully",
@@ -2840,63 +2905,91 @@
     "EditSuperTeachers": {
       "title": "Edit Online Teacher",
       "selectKey": "Select Subject",
+      "courseSelectKey": "Select Subject",
       "gender": "Select Gender",
       "male": "Male",
       "female": "Female",
+      "name": "Name",
+      "email": "Email",
+      "password": "Password",
+      "phone": "Phone Number",
+      "image": "Profile Image",
+      "yearsOfExp": "Years of Experience",
+      "videoProfitRate": "Video Profit Rate",
+      "supervisedTeachers": "Supervised Teachers",
+      "salaryPerGrade": "Session Price & Teacher Rate per Grade",
       "gradesSelectGrades": "Select Grade",
+      "placeholders": {
+        "name": "Enter teacher name",
+        "email": "Enter teacher email",
+        "phone": "Enter teacher phone number",
+        "password": "Enter password",
+        "yearsOfExp": "Enter years of experience",
+        "videoProfitRate": "Enter video profit rate",
+        "supervisedTeachers": "Select supervised teachers",
+        "salary": "Session price",
+        "teacher_salary": "Teacher rate"
+      },
       "formErrors": {
-        "gradesRequired": "Subjects are required",
+        "gradesRequired": "Grades are required",
         "productIdRequired": "Subject is required",
         "descMinL": "Description must be at least 3 characters",
-        "passwordLength": "Password must be at least 8 characters",
-        "titleMinL": "Name must be at least 3 characters"
+        "passwordLength": "Password must be at least 4 characters",
+        "passwordRequired": "Password is required",
+        "titleMinL": "Name must be at least 3 characters",
+        "phoneRequired": "Phone number is required"
       },
       "toast": {
+        "store": "Online teacher added successfully",
         "update": "Online teacher updated successfully",
         "delete": "Online teacher deleted successfully"
       }
     },
     "StoreSuperTeachers": {
-      "passwordLength": " ",
       "title": "Add New Online Teacher",
-      "placeholders": {
-        "password": "Password",
-        "name": "Enter teacher name",
-        "email": "Enter teacher email",
-        "phone": "Enter teacher phone number",
-        "bioEn": "Enter bio in English",
-        "bioAr": "Enter bio in Arabic",
-        "descEn": "Enter description in English",
-        "descAr": "Enter description in Arabic",
-        "yearsOfExp": "Enter years of experience",
-        "videoProfitRate": "Enter video profit rate",
-        "supervisedTeachers": "Select Supervised Teachers"
-      },
-      "formErrors": {
-        "passwordLength": "Password must be at least 8 characters",
-        "phoneRequired": "Phone number is required",
-        "phoneLength": "Phone number must be 8 digits",
-        "titleMinL": "Name must be at least 3 characters",
-        "gradesRequired": "Subjects are required",
-        "productIdRequired": "Subject is required",
-        "descMinL": "Description must be at least 3 characters"
-      },
+      "name": "Name",
+      "email": "Email",
+      "password": "Password",
+      "phone": "Phone Number",
       "courseSelectKey": "Select Subject",
       "gradesSelectGrades": "Select Grade",
+      "salaryPerGrade": "Session Price & Teacher Rate per Grade",
+      "image": "Profile Image",
+      "yearsOfExp": "Years of Experience",
+      "videoProfitRate": "Video Profit Rate",
+      "supervisedTeachers": "Supervised Teachers",
       "bioEn": "Bio (English)",
       "bioAr": "Bio (Arabic)",
       "descEn": "Description (English)",
       "descAr": "Description (Arabic)",
-      "password": "Password",
-      "phone": "Phone Number",
-      "email": "Email",
-      "name": "Name",
-      "image": "Profile Image",
-      "yearsOfExp": "Years of Experience",
-      "videoProfitRate": "Video Profit Rate",
-      "supervisedTeachers": "Supervised Teachers"
+      "placeholders": {
+        "name": "Enter teacher name",
+        "email": "Enter teacher email",
+        "phone": "Enter teacher phone number",
+        "password": "Enter password",
+        "yearsOfExp": "Enter years of experience",
+        "videoProfitRate": "Enter video profit rate",
+        "supervisedTeachers": "Select supervised teachers",
+        "salary": "Session price",
+        "teacher_salary": "Teacher rate",
+        "bioEn": "Enter bio in English",
+        "bioAr": "Enter bio in Arabic",
+        "descEn": "Enter description in English",
+        "descAr": "Enter description in Arabic"
+      },
+      "formErrors": {
+        "passwordLength": "Password must be at least 4 characters",
+        "passwordRequired": "Password is required",
+        "phoneRequired": "Phone number is required",
+        "phoneLength": "Phone number must be 8 digits",
+        "titleMinL": "Name must be at least 3 characters",
+        "gradesRequired": "Grades are required",
+        "productIdRequired": "Subject is required",
+        "descMinL": "Description must be at least 3 characters"
+      }
     },
     "toast": {
+      "store": "Online teacher added successfully",
       "update": "Online teacher updated successfully",
       "delete": "Online teacher deleted successfully"
     },
@@ -3423,8 +3516,8 @@
     }
   },
   "formErrors": {
-    "passwordLength": "Password must be at least 4 characters ",
-    "passwordRequired": "Password Required"
+    "passwordLength": "Password must be at least 4 characters",
+    "passwordRequired": "Password is required"
   },
   "BookTeachers": {
     "clearAllBalances": "Clear All Recorded Teachers Balances",

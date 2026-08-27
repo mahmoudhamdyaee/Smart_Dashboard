@@ -2780,10 +2780,75 @@
       }
     },
     "StoreSuperTeachers": {
-      "title": "إضافة معلم متميز جديد"
+      "title": "إضافة معلم متميز جديد",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "phone": "رقم الهاتف",
+      "courseSelectKey": "اختر المادة",
+      "gradesSelectGrades": "اختر المرحلة الدراسية",
+      "salaryPerGrade": "سعر الحصة وأجر المعلم لكل مرحلة",
+      "image": "الصورة الشخصية",
+      "supervisedTeachers": "المدرسين المشرف عليهم",
+      "yearsOfExp": "سنوات الخبرة",
+      "videoProfitRate": "معدل أرباح الفيديو",
+      "placeholders": {
+        "name": "أدخل اسم المعلم",
+        "email": "أدخل بريد المعلم الإلكتروني",
+        "password": "أدخل كلمة المرور",
+        "phone": "أدخل رقم هاتف المعلم",
+        "salary": "سعر الحصة",
+        "teacher_salary": "أجر المعلم",
+        "yearsOfExp": "أدخل عدد سنوات الخبرة",
+        "videoProfitRate": "أدخل معدل أرباح الفيديو",
+        "supervisedTeachers": "اختر المدرسين المشرف عليهم"
+      },
+      "formErrors": {
+        "titleMinL": "يجب أن يكون الاسم 3 أحرف على الأقل",
+        "phoneRequired": "رقم الهاتف مطلوب",
+        "productIdRequired": "المادة مطلوبة",
+        "gradesRequired": "المراحل الدراسية مطلوبة",
+        "passwordRequired": "كلمة المرور مطلوبة",
+        "passwordLength": "يجب أن تكون كلمة المرور 4 أحرف على الأقل"
+      }
     },
     "EditSuperTeachers": {
-      "title": "تعديل معلم متميز"
+      "title": "تعديل معلم متميز",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "phone": "رقم الهاتف",
+      "selectKey": "اختر المادة",
+      "courseSelectKey": "اختر المادة",
+      "gender": "اختر النوع",
+      "male": "ذكر",
+      "female": "أنثى",
+      "gradesSelectGrades": "اختر المرحلة الدراسية",
+      "salaryPerGrade": "سعر الحصة وأجر المعلم لكل مرحلة",
+      "image": "الصورة الشخصية",
+      "supervisedTeachers": "المدرسين المشرف عليهم",
+      "yearsOfExp": "سنوات الخبرة",
+      "videoProfitRate": "معدل أرباح الفيديو",
+      "placeholders": {
+        "name": "أدخل اسم المعلم",
+        "email": "أدخل بريد المعلم الإلكتروني",
+        "password": "أدخل كلمة المرور",
+        "phone": "أدخل رقم هاتف المعلم",
+        "salary": "سعر الحصة",
+        "teacher_salary": "أجر المعلم",
+        "yearsOfExp": "أدخل عدد سنوات الخبرة",
+        "videoProfitRate": "أدخل معدل أرباح الفيديو",
+        "supervisedTeachers": "اختر المدرسين المشرف عليهم"
+      },
+      "formErrors": {
+        "titleMinL": "يجب أن يكون الاسم 3 أحرف على الأقل",
+        "phoneRequired": "رقم الهاتف مطلوب",
+        "productIdRequired": "المادة مطلوبة",
+        "gradesRequired": "المراحل الدراسية مطلوبة",
+        "passwordRequired": "كلمة المرور مطلوبة",
+        "passwordLength": "يجب أن تكون كلمة المرور 4 أحرف على الأقل",
+        "descMinL": "يجب أن يكون الوصف 3 أحرف على الأقل"
+      }
     },
     "toast": {
       "store": "تم إضافة المعلم المتميز بنجاح",
@@ -2840,63 +2905,91 @@
     "EditSuperTeachers": {
       "title": "تعديل معلم أونلاين",
       "selectKey": "اختر المادة",
+      "courseSelectKey": "اختر المادة",
       "gender": "اختر النوع",
       "male": "ذكر",
       "female": "أنثى",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "phone": "رقم الهاتف",
+      "image": "الصورة الشخصية",
+      "yearsOfExp": "سنوات الخبرة",
+      "videoProfitRate": "معدل أرباح الفيديو",
+      "supervisedTeachers": "المدرسين المشرف عليهم",
+      "salaryPerGrade": "سعر الحصة وأجر المعلم لكل مرحلة",
       "gradesSelectGrades": "اختر المرحلة الدراسية",
+      "placeholders": {
+        "name": "أدخل اسم المعلم",
+        "email": "أدخل البريد الإلكتروني للمعلم",
+        "phone": "أدخل رقم هاتف المعلم",
+        "password": "أدخل كلمة المرور",
+        "yearsOfExp": "أدخل عدد سنوات الخبرة",
+        "videoProfitRate": "أدخل معدل الأرباح من الفيديوهات",
+        "supervisedTeachers": "اختر المدرسين المشرف عليهم",
+        "salary": "سعر الحصة",
+        "teacher_salary": "أجر المعلم"
+      },
       "formErrors": {
-        "gradesRequired": "المواد مطلوبة",
+        "gradesRequired": "المراحل الدراسية مطلوبة",
         "productIdRequired": "المادة مطلوبة",
         "descMinL": "يجب أن يكون الوصف 3 أحرف على الأقل",
-        "passwordLength": "يجب أن تكون كلمة المرور 8 أحرف",
-        "titleMinL": "يجب أن يكون الاسم 3 أحرف على الأقل"
+        "passwordLength": "يجب أن تكون كلمة المرور 4 أحرف على الأقل",
+        "passwordRequired": "كلمة المرور مطلوبة",
+        "titleMinL": "يجب أن يكون الاسم 3 أحرف على الأقل",
+        "phoneRequired": "رقم الهاتف مطلوب"
       },
       "toast": {
+        "store": "تم إضافة المعلم الأونلاين بنجاح",
         "update": "تم تحديث المعلم الأونلاين بنجاح",
         "delete": "تم حذف المعلم الأونلاين بنجاح"
       }
     },
     "StoreSuperTeachers": {
-      "passwordLength": " ",
       "title": "إضافة معلم أونلاين جديد",
-      "placeholders": {
-        "password": "أدخل كلمة المرور",
-        "name": "أدخل اسم المعلم",
-        "email": "أدخل البريد الإلكتروني للمعلم",
-        "phone": "أدخل رقم هاتف المعلم",
-        "bioEn": "أدخل السيرة الذاتية بالإنجليزية",
-        "bioAr": "أدخل السيرة الذاتية بالعربية",
-        "descEn": "أدخل وصف المعلم بالإنجليزية",
-        "descAr": "أدخل وصف المعلم بالعربية",
-        "yearsOfExp": "أدخل عدد سنوات الخبرة",
-        "videoProfitRate": "أدخل معدل الأرباح من الفيديوهات",
-        "supervisedTeachers": "اختر المدرسين المشرف عليهم"
-      },
-      "formErrors": {
-        "passwordLength": "يجب أن تكون كلمة المرور 8 أحرف على الأقل",
-        "phoneRequired": "رقم الهاتف مطلوب",
-        "phoneLength": "رقم الهاتف يجب أن يتكون من 8 أرقام",
-        "titleMinL": "يجب أن يكون الاسم 3 أحرف على الأقل",
-        "gradesRequired": "المواد مطلوبة",
-        "productIdRequired": "المادة مطلوبة",
-        "descMinL": "يجب أن يكون الوصف 3 أحرف على الأقل"
-      },
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "phone": "رقم الهاتف",
       "courseSelectKey": "اختر المادة",
       "gradesSelectGrades": "اختر المرحلة الدراسية",
+      "salaryPerGrade": "سعر الحصة وأجر المعلم لكل مرحلة",
+      "image": "الصورة الشخصية",
+      "yearsOfExp": "سنوات الخبرة",
+      "videoProfitRate": "معدل أرباح الفيديو",
+      "supervisedTeachers": "المدرسين المشرف عليهم",
       "bioEn": "السيرة الذاتية (بالإنجليزية)",
       "bioAr": "السيرة الذاتية (بالعربية)",
       "descEn": "الوصف (بالإنجليزية)",
       "descAr": "الوصف (بالعربية)",
-      "password": "كلمة المرور",
-      "phone": "رقم الهاتف",
-      "email": "البريد الإلكتروني",
-      "name": "الاسم",
-      "image": "الصورة الشخصية",
-      "yearsOfExp": "سنوات الخبرة",
-      "videoProfitRate": "معدل الأرباح من الفيديو",
-      "supervisedTeachers": "المدرسين المشرف عليهم"
+      "placeholders": {
+        "name": "أدخل اسم المعلم",
+        "email": "أدخل البريد الإلكتروني للمعلم",
+        "phone": "أدخل رقم هاتف المعلم",
+        "password": "أدخل كلمة المرور",
+        "yearsOfExp": "أدخل عدد سنوات الخبرة",
+        "videoProfitRate": "أدخل معدل الأرباح من الفيديوهات",
+        "supervisedTeachers": "اختر المدرسين المشرف عليهم",
+        "salary": "سعر الحصة",
+        "teacher_salary": "أجر المعلم",
+        "bioEn": "أدخل السيرة الذاتية بالإنجليزية",
+        "bioAr": "أدخل السيرة الذاتية بالعربية",
+        "descEn": "أدخل وصف المعلم بالإنجليزية",
+        "descAr": "أدخل وصف المعلم بالعربية"
+      },
+      "formErrors": {
+        "passwordLength": "يجب أن تكون كلمة المرور 4 أحرف على الأقل",
+        "passwordRequired": "كلمة المرور مطلوبة",
+        "phoneRequired": "رقم الهاتف مطلوب",
+        "phoneLength": "رقم الهاتف يجب أن يتكون من 8 أرقام",
+        "titleMinL": "يجب أن يكون الاسم 3 أحرف على الأقل",
+        "gradesRequired": "المراحل الدراسية مطلوبة",
+        "productIdRequired": "المادة مطلوبة",
+        "descMinL": "يجب أن يكون الوصف 3 أحرف على الأقل"
+      }
     },
     "toast": {
+      "store": "تم إضافة المعلم الأونلاين بنجاح",
       "update": "تم تحديث المعلم الأونلاين بنجاح",
       "delete": "تم حذف المعلم الأونلاين بنجاح"
     },
@@ -3424,8 +3517,8 @@
     }
   },
   "formErrors": {
-    "passwordLength": " يجب أن تكون كلمة المرور 4 أحرف على الاقل",
-    "passwordRequired": "رقم المرور مطلوب"
+    "passwordLength": "يجب أن تكون كلمة المرور 4 أحرف على الأقل",
+    "passwordRequired": "كلمة المرور مطلوبة"
   },
   "BookTeachers": {
     "clearAllBalances": "تصفير أرصدة مدرسين الكورسات المسجلة",
