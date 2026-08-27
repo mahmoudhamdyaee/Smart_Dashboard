@@ -93,12 +93,13 @@ export const useOnlinePackageBookingsHook = () => {
   async function updateBookingItem(itemId, values) {
     setIsPending(true);
     try {
+      const { url, ...payload } = values;
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/updateBookingItem/${itemId}`,
         {
           method: "POST",
           body: JSON.stringify({
-            ...values,
+            ...payload,
             _method: "PUT",
           }),
           headers: {

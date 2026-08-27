@@ -39,10 +39,18 @@ import { useLocale } from "next-intl";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 
 export default function AllUsersTable({ allUsersHook }) {
-  const { data, loading, getData, page, setPage, deletingId, deleteData } =
-    allUsersHook;
+  const {
+    data,
+    loading,
+    getData,
+    page,
+    setPage,
+    deletingId,
+    deleteData,
+    typeValue,
+    setTypeValue,
+  } = allUsersHook;
   const [searchQuery, setSearchQuery] = useState("");
-  const [typeValue, setTypeValue] = useState(null);
   const [fromDate, setFromDate] = useState(null);
   const [toDate, setToDate] = useState(null);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);

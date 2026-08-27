@@ -42,7 +42,7 @@ export default function EditBookingSchedule({ params }) {
     if (!bookingItem) return;
     reset({
       day_date: bookingItem.day_date,
-      url: bookingItem.url,
+      // url: bookingItem.url,
       from_time: bookingItem.from_time,
       to_time: bookingItem.to_time,
     });
@@ -50,9 +50,7 @@ export default function EditBookingSchedule({ params }) {
 
   const onSubmit = async (data) => {
    const response= await updateBookingItem(itemId, data);
-   console.log(response.success,response.message);
    if(response?.success){
-     toast.success(response?.message);
     router.push(`/${t("locale")}/show-online-packages-bookings/${id}`);
    }
   };
@@ -97,7 +95,7 @@ export default function EditBookingSchedule({ params }) {
             </CommonLabel>
           </div>
 
-          <div className="col-span-2 flex flex-col gap-2">
+          {/* <div className="col-span-2 flex flex-col gap-2">
             <CommonLabel
               label={t("OnlinePackageBookings.view.url")}
               htmlFor="url"
@@ -115,9 +113,9 @@ export default function EditBookingSchedule({ params }) {
                 className="bg-background"
               />
             </CommonLabel>
-          </div>
+          </div> */}
 
-          <div className="col-span-2 flex flex-col gap-2">
+          <div className="col-span-1 flex flex-col gap-2">
             <CommonLabel
               label={t("OnlinePackageBookings.view.fromTime")}
               htmlFor="from_time"
@@ -136,7 +134,7 @@ export default function EditBookingSchedule({ params }) {
             </CommonLabel>
           </div>
 
-          <div className="col-span-2 flex flex-col gap-2">
+          <div className="col-span-1 flex flex-col gap-2">
             <CommonLabel
               label={t("OnlinePackageBookings.view.toTime")}
               htmlFor="to_time"

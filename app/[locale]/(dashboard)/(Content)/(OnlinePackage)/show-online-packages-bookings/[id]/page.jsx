@@ -28,6 +28,7 @@ import "react-toastify/dist/ReactToastify.css";
 import CommonPagination from "@/components/CommonPagination";
 import { CircularProgress } from "@/components/ui/progress";
 import UpdatingTeacher from "./UpdatingTeacher";
+import { useLiveClassToken } from "../../hooks/useLiveClassToken";
 
 export default function ShowOnlinePackageBooking({ params }) {
   const { id } = params;
@@ -35,6 +36,15 @@ export default function ShowOnlinePackageBooking({ params }) {
   const router = useRouter();
   const [page, setPage] = useState(1);
   const [isEditTeacher, setIsEditTeacher] = useState(false);
+  const [loadingItemId, setLoadingItemId] = useState(null);
+
+  const { getLiveClassToken } = useLiveClassToken();
+
+  const handleMeetingClick = async (bookingId, bookingType = "package_item") => {
+    setLoadingItemId(bookingId);
+    await getLiveClassToken({ bookingId, bookingType });
+    setLoadingItemId(null);
+  };
 
   const {
     currentData,
@@ -68,18 +78,16 @@ export default function ShowOnlinePackageBooking({ params }) {
     { key: "action", label: t("OnlinePackageBookings.view.action") },
   ];
 
-  const handleMeetingClick = (meetingUrl) => {
-    window.open(meetingUrl, "_blank", "noopener,noreferrer");
-  };
-
   return (
     <section className="py-6">
       {!loading && currentData && (
         <Card className="mb-6">
           <div className="px-6 py-8">
-            <h3 className="text-2xl font-medium text-default-800 mb-4">
-              {t("OnlinePackageBookings.view.title")}
-            </h3>
+            <div className="flex justify-between items-center mb-4 flex-wrap gap-2">
+              <h3 className="text-2xl font-medium text-default-800">
+                {t("OnlinePackageBookings.view.title")}
+              </h3>         
+            </div>
             <hr className="mb-4" />
             <div className="grid grid-cols-1 gap-4">
               <div className="flex items-center gap-4">
@@ -158,10 +166,23 @@ export default function ShowOnlinePackageBooking({ params }) {
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => handleMeetingClick(item.url)}
+                      onClick={() =>
+                        handleMeetingClick(item.id, "package_item")
+                      }
+                      disabled={loadingItemId === item.id}
                       className="flex items-center gap-2"
                     >
-                      <ExternalLink className="w-4 h-4" />
+                      {loadingItemId === item.id ? (
+                        <CircularProgress
+                          value="50"
+                          color="primary"
+                          loading
+                          size="xs"
+                          className="w-4 h-4"
+                        />
+                      ) : (
+                        <ExternalLink className="w-4 h-4" />
+                      )}
                       {t("OnlinePackageBookings.view.url")}
                     </Button>
                   </TableCell>
@@ -189,10 +210,26 @@ export default function ShowOnlinePackageBooking({ params }) {
                           onClick={() =>
                             router.push(
                               `/${t(
-                                "locale"
+                                "locale",
+                              )}/show-online-packages-bookings/${id}/recordings/${item.id}`,
+                            )
+                          }
+                        >
+                          <Icon
+                            icon="heroicons:video-camera"
+                            className="h-4 w-4 mx-2"
+                          />
+                          {t("OnlinePackageBookings.view.recordingsTitle") || "Recordings"}
+                        </DropdownMenuItem>
+
+                        <DropdownMenuItem
+                          onClick={() =>
+                            router.push(
+                              `/${t(
+                                "locale",
                               )}/show-online-packages-bookings/${id}/edit-schedule/${
                                 item.id
-                              }`
+                              }`,
                             )
                           }
                         >

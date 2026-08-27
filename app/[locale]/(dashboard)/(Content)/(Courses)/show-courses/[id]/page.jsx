@@ -6,7 +6,6 @@ import CoursesTable from "./CoursesTable";
 import { useCoursesHook } from "../../hooks/useCoursesHook";
 
 export default function ShowGrades({ params, searchParams }) {
-  console.log("This is search params", searchParams);
   const t = useTranslations();
   const { loading } = useCoursesHook();
 

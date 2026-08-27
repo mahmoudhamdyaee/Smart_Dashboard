@@ -9,7 +9,7 @@ const DeleteAllStudentsButton = ({ allUsersHook }) => {
   const locale = useLocale();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
-  const { deletingAll, deleteAllStudents } = allUsersHook;
+  const { deletingAll, deleteAllStudents, typeValue } = allUsersHook;
 
   return (
     <>
@@ -28,6 +28,7 @@ const DeleteAllStudentsButton = ({ allUsersHook }) => {
         onConfirm={deleteAllStudents}
         isPending={deletingAll}
         dir={locale === "ar" ? "rtl" : "ltr"}
+        typeValue={typeValue}
       />
     </>
   );

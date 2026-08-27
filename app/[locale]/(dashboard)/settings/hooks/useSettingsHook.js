@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 import { useState } from "react";
 import { toast } from "react-toastify";
+import { formatDateForApi } from "@/lib/utils";
 
 export const useSettingsHook = () => {
   const [data, setData] = useState(null);
@@ -63,6 +64,14 @@ export const useSettingsHook = () => {
     );
     formData.append("address_en", values["address_en"] ?? "");
     formData.append("address_ar", values["address_ar"] ?? "");
+    formData.append(
+      "first_term_end_date",
+      formatDateForApi(values["first_term_end_date"])
+    );
+    formData.append(
+      "second_term_end_date",
+      formatDateForApi(values["second_term_end_date"])
+    );
 
     try {
       setLoading(true);
@@ -77,9 +86,9 @@ export const useSettingsHook = () => {
       );
 
       if (!res.ok) {
-        if (res.status === 401) {
-          console.log("Unauthenticated");
-        }
+        // if (res.status === 401) {
+        //   console.log("Unauthenticated");
+        // }
         throw new Error("Failed to fetch data");
       } else {
         toast.success(t("Settings.toast.update"), {

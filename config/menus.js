@@ -108,6 +108,7 @@ export const menusConfig = {
             nested: [
               { title: "ShowSuperTeachers", href: "/show-super-teachers" },
               { title: "AddSuperTeacher", href: "/store-super-teacher" },
+              { title: "ProfitArchive", href: "/profit-archive" },
             ],
           },
           {
@@ -124,7 +125,7 @@ export const menusConfig = {
               { title: "AddStudent", href: "/store-student" },
             ],
           },
-                    {
+          {
             title: "goldenPackages",
             icon: Book,
             permissions: [
@@ -151,7 +152,8 @@ export const menusConfig = {
               { title: "ShowPackages", href: "/show-packages" },
               // { title: "AddPackage", href: "/store-package" },
             ],
-          },        {
+          },
+          {
             title: "OnlinePackages",
             icon: Diamond,
             permissions: [
@@ -218,9 +220,7 @@ export const menusConfig = {
                 name: "super_admin",
               },
             ],
-            nested: [
-              { title: "grades", href: "/show-grades" },
-            ],
+            nested: [{ title: "grades", href: "/show-grades" }],
           },
           {
             title: "Exams",
@@ -354,8 +354,8 @@ export const menusConfig = {
             nested: [
               { title: "ShowTeachers", href: "/show-online-teachers" },
               { title: "AddTeacher", href: "/store-online-teacher" },
-              {title:"settlements", href:"/online-settlements"},
-              {title:"archived_settlements", href:"/archived-settlements"}
+              { title: "settlements", href: "/online-settlements" },
+              { title: "archived_settlements", href: "/archived-settlements" },
             ],
           },
           {
@@ -413,6 +413,37 @@ export const menusConfig = {
               {
                 title: "ShowOnlinePackagesBookings",
                 href: "/show-online-packages-bookings",
+              },
+             
+            ],
+          },
+           {
+            title: "AdminMeetings",
+            href: "/show-admin-meetings",
+            icon: BarTop,
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+              {
+                id: 10,
+                name: "online_teacher",
+              },
+            ],
+          },
+          {
+            title: "AllRecordings",
+            href: "/show-all-recordings",
+            icon: BarTop,
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+              {
+                id: 10,
+                name: "online_teacher",
               },
             ],
           },

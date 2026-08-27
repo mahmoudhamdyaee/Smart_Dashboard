@@ -54,7 +54,7 @@ export const useOnlineReservationsHook = () => {
     }
   }
 
-  async function updateBooking(bookingId, teacherId = null, url = null) {
+  async function updateBooking(bookingId, teacherId = null) {
     try {
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/update-urls/bookings`,
@@ -69,7 +69,6 @@ export const useOnlineReservationsHook = () => {
           body: JSON.stringify({
             booking_id: bookingId,
             teacher_id: teacherId,
-            url: url,
           }),
         },
       );
@@ -79,6 +78,37 @@ export const useOnlineReservationsHook = () => {
       }
 
       const response = await res.json();
+      toast.success(response.message || t("Reservations.toast.updateSuccess"));
+      return { success: true, data: response };
+    } catch (error) {
+      console.log(error);
+      toast.error(error.message || t("Reservations.toast.updateError"));
+      return { success: false, error };
+    }
+  }
+
+  async function changeSchedule(payload) {
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/update-booking-time`,
+        {
+          method: "PUT",
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+            authorization: `Bearer ${token}`,
+            "Accept-Language": locale,
+          },
+          body: JSON.stringify(payload),
+        },
+      );
+
+      const response = await res.json();
+      if (!res.ok) {
+        toast.error(response.message || t("Reservations.toast.updateError"));
+        return { success: false, error: response.message };
+      }
+
       toast.success(response.message || t("Reservations.toast.updateSuccess"));
       return { success: true, data: response };
     } catch (error) {
@@ -113,6 +143,37 @@ export const useOnlineReservationsHook = () => {
     }
   }
 
+  async function rescheduleAdminBooking(bookingId, payload) {
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/bookings/${bookingId}/reschedule`,
+        {
+          method: "PATCH",
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+            authorization: `Bearer ${token}`,
+            "Accept-Language": locale,
+          },
+          body: JSON.stringify(payload),
+        },
+      );
+
+      const response = await res.json();
+      if (!res.ok) {
+        toast.error(response.message || t("Reservations.toast.updateError"));
+        return { success: false, error: response.message };
+      }
+
+      toast.success(response.message || t("Reservations.toast.updateSuccess"));
+      return { success: true, data: response };
+    } catch (error) {
+      console.log(error);
+      toast.error(error.message || t("Reservations.toast.updateError"));
+      return { success: false, error };
+    }
+  }
+
   return {
     pagination,
     data,
@@ -121,6 +182,8 @@ export const useOnlineReservationsHook = () => {
     page,
     setPage,
     updateBooking,
+    changeSchedule,
+    rescheduleAdminBooking,
     teachers,
     loadingTeachers,
     fetchTeachers,

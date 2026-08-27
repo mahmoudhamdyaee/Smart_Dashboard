@@ -45,8 +45,9 @@ const DeleteConfirmationDialog = ({
           <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel onClick={onClose}>{cancelText}</AlertDialogCancel>
+          <AlertDialogCancel color="secondary" onClick={onClose}>{cancelText}</AlertDialogCancel>
           <AlertDialogAction
+            color="destructive"
             className={isPending && "pointer-events-none"}
             onClick={() => startTransition(handleConfirm)}
           >

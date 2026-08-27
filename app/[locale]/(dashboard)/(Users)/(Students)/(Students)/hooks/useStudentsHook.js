@@ -18,6 +18,10 @@ export const useStudentsHook = () => {
   const [packagesData, setPackagesData] = useState([]);
   const [loadingCites, setLoadingCities] = useState([]);
   const [citiesData, setCitiesData] = useState([]);
+  const [onlineTeachersData, setOnlineTeachersData] = useState([]);
+  const [loadingOnlineTeachers, setLoadingOnlineTeachers] = useState(false);
+  const [availabilitySlots, setAvailabilitySlots] = useState([]);
+  const [loadingAvailability, setLoadingAvailability] = useState(false);
   const [pagination, setPagination] = useState(null);
   const [page, setPage] = useState(1);
 
@@ -412,6 +416,124 @@ export const useStudentsHook = () => {
     }
   }
 
+  // Fetch Online Teachers
+  async function getOnlineTeachers(searchQuery = "", userId = null) {
+    setLoadingOnlineTeachers(true);
+    try {
+      const userQuery = userId ? `&user_id=${userId}` : "";
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-teachers?search=${searchQuery}${userQuery}&per_page=100`,
+        {
+          next: { revalidate: 0 },
+          headers: {
+            "Accept-Language": locale,
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+          },
+        },
+      );
+
+      if (!res.ok) throw new Error("Failed to fetch online teachers");
+
+      const response = await res.json();
+      const formatted = (response.data || []).map((teacher) => ({
+        id: teacher.id,
+        value: teacher.id,
+        name: teacher.name,
+        label: teacher.name,
+        ...teacher,
+      }));
+      setOnlineTeachersData(formatted);
+    } catch (error) {
+      console.error("Error fetching online teachers:", error);
+    } finally {
+      setLoadingOnlineTeachers(false);
+    }
+  }
+
+  // Fetch Teacher Availability Slots
+  async function getTeacherAvailability(teacherId, date) {
+    if (!teacherId || !date) return;
+    setLoadingAvailability(true);
+    setAvailabilitySlots([]);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/user/teachers/${teacherId}/availability?date=${date}`,
+        {
+          next: { revalidate: 0 },
+          headers: {
+            "Accept-Language": locale,
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+          },
+        },
+      );
+
+      if (!res.ok) throw new Error("Failed to fetch teacher availability");
+
+      const response = await res.json();
+      setAvailabilitySlots(
+        response.data?.available_slots || response.available_slots || [],
+      );
+    } catch (error) {
+      console.error("Error fetching availability:", error);
+    } finally {
+      setLoadingAvailability(false);
+    }
+  }
+
+  // Book Online Lesson for Student
+  async function bookOnlineLesson(values, locale, resetForm) {
+    try {
+      setLoading(true);
+      const payload = {
+        user_id: values.user_id,
+        teacher_id: values.teacher_id,
+        date: values.date,
+        start_time: values.start_time,
+        hours: values.hours,
+        success_url: `${process.env.NEXT_PUBLIC_Main_SITE_URL}/${t("locale")}/profile` ?? "",
+        error_url: `${process.env.NEXT_PUBLIC_Main_SITE_URL}/${t("locale")}/checkout` ?? "",
+      };
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/book-lesson`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept-Language": locale,
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify(payload),
+        },
+      );
+
+      const data = await res.json();
+
+      if (!res.ok || data?.IsSuccess === false) {
+        const errMsg = data?.message || "Failed to book online lesson";
+        toast.error(errMsg);
+        throw new Error(errMsg);
+      }
+
+      toast.success(data?.message || t("Students.toast.subscribeupdate"), {
+        position: "top-right",
+        autoClose: 3000,
+      });
+
+      const invoiceUrl =
+        data?.Data?.InvoiceURL || data?.InvoiceURL || data?.data?.InvoiceURL;
+
+      if (resetForm) resetForm(invoiceUrl);
+      return { success: true, invoiceUrl, data };
+    } catch (error) {
+      console.error("Error booking online lesson:", error);
+    } finally {
+      setLoading(false);
+    }
+  }
+
   useEffect(() => {
     // getData(locale, "", page);
     getCitiesData(locale);
@@ -443,5 +565,12 @@ export const useStudentsHook = () => {
     getData,
     page,
     setPage,
+    onlineTeachersData,
+    loadingOnlineTeachers,
+    getOnlineTeachers,
+    availabilitySlots,
+    loadingAvailability,
+    getTeacherAvailability,
+    bookOnlineLesson,
   };
 };

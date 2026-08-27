@@ -35,11 +35,11 @@ export const useOnlineTeachersHook = () => {
   const router = useRouter();
 
   //   Get Data
-  async function getData(locale, searchQuery = "", page = 1) {
+  async function getData(locale, searchQuery = "", page = 1, per_page = 15) {
     setLoading(true);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-teachers?search=${searchQuery}&page=${page}`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-teachers?search=${searchQuery}&page=${page}&per_page=${per_page}`,
         {
           next: { revalidate: 0 },
           headers: {
@@ -187,6 +187,11 @@ export const useOnlineTeachersHook = () => {
 
     formData.append("type", "online_course");
     values["grades"]?.map((grade) => formData.append("grades[]", grade.value));
+    if (values["supervised_teachers"] && Array.isArray(values["supervised_teachers"])) {
+      values["supervised_teachers"].forEach((teacherId) => {
+        formData.append("supervised_teachers[]", teacherId);
+      });
+    }
     formData.append("image", values["image"][0] ?? "");
 
     try {
@@ -248,6 +253,11 @@ export const useOnlineTeachersHook = () => {
     formData.append("type", "online_course");
 
     values["grades"]?.map((grade) => formData.append("grades[]", grade.value));
+    if (values["supervised_teachers"] && Array.isArray(values["supervised_teachers"])) {
+      values["supervised_teachers"].forEach((teacherId) => {
+        formData.append("supervised_teachers[]", teacherId);
+      });
+    }
     if (values["image"] && values["image"].length > 0) {
       formData.append("image", values["image"][0]);
     }
@@ -443,11 +453,70 @@ export const useOnlineTeachersHook = () => {
     }
   }
 
+  // Clear All Online Teachers Balances
+  // async function clearAllOnlineBalances() {
+  //   setLoading(true);
+  //   try {
+  //     const res = await fetch(
+  //       `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/clear-online-balances`,
+  //       {
+  //         method: "POST",
+  //         headers: {
+  //           authorization: `Bearer ${token}`,
+  //           "Accept-Language": locale,
+  //           Accept: "application/json",
+  //         },
+  //       }
+  //     );
+  //     const result = await res.json();
+  //     if (res.ok) {
+  //       toast.success(result.message);
+  //       getData(locale, "", page);
+  //     } else {
+  //       toast.error(result.message);
+  //     }
+  //   } catch (err) {
+  //     console.error(err);
+  //     toast.error("حدث خطأ أثناء تصفير أرصدة المدرسين الأونلاين");
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // }
+
+  // // Clear Single Teacher Balance
+  // async function clearSingleTeacherBalance(id) {
+  //   setLoading(true);
+  //   try {
+  //     const res = await fetch(
+  //       `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/${id}/clear-balance`,
+  //       {
+  //         method: "POST",
+  //         headers: {
+  //           authorization: `Bearer ${token}`,
+  //           "Accept-Language": locale,
+  //           Accept: "application/json",
+  //         },
+  //       }
+  //     );
+  //     const result = await res.json();
+  //     if (res.ok) {
+  //       toast.success(result.message);
+  //       getData(locale, "", page);
+  //     } else {
+  //       toast.error(result.message);
+  //     }
+  //   } catch (err) {
+  //     console.error(err);
+  //     toast.error("حدث خطأ أثناء تصفير رصيد المدرس");
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // }
+
   return {
     fetchSettlementAccounts,
     settlementOptions,
     settlements,
-    fetchSettlementAccounts,
     settleAllAccounts,
     settlementsPagination,
     settlementsPage,
@@ -471,5 +540,7 @@ export const useOnlineTeachersHook = () => {
     setPage,
     loginAsTeacher,
     settleOneAccount,
+    // clearAllOnlineBalances,
+    // clearSingleTeacherBalance,
   };
 };

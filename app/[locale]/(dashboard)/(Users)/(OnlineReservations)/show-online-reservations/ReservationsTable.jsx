@@ -25,8 +25,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
-import { ExternalLink, CalendarIcon } from "lucide-react";
+import { CalendarIcon, ExternalLink } from "lucide-react";
 import { Icon } from "@iconify/react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
@@ -34,6 +35,8 @@ import { useDebounce } from "@/hooks/useDebounce";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import UpdateBookingDialog from "./UpdateBookingDialog";
+import ChangeScheduleDialog from "./ChangeScheduleDialog";
+import { useLiveClassToken } from "@/app/[locale]/(dashboard)/(Content)/(OnlinePackage)/hooks/useLiveClassToken";
 
 export default function ReservationsTable({ reservationsHook }) {
   const {
@@ -43,6 +46,7 @@ export default function ReservationsTable({ reservationsHook }) {
     page,
     setPage,
     updateBooking,
+    changeSchedule,
     teachers,
     loadingTeachers,
     fetchTeachers,
@@ -53,8 +57,22 @@ export default function ReservationsTable({ reservationsHook }) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [selectedBooking, setSelectedBooking] = useState(null);
 
+  const [isScheduleDialogOpen, setIsScheduleDialogOpen] = useState(false);
+  const [selectedScheduleBooking, setSelectedScheduleBooking] = useState(null);
+
+  const [loadingItemId, setLoadingItemId] = useState(null);
+
+  const { getLiveClassToken } = useLiveClassToken();
+
+  const handleMeetingClick = async (bookingId, bookingType = "booking") => {
+    setLoadingItemId(bookingId);
+    await getLiveClassToken({ bookingId, bookingType });
+    setLoadingItemId(null);
+  };
+
   const t = useTranslations();
   const locale = t("locale");
+  const router = useRouter();
 
   const debouncedSearch = useDebounce(search, 500);
 
@@ -92,8 +110,8 @@ export default function ReservationsTable({ reservationsHook }) {
       label: t("Reservations.table.hours"),
     },
     {
-      key: "meeting",
-      label: t("Reservations.table.meeting"),
+      key: "url",
+      label: t("OnlinePackageBookings.view.url"),
     },
     {
       key: "actions",
@@ -128,6 +146,16 @@ export default function ReservationsTable({ reservationsHook }) {
     setSelectedBooking(null);
   };
 
+  const handleOpenScheduleDialog = (booking) => {
+    setSelectedScheduleBooking(booking);
+    setIsScheduleDialogOpen(true);
+  };
+
+  const handleCloseScheduleDialog = () => {
+    setIsScheduleDialogOpen(false);
+    setSelectedScheduleBooking(null);
+  };
+
   const handleSuccess = () => {
     const formattedStartDate = startDate ? format(startDate, "yyyy-MM-dd") : "";
     const formattedEndDate = endDate ? format(endDate, "yyyy-MM-dd") : "";
@@ -138,10 +166,6 @@ export default function ReservationsTable({ reservationsHook }) {
       formattedStartDate,
       formattedEndDate,
     );
-  };
-
-  const handleMeetingClick = (meetingUrl) => {
-    window.open(meetingUrl, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -242,7 +266,7 @@ export default function ReservationsTable({ reservationsHook }) {
               </TableCell>
             </TableRow>
           ) : (
-            data?.map((item, index) => (
+            data?.map((item) => (
               <TableRow key={item.id}>
                 <TableCell className="font-medium text-card-foreground/80">
                   {item.user_name}
@@ -268,17 +292,29 @@ export default function ReservationsTable({ reservationsHook }) {
                 <TableCell className="font-medium text-card-foreground/80">
                   {item.hours}
                 </TableCell>
-                <TableCell className="text-card-foreground/80">
+                <TableCell className="font-medium text-card-foreground/80">
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => handleMeetingClick(item.meeting)}
+                    onClick={() => handleMeetingClick(item.id, "individual")}
+                    disabled={loadingItemId === item.id}
                     className="flex items-center gap-2"
                   >
-                    <ExternalLink className="w-4 h-4" />
-                    {t("Reservations.table.joinMeeting")}
+                    {loadingItemId === item.id ? (
+                      <CircularProgress
+                        value="50"
+                        color="primary"
+                        loading
+                        size="xs"
+                        className="w-4 h-4"
+                      />
+                    ) : (
+                      <ExternalLink className="w-4 h-4" />
+                    )}
+                    {t("OnlinePackageBookings.view.url")}
                   </Button>
                 </TableCell>
+
                 <TableCell className="text-card-foreground/80">
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
@@ -298,6 +334,26 @@ export default function ReservationsTable({ reservationsHook }) {
                         {t("Reservations.table.ActionCenter.title")}
                       </DropdownMenuLabel>
                       <DropdownMenuSeparator />
+                      <DropdownMenuItem
+                        className="cursor-pointer"
+                        onClick={() => router.push(`/${locale}/show-online-reservations/${item.id}/recordings`)}
+                      >
+                        <Icon
+                          icon="heroicons:video-camera"
+                          className="h-4 w-4 mx-2"
+                        />
+                        {t("OnlinePackageBookings.view.recordingsTitle")}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        className="cursor-pointer"
+                        onClick={() => handleOpenScheduleDialog(item)}
+                      >
+                        <Icon
+                          icon="heroicons:clock"
+                          className="h-4 w-4 mx-2"
+                        />
+                        {t("Reservations.table.ActionCenter.changeSchedule")}
+                      </DropdownMenuItem>
                       <DropdownMenuItem
                         className="cursor-pointer"
                         onClick={() => handleOpenDialog(item)}
@@ -326,6 +382,15 @@ export default function ReservationsTable({ reservationsHook }) {
         teachers={teachers}
         loadingTeachers={loadingTeachers}
         fetchTeachers={fetchTeachers}
+        onSuccess={handleSuccess}
+      />
+
+      {/* Change Schedule Dialog */}
+      <ChangeScheduleDialog
+        isOpen={isScheduleDialogOpen}
+        onClose={handleCloseScheduleDialog}
+        booking={selectedScheduleBooking}
+        changeSchedule={changeSchedule}
         onSuccess={handleSuccess}
       />
       <ToastContainer />

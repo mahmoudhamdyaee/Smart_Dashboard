@@ -26,6 +26,8 @@
     "ShowOnlinePackages": "عرض الباقات الاونلاين",
     "AddOnlinePackage": "اضافة باقة اونلاين",
     "ShowOnlinePackagesBookings": "عرض حجوزات الباقات",
+    "AdminMeetings": "اجتماعات خارجية",
+    "AllRecordings": "تسجيلات الحصص",
     "SendNotifications": "ارسال اشعارات",
     "ShowTeacherStatistics": "عرض إحصائيات المدرسين",
     "BookSolutions": "حل الكتب المدرسية",
@@ -86,6 +88,7 @@
     "SuperTeachers": "معلمين الكورسات المسجله",
     "ShowSuperTeachers": "عرض  معلمين الكورسات المسجله",
     "AddSuperTeacher": "اضافة معلم متميز",
+    "ProfitArchive": "أرشيف الأرباح",
     "PrivateTeachers": "المعلمين الحضوري",
     "ShowPrivateTeachers": "عرض المعلمين الحضوري",
     "AddPrivateTeacher": "اضافة معلم حضوري",
@@ -316,7 +319,21 @@
       "edit": "تعديل",
       "courseName": "اسم الكورس",
       "editSchedule": "تعديل الحصة",
-      "cancel": "إلغاء"
+      "cancel": "إلغاء",
+      "viewRecordings": "عرض التسجيلات",
+      "recordingsTitle": "تسجيلات الحصة",
+      "noRecordings": "لا توجد تسجيلات متوفرة حالياً",
+      "duration": "المدة",
+      "startedAt": "تاريخ البدء",
+      "endedAt": "تاريخ الانتهاء",
+      "play": "تشغيل",
+      "statusProcessing": "جاري تجهيز التسجيل...",
+      "statusCompleted": "مكتمل",
+      "statusFailed": "التسجيل غير متوفر",
+      "recordingId": "التسجيل",
+      "retry": "إعادة المحاولة",
+      "unauthorized": "غير مصرح لك بمشاهدة هذا التسجيل",
+      "playbackError": "فشل التشغيل. جاري التحديث..."
     },
     "form": {
       "editSchedule": "تعديل جدول الحصة",
@@ -1481,6 +1498,11 @@
       }
     }
   },
+  "CurrentTerm": {
+    "firstTerm": "الترم الأول",
+    "secondTerm": "الترم الثاني",
+    "endsOn": "ينتهي في"
+  },
   "Settings": {
     "title": "الإعدادات",
     "form": {
@@ -1504,6 +1526,8 @@
       "footer_description_ar": "الوصف (العربية)",
       "logo": "الشعار",
       "logo_mobile": "شعار الهاتف",
+      "first_term_end_date": "تاريخ انتهاء الترم الأول",
+      "second_term_end_date": "تاريخ انتهاء الترم الثاني",
       "placeholders": {
         "primary_phone": "رقم التليفون الاول",
         "secondary_phone": "رقم التليفون الثاني",
@@ -1520,7 +1544,9 @@
         "x": "أدخل رابط إكس...",
         "whatsapp": "أدخل رقم الواتس اب...",
         "footer_description": "أدخل الوصف بالإنجليزية...",
-        "footer_description_ar": "أدخل الوصف بالعربية..."
+        "footer_description_ar": "أدخل الوصف بالعربية...",
+        "first_term_end_date": "أدخل تاريخ انتهاء الترم الأول...",
+        "second_term_end_date": "أدخل تاريخ انتهاء الترم الثاني..."
       }
     },
     "toast": {
@@ -2210,6 +2236,8 @@
     "NoImages": "لا توجد صور."
   },
   "Reservations": {
+    "reschedule": "تعديل الميعاد",
+    "cannotReschedulePassed": "لا يمكن تعديل ميعاد حجز انتهى",
     "total": "إجمالي الحجوزات",
 
     "propertyMap": "لينك العقار",
@@ -2257,8 +2285,23 @@
         "markascompleted": "وضع علامة كمكتمل",
         "cancel": "إلغاء الحجز",
         "delete": "حذف الحجز",
-        "updateUrlTeacher": "تحديث الرابط/المعلم"
+        "updateUrlTeacher": "تحديث المعلم",
+        "changeSchedule": "تغيير الميعاد"
       }
+    },
+    "scheduleDialog": {
+      "title": "تغيير الميعاد",
+      "date": "التاريخ",
+      "startTime": "وقت البدء",
+      "endTime": "وقت الانتهاء",
+      "hours": "عدد الساعات",
+      "oneHour": "ساعة واحدة",
+      "twoHours": "ساعتان",
+      "save": "حفظ",
+      "updating": "جاري التحديث...",
+      "cancel": "إلغاء",
+      "dateRequired": "التاريخ مطلوب",
+      "startTimeRequired": "وقت البدء مطلوب"
     },
     "dialog": {
       "title": "تحديث الحجز",
@@ -2548,6 +2591,7 @@
         "title": "الإجراءات",
         "edit": "تعديل",
         "show": "عرض التفاصيل",
+        "clearBalance": "تصفير الرصيد",
         "delete": "حذف"
       }
     },
@@ -2655,12 +2699,47 @@
       "cancelButtonText": "إلغاء",
       "confirmButtonText": "حذف",
       "loadingText": "جاري الحذف ..."
+    },
+    "clearSingleDialog": {
+      "title": "تصفير رصيد المدرس",
+      "description": "هل أنت متأكد من تصفير رصيد المدرس ({name})؟ سيتم حذف جميع الحجوزات والمبيعات والأرباح التابعة له نهائياً.",
+      "cancel": "إلغاء",
+      "confirm": "تأكيد التصفير",
+      "loading": "جاري تصفير الرصيد..."
+    }
+  },
+  "ProfitArchive": {
+    "title": "أرشيف أرباح الكورسات المسجلة",
+    "total": "إجمالي المعلمين",
+    "searchPlaceholder": "ابحث عن اسم المعلم",
+    "table": {
+      "name": "اسم المعلم",
+      "courses_profit": "أرباح الكورسات",
+      "books_profit": "أرباح المذكرات",
+      "total": "إجمالي الأرباح",
+      "cleared_at": "تاريخ التصفير",
+      "noArchives": "لا يوجد أرشيف"
     }
   },
   "onlineTeacher": {
     "total": "إجمالي عدد المعلمين الأونلاين",
     "searchPlaceholder": "ابحث عن اسم المعلم الأونلاين",
     "title": "المعلمين الأونلاين",
+    "clearAllBalances": "تصفير أرصدة المدرسين الأونلاين",
+    "clearAllDialog": {
+      "title": "تصفير أرصدة المدرسين الأونلاين",
+      "description": "هل أنت متأكد من تصفير أرصدة جميع مدرسين الكورسات الأونلاين؟ لا يمكن التراجع عن هذه العملية.",
+      "cancel": "إلغاء",
+      "confirm": "تأكيد تصفير الأرصدة",
+      "loading": "جاري التصفير..."
+    },
+    "clearSingleDialog": {
+      "title": "تصفير رصيد المدرس",
+      "description": "هل أنت متأكد من تصفير رصيد المدرس ({name})؟ سيتم حذف الحجوزات والمبيعات والأرباح التابعة له نهائياً.",
+      "cancel": "إلغاء",
+      "confirm": "تأكيد التصفير",
+      "loading": "جاري تصفير الرصيد..."
+    },
     "EditSuperTeachers": {
       "title": "تعديل معلم أونلاين",
       "selectKey": "اختر المادة",
@@ -2693,7 +2772,8 @@
         "descEn": "أدخل وصف المعلم بالإنجليزية",
         "descAr": "أدخل وصف المعلم بالعربية",
         "yearsOfExp": "أدخل عدد سنوات الخبرة",
-        "videoProfitRate": "أدخل معدل الأرباح من الفيديوهات"
+        "videoProfitRate": "أدخل معدل الأرباح من الفيديوهات",
+        "supervisedTeachers": "اختر المدرسين المشرف عليهم"
       },
       "formErrors": {
         "passwordLength": "يجب أن تكون كلمة المرور 8 أحرف على الأقل",
@@ -2716,7 +2796,8 @@
       "name": "الاسم",
       "image": "الصورة الشخصية",
       "yearsOfExp": "سنوات الخبرة",
-      "videoProfitRate": "معدل الأرباح من الفيديو"
+      "videoProfitRate": "معدل الأرباح من الفيديو",
+      "supervisedTeachers": "المدرسين المشرف عليهم"
     },
     "toast": {
       "update": "تم تحديث المعلم الأونلاين بنجاح",
@@ -2736,19 +2817,45 @@
       "city": "المدينة",
       "addressinput": "العنوان",
       "save": "حفظ",
-      "cancel": "الغاء"
+      "cancel": "الغاء",
+      "selectOnlineTeacher": "اختر المدرس الأونلاين",
+      "placeholderOnlineTeacher": "اختر مدرس أونلاين...",
+      "bookingDate": "تاريخ الحجز",
+      "availableSlots": "المواعيد المتاحة",
+      "loadingSlots": "جاري تحميل المواعيد المتاحة...",
+      "noSlotsAvailable": "لا توجد مواعيد متاحة لهذا المدرس في التاريخ المحدد.",
+      "fullTwoHours": "ساعتين كاملتين",
+      "firstHour": "الساعة الأولى",
+      "secondHour": "الساعة الثانية",
+      "oneHour": "ساعة واحدة",
+      "selectTeacherError": "يرجى اختيار المدرس الأونلاين",
+      "selectDateError": "يرجى اختيار تاريخ الحجز",
+      "selectSlotError": "يرجى اختيار الموعد المتاح",
+      "paymentLinkTitle": "رابط دفع الفاتورة",
+      "copyLink": "نسخ الرابط",
+      "copiedLink": "تم النسخ!",
+      "copySuccess": "تم نسخ رابط الدفع بنجاح",
+      "close": "إغلاق"
     },
     "total": "اجمالي عدد الطلاب",
     "title": "الطلاب",
     "deleteAll": {
       "button": "حذف جميع الطلاب",
       "dialogTitle": "حذف جميع الطلاب",
+      "dialogTitleWithType": "حذف جميع طلاب {type}",
       "dialogDescription": "يرجى إدخال كلمة السر لتأكيد حذف جميع الطلاب. هذا الإجراء لا يمكن التراجع عنه وسيتم مسح جميع بيانات الطلاب نهائياً.",
+      "dialogDescriptionWithType": "سيتم حذف جميع طلاب {type}. يرجى إدخال كلمة السر للتأكيد، هذا الإجراء لا يمكن التراجع عنه وسيتم مسح جميع بيانات الطلاب نهائياً.",
       "passwordPlaceholder": "أدخل كلمة السر للتأكيد",
       "cancelButtonText": "إلغاء",
       "confirmButtonText": "حذف الكل",
       "loadingText": "جاري حذف الجميع...",
-      "passwordRequired": "كلمة السر مطلوبة للتأكيد"
+      "passwordRequired": "كلمة السر مطلوبة للتأكيد",
+      "types": {
+        "online": "الكورسات الاونلاين",
+        "recorded": "الكورسات المسجلة",
+        "branch": "الكورسات الحضورية",
+        "home": "الكورسات المنزلية"
+      }
     },
     "exportExcel": {
       "button": "تحميل جدول الطلاب",
@@ -2850,6 +2957,7 @@
       "perMonth": "لكل شهر",
       "course": "مادة",
       "package": "باقة",
+      "online": "أونلاين",
       "primarySchool": "المرحلة الابتدائية",
       "preparatorySchool": "المرحلة المتوسطة",
       "highSchool": "المرحلة الثانوية"
@@ -2982,6 +3090,7 @@
       }
     },
     "toast": {
+      "store": "تم إضافة المذكرة بنجاح!",
       "update": "تم تحديث المذكرة بنجاح!",
       "delete": "تم حذف المذكرة بنجاح!"
     },
@@ -3197,6 +3306,21 @@
     "passwordRequired": "رقم المرور مطلوب"
   },
   "BookTeachers": {
+    "clearAllBalances": "تصفير أرصدة مدرسين الكورسات المسجلة",
+    "clearAllDialog": {
+      "title": "تصفير أرصدة مدرسين الكورسات المسجلة",
+      "description": "هل أنت متأكد من تصفير أرصدة جميع مدرسين الكورسات المسجلة؟ سيؤدي ذلك لمسح جميع معاملات المحفظة ومبيعات الكتب والكورسات والأرباح نهائياً ولا يمكن التراجع عن هذه العملية.",
+      "cancel": "إلغاء",
+      "confirm": "تأكيد تصفير الأرصدة",
+      "loading": "جاري التصفير..."
+    },
+    "clearSingleDialog": {
+      "title": "تصفير رصيد المدرس",
+      "description": "هل أنت متأكد من تصفير رصيد المدرس ({name})؟ سيتم حذف جميع معاملات مبيعات الكتب والأرباح التابعة له نهائياً.",
+      "cancel": "إلغاء",
+      "confirm": "تأكيد التصفير",
+      "loading": "جاري تصفير الرصيد..."
+    },
     "title": "معلمين المذكرات",
     "EditBookTeachers": {
       "title": "تعديل معلم المذكرات"
@@ -3719,6 +3843,11 @@
   },
   "settlements": {
     "archive_title": "أرشيف تسويات المعلمين",
+    "subtitle": "إدارة تسويات وأرصدة المدرسين الأونلاين شهرياً",
+    "teachingProfit": "ربح التدريس",
+    "supervisorProfit": "أرباح الإشراف",
+    "supervisorBadge": "مشرف",
+    "monthWarning": "سيتم تسوية بيانات شهر [{month}] فقط",
     "platformAccount": "حساب المنصة ",
     "academyAccount": "حساب معهد اسكندرية ",
     "totalPrice": "حساب المدرسين",
@@ -3730,6 +3859,7 @@
     "cancel": "إلغاء",
     "confirmMessage": "هل أنت متأكد أنك تريد تسوية هذا الحساب؟",
     "filters": {
+      "month": "شهر التسوية",
       "name": "الاسم",
       "date": "التاريخ",
       "searchByName": "البحث باسم المعلم",
@@ -3756,7 +3886,27 @@
       "middle": "المتوسط",
       "high": "الثانوي",
       "total": "السعر الإجمالي",
-      "price": "السعر"
+      "price": "السعر",
+      "teachingProfit": "ربح التدريس",
+      "supervisorProfit": "الإشراف",
+      "totalDue": "المستحق الكلي",
+      "advancePaid": "السلفة",
+      "netDue": "الصافي",
+      "addAdvance": "سلفة"
+    },
+    "advances": {
+      "title": "إضافة سلفة للمدرس",
+      "amount": "مبلغ السلفة",
+      "amountPlaceholder": "أدخل المبلغ...",
+      "notes": "ملاحظات (اختياري)",
+      "notesPlaceholder": "سبب السلفة...",
+      "monthNotice": "ستُسجّل هذه السلفة لشهر",
+      "save": "حفظ السلفة",
+      "cancel": "إلغاء",
+      "submitting": "جاري الحفظ...",
+      "amountRequired": "يرجى إدخال مبلغ سلفة صحيح أكبر من صفر",
+      "errorExceedLimit": "مبلغ السلفة يقتطع من الصافي المتاح لنفس الشهر ولا يمكن تجاوزه.",
+      "failed": "حدث خطأ غير متوقع أثناء إضافة السلفة."
     },
     "toast": {
       "success": "تمت معالجة جميع التسويات بنجاح.",
@@ -3891,6 +4041,125 @@
     "table": {},
     "toast": {
       "fetchError": "فشل في جلب بيانات حجوزات الباقات"
+    }
+  },
+  "AdminMeetings": {
+    "title": "اجتماعات خارجية",
+    "createMeeting": "إنشاء اجتماع جديد",
+    "editMeeting": "تعديل الاجتماع",
+    "meetingDetails": "تفاصيل الاجتماع",
+    "searchPlaceholder": "ابحث عن اسم الاجتماع...",
+    "selectDate": "اختر التاريخ",
+    "selectStatus": "اختر الحالة",
+    "noData": "لا توجد اجتماعات متاحة.",
+    "table": {
+      "title": "عنوان الاجتماع",
+      "date": "التاريخ",
+      "startTime": "وقت البدء",
+      "endTime": "وقت الانتهاء",
+      "status": "الحالة",
+      "roomName": "اسم الغرفة",
+      "actions": "الإجراءات",
+      "ActionCenter": {
+        "title": "مركز الإجراءات",
+        "view": "عرض التفاصيل",
+        "edit": "تعديل",
+        "delete": "حذف",
+        "joinAsAdmin": "دخول كأدمن",
+        "copyTeacherLink": "نسخ رابط المعلم",
+        "copyStudentLink": "نسخ رابط الطالب"
+      }
+    },
+    "form": {
+      "title": "عنوان الاجتماع",
+      "date": "تاريخ الاجتماع",
+      "startTime": "وقت البدء",
+      "endTime": "وقت الانتهاء",
+      "teachers": "المعلمين المشاركين",
+      "students": "الطلاب المشاركين",
+      "status": "حالة الاجتماع",
+      "placeholders": {
+        "title": "أدخل عنوان الاجتماع",
+        "teachers": "اختر المعلمين",
+        "students": "اختر الطلاب",
+        "status": "اختر الحالة"
+      },
+      "errors": {
+        "titleRequired": "عنوان الاجتماع مطلوب",
+        "dateRequired": "تاريخ الاجتماع مطلوب",
+        "startTimeRequired": "وقت البدء مطلوب",
+        "endTimeRequired": "وقت الانتهاء مطلوب"
+      },
+      "submit": "حفظ الاجتماع",
+      "updating": "جاري التحديث...",
+      "creating": "جاري الإنشاء..."
+    },
+    "details": {
+      "infoTitle": "معلومات الاجتماع",
+      "assignedTeachers": "المعلمون المسندون",
+      "assignedStudents": "الطلاب المسندون",
+      "teacherUrl": "رابط دخول المعلم",
+      "studentUrl": "رابط دخول الطالب",
+      "copyLink": "نسخ الرابط",
+      "copied": "تم النسخ!",
+      "joinAsAdmin": "دخول الاجتماع كـ الأدمن"
+    },
+    "status": {
+      "active": "نشط",
+      "scheduled": "مجدول",
+      "upcoming": "قادم",
+      "completed": "مكتمل",
+      "cancelled": "ملغى"
+    },
+    "toast": {
+      "createSuccess": "تم إنشاء الاجتماع بنجاح.",
+      "updateSuccess": "تم تحديث الاجتماع بنجاح.",
+      "deleteSuccess": "تم حذف الاجتماع بنجاح.",
+      "copySuccess": "تم نسخ الرابط بنجاح."
+    },
+    "deleteDialog": {
+      "title": "حذف الاجتماع",
+      "description": "هل أنت متأكد من أنك تريد حذف هذا الاجتماع؟ لا يمكن التراجع عن هذا الإجراء.",
+      "confirm": "حذف",
+      "cancel": "إلغاء",
+      "loading": "جاري الحذف..."
+    }
+  },
+  "AllRecordings": {
+    "title": "جميع التسجيلات",
+    "searchPlaceholder": "البحث باسم المدرس أو الطالب...",
+    "selectType": "تصفية حسب نوع الجلسة",
+    "selectDate": "تصفية حسب التاريخ",
+    "downloadVideo": "تحميل الفيديو",
+    "downloadAudio": "تحميل الصوت",
+    "downloadTranscript": "تحميل النص",
+    "transcriptTitle": "التفريغ الصوتي",
+    "copiedSuccess": "تم نسخ النص بنجاح",
+    "noTranscript": "لا يوجد نص تفريغ متاح.",
+    "noRecordings": "لا توجد تسجيلات تطابق خيارات البحث",
+    "selectStatus": "تصفية حسب الحالة",
+    "types": {
+      "all": "جميع الأنواع",
+      "package_item": "حصة باقة أونلاين",
+      "individual": "حجز فردي أونلاين",
+      "admin_meeting": "اجتماع خارجى"
+    },
+    "status": {
+      "all": "جميع الحالات",
+      "completed": "مكتمل",
+      "processing": "جاري التصدير",
+      "failed": "فشل"
+    },
+    "table": {
+      "id": "#",
+      "type": "نوع الجلسة",
+      "bookingId": "رقم الجلسة",
+      "duration": "المدة",
+      "status": "الحالة",
+      "date": "تاريخ التسجيل",
+      "actions": "العمليات",
+      "teacher": "المدرس",
+      "students": "الطلاب"
     }
   }
 }

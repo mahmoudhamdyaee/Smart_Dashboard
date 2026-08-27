@@ -10,9 +10,12 @@ import { useEffect, useState } from "react";
 import { useStudentsHook } from "../../hooks/useStudentsHook";
 import { Icon } from "@iconify/react";
 import Select from "react-select";
-import { Checkbox } from "@/components/ui/checkbox";
-import { ToastContainer } from "react-toastify";
+import { toast, ToastContainer } from "react-toastify";
 import { useParams } from "next/navigation";
+import { generateSlotOptions } from "./lib/subscribeStudentHelpers";
+import BackendSearchSelect from "@/components/ui/backend-search-select";
+import { useDebounce } from "@/hooks/useDebounce";
+import PaymentModal from "./PaymentModal";
 
 export default function SubscribeStudentForm() {
   const {
@@ -37,6 +40,13 @@ export default function SubscribeStudentForm() {
     loadingPackages,
     citiesData,
     loadingCites,
+    onlineTeachersData,
+    loadingOnlineTeachers,
+    getOnlineTeachers,
+    availabilitySlots,
+    loadingAvailability,
+    getTeacherAvailability,
+    bookOnlineLesson,
   } = useStudentsHook();
 
   const locale = t("locale");
@@ -48,18 +58,34 @@ export default function SubscribeStudentForm() {
   const [subscriptionType, setSubscriptionType] = useState(null);
   const [selectedPackageType, setSelectedPackageType] = useState(null);
   const [isAddressModalOpen, setIsAddressModalOpen] = useState(false);
-  // console.log("this is cities data", citiesData);
+
+  // Online booking state
+  const [selectedOnlineTeacher, setSelectedOnlineTeacher] = useState(null);
+  const [selectedDate, setSelectedDate] = useState("");
+  const [selectedSlot, setSelectedSlot] = useState(null);
+  const [teacherSearch, setTeacherSearch] = useState("");
+  const debouncedTeacherSearch = useDebounce(teacherSearch, 500);
+
+  // Payment Link Popup Modal state
+  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
+  const [paymentInvoiceUrl, setPaymentInvoiceUrl] = useState("");
+  const [isCopied, setIsCopied] = useState(false);
 
   useEffect(() => {
     getCurrentData(id);
   }, [id, locale]);
 
+  // Fetch online teachers when subscriptionType is 3 (Online) or search term changes
+  useEffect(() => {
+    if (subscriptionType === 3) {
+      getOnlineTeachers(debouncedTeacherSearch, id);
+    }
+  }, [subscriptionType, debouncedTeacherSearch, id]);
+
   // Fetch courses only when currentData is available
   useEffect(() => {
     if (currentData?.grade_id !== undefined) {
       const specialityValue = currentData?.specialty ?? "";
-
-      // console.log("Fetching packages with specialty:", specialityValue);
 
       getCourses(currentData.grade_id, locale);
       getPackages(currentData.grade_id, specialityValue, locale);
@@ -68,13 +94,58 @@ export default function SubscribeStudentForm() {
 
   const onSubmit = (values) => {
     values.user_id = id;
+
+    if (subscriptionType === 3) {
+      if (!selectedOnlineTeacher) {
+        toast.error(t("Students.subscribe.selectTeacherError"));
+        return;
+      }
+      if (!selectedDate) {
+        toast.error(t("Students.subscribe.selectDateError"));
+        return;
+      }
+      if (!selectedSlot) {
+        toast.error(t("Students.subscribe.selectSlotError"));
+        return;
+      }
+
+      const onlinePayload = {
+        user_id: id,
+        teacher_id: selectedOnlineTeacher.value,
+        date: selectedDate,
+        start_time: selectedSlot.start_time,
+        hours: selectedSlot.hours,
+      };
+
+      bookOnlineLesson(onlinePayload, locale, (invoiceUrl) => {
+        reset({
+          subscription_options: null,
+          course_id: null,
+          package_id: null,
+          subscription_type: null,
+          custom_price: "",
+          city: null,
+          address: "",
+        });
+        setSubscriptionType(null);
+        setSelectedOnlineTeacher(null);
+        setSelectedDate("");
+        setSelectedSlot(null);
+
+        if (invoiceUrl) {
+          setPaymentInvoiceUrl(invoiceUrl);
+          setIsPaymentModalOpen(true);
+        }
+      });
+      return;
+    }
+
     const formData = {
       ...values,
       status: packagesPaymentType,
       status: coursesPaymentType,
     };
 
-    // console.log(formData);
     activateData(formData, locale, () => {
       reset({
         subscription_options: null,
@@ -98,6 +169,7 @@ export default function SubscribeStudentForm() {
   const subscriptionOptions = [
     { value: 1, label: t("Students.options.course") },
     { value: 2, label: t("Students.options.package") },
+    { value: 3, label: t("Students.options.online") },
   ];
 
   // console.log("This is speciality", currentData?.specialty);
@@ -127,7 +199,7 @@ export default function SubscribeStudentForm() {
                   onChange={(selectedOption) => {
                     onChange(selectedOption ? selectedOption.value : "");
                     setSubscriptionType(
-                      selectedOption ? selectedOption.value : ""
+                      selectedOption ? selectedOption.value : "",
                     );
                     reset({
                       course_id: null,
@@ -254,7 +326,7 @@ export default function SubscribeStudentForm() {
                     step="0.01"
                     min="0"
                     placeholder={t(
-                      "Students.StoreStudents.placeholders.customPrice"
+                      "Students.StoreStudents.placeholders.customPrice",
                     )}
                     id="custom_price"
                     {...register("custom_price", {
@@ -358,7 +430,7 @@ export default function SubscribeStudentForm() {
                     step="0.01"
                     min="0"
                     placeholder={t(
-                      "Students.StoreStudents.placeholders.customPrice"
+                      "Students.StoreStudents.placeholders.customPrice",
                     )}
                     id="custom_price"
                     {...register("custom_price", {
@@ -379,6 +451,280 @@ export default function SubscribeStudentForm() {
                     <Label htmlFor="custom_price" className="text-red-600 mt-2">
                       {t("Students.StoreStudents.formErrors.priceMin")}
                     </Label>
+                  )}
+                </div>
+              )}
+            </>
+          )}
+
+          {/* Online Teacher handling */}
+          {subscriptionType === 3 && (
+            <>
+              {/* Online Teacher select with Backend Search */}
+              <div className="col-span-2 flex flex-col gap-2">
+                <Label htmlFor="online_teacher_id">
+                  {t("Students.subscribe.selectOnlineTeacher")}
+                </Label>
+                <BackendSearchSelect
+                  placeholder={t("Students.subscribe.placeholderOnlineTeacher")}
+                  searchPlaceholder={t(
+                    "Students.subscribe.placeholderOnlineTeacher",
+                  )}
+                  options={onlineTeachersData || []}
+                  loading={loadingOnlineTeachers}
+                  onSearchChange={(val) => setTeacherSearch(val)}
+                  onValueChange={(val) => {
+                    const foundTeacher = (onlineTeachersData || []).find(
+                      (item) => String(item.id || item.value) === String(val),
+                    );
+                    const teacherObj = foundTeacher || { value: val, id: val };
+                    setSelectedOnlineTeacher(teacherObj);
+                    setSelectedSlot(null);
+                    if (val && selectedDate) {
+                      getTeacherAvailability(val, selectedDate);
+                    }
+                  }}
+                />
+              </div>
+
+              {/* Date select */}
+              <div className="col-span-2 flex flex-col gap-2">
+                <Label htmlFor="booking_date">
+                  {t("Students.subscribe.bookingDate")}
+                </Label>
+                <Input
+                  type="date"
+                  id="booking_date"
+                  min={new Date().toISOString().split("T")[0]}
+                  value={selectedDate}
+                  onChange={(e) => {
+                    const dateVal = e.target.value;
+                    setSelectedDate(dateVal);
+                    setSelectedSlot(null);
+                    if (selectedOnlineTeacher && dateVal) {
+                      getTeacherAvailability(
+                        selectedOnlineTeacher.value,
+                        dateVal,
+                      );
+                    }
+                  }}
+                />
+              </div>
+
+              {/* Available Slots */}
+              {selectedOnlineTeacher && selectedDate && (
+                <div className="col-span-2 flex flex-col gap-3">
+                  <Label className="text-base font-semibold">
+                    {t("Students.subscribe.availableSlots")}
+                  </Label>
+                  {loadingAvailability ? (
+                    <div className="flex items-center gap-2 text-sm text-gray-500 py-2">
+                      <CircularProgress
+                        value="50"
+                        color="dark"
+                        loading
+                        size="xs"
+                        className="w-5 h-5"
+                      />
+                      {t("Students.subscribe.loadingSlots")}
+                    </div>
+                  ) : availabilitySlots.length === 0 ? (
+                    <div className="text-sm py-3">
+                      {t("Students.subscribe.noSlotsAvailable")}
+                    </div>
+                  ) : (
+                    <div className="flex flex-col gap-4">
+                      {(() => {
+                        const allOptions = generateSlotOptions(
+                          availabilitySlots,
+                          t,
+                        );
+
+                        return availabilitySlots.map((rawSlot, slotIndex) => {
+                          const slotOptions = allOptions.filter((opt) =>
+                            opt.id.startsWith(`${slotIndex}-`),
+                          );
+
+                          if (slotOptions.length === 0) return null;
+
+                          const isTwoHours = slotOptions.length === 3;
+
+                          if (!isTwoHours) {
+                            // Single hour slot
+                            const option = slotOptions[0];
+                            const isSelected = selectedSlot?.id === option.id;
+
+                            return (
+                              <div
+                                key={`slot-container-${slotIndex}`}
+                                className={`border rounded-xl p-3 sm:p-4 transition-all bg-white dark:bg-card shadow-sm ${
+                                  isSelected
+                                    ? "border-primary-500 ring-2 ring-primary-500/20 bg-primary-50/20 dark:bg-primary-950/20 dark:border-primary-500"
+                                    : "border-gray-200 dark:border-slate-800 hover:border-primary-300 dark:hover:border-primary-500"
+                                }`}
+                              >
+                                <button
+                                  type="button"
+                                  onClick={() => setSelectedSlot(option)}
+                                  className={`w-full flex items-center justify-between p-3 rounded-lg border transition-all ${
+                                    isSelected
+                                      ? "border-primary-600 bg-primary-600 text-white font-semibold shadow-sm"
+                                      : "border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/60 hover:bg-primary-50 dark:hover:bg-slate-800 hover:border-primary-300 dark:hover:border-primary-500 text-gray-700 dark:text-gray-200"
+                                  }`}
+                                >
+                                  <div className="flex items-center gap-3">
+                                    <Icon
+                                      icon="lucide:clock"
+                                      className={`w-5 h-5 ${
+                                        isSelected
+                                          ? "text-white"
+                                          : "text-primary-600 dark:text-primary-400"
+                                      }`}
+                                    />
+                                    <div className="text-start">
+                                      <span
+                                        dir="ltr"
+                                        className="text-sm font-semibold block"
+                                      >
+                                        {rawSlot.start_time} -{" "}
+                                        {rawSlot.end_time}
+                                      </span>
+                                    </div>
+                                  </div>
+                                  {isSelected ? (
+                                    <Icon
+                                      icon="lucide:check-circle-2"
+                                      className="w-5 h-5 text-white"
+                                    />
+                                  ) : (
+                                    <div className="w-5 h-5 rounded-full border-2 border-gray-300 dark:border-slate-600" />
+                                  )}
+                                </button>
+                              </div>
+                            );
+                          }
+
+                          // 2-Hour Slot (3 options connected together)
+                          const fullOption = slotOptions.find((opt) =>
+                            opt.id.endsWith("-full"),
+                          );
+                          const h1Option = slotOptions.find((opt) =>
+                            opt.id.endsWith("-h1"),
+                          );
+                          const h2Option = slotOptions.find((opt) =>
+                            opt.id.endsWith("-h2"),
+                          );
+                          const isAnySelected = slotOptions.some(
+                            (opt) => selectedSlot?.id === opt.id,
+                          );
+
+                          return (
+                            <div
+                              key={`slot-container-${slotIndex}`}
+                              className={`border rounded-xl p-4 transition-all bg-white dark:bg-card shadow-sm space-y-3 ${
+                                isAnySelected
+                                  ? "border-primary-500 ring-2 ring-primary-500/20 bg-primary-50/10 dark:bg-primary-950/20 dark:border-primary-500"
+                                  : "border-gray-200 dark:border-slate-800 hover:border-primary-300 dark:hover:border-primary-500"
+                              }`}
+                            >
+                              {/* Header for the 2-Hour slot */}
+                              <div className="flex items-center justify-between pb-2 border-b border-gray-100 dark:border-slate-800">
+                                <div className="flex items-center gap-2">
+                                  <Icon
+                                    icon="lucide:clock"
+                                    className="w-5 h-5 text-primary-600 dark:text-primary-400"
+                                  />
+                                  <span
+                                    dir="ltr"
+                                    className="text-sm font-bold text-gray-800 dark:text-gray-100"
+                                  >
+                                    {rawSlot.start_time} - {rawSlot.end_time}
+                                  </span>
+                                </div>
+                              </div>
+
+                              {/* Connected 3 Options */}
+                              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                                {/* Option 1: Full 2 Hours */}
+                                {fullOption && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setSelectedSlot(fullOption)}
+                                    className={`p-3 rounded-lg border text-center transition-all flex flex-col items-center justify-center gap-1 ${
+                                      selectedSlot?.id === fullOption.id
+                                        ? "border-primary-600 bg-primary-600 text-white font-semibold shadow-md ring-2 ring-primary-600/30"
+                                        : "border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/60 hover:bg-primary-50 dark:hover:bg-slate-800 hover:border-primary-300 dark:hover:border-primary-500 text-gray-700 dark:text-gray-200"
+                                    }`}
+                                  >
+                                    <div className="flex items-center gap-1">
+                                      <span className="text-xs font-bold">
+                                        {t("Students.subscribe.fullTwoHours") ||
+                                          "ساعتين كاملتين"}
+                                      </span>
+                                    </div>
+                                    <span
+                                      dir="ltr"
+                                      className="text-[11px] opacity-90"
+                                    >
+                                      {rawSlot.start_time} - {rawSlot.end_time}
+                                    </span>
+                                  </button>
+                                )}
+
+                                {/* Option 2: First Hour */}
+                                {h1Option && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setSelectedSlot(h1Option)}
+                                    className={`p-3 rounded-lg border text-center transition-all flex flex-col items-center justify-center gap-1 ${
+                                      selectedSlot?.id === h1Option.id
+                                        ? "border-primary-600 bg-primary-600 text-white font-semibold shadow-md ring-2 ring-primary-600/30"
+                                        : "border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/60 hover:bg-primary-50 dark:hover:bg-slate-800 hover:border-primary-300 dark:hover:border-primary-500 text-gray-700 dark:text-gray-200"
+                                    }`}
+                                  >
+                                    <div className="flex items-center gap-1">
+                                      <span className="text-xs font-bold">
+                                        {t("Students.subscribe.firstHour") ||
+                                          "الساعة الأولى"}
+                                      </span>
+                                    </div>
+                                    <span
+                                      dir="ltr"
+                                      className="text-[11px] opacity-90"
+                                    >
+                                      {h1Option.label?.split("(")[0]?.trim()}
+                                    </span>
+                                  </button>
+                                )}
+
+                                {/* Option 3: Second Hour */}
+                                {h2Option && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setSelectedSlot(h2Option)}
+                                    className={`p-3 rounded-lg border text-center transition-all flex flex-col items-center justify-center gap-1 ${
+                                      selectedSlot?.id === h2Option.id
+                                        ? "border-primary-600 bg-primary-600 text-white font-semibold shadow-md ring-2 ring-primary-600/30"
+                                        : "border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/60 hover:bg-primary-50 dark:hover:bg-slate-800 hover:border-primary-300 dark:hover:border-primary-500 text-gray-700 dark:text-gray-200"
+                                    }`}
+                                  >
+                                    <div className="flex items-center gap-1">
+                                      <span className="text-xs font-bold">
+                                        {t("Students.subscribe.secondHour") ||
+                                          "الساعة الثانية"}
+                                      </span>
+                                    </div>
+                                    <span dir="ltr" className="text-[11px] opacity-90">
+                                      {h2Option.label?.split("(")[0]?.trim()}
+                                    </span>
+                                  </button>
+                                )}
+                              </div>
+                            </div>
+                          );
+                        });
+                      })()}
+                    </div>
                   )}
                 </div>
               )}
@@ -480,6 +826,13 @@ export default function SubscribeStudentForm() {
           </div>
         </div>
       )}
+
+      {/* Payment Link Popup Modal */}
+      <PaymentModal
+        isOpen={isPaymentModalOpen}
+        onClose={() => setIsPaymentModalOpen(false)}
+        paymentUrl={paymentInvoiceUrl}
+      />
     </>
   );
 }

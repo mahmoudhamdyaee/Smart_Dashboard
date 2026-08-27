@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { CircularProgress } from "@/components/ui/progress";
 import BooksTable from "./BooksTable";
 import { useBooksHook } from "../hooks/useBooksHook";
+import CurrentTerm from "@/components/CurrentTerm";
 
 export default function ShowBooks() {
   const t = useTranslations();
@@ -11,8 +12,11 @@ export default function ShowBooks() {
 
   return (
     <section className="py-6">
-      <div className="text-2xl font-medium text-default-800 py-8">
-        {t("Books.title")}
+      <div className="flex justify-between items-center py-8">
+        <div className="text-2xl font-medium text-default-800">
+          {t("Books.title")}
+        </div>
+        <CurrentTerm />
       </div>
       <BooksTable />
     </section>

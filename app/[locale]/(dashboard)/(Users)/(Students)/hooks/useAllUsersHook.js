@@ -10,6 +10,7 @@ export const useAllUsersHook = () => {
   const [deleteSubscriptionId, setDeleteSubscriptionId] = useState(null);
   const [pagination, setPagination] = useState(null);
   const [page, setPage] = useState(1);
+  const [typeValue, setTypeValue] = useState(null);
 
   const token = localStorage.getItem("token");
 
@@ -102,9 +103,14 @@ export const useAllUsersHook = () => {
 
 
   // Delete All Students
-  async function deleteAllStudents(password) {
+  async function deleteAllStudents(password, selectedType = typeValue) {
     setDeletingAll(true);
     try {
+      const payload = { password };
+      if (selectedType) {
+        payload.type = selectedType;
+      }
+
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/users/delete-all`,
         {
@@ -114,7 +120,7 @@ export const useAllUsersHook = () => {
             authorization: `Bearer ${token}`,
             "Accept-Language": locale,
           },
-          body: JSON.stringify({ password }),
+          body: JSON.stringify(payload),
         },
       );
 
@@ -129,7 +135,7 @@ export const useAllUsersHook = () => {
           },
         );
         // Refresh the list
-        getData("", 1);
+        getData("", 1, null, null, selectedType);
         setPage(1);
         return { success: true };
       } else {
@@ -241,6 +247,8 @@ export const useAllUsersHook = () => {
     getData,
     page,
     setPage,
+    typeValue,
+    setTypeValue,
     deletingAll,
     exportingExcel,
     deleteAllStudents,

@@ -13,6 +13,9 @@ import Select from "react-select";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Icon } from "@iconify/react";
+import BackendSearchSelect from "@/components/ui/backend-search-select";
+import { useDebounce } from "@/hooks/useDebounce";
+import { Badge } from "@/components/ui/badge";
 
 export default function EditOnlineTeacher() {
   const {
@@ -36,6 +39,9 @@ export default function EditOnlineTeacher() {
     fetchGradesByCourse,
     loadingGrades,
     loadingCourses,
+    getData: getTeachers,
+    data: teachers,
+    loading: loadingTeachers,
   } = useOnlineTeachersHook();
 
   const [imagePreview, setImagePreview] = useState(null);
@@ -43,7 +49,16 @@ export default function EditOnlineTeacher() {
   const [showPassword, setShowPassword] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState(null);
   const [gradeSalaryData, setGradeSalaryData] = useState([]);
-  console.log(uniqueCourseNames);
+  const [teacherSearch, setTeacherSearch] = useState("");
+  const debouncedTeacherSearch = useDebounce(teacherSearch, 500);
+
+  const filteredTeachers = (teachers || []).filter(
+    (t) => String(t.id) !== String(id),
+  );
+
+  useEffect(() => {
+    getTeachers(locale, debouncedTeacherSearch, 1, 100);
+  }, [debouncedTeacherSearch]);
 
   const img = watch("image");
   const locale = t("locale");
@@ -74,7 +89,6 @@ export default function EditOnlineTeacher() {
   // Reset form values with fetched data
   useEffect(() => {
     if (currentData) {
-      console.log(currentData);
       const selectedCourseData = currentData?.courses?.[0]
         ? {
             value: currentData.courses[0].course_name,
@@ -89,12 +103,25 @@ export default function EditOnlineTeacher() {
           teacher_salary: grade.pivot?.teacher_salary ?? "",
         })) || [];
 
+      const initialSupervisedTeachers = Array.isArray(
+        currentData?.supervised_teachers,
+      )
+        ? currentData.supervised_teachers.map((item) =>
+            typeof item === "object" ? item.id : item,
+          )
+        : Array.isArray(currentData?.supervisedTeachers)
+          ? currentData.supervisedTeachers.map((item) =>
+              typeof item === "object" ? item.id : item,
+            )
+          : [];
+
       reset({
         name: currentData?.name,
         email: currentData?.email,
         password: currentData?.password,
         years_of_experience: currentData?.years_of_experience,
         grade_salary: initialGradeSalary,
+        supervised_teachers: initialSupervisedTeachers,
         phone: currentData?.phone,
         video_profit_rate: currentData?.video_profit_rate,
         course_name: selectedCourseData,
@@ -168,7 +195,6 @@ export default function EditOnlineTeacher() {
       grade_salary: gradeSalaryData,
     };
     EditData(id, finalValues, locale);
-    console.log(finalValues);
   };
 
   return (
@@ -475,6 +501,69 @@ export default function EditOnlineTeacher() {
             })}
           </div>
         )}
+
+        {/* Supervised Teachers Select */}
+        <div className="col-span-2 flex flex-col gap-2">
+          <Label htmlFor="supervised_teachers">
+            {t("onlineTeacher.StoreSuperTeachers.supervisedTeachers") ||
+              "المدرسين المشرف عليهم"}
+          </Label>
+          <Controller
+            control={control}
+            name="supervised_teachers"
+            defaultValue={[]}
+            render={({ field: { onChange, value } }) => {
+              const selectedIds = Array.isArray(value) ? value : [];
+              return (
+                <div className="flex flex-col gap-2">
+                  <BackendSearchSelect
+                    placeholder={t(
+                      "onlineTeacher.StoreSuperTeachers.placeholders.supervisedTeachers",
+                    )}
+                    searchPlaceholder={t("onlineTeacher.searchPlaceholder")}
+                    options={filteredTeachers}
+                    loading={loadingTeachers}
+                    onSearchChange={(val) => setTeacherSearch(val)}
+                    onValueChange={(val) => onChange(val)}
+                    value={selectedIds}
+                    isMulti={true}
+                  />
+                  {selectedIds.length > 0 && (
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {selectedIds.map((idVal) => {
+                        const teacherObj = (teachers || []).find(
+                          (t) => String(t.id) === String(idVal),
+                        );
+                        const teacherName = teacherObj?.name ;
+
+                        return (
+                          <Badge
+                            key={idVal}
+                            variant="soft"
+                            color="primary"
+                            className="flex items-center gap-1.5 px-2.5 py-1 text-xs bg-primary/10 hover:bg-primary/10 text-primary hover:text-primary border border-primary/20 rounded-md font-medium"
+                          >
+                            <span>{teacherName}</span>
+                            <Icon
+                              icon="lucide:x"
+                              className="h-3.5 w-3.5 cursor-pointer opacity-70 hover:opacity-100 hover:text-destructive transition-opacity"
+                              onClick={() => {
+                                const updated = selectedIds.filter(
+                                  (item) => String(item) !== String(idVal),
+                                );
+                                onChange(updated);
+                              }}
+                            />
+                          </Badge>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            }}
+          />
+        </div>
 
         {/* Main Image */}
         <div className="col-span-2  flex flex-col gap-2">

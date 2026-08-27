@@ -129,7 +129,7 @@ export default function OnlineSettlementsPage({ hook, session }) {
               </span>
             </p>
             <p>
-              {t("settlements.academyAccount")}:{" "}
+              {t("settlements.academyAccount")}:{" "}aaa
               <span className="font-medium text-black">
                 {settlementOptions?.percentage_45 || 0}
               </span>
