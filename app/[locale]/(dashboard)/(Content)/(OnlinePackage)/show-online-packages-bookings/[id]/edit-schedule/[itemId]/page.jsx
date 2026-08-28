@@ -175,7 +175,7 @@ export default function EditBookingSchedule({ params }) {
               />
             </CommonLabel>
           </div>
-              <div className="col-span-4 max-w-[400px] flex flex-col gap-2">
+          <div className="col-span-4 max-w-[400px] flex flex-col gap-2">
             <CommonLabel
               label={t("OnlinePackageBookings.view.TeacherName")}
               htmlFor="teacher_id"
@@ -208,7 +208,11 @@ export default function EditBookingSchedule({ params }) {
           </div>
 
           <div className="md:col-span-2 pt-6">
-            <Button type="submit" className="min-w-[115px]" disabled={isPending}>
+            <Button
+              type="submit"
+              className="min-w-[115px]"
+              disabled={isPending}
+            >
               {isPending ? (
                 <span className="flex items-center gap-2">
                   <CircularProgress
@@ -231,4 +235,3 @@ export default function EditBookingSchedule({ params }) {
     </section>
   );
 }
-

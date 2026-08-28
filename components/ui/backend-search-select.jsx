@@ -138,7 +138,9 @@ const BackendSearchSelect = React.forwardRef(
               className,
             )}
           >
-            <span className="truncate flex-1 min-w-0 text-start">{getDisplayLabel()}</span>
+            <span className="truncate flex-1 min-w-0 text-start">
+              {getDisplayLabel()}
+            </span>
             <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50 ltr:ml-2 rtl:mr-2" />
           </Button>
         </DropdownMenuTrigger>
