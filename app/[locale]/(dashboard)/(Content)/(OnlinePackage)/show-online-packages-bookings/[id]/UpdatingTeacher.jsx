@@ -64,6 +64,14 @@ export default function UpdatingTeacher({
             </Button>
             <Button
               size="sm"
+              variant="destructive"
+              disabled={isPending}
+              onClick={() => handleSaveTeacher(null)}
+            >
+              {t("OnlinePackageBookings.view.removeTeacher")}
+            </Button>
+            <Button
+              size="sm"
               variant="outline"
               disabled={isPending}
               onClick={() => {

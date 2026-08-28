@@ -62,6 +62,25 @@ export default function UpdateBookingDialog({
     }
   };
 
+  const handleRemoveTeacher = async () => {
+    if (!booking) return;
+
+    setUpdating(true);
+    try {
+      const result = await updateBooking(
+        booking.id,
+        null,
+      );
+
+      if (result.success) {
+        onClose();
+        onSuccess();
+      }
+    } finally {
+      setUpdating(false);
+    }
+  };
+
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent size="lg">
@@ -91,7 +110,7 @@ export default function UpdateBookingDialog({
           </div>
         </div>
 
-        <DialogFooter dir="rtl">
+        <DialogFooter dir="rtl" className="flex gap-2">
           <Button onClick={handleUpdate} disabled={updating}>
             {updating ? (
               <>
@@ -108,9 +127,16 @@ export default function UpdateBookingDialog({
               t("Reservations.dialog.update")
             )}
           </Button>
-                <Button variant="outline" onClick={onClose} disabled={updating}>
-                  {t("Reservations.dialog.cancel")}
-                </Button>
+          <Button
+            variant="destructive"
+            onClick={handleRemoveTeacher}
+            disabled={updating}
+          >
+            {t("Reservations.dialog.removeTeacher")}
+          </Button>
+          <Button variant="outline" onClick={onClose} disabled={updating}>
+            {t("Reservations.dialog.cancel")}
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
