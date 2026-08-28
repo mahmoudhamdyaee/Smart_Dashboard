@@ -9,7 +9,6 @@ import {
 } from "@/components/ui/table";
 import { Icon } from "@iconify/react";
 import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,27 +20,31 @@ import {
 import { Card } from "@/components/ui/card";
 import { CircularProgress } from "@/components/ui/progress";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
+import { useRouter, useParams, useSearchParams } from "next/navigation";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import "react-toastify/dist/ReactToastify.css";
 import { useCoursesHook } from "../../hooks/useCoursesHook";
-import { Switch } from "@/components/ui/switch";
-import { useParams } from "next/navigation";
-import { useEffect } from "react";
+import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
+import { useEffect, useState } from "react";
 
 export default function CoursesTable({ locale }) {
-  const { id } = useParams();
-  // console.log("This is course id", id);
+  const params = useParams();
+  const searchParams = useSearchParams();
+  const id = params.id;
+  const type = searchParams.get("type");
 
-  const { data, loading, handleToggle, getData } = useCoursesHook();
+  const { data, loading, handleToggle, getData, deleteData } = useCoursesHook();
   const t = useTranslations();
+  const router = useRouter();
+
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [deletedData, setDeletedData] = useState(null);
+
   const columns = [
     {
       key: "Title",
       label: t("Courses.table.title"),
     },
-
     {
       key: "action",
       label: t("Courses.table.toggle"),
@@ -62,26 +65,29 @@ export default function CoursesTable({ locale }) {
       key: "TeacherEarnings",
       label: t("Courses.table.teacherearnings"),
     },
-
     {
       key: "action",
       label: t("Courses.table.action"),
     },
   ];
 
-  const router = useRouter();
-
   useEffect(() => {
-    getData(id, locale);
-  }, [id, locale]);
+    getData(id, locale, type);
+  }, [id, locale, type]);
+
+  const handleDeleteConfirmed = async (courseId) => {
+    await deleteData(courseId);
+    setIsDeleteDialogOpen(false);
+    setDeletedData(null);
+  };
 
   return (
     <Card>
       <Table>
         <TableHeader>
           <TableRow>
-            {columns.map((column) => (
-              <TableHead key={column.key}>{column.label}</TableHead>
+            {columns.map((column, index) => (
+              <TableHead key={`${column.key}-${index}`}>{column.label}</TableHead>
             ))}
           </TableRow>
         </TableHeader>
@@ -123,17 +129,21 @@ export default function CoursesTable({ locale }) {
                     </Button>
                   </div>
                 </TableCell>
-                <TableCell className="font-medium  text-card-foreground/80">
+                <TableCell className="font-medium text-card-foreground/80">
                   {item.term_price}
                 </TableCell>
-                <TableCell className="font-medium  text-card-foreground/80">
+                <TableCell className="font-medium text-card-foreground/80">
                   {item.monthly_price}
                 </TableCell>
-                <TableCell className="font-medium  text-card-foreground/80">
-                  {item.teacher[0]?.name}
+                <TableCell className="font-medium text-card-foreground/80">
+                  {Array.isArray(item.teacher)
+                    ? item.teacher[0]?.name || "-"
+                    : item.teacher?.name || "-"}
                 </TableCell>
-                <TableCell className="font-medium  text-card-foreground/80">
-                  {item.teacher[0]?.profit}
+                <TableCell className="font-medium text-card-foreground/80">
+                  {Array.isArray(item.teacher)
+                    ? item.teacher[0]?.profit || "-"
+                    : item.teacher?.profit || item.teacher_profit || "-"}
                 </TableCell>
                 <TableCell className="ltr:pr-5 rtl:pl-5">
                   <DropdownMenu>
@@ -141,11 +151,11 @@ export default function CoursesTable({ locale }) {
                       <Button
                         size="icon"
                         color="secondary"
-                        className=" h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground  "
+                        className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
                       >
                         <Icon
                           icon="heroicons:ellipsis-horizontal"
-                          className=" h-6 w-6 "
+                          className="h-6 w-6"
                         />
                       </Button>
                     </DropdownMenuTrigger>
@@ -155,17 +165,39 @@ export default function CoursesTable({ locale }) {
                       </DropdownMenuLabel>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem
-                        onClick={() =>
+                        onClick={() => {
+                          const itemType = item.type || type || "";
+                          const titleParam = searchParams.get("title") || "";
                           router.push(
-                            `/${locale}/edit-course/${item.id}?course=${item.name}&grade_id=${id}`
-                          )
-                        }
+                            `/${locale}/edit-course/${item.id}?course=${encodeURIComponent(
+                              item.name || ""
+                            )}&grade_id=${id}${
+                              itemType ? `&type=${encodeURIComponent(itemType)}` : ""
+                            }${
+                              titleParam ? `&title=${encodeURIComponent(titleParam)}` : ""
+                            }`
+                          );
+                        }}
+                        className="cursor-pointer"
                       >
                         <Icon
                           icon="heroicons:pencil"
-                          className=" h-4 w-4 mx-2 "
+                          className="h-4 w-4 mx-2"
                         />
                         {t("Courses.ActionCenter.edit")}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        onClick={() => {
+                          setDeletedData(item);
+                          setIsDeleteDialogOpen(true);
+                        }}
+                        className="text-red-600 focus:text-red-600 cursor-pointer"
+                      >
+                        <Icon
+                          icon="heroicons:trash"
+                          className="h-4 w-4 mx-2"
+                        />
+                        {t("Courses.ActionCenter.delete")}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -176,6 +208,23 @@ export default function CoursesTable({ locale }) {
         </TableBody>
       </Table>
       <ToastContainer />
+
+      {/* Delete Confirmation Dialog */}
+      <DeleteConfirmationDialog
+        open={isDeleteDialogOpen}
+        onClose={() => {
+          setIsDeleteDialogOpen(false);
+          setDeletedData(null);
+        }}
+        onConfirm={() => handleDeleteConfirmed(deletedData?.id)}
+        title={t("Courses.DeleteConfirmationDialog.title")}
+        description={t("Courses.DeleteConfirmationDialog.description")}
+        cancelText={t("Courses.DeleteConfirmationDialog.cancelButtonText")}
+        actionText={t("Courses.DeleteConfirmationDialog.confirmButtonText")}
+        loadingText={t("Courses.DeleteConfirmationDialog.loadingText")}
+        defaultToast={false}
+        dir={locale === "ar" ? "rtl" : "ltr"}
+      />
     </Card>
   );
 }

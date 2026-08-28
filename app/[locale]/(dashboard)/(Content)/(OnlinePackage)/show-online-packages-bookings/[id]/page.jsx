@@ -72,6 +72,7 @@ export default function ShowOnlinePackageBooking({ params }) {
       key: "day_date",
       label: t("OnlinePackageBookings.view.dayDate"),
     },
+    { key: "teacher", label: t("OnlinePackageBookings.view.TeacherName") },
     { key: "from_time", label: t("OnlinePackageBookings.view.fromTime") },
     { key: "to_time", label: t("OnlinePackageBookings.view.toTime") },
     { key: "url", label: t("OnlinePackageBookings.view.url") },
@@ -109,6 +110,12 @@ export default function ShowOnlinePackageBooking({ params }) {
                 handleSaveTeacher={handleSaveTeacher}
                 isPending={isPending}
               />
+              <div className="flex items-center gap-4">
+                <span className="font-semibold">
+                  {t("OnlinePackageBookings.view.platformProfit")}:
+                </span>
+                <span>{currentData?.platform_profit ?? 0}</span>
+              </div>
               <div className="flex items-center gap-4 flex-wrap">
                 <span className="font-semibold">
                   {t("OnlinePackageBookings.view.StudentName")}:
@@ -155,6 +162,9 @@ export default function ShowOnlinePackageBooking({ params }) {
                 <TableRow key={item.id}>
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.day_date}
+                  </TableCell>
+                  <TableCell className="font-medium text-card-foreground/80">
+                    {item.teacher || "---"}
                   </TableCell>
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.from_time}

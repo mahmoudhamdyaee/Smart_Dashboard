@@ -109,6 +109,10 @@ export default function ReservationsTable({ reservationsHook }) {
       key: "hours",
       label: t("Reservations.table.hours"),
     },
+    // {
+    //   key: "platform_profit",
+    //   label: t("Reservations.table.platformProfit"),
+    // },
     {
       key: "url",
       label: t("OnlinePackageBookings.view.url"),
@@ -292,6 +296,9 @@ export default function ReservationsTable({ reservationsHook }) {
                 <TableCell className="font-medium text-card-foreground/80">
                   {item.hours}
                 </TableCell>
+                {/* <TableCell className="font-medium text-card-foreground/80">
+                  {item.platform_profit ?? 0}
+                </TableCell> */}
                 <TableCell className="font-medium text-card-foreground/80">
                   <Button
                     variant="outline"

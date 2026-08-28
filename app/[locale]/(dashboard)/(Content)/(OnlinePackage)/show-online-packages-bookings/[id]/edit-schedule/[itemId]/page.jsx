@@ -2,9 +2,12 @@
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useOnlinePackageBookingsHook } from "../../../../hooks/useOnlinePackageBookings";
+import { useOnlineTeachersHook } from "@/app/[locale]/(dashboard)/(Users)/(Teachers)/(OnlineTeachers)/hooks/useOnlineTeachersHook";
+import { useDebounce } from "@/hooks/useDebounce";
+import BackendSearchSelect from "@/components/ui/backend-search-select";
 import { Card } from "@/components/ui/card";
 import CommonLabel from "@/components/CommonLabel";
 import { Input } from "@/components/ui/input";
@@ -16,6 +19,7 @@ import { toast } from "react-toastify";
 export default function EditBookingSchedule({ params }) {
   const { id, itemId } = params;
   const t = useTranslations();
+  const locale = t("locale");
   const router = useRouter();
 
   const {
@@ -25,6 +29,20 @@ export default function EditBookingSchedule({ params }) {
     isLoading,
     bookingItem,
   } = useOnlinePackageBookingsHook();
+
+  const [selectedTeacherId, setSelectedTeacherId] = useState(null);
+  const [teacherSearch, setTeacherSearch] = useState("");
+  const {
+    data: teachers,
+    loading: loadingTeachers,
+    getData: getTeachers,
+  } = useOnlineTeachersHook();
+
+  const debouncedTeacherSearch = useDebounce(teacherSearch, 500);
+
+  useEffect(() => {
+    getTeachers(locale, debouncedTeacherSearch, 1);
+  }, [debouncedTeacherSearch, locale]);
 
   const {
     register,
@@ -46,13 +64,18 @@ export default function EditBookingSchedule({ params }) {
       from_time: bookingItem.from_time,
       to_time: bookingItem.to_time,
     });
+    setSelectedTeacherId(bookingItem.teacher_id ?? null);
   }, [bookingItem, reset]);
 
   const onSubmit = async (data) => {
-   const response= await updateBookingItem(itemId, data);
-   if(response?.success){
-    router.push(`/${t("locale")}/show-online-packages-bookings/${id}`);
-   }
+    const payload = {
+      ...data,
+      teacher_id: selectedTeacherId,
+    };
+    const response = await updateBookingItem(itemId, payload);
+    if (response?.success) {
+      router.push(`/${locale}/show-online-packages-bookings/${id}`);
+    }
   };
 
   if (isLoading) {
@@ -152,9 +175,44 @@ export default function EditBookingSchedule({ params }) {
               />
             </CommonLabel>
           </div>
+          <div className="col-span-4 max-w-[400px] flex flex-col gap-2">
+            <CommonLabel
+              label={t("OnlinePackageBookings.view.TeacherName")}
+              htmlFor="teacher_id"
+            >
+              <div className="flex items-center gap-2">
+                <BackendSearchSelect
+                  label="Teacher"
+                  placeholder={t("Reservations.dialog.selectTeacher")}
+                  searchPlaceholder={t("Reservations.dialog.searchTeacher")}
+                  options={teachers || []}
+                  loading={loadingTeachers}
+                  value={selectedTeacherId}
+                  onSearchChange={(val) => {
+                    setTeacherSearch(val);
+                  }}
+                  onValueChange={(val) => setSelectedTeacherId(val)}
+                />
+                {selectedTeacherId && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setSelectedTeacherId(null)}
+                  >
+                    {t("OnlinePackageBookings.view.removeTeacher")}
+                  </Button>
+                )}
+              </div>
+            </CommonLabel>
+          </div>
 
           <div className="md:col-span-2 pt-6">
-            <Button type="submit" className="min-w-[115px]" disabled={isPending}>
+            <Button
+              type="submit"
+              className="min-w-[115px]"
+              disabled={isPending}
+            >
               {isPending ? (
                 <span className="flex items-center gap-2">
                   <CircularProgress
@@ -177,4 +235,3 @@ export default function EditBookingSchedule({ params }) {
     </section>
   );
 }
-

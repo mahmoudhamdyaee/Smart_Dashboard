@@ -24,19 +24,21 @@ export default function UpdateBookingDialog({
   onSuccess,
 }) {
   const t = useTranslations();
-  const [selectedTeacherId, setSelectedTeacherId] = useState(null);
+  const [selectedTeacherId, setSelectedTeacherId] = useState(
+    booking?.teacher_id ?? null,
+  );
   const [teacherSearch, setTeacherSearch] = useState("");
   const [updating, setUpdating] = useState(false);
 
-  // Initialize form when booking changes
+  const debouncedTeacherSearch = useDebounce(teacherSearch, 500);
+
   useEffect(() => {
-    if (booking) {
-      setSelectedTeacherId(null);
+    if (isOpen && booking) {
+      setSelectedTeacherId(booking.teacher_id ?? null);
       setTeacherSearch("");
     }
-  }, [booking]);
+  }, [booking, isOpen]);
 
-  const debouncedTeacherSearch = useDebounce(teacherSearch, 500);
   useEffect(() => {
     if (isOpen) {
       fetchTeachers(debouncedTeacherSearch);
@@ -48,10 +50,7 @@ export default function UpdateBookingDialog({
 
     setUpdating(true);
     try {
-      const result = await updateBooking(
-        booking.id,
-        selectedTeacherId,
-      );
+      const result = await updateBooking(booking.id, selectedTeacherId);
 
       if (result.success) {
         onClose();
@@ -77,21 +76,35 @@ export default function UpdateBookingDialog({
             <label className="text-sm font-medium text-end block">
               {t("Reservations.dialog.teacher")}
             </label>
-            <BackendSearchSelect
-              label="Teacher"
-              placeholder={t("Reservations.dialog.selectTeacher")}
-              searchPlaceholder={t("Reservations.dialog.searchTeacher")}
-              options={teachers || []}
-              loading={loadingTeachers}
-              onSearchChange={(val) => {
-                setTeacherSearch(val);
-              }}
-              onValueChange={(val) => setSelectedTeacherId(val)}
-            />
+            <div className="flex items-center gap-2">
+              {selectedTeacherId && (
+                <Button
+                  variant="destructive"
+                  onClick={() => {
+                    setSelectedTeacherId(null);
+                  }}
+                  disabled={updating}
+                >
+                  {t("Reservations.dialog.removeTeacher")}
+                </Button>
+              )}
+              <BackendSearchSelect
+                label="Teacher"
+                value={selectedTeacherId}
+                placeholder={t("Reservations.dialog.selectTeacher")}
+                searchPlaceholder={t("Reservations.dialog.searchTeacher")}
+                options={teachers || []}
+                loading={loadingTeachers}
+                onSearchChange={(val) => {
+                  setTeacherSearch(val);
+                }}
+                onValueChange={(val) => setSelectedTeacherId(val)}
+              />
+            </div>
           </div>
         </div>
 
-        <DialogFooter dir="rtl">
+        <DialogFooter dir="rtl" className="flex gap-2">
           <Button onClick={handleUpdate} disabled={updating}>
             {updating ? (
               <>
@@ -108,9 +121,9 @@ export default function UpdateBookingDialog({
               t("Reservations.dialog.update")
             )}
           </Button>
-                <Button variant="outline" onClick={onClose} disabled={updating}>
-                  {t("Reservations.dialog.cancel")}
-                </Button>
+          <Button variant="outline" onClick={onClose} disabled={updating}>
+            {t("Reservations.dialog.cancel")}
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

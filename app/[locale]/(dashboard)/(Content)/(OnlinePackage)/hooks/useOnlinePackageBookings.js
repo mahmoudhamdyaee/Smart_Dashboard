@@ -103,9 +103,9 @@ export const useOnlinePackageBookingsHook = () => {
             _method: "PUT",
           }),
           headers: {
-            "Accept-Language": locale,
+            "accept-language": locale,
             Accept: "application/json",
-            "Content-Type": "application/json",
+            "content-type": "application/json",
             authorization: `Bearer ${token}`,
           },
         }
