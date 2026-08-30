@@ -269,7 +269,7 @@ export default function StoreSuperTeacherForm() {
               errors["grade_id"]?.type === "required" && "text-red-600"
             }`}
           >
-            {t("SuperTeachers.StoreSuperTeachers.courseSelectKey")}{" "}
+            {t("SuperTeachers.form.gradeSelectKey")}{" "}
             {errors["course_name"]?.type === "required" && "*"}
           </Label>
           <Controller
@@ -331,7 +331,7 @@ export default function StoreSuperTeacherForm() {
                     <span className="font-medium text-sm text-default-800">
                       {course.label}
                     </span>
-                    <span>{course.gradeName}</span>
+                    <span>({course.gradeName})</span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 flex-1 gap-3 max-w-md">
                     <div className="space-y-1">

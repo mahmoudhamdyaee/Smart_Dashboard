@@ -375,7 +375,7 @@ export default function EditOnlineTeacher() {
               errors["grade_id"]?.type === "required" && "text-red-600"
             }`}
           >
-            {t("SuperTeachers.form.grade")}{" "}
+            {t("SuperTeachers.form.gradeSelectKey")}{" "}
             {errors["grade_id"]?.type === "required" && "*"}
           </Label>
           <Controller
