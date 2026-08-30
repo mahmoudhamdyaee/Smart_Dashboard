@@ -88,9 +88,13 @@ export default function ChangeScheduleDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent size="lg" className="sm:max-w-[500px]">
+      <DialogContent
+        size="lg"
+        className="sm:max-w-[500px]"
+        dir={locale === "ar" ? "rtl" : "ltr"}
+      >
         <DialogHeader>
-          <DialogTitle className="text-end mr-4 mb-4">
+          <DialogTitle className="ms-2 mb-4">
             {t("Reservations.scheduleDialog.title")}
           </DialogTitle>
         </DialogHeader>
