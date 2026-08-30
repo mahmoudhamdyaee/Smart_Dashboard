@@ -7,11 +7,11 @@ import "react-toastify/dist/ReactToastify.css";
 
 export const useOnlineTeachersHook = () => {
   const [data, setData] = useState(null);
-  const [uniqueCourseNames, setUniqueCourseNames] = useState([]);
-  const [loadingCourses, setLoadingCourses] = useState(false);
-
   const [gradesOptions, setGradesOptions] = useState([]);
   const [loadingGrades, setLoadingGrades] = useState(false);
+
+  const [coursesOptions, setCoursesOptions] = useState([]);
+  const [loadingCourses, setLoadingCourses] = useState(false);
 
   const [currentData, setCurrentData] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -64,75 +64,82 @@ export const useOnlineTeachersHook = () => {
     }
   }
 
-  const fetchUniqueCourseNames = async (locale) => {
-    try {
-      setLoadingCourses(true);
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/online-courses/unique-names`,
-        {
-          headers: {
-            "Accept-Language": locale,
-            authorization: `Bearer ${token}`,
-            Accept: "application/json",
-          },
-        },
-      );
-
-      if (!res.ok) {
-        throw new Error("Failed to fetch unique course names");
-      }
-
-      const response = await res.json();
-      setUniqueCourseNames(
-        response.data.map((course) => ({
-          value: course.name,
-          label: course.name,
-        })),
-      );
-    } catch (error) {
-      console.error("Error fetching unique course names:", error);
-    } finally {
-      setLoadingCourses(false);
-    }
-  };
-
-  // Fetch grades by course name
-  const fetchGradesByCourse = async (courseName, locale) => {
+  // Fetch all grades
+  const fetchGrades = async (locale) => {
     try {
       setLoadingGrades(true);
-
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/grades/online-course?course_name=${courseName}`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/grades`,
         {
           headers: {
             "Accept-Language": locale,
-            Accept: "application/json",
             authorization: `Bearer ${token}`,
+            Accept: "application/json",
           },
         },
       );
 
       if (!res.ok) {
-        throw new Error("Failed to fetch grades by course");
+        throw new Error("Failed to fetch grades");
       }
 
       const response = await res.json();
+      const resData = response.data || [];
 
       setGradesOptions(
-        response.data.map((grade) => ({
+        resData.map((grade) => ({
           value: grade.id,
           label: grade.name,
         })),
       );
     } catch (error) {
-      console.error("Error fetching grades by course:", error);
+      console.error("Error fetching grades:", error);
     } finally {
       setLoadingGrades(false);
     }
   };
 
+  // Fetch courses by grade_id and optional type
+  const fetchCoursesByGrade = async (gradeId, locale) => {
+    if (!gradeId) {
+      setCoursesOptions([]);
+      return;
+    }
+    try {
+      setLoadingCourses(true);
+
+      const url = `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-courses?online_grade_id=${gradeId}`;
+
+      const res = await fetch(url, {
+        headers: {
+          "Accept-Language": locale,
+          Accept: "application/json",
+          authorization: `Bearer ${token}`,
+        },
+      });
+
+      if (!res.ok) {
+        throw new Error("Failed to fetch courses by grade");
+      }
+
+      const response = await res.json();
+      const resData = response.data || [];
+
+      setCoursesOptions(
+        resData.map((course) => ({
+          value: course.id,
+          label: locale == "ar" ? course.name_ar : course.name_en,
+        })),
+      );
+    } catch (error) {
+      console.error("Error fetching courses by grade:", error);
+    } finally {
+      setLoadingCourses(false);
+    }
+  };
+
   useEffect(() => {
-    fetchUniqueCourseNames(locale);
+    fetchGrades(locale);
   }, []);
 
   //   Get Current Data For Edit
@@ -173,26 +180,57 @@ export const useOnlineTeachersHook = () => {
     formData.append("password", values["password"] ?? "");
     formData.append("phone", values["phone"] ?? "");
     formData.append("years_of_experience", values["years_of_experience"] ?? "");
-    // formData.append("salary", values["salary"] ?? "");
-    formData.append("video_profit_rate", values["video_profit_rate"] ?? "");
-    formData.append("course_name", values["course_name"].value ?? "");
-    values["grade_salary"]?.forEach((entry, index) => {
-      formData.append(`grade_salary[${index}][grade_id]`, entry.grade_id);
-      formData.append(`grade_salary[${index}][salary]`, entry.salary);
-      formData.append(
-        `grade_salary[${index}][teacher_salary]`,
-        entry.teacher_salary,
-      );
-    });
-
     formData.append("type", "online_course");
-    values["grades"]?.map((grade) => formData.append("grades[]", grade.value));
-    if (values["supervised_teachers"] && Array.isArray(values["supervised_teachers"])) {
+
+    // course_ids
+    if (values["course_ids"] && values["course_ids"].length > 0) {
+      values["course_ids"].forEach((course, index) => {
+        const id = course?.value ?? course?.id ?? course;
+        formData.append(`course_ids[${index}]`, id);
+      });
+    }
+
+    // grade_salary
+    if (values["grade_salary"] && Array.isArray(values["grade_salary"])) {
+      values["grade_salary"].forEach((entry, index) => {
+        const gradeId = entry.grade_id ?? entry.gradeId ?? entry.value ?? "";
+        const salary =
+          entry.salary !== "" &&
+          entry.salary !== null &&
+          entry.salary !== undefined
+            ? entry.salary
+            : 0;
+        const teacherSalary =
+          entry.teacher_salary !== "" &&
+          entry.teacher_salary !== null &&
+          entry.teacher_salary !== undefined
+            ? entry.teacher_salary
+            : 0;
+        formData.append(`grade_salary[${index}][grade_id]`, gradeId);
+        formData.append(`grade_salary[${index}][salary]`, salary);
+        formData.append(
+          `grade_salary[${index}][teacher_salary]`,
+          teacherSalary,
+        );
+      });
+    }
+
+    if (
+      values["supervised_teachers"] &&
+      Array.isArray(values["supervised_teachers"])
+    ) {
       values["supervised_teachers"].forEach((teacherId) => {
         formData.append("supervised_teachers[]", teacherId);
       });
     }
-    formData.append("image", values["image"][0] ?? "");
+
+    if (
+      values["image"] &&
+      values["image"].length > 0 &&
+      typeof values["image"] !== "string"
+    ) {
+      formData.append("image", values["image"][0]);
+    }
 
     try {
       setLoading(true);
@@ -216,10 +254,9 @@ export const useOnlineTeachersHook = () => {
           throw Error(data?.message);
         }
       } else {
+        router.push(`/${locale}/show-online-teachers`);
+        return data;
       }
-
-      router.push(`show-online-teachers`);
-      return data;
     } catch (error) {
       console.log(error);
     } finally {
@@ -238,27 +275,58 @@ export const useOnlineTeachersHook = () => {
       formData.append("password", values["password"]);
     }
     formData.append("years_of_experience", values["years_of_experience"] ?? "");
-    values["grade_salary"]?.forEach((entry, index) => {
-      formData.append(`grade_salary[${index}][grade_id]`, entry.grade_id);
-      formData.append(`grade_salary[${index}][salary]`, entry.salary);
-      formData.append(
-        `grade_salary[${index}][teacher_salary]`,
-        entry.teacher_salary ?? "",
-      );
-    });
-
     formData.append("phone", values["phone"] ?? "");
-    formData.append("video_profit_rate", values["video_profit_rate"] ?? "");
-    formData.append("course_name", values["course_name"]?.value ?? "");
     formData.append("type", "online_course");
 
-    values["grades"]?.map((grade) => formData.append("grades[]", grade.value));
-    if (values["supervised_teachers"] && Array.isArray(values["supervised_teachers"])) {
+    // course_ids
+    if (values["course_ids"] && values["course_ids"].length > 0) {
+      values["course_ids"].forEach((course, index) => {
+        const cId = course?.value ?? course?.id ?? course;
+        formData.append(`course_ids[${index}]`, cId);
+      });
+    } else {
+      formData.append("course_ids", []);
+    }
+
+    // grade_salary
+    if (values["grade_salary"] && Array.isArray(values["grade_salary"])) {
+      values["grade_salary"].forEach((entry, index) => {
+        const gradeId = entry.grade_id ?? entry.gradeId ?? entry.value ?? "";
+        const salary =
+          entry.salary !== "" &&
+          entry.salary !== null &&
+          entry.salary !== undefined
+            ? entry.salary
+            : 0;
+        const teacherSalary =
+          entry.teacher_salary !== "" &&
+          entry.teacher_salary !== null &&
+          entry.teacher_salary !== undefined
+            ? entry.teacher_salary
+            : 0;
+        formData.append(`grade_salary[${index}][grade_id]`, gradeId);
+        formData.append(`grade_salary[${index}][salary]`, salary);
+        formData.append(
+          `grade_salary[${index}][teacher_salary]`,
+          teacherSalary,
+        );
+      });
+    }
+
+    if (
+      values["supervised_teachers"] &&
+      Array.isArray(values["supervised_teachers"])
+    ) {
       values["supervised_teachers"].forEach((teacherId) => {
         formData.append("supervised_teachers[]", teacherId);
       });
     }
-    if (values["image"] && values["image"].length > 0) {
+
+    if (
+      values["image"] &&
+      values["image"].length > 0 &&
+      typeof values["image"] !== "string"
+    ) {
       formData.append("image", values["image"][0]);
     }
 
@@ -290,6 +358,7 @@ export const useOnlineTeachersHook = () => {
         autoClose: 3000,
       });
 
+      router.push(`/${locale}/show-online-teachers`);
       return data;
     } catch (error) {
       console.error("Error updating teacher:", error);
@@ -327,18 +396,13 @@ export const useOnlineTeachersHook = () => {
       setDeletingId(null);
     }
   }
+
   // login Data
   async function loginAsTeacher(phone, password) {
     const redirectUrl = `${process.env.NEXT_PUBLIC_Main_SITE_URL}/${locale}/profile?phone=${phone}&password=${password}`;
     window.open(redirectUrl, "_blank");
     setDeletingId(null);
   }
-
-  // useEffect(() => {
-  //   getData(locale);
-  // }, [locale, page]);
-
-  // Inside useOnlineTeachersHook
 
   // GET /api/admin/teachers/settlement-account
   async function fetchSettlementAccounts(
@@ -349,7 +413,6 @@ export const useOnlineTeachersHook = () => {
   ) {
     setLoading(true);
     try {
-      // Build query parameters
       let queryParams = `page=${page}`;
 
       if (searchQuery) {
@@ -420,6 +483,7 @@ export const useOnlineTeachersHook = () => {
       setLoading(false);
     }
   }
+
   async function settleOneAccount(id, searchQuery, fromDateQuery, toDateQuery) {
     setLoading(true);
     try {
@@ -453,66 +517,6 @@ export const useOnlineTeachersHook = () => {
     }
   }
 
-  // Clear All Online Teachers Balances
-  // async function clearAllOnlineBalances() {
-  //   setLoading(true);
-  //   try {
-  //     const res = await fetch(
-  //       `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/clear-online-balances`,
-  //       {
-  //         method: "POST",
-  //         headers: {
-  //           authorization: `Bearer ${token}`,
-  //           "Accept-Language": locale,
-  //           Accept: "application/json",
-  //         },
-  //       }
-  //     );
-  //     const result = await res.json();
-  //     if (res.ok) {
-  //       toast.success(result.message);
-  //       getData(locale, "", page);
-  //     } else {
-  //       toast.error(result.message);
-  //     }
-  //   } catch (err) {
-  //     console.error(err);
-  //     toast.error("حدث خطأ أثناء تصفير أرصدة المدرسين الأونلاين");
-  //   } finally {
-  //     setLoading(false);
-  //   }
-  // }
-
-  // // Clear Single Teacher Balance
-  // async function clearSingleTeacherBalance(id) {
-  //   setLoading(true);
-  //   try {
-  //     const res = await fetch(
-  //       `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/${id}/clear-balance`,
-  //       {
-  //         method: "POST",
-  //         headers: {
-  //           authorization: `Bearer ${token}`,
-  //           "Accept-Language": locale,
-  //           Accept: "application/json",
-  //         },
-  //       }
-  //     );
-  //     const result = await res.json();
-  //     if (res.ok) {
-  //       toast.success(result.message);
-  //       getData(locale, "", page);
-  //     } else {
-  //       toast.error(result.message);
-  //     }
-  //   } catch (err) {
-  //     console.error(err);
-  //     toast.error("حدث خطأ أثناء تصفير رصيد المدرس");
-  //   } finally {
-  //     setLoading(false);
-  //   }
-  // }
-
   return {
     fetchSettlementAccounts,
     settlementOptions,
@@ -530,9 +534,11 @@ export const useOnlineTeachersHook = () => {
     deleteData,
     currentData,
     getCurrentData,
-    uniqueCourseNames,
     gradesOptions,
-    fetchGradesByCourse,
+    coursesOptions,
+    setCoursesOptions,
+    fetchGrades,
+    fetchCoursesByGrade,
     loadingGrades,
     loadingCourses,
     getData,
@@ -540,7 +546,5 @@ export const useOnlineTeachersHook = () => {
     setPage,
     loginAsTeacher,
     settleOneAccount,
-    // clearAllOnlineBalances,
-    // clearSingleTeacherBalance,
   };
 };

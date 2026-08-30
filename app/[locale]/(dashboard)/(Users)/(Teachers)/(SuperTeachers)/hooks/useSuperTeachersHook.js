@@ -274,7 +274,7 @@ export const useSuperTeachersHook = () => {
       });
     }
     else{
-      formData.append("course_ids", ["a"]);
+      formData.append("course_ids", []);
     }
 
     // grades
