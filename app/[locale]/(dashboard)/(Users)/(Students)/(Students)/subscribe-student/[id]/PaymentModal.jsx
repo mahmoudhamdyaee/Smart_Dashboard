@@ -8,8 +8,6 @@ import { toast } from "react-toastify";
 
 export default function PaymentModal({ isOpen, onClose, paymentUrl }) {
   const t = useTranslations();
-  const locale = t("locale");
-  const isRTL = locale === "ar";
   const [isCopied, setIsCopied] = useState(false);
 
   if (!isOpen) return null;
@@ -34,9 +32,7 @@ export default function PaymentModal({ isOpen, onClose, paymentUrl }) {
           </button>
 
         <p className="text-sm text-gray-600 dark:text-gray-300">
-          {isRTL
-            ? "يمكنك نسخ رابط دفع الفاتورة أدناه:"
-            : "Copy the payment invoice link below:"}
+          {t("Students.subscribe.copyInvoicePrompt")}
         </p>
 
         <div className="flex items-center gap-2 bg-gray-100 dark:bg-gray-800 p-2 rounded-lg border">

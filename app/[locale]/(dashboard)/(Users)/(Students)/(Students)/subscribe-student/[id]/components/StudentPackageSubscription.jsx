@@ -1,0 +1,178 @@
+"use client";
+import React, { useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
+import { CircularProgress } from "@/components/ui/progress";
+import { toast } from "react-toastify";
+import SubjectAndTypeSelector from "./SubjectAndTypeSelector";
+import PackageDayFilter from "./PackageDayFilter";
+import AvailablePackagesList from "./AvailablePackagesList";
+import SelectedPackagesBadges from "./SelectedPackagesBadges";
+
+export default function StudentPackageSubscription({
+  studentId,
+  parentPackageId,
+  packageType, // "Online" | "Daheh" | "Vip"
+  useStudentsHookInstance,
+  cityId = null,
+  address = null,
+  onBookingSuccess,
+}) {
+  const t = useTranslations();
+
+  const {
+    studentSubjects,
+    loadingStudentSubjects,
+    getStudentAvailableSubjects,
+    studentAvailablePackages,
+    loadingStudentPackages,
+    getAvailableStudentPackages,
+    subscribingPackage,
+    subscribeStudentPackage,
+  } = useStudentsHookInstance;
+
+  // Local States
+  const [lessonType, setLessonType] = useState("single"); // "single" | "multiple"
+  const [selectedSubject, setSelectedSubject] = useState(null);
+  const [selectedDay, setSelectedDay] = useState("all");
+  const [selectedPackages, setSelectedPackages] = useState([]);
+
+  // 1. Fetch available subjects for the student on mount or when packageType / studentId changes
+  useEffect(() => {
+    if (studentId) {
+      getStudentAvailableSubjects(studentId, packageType);
+      setSelectedSubject(null);
+      setSelectedPackages([]);
+    }
+  }, [studentId, packageType]);
+
+  // 2. Fetch available packages when Subject, Lesson Type, or Day filter changes
+  useEffect(() => {
+    if (studentId && selectedSubject?.value && lessonType) {
+      getAvailableStudentPackages({
+        studentId,
+        courseId: selectedSubject.value,
+        type: lessonType,
+        weekDay: selectedDay,
+        packageType,
+      });
+    }
+  }, [studentId, selectedSubject?.value, lessonType, selectedDay, packageType]);
+
+  // Handle toggling package selection
+  const handleTogglePackage = (pkg) => {
+    setSelectedPackages((prev) => {
+      const exists = prev.some((item) => String(item.id) === String(pkg.id));
+      if (exists) {
+        return prev.filter((item) => String(item.id) !== String(pkg.id));
+      } else {
+        return [...prev, pkg];
+      }
+    });
+  };
+
+  // Handle removing a package by ID
+  const handleRemovePackage = (pkgId) => {
+    setSelectedPackages((prev) =>
+      prev.filter((item) => String(item.id) !== String(pkgId)),
+    );
+  };
+
+  // Handle Submit Booking
+  const handleSubscribe = async (e) => {
+    e?.preventDefault();
+
+    if (selectedPackages.length === 0) {
+      toast.error(t("Students.subscribe.selectPackageError"));
+      return;
+    }
+
+    const packageIds = selectedPackages.map((pkg) => pkg.id);
+
+    await subscribeStudentPackage(
+      {
+        studentId,
+        packageType,
+        parentPackageId,
+        packageIds,
+        cityId,
+        address,
+      },
+      (paymentUrl) => {
+        setSelectedPackages([]);
+        if (onBookingSuccess) {
+          onBookingSuccess(paymentUrl);
+        }
+      },
+    );
+  };
+
+  return (
+    <div className="col-span-2 flex flex-col gap-6">
+      {/* 1. Subject & Lesson Type Selection */}
+      <SubjectAndTypeSelector
+        lessonType={lessonType}
+        onTypeChange={(type) => {
+          setLessonType(type);
+        }}
+        subjects={studentSubjects}
+        loadingSubjects={loadingStudentSubjects}
+        selectedSubject={selectedSubject}
+        onSubjectChange={(subj) => {
+          setSelectedSubject(subj);
+        }}
+      />
+
+      {/* 2. Available Packages & Day Filter (shown once subject is selected) */}
+      {selectedSubject && (
+        <div className="flex flex-col gap-4 bg-white dark:bg-card border border-border p-4 sm:p-5 rounded-xl shadow-sm">
+          {/* Day Filter Bar */}
+          <PackageDayFilter
+            selectedDay={selectedDay}
+            onDayChange={(day) => setSelectedDay(day)}
+          />
+
+          {/* List of Available Packages / Sessions */}
+          <AvailablePackagesList
+            packages={studentAvailablePackages}
+            loading={loadingStudentPackages}
+            selectedPackages={selectedPackages}
+            onTogglePackage={handleTogglePackage}
+            lessonType={lessonType}
+          />
+        </div>
+      )}
+
+      {/* 3. Selected Packages Badges (with 'x' delete button) */}
+      <SelectedPackagesBadges
+        selectedPackages={selectedPackages}
+        onRemovePackage={handleRemovePackage}
+      />
+
+      {/* 4. Action Button (Submit) */}
+      <div className="pt-2">
+        <Button
+          type="button"
+          onClick={handleSubscribe}
+          disabled={subscribingPackage || selectedPackages.length === 0}
+          className="min-w-[130px] dark:text-white"
+        >
+          {subscribingPackage ? (
+            <div className="flex items-center gap-2">
+              <CircularProgress
+                value="50"
+                color="dark"
+                loading
+                size="xs"
+                className="w-5 h-5"
+              />
+              <span>{t("Students.subscribe.subscribing")}</span>
+            </div>
+          ) : (
+            t("Students.StoreStudents.subscribe")
+          )}
+        </Button>
+      </div>
+    </div>
+  );
+}

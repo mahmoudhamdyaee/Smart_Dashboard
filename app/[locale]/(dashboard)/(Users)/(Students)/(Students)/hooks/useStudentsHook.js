@@ -68,6 +68,9 @@ export const useStudentsHook = () => {
 
   //   Get Current Data For Edit
   async function getCurrentData(id) {
+    if (!id) return;
+    const authToken =
+      typeof window !== "undefined" ? localStorage.getItem("token") : token;
     setLoading(true);
     try {
       const res = await fetch(
@@ -75,7 +78,7 @@ export const useStudentsHook = () => {
         {
           next: { revalidate: 0 },
           headers: {
-            authorization: `Bearer ${token}`,
+            authorization: `Bearer ${authToken}`,
             Accept: "application/json",
           },
         },
@@ -87,7 +90,7 @@ export const useStudentsHook = () => {
 
       const data = await res.json();
 
-      setCurrentData(data.data);
+      setCurrentData(data.data || data);
     } catch (error) {
       console.log(error);
     } finally {
@@ -97,6 +100,8 @@ export const useStudentsHook = () => {
 
   // Fetch grades
   const fetchGrades = async () => {
+    const authToken =
+      typeof window !== "undefined" ? localStorage.getItem("token") : token;
     try {
       setLoadingGrades(true);
       const res = await fetch(
@@ -105,7 +110,7 @@ export const useStudentsHook = () => {
           headers: {
             "Accept-Language": locale,
             Accept: "application/json",
-            authorization: `Bearer ${token}`,
+            authorization: `Bearer ${authToken}`,
           },
         },
       );
@@ -130,6 +135,8 @@ export const useStudentsHook = () => {
 
   // Get Cities select
   async function getCitiesData(locale) {
+    const authToken =
+      typeof window !== "undefined" ? localStorage.getItem("token") : token;
     setLoadingCities(true);
     try {
       const res = await fetch(
@@ -139,7 +146,7 @@ export const useStudentsHook = () => {
           headers: {
             "Accept-Language": locale,
             Accept: "application/json",
-            authorization: `Bearer ${token}`,
+            authorization: `Bearer ${authToken}`,
           },
         },
       );
@@ -166,6 +173,8 @@ export const useStudentsHook = () => {
 
   //   Store Data
   const storeData = async (values, locale) => {
+    const authToken =
+      typeof window !== "undefined" ? localStorage.getItem("token") : token;
     const formData = new FormData();
     formData.append("name", values["name"] ?? "");
     formData.append("email", values["email"] ?? "");
@@ -187,7 +196,7 @@ export const useStudentsHook = () => {
           headers: {
             "Accept-Language": locale,
             Accept: "application/json",
-            authorization: `Bearer ${token}`,
+            authorization: `Bearer ${authToken}`,
           },
         },
       );
@@ -204,7 +213,7 @@ export const useStudentsHook = () => {
       } else {
       }
 
-      router.push(`show-students`);
+      router.push(`show-all-users`);
       return data;
     } catch (error) {
       console.log(error);
@@ -216,6 +225,9 @@ export const useStudentsHook = () => {
 
   // course by grade
   async function getCourses(gradeId, locale) {
+    if (!gradeId) return;
+    const authToken =
+      typeof window !== "undefined" ? localStorage.getItem("token") : token;
     setLoadingCourses(true);
 
     try {
@@ -226,7 +238,7 @@ export const useStudentsHook = () => {
           headers: {
             "Accept-Language": locale,
             Accept: "application/json",
-            authorization: `Bearer ${token}`,
+            authorization: `Bearer ${authToken}`,
           },
         },
       );
@@ -234,10 +246,17 @@ export const useStudentsHook = () => {
       if (!res.ok) throw new Error("Failed to fetch data");
 
       const response = await res.json();
+      const rawCourses = response.data || response || [];
 
       // Filter only active courses and format for React-Select
-      const formattedCourses = response.data
-        .filter((course) => course.is_active === 1)
+      const formattedCourses = (Array.isArray(rawCourses) ? rawCourses : [])
+        .filter(
+          (course) =>
+            course.is_active === undefined ||
+            course.is_active === 1 ||
+            course.is_active === true ||
+            course.is_active === "1",
+        )
         .map((course) => ({
           value: course.id,
           label: course.name,
@@ -252,6 +271,9 @@ export const useStudentsHook = () => {
   }
   // package by grade
   async function getPackages(gradeId, speciality, locale) {
+    if (!gradeId) return;
+    const authToken =
+      typeof window !== "undefined" ? localStorage.getItem("token") : token;
     setLoadingPackages(true);
     const specialityParams =
       gradeId == 11 || gradeId == 12 ? `&grade_type=${speciality}` : "";
@@ -263,7 +285,7 @@ export const useStudentsHook = () => {
           headers: {
             "Accept-Language": locale,
             Accept: "application/json",
-            authorization: `Bearer ${token}`,
+            authorization: `Bearer ${authToken}`,
           },
         },
       );
@@ -271,9 +293,12 @@ export const useStudentsHook = () => {
       if (!res.ok) throw new Error("Failed to fetch data");
 
       const response = await res.json();
+      const rawPackages = response.data || response || [];
 
       // Format
-      const formattedCourses = response.data.map((packages) => ({
+      const formattedCourses = (
+        Array.isArray(rawPackages) ? rawPackages : []
+      ).map((packages) => ({
         value: packages.id,
         label: packages.name,
         type: packages.type,
@@ -492,8 +517,12 @@ export const useStudentsHook = () => {
         date: values.date,
         start_time: values.start_time,
         hours: values.hours,
-        success_url: `${process.env.NEXT_PUBLIC_Main_SITE_URL}/${t("locale")}/profile` ?? "",
-        error_url: `${process.env.NEXT_PUBLIC_Main_SITE_URL}/${t("locale")}/checkout` ?? "",
+        success_url:
+          `${process.env.NEXT_PUBLIC_Main_SITE_URL}/${t("locale")}/profile` ??
+          "",
+        error_url:
+          `${process.env.NEXT_PUBLIC_Main_SITE_URL}/${t("locale")}/checkout` ??
+          "",
       };
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/book-lesson`,
@@ -534,11 +563,174 @@ export const useStudentsHook = () => {
     }
   }
 
-  useEffect(() => {
-    // getData(locale, "", page);
-    getCitiesData(locale);
-    fetchGrades();
-  }, [locale]);
+  // --- Student Packages (Online / Daheh / VIP) Admin Booking Methods ---
+  const [studentSubjects, setStudentSubjects] = useState([]);
+  const [loadingStudentSubjects, setLoadingStudentSubjects] = useState(false);
+  const [studentAvailablePackages, setStudentAvailablePackages] = useState([]);
+  const [loadingStudentPackages, setLoadingStudentPackages] = useState(false);
+  const [subscribingPackage, setSubscribingPackage] = useState(false);
+
+  // 1. Get Available Subjects for Student
+  async function getStudentAvailableSubjects(studentId, packageType = "") {
+    if (!studentId) return;
+    setLoadingStudentSubjects(true);
+    try {
+      const packageTypeParam = packageType
+        ? `?package_type=${packageType}`
+        : "";
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/users/${studentId}/available-subjects${packageTypeParam}`,
+        {
+          next: { revalidate: 0 },
+          headers: {
+            "Accept-Language": locale,
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+          },
+        },
+      );
+
+      if (res.ok) {
+        const response = await res.json();
+        const rawList = response.data || response || [];
+        const formatted = (Array.isArray(rawList) ? rawList : []).map(
+          (subj) => ({
+            value: subj.course_id,
+            id: subj.course_id,
+            label: subj.course_name,
+            name: subj.course_name,
+            ...subj,
+          }),
+        );
+        setStudentSubjects(formatted);
+      }
+    } catch (error) {
+      console.error("Error fetching student available subjects:", error);
+    } finally {
+      setLoadingStudentSubjects(false);
+    }
+  }
+
+  // 2. Get Available Packages / Sessions for Student with Day Filter
+  async function getAvailableStudentPackages({
+    studentId,
+    courseId,
+    type,
+    weekDay = "",
+    packageType = "",
+  }) {
+    if (!studentId || !courseId || !type) {
+      setStudentAvailablePackages([]);
+      return;
+    }
+    setLoadingStudentPackages(true);
+    try {
+      const params = new URLSearchParams();
+      params.append("student_id", studentId);
+      params.append("course_id", courseId);
+      params.append("type", type);
+      if (weekDay && weekDay !== "all") params.append("week_day", weekDay);
+      if (packageType) params.append("package_type", packageType);
+
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-packages?${params.toString()}`,
+        {
+          next: { revalidate: 0 },
+          headers: {
+            "Accept-Language": locale,
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+          },
+        },
+      );
+
+      if (!res.ok) throw new Error("Failed to fetch available packages");
+
+      const response = await res.json();
+      const rawData = response.data?.data || response.data || response || [];
+      const list = Array.isArray(rawData) ? rawData : [];
+      setStudentAvailablePackages(list);
+    } catch (error) {
+      console.error("Error fetching available packages for student:", error);
+      setStudentAvailablePackages([]);
+    } finally {
+      setLoadingStudentPackages(false);
+    }
+  }
+
+  // 3. Subscribe Student to Package(s) and Generate Payment Link
+  async function subscribeStudentPackage(
+    {
+      studentId,
+      packageType,
+      packageIds,
+      parentPackageId = null,
+      customPrice = null,
+      cityId = null,
+      address = null,
+    },
+    onSuccess,
+  ) {
+    if (!studentId || !packageIds || packageIds.length === 0) {
+      toast.error(t("Students.subscribe.selectPackageError"));
+      return;
+    }
+
+    setSubscribingPackage(true);
+    try {
+      const payload = {
+        user_id: studentId,
+        package_type: packageType,
+        ...(parentPackageId
+          ? { parent_id: parentPackageId, package_id: parentPackageId }
+          : {}),
+        package_ids: packageIds,
+        ...(customPrice ? { custom_price: Number(customPrice) } : {}),
+        ...(cityId ? { city_id: cityId } : {}),
+        ...(address ? { address } : {}),
+        success_url: `${process.env.NEXT_PUBLIC_Main_SITE_URL || ""}/${locale}/profile`,
+        error_url: `${process.env.NEXT_PUBLIC_Main_SITE_URL || ""}/${locale}/checkout`,
+      };
+
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/users/subscribe-package`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept-Language": locale,
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify(payload),
+        },
+      );
+
+      const data = await res.json();
+
+      if (!res.ok || data?.success === false || data?.status === 422) {
+        const errMsg =
+          data?.message ||
+          (data?.errors && Object.values(data.errors).flat().join(" ")) ||
+          "Failed to subscribe package";
+        toast.error(errMsg);
+        throw new Error(errMsg);
+      }
+
+      const paymentUrl =
+        data?.data?.payment_url ||
+        data?.payment_url ||
+        data?.data?.InvoiceURL ||
+        data?.InvoiceURL;
+
+      if (onSuccess) onSuccess(paymentUrl);
+      return { success: true, paymentUrl, data };
+    } catch (error) {
+      console.error("Error subscribing student to package:", error);
+    } finally {
+      setSubscribingPackage(false);
+    }
+  }
 
   return {
     pagination,
@@ -572,5 +764,14 @@ export const useStudentsHook = () => {
     loadingAvailability,
     getTeacherAvailability,
     bookOnlineLesson,
+    // Package booking methods & states
+    studentSubjects,
+    loadingStudentSubjects,
+    getStudentAvailableSubjects,
+    studentAvailablePackages,
+    loadingStudentPackages,
+    getAvailableStudentPackages,
+    subscribingPackage,
+    subscribeStudentPackage,
   };
 };
