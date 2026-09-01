@@ -23,7 +23,7 @@ export default function StoreStudentForm() {
     setValue,
   } = useForm();
   const t = useTranslations();
-  const { storeData, loading, gradesOptions, loadingGrades } =
+  const { storeData, loading, gradesOptions, loadingGrades, fetchGrades } =
     useStudentsHook();
   const [stage, setStage] = useState();
   const [showPassword, setShowPassword] = useState(false);
@@ -31,6 +31,10 @@ export default function StoreStudentForm() {
   const locale = t("locale");
   const isRTL = locale === "ar";
   const grade_id = watch("grade_id");
+
+  useEffect(() => {
+    fetchGrades(locale);
+  }, [locale]);
 
   // State to store image preview
   // const [imagePreview, setImagePreview] = useState(null);

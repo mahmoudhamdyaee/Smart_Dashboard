@@ -16,6 +16,7 @@ import { generateSlotOptions } from "./lib/subscribeStudentHelpers";
 import BackendSearchSelect from "@/components/ui/backend-search-select";
 import { useDebounce } from "@/hooks/useDebounce";
 import PaymentModal from "./PaymentModal";
+import StudentPackageSubscription from "./components/StudentPackageSubscription";
 
 export default function SubscribeStudentForm() {
   const {
@@ -24,9 +25,12 @@ export default function SubscribeStudentForm() {
     handleSubmit,
     control,
     reset,
+    setValue,
+    watch,
   } = useForm();
   const t = useTranslations();
   const { id } = useParams();
+  const studentsHook = useStudentsHook();
   const {
     activateData,
     loading,
@@ -38,6 +42,7 @@ export default function SubscribeStudentForm() {
     getPackages,
     packagesData,
     loadingPackages,
+    getCitiesData,
     citiesData,
     loadingCites,
     onlineTeachersData,
@@ -47,15 +52,15 @@ export default function SubscribeStudentForm() {
     loadingAvailability,
     getTeacherAvailability,
     bookOnlineLesson,
-  } = useStudentsHook();
+  } = studentsHook;
 
   const locale = t("locale");
-  const isRTL = locale === "ar";
 
   const [stage, setStage] = useState(null);
   const [coursesPaymentType, setCoursesPaymentType] = useState("free");
   const [packagesPaymentType, setPackagesPaymentType] = useState("free");
   const [subscriptionType, setSubscriptionType] = useState(null);
+  const [selectedPackage, setSelectedPackage] = useState(null);
   const [selectedPackageType, setSelectedPackageType] = useState(null);
   const [isAddressModalOpen, setIsAddressModalOpen] = useState(false);
 
@@ -71,26 +76,48 @@ export default function SubscribeStudentForm() {
   const [paymentInvoiceUrl, setPaymentInvoiceUrl] = useState("");
   const [isCopied, setIsCopied] = useState(false);
 
+  // 1. Fetch current student data only once when id is present
   useEffect(() => {
-    getCurrentData(id);
+    if (id) {
+      getCurrentData(id);
+    }
   }, [id, locale]);
 
-  // Fetch online teachers when subscriptionType is 3 (Online) or search term changes
+  // 2. Fetch courses ONLY on-demand when subscriptionType is 1 (Course)
   useEffect(() => {
-    if (subscriptionType === 3) {
+    const gradeId = currentData?.grade_id ;
+    if (subscriptionType === 1 && gradeId) {
+      getCourses(gradeId, locale);
+    }
+  }, [subscriptionType, currentData?.grade_id, locale]);
+
+  // 3. Fetch packages ONLY on-demand when subscriptionType is 2 (Package)
+  useEffect(() => {
+    const gradeId = currentData?.grade_id ;
+    if (subscriptionType === 2 && gradeId) {
+      const specialityValue = currentData?.specialty ?? "";
+      getPackages(gradeId, specialityValue, locale);
+    }
+  }, [
+    subscriptionType,
+    currentData?.grade_id,
+    currentData?.specialty,
+    locale,
+  ]);
+
+  // 4. Fetch online teachers ONLY on-demand when subscriptionType is 3 (Online)
+  useEffect(() => {
+    if (subscriptionType === 3 && id) {
       getOnlineTeachers(debouncedTeacherSearch, id);
     }
   }, [subscriptionType, debouncedTeacherSearch, id]);
 
-  // Fetch courses only when currentData is available
+  // 5. Fetch cities ONLY on-demand when Address modal is opened
   useEffect(() => {
-    if (currentData?.grade_id !== undefined) {
-      const specialityValue = currentData?.specialty ?? "";
-
-      getCourses(currentData.grade_id, locale);
-      getPackages(currentData.grade_id, specialityValue, locale);
+    if (isAddressModalOpen && (!citiesData || citiesData.length === 0)) {
+      getCitiesData(locale);
     }
-  }, [currentData?.grade_id, currentData?.specialty, locale]);
+  }, [isAddressModalOpen, locale]);
 
   const onSubmit = (values) => {
     values.user_id = id;
@@ -157,6 +184,8 @@ export default function SubscribeStudentForm() {
         address: "",
       });
       setSubscriptionType(null);
+      setSelectedPackage(null);
+      setSelectedPackageType(null);
       setCoursesPaymentType("free");
       setPackagesPaymentType("free");
     });
@@ -166,11 +195,19 @@ export default function SubscribeStudentForm() {
     { value: "per_semester", label: t("Students.options.perSimister") },
     { value: "per_month", label: t("Students.options.perMonth") },
   ];
+
   const subscriptionOptions = [
     { value: 1, label: t("Students.options.course") },
     { value: 2, label: t("Students.options.package") },
     { value: 3, label: t("Students.options.online") },
   ];
+
+  const isInteractivePackage =
+    subscriptionType === 2 &&
+    selectedPackage?.type &&
+    (selectedPackage.type.toLowerCase() === "daheh" ||
+      selectedPackage.type.toLowerCase() === "vip" ||
+      selectedPackage.type.toLowerCase() === "online");
 
   // console.log("This is speciality", currentData?.specialty);
 
@@ -197,18 +234,21 @@ export default function SubscribeStudentForm() {
                   className="react-select"
                   classNamePrefix="select"
                   onChange={(selectedOption) => {
-                    onChange(selectedOption ? selectedOption.value : "");
-                    setSubscriptionType(
-                      selectedOption ? selectedOption.value : "",
-                    );
-                    reset({
-                      course_id: null,
-                      package_id: null,
-                      subscription_type: null,
-                      custom_price: "",
-                    });
+                    const val = selectedOption ? selectedOption.value : "";
+                    onChange(val);
+                    setSubscriptionType(val);
+                    setSelectedPackage(null);
+                    setSelectedPackageType(null);
+                    setValue("course_id", null);
+                    setValue("package_id", null);
+                    setValue("subscription_type", null);
+                    setValue("custom_price", "");
                   }}
-                  value={value}
+                  value={
+                    subscriptionOptions.find(
+                      (option) => String(option.value) === String(value),
+                    ) || null
+                  }
                 />
               )}
             />
@@ -373,15 +413,19 @@ export default function SubscribeStudentForm() {
                       className="react-select"
                       classNamePrefix="select"
                       onChange={(selectedOption) => {
-                        // console.log("Selected Package:", selectedOption);
                         onChange(selectedOption);
+                        setSelectedPackage(selectedOption);
+                        setSelectedPackageType(selectedOption?.type);
 
-                        // Check if package type is "Diamond" or "Book"
+                        // Check if package type requires Address Modal (Diamond, Book, Silver, Daheh, Vip)
+                        const pkgType = selectedOption?.type?.toLowerCase();
                         if (
-                          selectedOption?.type === "Diamond" ||
-                          selectedOption?.type === "Book"
+                          pkgType === "diamond" ||
+                          pkgType === "book" ||
+                          pkgType === "silver" ||
+                          pkgType === "daheh" ||
+                          pkgType === "vip"
                         ) {
-                          setSelectedPackageType(selectedOption.type);
                           setIsAddressModalOpen(true);
                         } else {
                           setIsAddressModalOpen(false);
@@ -394,65 +438,93 @@ export default function SubscribeStudentForm() {
                 />
               </div>
 
-              {/*Packages Payment Type Selection */}
-              <div className="col-span-2 flex flex-col gap-2">
-                <Label>{t("Students.StoreStudents.paymentType")}</Label>
-                <div className="flex gap-4">
-                  <label className="flex items-center gap-2">
-                    <input
-                      type="radio"
-                      value="free"
-                      checked={packagesPaymentType === "free"}
-                      onChange={() => setPackagesPaymentType("free")}
-                    />
-                    {t("Students.StoreStudents.free")}
-                  </label>
-                  <label className="flex items-center gap-2">
-                    <input
-                      type="radio"
-                      value="paid"
-                      checked={packagesPaymentType === "paid"}
-                      onChange={() => setPackagesPaymentType("paid")}
-                    />
-                    {t("Students.StoreStudents.paid")}
-                  </label>
-                </div>
-              </div>
+              {/* If package is Daheh, Vip, or Online -> Interactive Booking Flow */}
+              {isInteractivePackage ? (
+                <StudentPackageSubscription
+                  studentId={id}
+                  parentPackageId={selectedPackage?.value}
+                  packageType={selectedPackage?.type}
+                  useStudentsHookInstance={studentsHook}
+                  cityId={watch("city")?.value}
+                  address={watch("address")}
+                  onBookingSuccess={(paymentUrl) => {
+                    if (paymentUrl) {
+                      setPaymentInvoiceUrl(paymentUrl);
+                      setIsPaymentModalOpen(true);
+                    }
+                  }}
+                />
+              ) : (
+                <>
+                  {/*Packages Payment Type Selection */}
+                  <div className="col-span-2 flex flex-col gap-2">
+                    <Label>{t("Students.StoreStudents.paymentType")}</Label>
+                    <div className="flex gap-4">
+                      <label className="flex items-center gap-2">
+                        <input
+                          type="radio"
+                          value="free"
+                          checked={packagesPaymentType === "free"}
+                          onChange={() => setPackagesPaymentType("free")}
+                        />
+                        {t("Students.StoreStudents.free")}
+                      </label>
+                      <label className="flex items-center gap-2">
+                        <input
+                          type="radio"
+                          value="paid"
+                          checked={packagesPaymentType === "paid"}
+                          onChange={() => setPackagesPaymentType("paid")}
+                        />
+                        {t("Students.StoreStudents.paid")}
+                      </label>
+                    </div>
+                  </div>
 
-              {/* Package Price */}
-              {packagesPaymentType === "paid" && (
-                <div className="col-span-2 flex flex-col gap-2">
-                  <Label htmlFor="custom_price">
-                    {t("Students.StoreStudents.customPrice")}
-                  </Label>
-                  <Input
-                    type="number"
-                    step="0.01"
-                    min="0"
-                    placeholder={t(
-                      "Students.StoreStudents.placeholders.customPrice",
-                    )}
-                    id="custom_price"
-                    {...register("custom_price", {
-                      required: t("Students.StoreStudents.formErrors.required"), // Add required validation
-                      min: 0,
-                    })}
-                  />
+                  {/* Package Price */}
+                  {packagesPaymentType === "paid" && (
+                    <div className="col-span-2 flex flex-col gap-2">
+                      <Label htmlFor="custom_price">
+                        {t("Students.StoreStudents.customPrice")}
+                      </Label>
+                      <Input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        placeholder={t(
+                          "Students.StoreStudents.placeholders.customPrice",
+                        )}
+                        id="custom_price"
+                        {...register("custom_price", {
+                          required: t(
+                            "Students.StoreStudents.formErrors.required",
+                          ), // Add required validation
+                          min: 0,
+                        })}
+                      />
 
-                  {/* Required field error message */}
-                  {errors["custom_price"]?.type === "required" && (
-                    <Label htmlFor="custom_price" className="text-red-600 mt-2">
-                      {errors["custom_price"].message}
-                    </Label>
+                      {/* Required field error message */}
+                      {errors["custom_price"]?.type === "required" && (
+                        <Label
+                          htmlFor="custom_price"
+                          className="text-red-600 mt-2"
+                        >
+                          {errors["custom_price"].message}
+                        </Label>
+                      )}
+
+                      {/* Minimum value error message */}
+                      {errors["custom_price"]?.type === "min" && (
+                        <Label
+                          htmlFor="custom_price"
+                          className="text-red-600 mt-2"
+                        >
+                          {t("Students.StoreStudents.formErrors.priceMin")}
+                        </Label>
+                      )}
+                    </div>
                   )}
-
-                  {/* Minimum value error message */}
-                  {errors["custom_price"]?.type === "min" && (
-                    <Label htmlFor="custom_price" className="text-red-600 mt-2">
-                      {t("Students.StoreStudents.formErrors.priceMin")}
-                    </Label>
-                  )}
-                </div>
+                </>
               )}
             </>
           )}
@@ -658,8 +730,7 @@ export default function SubscribeStudentForm() {
                                   >
                                     <div className="flex items-center gap-1">
                                       <span className="text-xs font-bold">
-                                        {t("Students.subscribe.fullTwoHours") ||
-                                          "ساعتين كاملتين"}
+                                        {t("Students.subscribe.fullTwoHours")}
                                       </span>
                                     </div>
                                     <span
@@ -684,8 +755,7 @@ export default function SubscribeStudentForm() {
                                   >
                                     <div className="flex items-center gap-1">
                                       <span className="text-xs font-bold">
-                                        {t("Students.subscribe.firstHour") ||
-                                          "الساعة الأولى"}
+                                        {t("Students.subscribe.firstHour")}
                                       </span>
                                     </div>
                                     <span
@@ -710,8 +780,7 @@ export default function SubscribeStudentForm() {
                                   >
                                     <div className="flex items-center gap-1">
                                       <span className="text-xs font-bold">
-                                        {t("Students.subscribe.secondHour") ||
-                                          "الساعة الثانية"}
+                                        {t("Students.subscribe.secondHour")}
                                       </span>
                                     </div>
                                     <span dir="ltr" className="text-[11px] opacity-90">
@@ -731,24 +800,26 @@ export default function SubscribeStudentForm() {
             </>
           )}
 
-          {/* Submit */}
-          <div className="col-span-2">
-            <Button type="submit" className="min-w-[115px]">
-              {loading ? (
-                <div>
-                  <CircularProgress
-                    value="50"
-                    color="dark"
-                    loading
-                    size="xs"
-                    className="w-8 h-8"
-                  />
-                </div>
-              ) : (
-                t("Students.StoreStudents.subscribe")
-              )}
-            </Button>
-          </div>
+          {/* Submit (only for course, non-interactive package, and online teacher bookings) */}
+          {!isInteractivePackage && (
+            <div className="col-span-2">
+              <Button type="submit" className="min-w-[115px] dark:text-white">
+                {loading ? (
+                  <div>
+                    <CircularProgress
+                      value="50"
+                      color="dark"
+                      loading
+                      size="xs"
+                      className="w-8 h-8"
+                    />
+                  </div>
+                ) : (
+                  t("Students.StoreStudents.subscribe")
+                )}
+              </Button>
+            </div>
+          )}
         </div>
         <ToastContainer />
       </form>
@@ -766,7 +837,11 @@ export default function SubscribeStudentForm() {
               <Controller
                 control={control}
                 name="city"
-                rules={{ required: t("City is required") }}
+                rules={{
+                  required:
+                    t("Students.subscribe.cityRequired") ||
+                    t("Students.StoreStudents.formErrors.required"),
+                }}
                 render={({ field: { onChange, value, ref } }) => (
                   <Select
                     inputRef={ref}
@@ -796,7 +871,11 @@ export default function SubscribeStudentForm() {
               <Label>{t("Students.subscribe.addressinput")}</Label>
               <Textarea
                 placeholder={t("Students.subscribe.addressinput")}
-                {...register("address", { required: t("Address is required") })}
+                {...register("address", {
+                  required:
+                    t("Students.subscribe.addressRequired") ||
+                    t("Students.StoreStudents.formErrors.required"),
+                })}
               />
               {errors.address && (
                 <Label className="text-red-600 mt-2">

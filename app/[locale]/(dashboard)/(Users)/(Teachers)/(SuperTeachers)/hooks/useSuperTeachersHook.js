@@ -154,6 +154,7 @@ export const useSuperTeachersHook = () => {
           headers: {
             authorization: `Bearer ${token}`,
             Accept: "application/json",
+            "Accept-Language": locale,
           },
         },
       );

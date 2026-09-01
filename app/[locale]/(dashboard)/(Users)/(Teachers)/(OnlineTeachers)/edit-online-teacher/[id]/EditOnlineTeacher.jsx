@@ -52,6 +52,7 @@ export default function EditOnlineTeacher() {
   const [selectedCourses, setSelectedCourses] = useState([]);
   const [teacherSearch, setTeacherSearch] = useState("");
   const debouncedTeacherSearch = useDebounce(teacherSearch, 500);
+  const [teacherNameMap, setTeacherNameMap] = useState({});
 
   const filteredTeachers = (teachers || []).filter(
     (item) => String(item.id) !== String(id),
@@ -60,6 +61,36 @@ export default function EditOnlineTeacher() {
   useEffect(() => {
     getTeachers(locale, debouncedTeacherSearch, 1, 100);
   }, [debouncedTeacherSearch]);
+
+  // Track teacher names from currentData
+  useEffect(() => {
+    if (currentData) {
+      const list =
+        currentData.supervised_teachers || currentData.supervisedTeachers;
+      if (Array.isArray(list)) {
+        const map = {};
+        list.forEach((t) => {
+          if (typeof t === "object" && t.id) {
+            map[String(t.id)] = t.name;
+          }
+        });
+        setTeacherNameMap((prev) => ({ ...prev, ...map }));
+      }
+    }
+  }, [currentData]);
+
+  // Track teacher names from search results
+  useEffect(() => {
+    if (Array.isArray(teachers)) {
+      const map = {};
+      teachers.forEach((t) => {
+        if (t.id && t.name) {
+          map[String(t.id)] = t.name;
+        }
+      });
+      setTeacherNameMap((prev) => ({ ...prev, ...map }));
+    }
+  }, [teachers]);
 
   const img = watch("image");
   const locale = t("locale");
@@ -524,10 +555,12 @@ export default function EditOnlineTeacher() {
                   {selectedIds.length > 0 && (
                     <div className="flex flex-wrap gap-2 pt-1">
                       {selectedIds.map((idVal) => {
-                        const teacherObj = (teachers || []).find(
-                          (item) => String(item.id) === String(idVal),
-                        );
-                        const teacherName = teacherObj?.name || String(idVal);
+                        const teacherName =
+                          teacherNameMap[String(idVal)] ||
+                          (teachers || []).find(
+                            (item) => String(item.id) === String(idVal),
+                          )?.name ||
+                          String(idVal);
 
                         return (
                           <Badge

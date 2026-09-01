@@ -200,7 +200,7 @@ export const useOnlineStudentsHook = () => {
       } else {
       }
 
-      router.push(`show-students`);
+      router.push(`show-all-users`);
       return data;
     } catch (error) {
       console.log(error);

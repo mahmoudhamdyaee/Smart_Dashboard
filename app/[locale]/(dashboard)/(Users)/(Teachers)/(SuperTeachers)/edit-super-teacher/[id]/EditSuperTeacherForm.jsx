@@ -130,36 +130,13 @@ export default function EditSuperTeacherForm() {
   // Reset form values with fetched data
   useEffect(() => {
     if (currentData) {
-      const firstCourse = currentData.courses?.[0];
-      const grade = firstCourse?.grades?.[0];
-
-      let gradeObj = null;
-      if (grade?.id) {
-        gradeObj = {
-          value: grade.id,
-          label: grade.grade,
-        };
-        setSelectedGrade(gradeObj);
-
-        const courseType = firstCourse?.type;
-        if ((grade.id == 11 || grade.id == 12) && courseType) {
-          const matchedType = typeOptions.find(
-            (t) => t.value.toLowerCase() === courseType.toLowerCase(),
-          );
-          if (matchedType) {
-            setSelectedType(matchedType);
-            fetchCoursesByGrade(grade.id, locale, matchedType.value);
-          }
-        } else if (grade.id != 11 && grade.id != 12) {
-          fetchCoursesByGrade(grade.id, locale, null);
-        }
-      }
-
       const existingCourses =
-        currentData.courses?.map((c, index) => ({
-          value: currentData.course_ids?.[index] ?? c.id,
-          label: c.course_name ?? c.name,
-          gradeName: c.grades?.[0]?.grade,
+        currentData.courses_array?.map((c) => ({
+          value: c.course_id,
+          label: c.course_name,
+          gradeId: c.grade_id,
+          gradeName: c.grade_name,
+          typeName: c.type,
         })) || [];
 
       setSelectedCourses(existingCourses);
@@ -175,7 +152,7 @@ export default function EditSuperTeacherForm() {
         description_ar: currentData.description_ar,
         years_of_experience: currentData.years_of_experience,
         video_profit_rate: currentData.video_profit_rate,
-        grade_id: gradeObj,
+        // grade_id: "",
         course_ids: existingCourses,
         gender:
           genderOptions.find((option) => option.value === currentData.gender) ||
@@ -355,26 +332,13 @@ export default function EditSuperTeacherForm() {
 
         {/* Bio En */}
         <div className="col-span-2 flex flex-col gap-2">
-          <Label
-            htmlFor="bio_en"
-            className={`${
-              errors["bio_en"]?.type === "required" && "text-red-600"
-            }`}
-          >
-            {t("SuperTeachers.form.bioEn")}{" "}
-            {errors["bio_en"]?.type === "required" && "*"}
-          </Label>
+          <Label htmlFor="bio_en">{t("SuperTeachers.form.bioEn")} </Label>
           <Textarea
             placeholder={t("SuperTeachers.form.placeholders.bioEn")}
             id="bio_en"
             rows="3"
-            {...register("bio_en", { required: true })}
+            {...register("bio_en")}
           />
-          {errors["bio_en"]?.type === "required" && (
-            <Label htmlFor="bio_en" className="text-red-600 mt-2">
-              {t("SuperTeachers.form.formErrors.bioEnRequired")}
-            </Label>
-          )}
         </div>
 
         {/* Bio Ar */}
@@ -403,26 +367,15 @@ export default function EditSuperTeacherForm() {
 
         {/* Description En */}
         <div className="col-span-2 flex flex-col gap-2">
-          <Label
-            htmlFor="description_en"
-            className={`${
-              errors["description_en"]?.type === "required" && "text-red-600"
-            }`}
-          >
-            {t("SuperTeachers.form.descEn")}{" "}
-            {errors["description_en"]?.type === "required" && "*"}
+          <Label htmlFor="description_en">
+            {t("SuperTeachers.form.descEn")}
           </Label>
           <Textarea
             placeholder={t("SuperTeachers.form.placeholders.descEn")}
             id="description_en"
             rows="3"
-            {...register("description_en", { required: true })}
+            {...register("description_en")}
           />
-          {errors["description_en"]?.type === "required" && (
-            <Label htmlFor="description_en" className="text-red-600 mt-2">
-              {t("SuperTeachers.form.formErrors.descEnRequired")}
-            </Label>
-          )}
         </div>
 
         {/* Description Ar */}
