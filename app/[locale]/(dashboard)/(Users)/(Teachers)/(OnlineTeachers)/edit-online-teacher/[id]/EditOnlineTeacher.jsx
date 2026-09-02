@@ -15,6 +15,7 @@ import { Icon } from "@iconify/react";
 import BackendSearchSelect from "@/components/ui/backend-search-select";
 import { useDebounce } from "@/hooks/useDebounce";
 import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 
 export default function EditOnlineTeacher() {
   const {
@@ -36,8 +37,6 @@ export default function EditOnlineTeacher() {
     getCurrentData,
     gradesOptions,
     coursesOptions,
-    setCoursesOptions,
-    fetchCoursesByGrade,
     loadingGrades,
     loadingCourses,
     getData: getTeachers,
@@ -48,8 +47,8 @@ export default function EditOnlineTeacher() {
   const [imagePreview, setImagePreview] = useState(null);
   const [loadingData, setLoadingData] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
-  const [selectedGrade, setSelectedGrade] = useState(null);
   const [selectedCourses, setSelectedCourses] = useState([]);
+  const [selectedGrades, setSelectedGrades] = useState([]);
   const [teacherSearch, setTeacherSearch] = useState("");
   const debouncedTeacherSearch = useDebounce(teacherSearch, 500);
   const [teacherNameMap, setTeacherNameMap] = useState({});
@@ -121,6 +120,8 @@ export default function EditOnlineTeacher() {
   // Reset form values with fetched data
   useEffect(() => {
     if (currentData) {
+      /*
+      // Old logic for flattening courses with course_ids (commented out)
       const existingCourses = [];
       let flatIndex = 0;
 
@@ -158,6 +159,62 @@ export default function EditOnlineTeacher() {
 
       setSelectedCourses(existingCourses);
       setValue("course_ids", existingCourses);
+      */
+
+      // Extract unique course names
+      const loadedCourseNames = [];
+      if (Array.isArray(currentData.courses)) {
+        currentData.courses.forEach((c) => {
+          const cName = c.course_name || c.name;
+          if (cName && !loadedCourseNames.includes(cName)) {
+            loadedCourseNames.push(cName);
+          }
+        });
+      }
+      if (Array.isArray(currentData.course_names)) {
+        currentData.course_names.forEach((cName) => {
+          if (cName && !loadedCourseNames.includes(cName)) {
+            loadedCourseNames.push(cName);
+          }
+        });
+      }
+      setSelectedCourses(loadedCourseNames);
+      setValue("course_names", loadedCourseNames);
+
+      // Extract unique grades with pricing from courses.grades.pivot
+      const gradeMap = new Map();
+      if (Array.isArray(currentData.courses)) {
+        currentData.courses.forEach((c) => {
+          if (Array.isArray(c.grades)) {
+            c.grades.forEach((g) => {
+              if (g && g.id && !gradeMap.has(String(g.id))) {
+                gradeMap.set(String(g.id), {
+                  grade_id: g.id,
+                  gradeName: g.grade || g.name || `الصف ${g.id}`,
+                  salary: g.pivot?.salary ?? "",
+                  teacher_salary: g.pivot?.teacher_salary ?? "",
+                });
+              }
+            });
+          }
+        });
+      }
+      if (Array.isArray(currentData.grade_salary)) {
+        currentData.grade_salary.forEach((gs) => {
+          const gid = gs.grade_id ?? gs.id;
+          if (gid && !gradeMap.has(String(gid))) {
+            gradeMap.set(String(gid), {
+              grade_id: gid,
+              gradeName: gs.grade || gs.gradeName || `الصف ${gid}`,
+              salary: gs.salary ?? "",
+              teacher_salary: gs.teacher_salary ?? "",
+            });
+          }
+        });
+      }
+      const loadedGrades = Array.from(gradeMap.values());
+      setSelectedGrades(loadedGrades);
+      setValue("grade_salary", loadedGrades);
 
       const initialSupervisedTeachers = Array.isArray(
         currentData?.supervised_teachers,
@@ -186,54 +243,57 @@ export default function EditOnlineTeacher() {
     }
   }, [currentData, reset, locale, setValue]);
 
-  const handleGradeChange = (gradeOption, onChange) => {
-    onChange(gradeOption);
-    setSelectedGrade(gradeOption);
-    setCoursesOptions([]);
-
-    if (gradeOption?.value) {
-      fetchCoursesByGrade(gradeOption.value, locale);
-    }
+  const handleCourseChange = (selectedOptions) => {
+    const names = selectedOptions ? selectedOptions.map((opt) => opt.value) : [];
+    setSelectedCourses(names);
+    setValue("course_names", names, { shouldValidate: true });
   };
 
-  const handleAddCourse = (courseOption) => {
-    if (!courseOption) return;
-    if (!selectedCourses.some((c) => c.value === courseOption.value)) {
+  const handleRemoveCourse = (courseName) => {
+    const updated = selectedCourses.filter((c) => c !== courseName);
+    setSelectedCourses(updated);
+    setValue("course_names", updated, { shouldValidate: true });
+  };
+
+  const handleAddGrade = (gradeOption) => {
+    if (!gradeOption) return;
+    if (!selectedGrades.some((g) => String(g.grade_id) === String(gradeOption.value))) {
       const updated = [
-        ...selectedCourses,
+        ...selectedGrades,
         {
-          ...courseOption,
-          gradeId: selectedGrade?.value,
-          gradeName: selectedGrade?.label,
+          grade_id: gradeOption.value,
+          gradeName: gradeOption.label,
           salary: "",
           teacher_salary: "",
         },
       ];
-      setSelectedCourses(updated);
-      setValue("course_ids", updated, { shouldValidate: true });
+      setSelectedGrades(updated);
+      setValue("grade_salary", updated, { shouldValidate: true });
     }
   };
 
-  const handleRemoveCourse = (courseId) => {
-    const updated = selectedCourses.filter((c) => c.value !== courseId);
-    setSelectedCourses(updated);
-    setValue("course_ids", updated, { shouldValidate: true });
+  const handleRemoveGrade = (gradeId) => {
+    const updated = selectedGrades.filter(
+      (g) => String(g.grade_id) !== String(gradeId),
+    );
+    setSelectedGrades(updated);
+    setValue("grade_salary", updated, { shouldValidate: true });
   };
 
-  const handleSalaryChange = (index, field, value) => {
-    const updated = [...selectedCourses];
+  const handleGradeSalaryChange = (index, field, value) => {
+    const updated = [...selectedGrades];
     updated[index][field] = value;
-    setSelectedCourses(updated);
+    setSelectedGrades(updated);
   };
 
   const onSubmit = (values) => {
     const finalValues = {
       ...values,
-      course_ids: selectedCourses,
-      grade_salary: selectedCourses.map((c) => ({
-        grade_id: c.gradeId || c.value,
-        salary: c.salary,
-        teacher_salary: c.teacher_salary,
+      course_names: selectedCourses,
+      grade_salary: selectedGrades.map((g) => ({
+        grade_id: g.grade_id,
+        salary: g.salary,
+        teacher_salary: g.teacher_salary,
       })),
     };
     EditData(id, finalValues, locale);
@@ -398,78 +458,84 @@ export default function EditOnlineTeacher() {
           )}
         </div>
 
-        {/* Grade select */}
+        {/* Course select (First) */}
         <div className="col-span-2 flex flex-col gap-2">
-          <Label
-            htmlFor="grade_id"
-            className={`${
-              errors["grade_id"]?.type === "required" && "text-red-600"
-            }`}
-          >
-            {t("SuperTeachers.form.gradeSelectKey")}{" "}
-            {errors["grade_id"]?.type === "required" && "*"}
+          <Label htmlFor="course_names">
+            {t("SuperTeachers.form.course")}{" "}
+            <span className="text-red-600">*</span>
           </Label>
-          <Controller
-            control={control}
-            name="grade_id"
-            render={({ field: { onChange, value, ref } }) => (
-              <Select
-                inputRef={ref}
-                isClearable={false}
-                isSearchable={true}
-                name="grade_id"
-                placeholder={t("SuperTeachers.form.gradeSelectKey")}
-                options={gradesOptions}
-                className="react-select"
-                classNamePrefix="select"
-                onChange={(selectedOption) =>
-                  handleGradeChange(selectedOption, onChange)
-                }
-                value={selectedGrade || null}
-                isDisabled={loadingGrades}
-              />
+          <Select
+            isMulti
+            isClearable={true}
+            isSearchable={true}
+            name="course_names"
+            placeholder={t("SuperTeachers.form.courseSelectKey") || "اختر المواد"}
+            options={coursesOptions}
+            className="react-select"
+            classNamePrefix="select"
+            value={coursesOptions.filter((opt) =>
+              selectedCourses.includes(opt.value),
             )}
+            onChange={handleCourseChange}
+            isDisabled={loadingCourses}
           />
         </div>
 
-        {/* Courses select */}
-        {selectedGrade && (
-          <div className="col-span-2 flex flex-col gap-2">
-            <Label htmlFor="course_ids">{t("SuperTeachers.form.course")}</Label>
-            <Select
-              isClearable={false}
-              isSearchable={true}
-              name="course_picker"
-              placeholder={t("SuperTeachers.form.courseSelectKey")}
-              options={coursesOptions.filter(
-                (opt) => !selectedCourses.some((c) => c.value === opt.value),
-              )}
-              className="react-select"
-              classNamePrefix="select"
-              onChange={(opt) => handleAddCourse(opt)}
-              value={null}
-              isDisabled={loadingCourses}
-            />
-          </div>
-        )}
+        {/* Grade select (Second) */}
+        <div className="col-span-2 flex flex-col gap-2">
+          <Label htmlFor="grade_picker">
+            {t("SuperTeachers.form.gradeSelectKey") || "الصفوف الدراسية"}{" "}
+            <span className="text-red-600">*</span>
+          </Label>
+          {/* Quick grade selection buttons */}
+          {gradesOptions.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {gradesOptions.map((g) => {
+                const isSelected = selectedGrades.some(
+                  (item) => String(item.grade_id) === String(g.value),
+                );
+                return (
+                  <button
+                    key={g.value}
+                    type="button"
+                    onClick={() => {
+                      if (isSelected) {
+                        handleRemoveGrade(g.value);
+                      } else {
+                        handleAddGrade(g);
+                      }
+                    }}
+                    className={cn(
+                      "px-3 py-1 rounded-lg text-xs font-medium border transition-all cursor-pointer",
+                      isSelected
+                        ? "bg-primary text-primary-foreground border-primary shadow-xs"
+                        : "bg-background border-default-200 text-default-700 hover:bg-default-100 hover:border-default-300",
+                    )}
+                  >
+                    {g.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
 
-        {/* Selected Courses with Pricing UI */}
-        {selectedCourses.length > 0 && (
+        {/* Selected Grades with Pricing UI */}
+        {selectedGrades.length > 0 && (
           <div className="col-span-2 flex flex-col gap-3">
             <Label className="text-sm font-medium text-default-700">
-              {`${t("SuperTeachers.form.selectedCourses") || "المواد المختارة"} (${selectedCourses.length})`}
+              {`${t("SuperTeachers.form.selectedCourses") || "الصفوف المحددة والأسعار"} (${selectedGrades.length})`}
             </Label>
             <div className="flex flex-col gap-3 p-1">
-              {selectedCourses.map((course, index) => (
+              {selectedGrades.map((grade, index) => (
                 <div
-                  key={course.value}
+                  key={grade.grade_id}
                   className="bg-background border border-default-200 rounded-md p-3 flex flex-col md:flex-row md:items-center justify-between gap-3"
                 >
                   <div className="flex items-center gap-2 min-w-[140px]">
                     <span className="font-medium text-sm text-default-800">
-                      {course.label}
+                      {grade.gradeName}
                     </span>
-                    <span>({course.gradeName})</span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 flex-1 gap-3 max-w-md">
                     <div className="space-y-1">
@@ -484,9 +550,9 @@ export default function EditOnlineTeacher() {
                         placeholder={t(
                           "SuperTeachers.StoreSuperTeachers.placeholders.salary",
                         )}
-                        value={course.salary}
+                        value={grade.salary}
                         onChange={(e) =>
-                          handleSalaryChange(index, "salary", e.target.value)
+                          handleGradeSalaryChange(index, "salary", e.target.value)
                         }
                       />
                     </div>
@@ -502,9 +568,9 @@ export default function EditOnlineTeacher() {
                         placeholder={t(
                           "SuperTeachers.StoreSuperTeachers.placeholders.teacher_salary",
                         )}
-                        value={course.teacher_salary}
+                        value={grade.teacher_salary}
                         onChange={(e) =>
-                          handleSalaryChange(
+                          handleGradeSalaryChange(
                             index,
                             "teacher_salary",
                             e.target.value,
@@ -515,8 +581,8 @@ export default function EditOnlineTeacher() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => handleRemoveCourse(course.value)}
-                    className="self-end md:self-center text-destructive hover:bg-destructive/10 p-2 rounded-full transition-colors focus:outline-none"
+                    onClick={() => handleRemoveGrade(grade.grade_id)}
+                    className="self-end md:self-center text-destructive hover:bg-destructive/10 p-2 rounded-full transition-colors focus:outline-none cursor-pointer"
                     title="حذف"
                   >
                     <Icon icon="heroicons:trash" className="w-5 h-5" />

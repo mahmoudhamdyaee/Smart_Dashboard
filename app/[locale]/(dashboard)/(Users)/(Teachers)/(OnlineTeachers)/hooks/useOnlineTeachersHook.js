@@ -65,7 +65,7 @@ export const useOnlineTeachersHook = () => {
   }
 
   // Fetch all grades
-  const fetchGrades = async (locale) => {
+  const fetchGrades = async () => {
     try {
       setLoadingGrades(true);
       const res = await fetch(
@@ -99,7 +99,8 @@ export const useOnlineTeachersHook = () => {
     }
   };
 
-  // Fetch courses by grade_id and optional type
+  /*
+  // Fetch courses by grade_id and optional type (old endpoint commented out)
   const fetchCoursesByGrade = async (gradeId, locale) => {
     if (!gradeId) {
       setCoursesOptions([]);
@@ -137,9 +138,44 @@ export const useOnlineTeachersHook = () => {
       setLoadingCourses(false);
     }
   };
+  */
+
+  // Fetch unique course names
+  const fetchUniqueCourses = async () => {
+    try {
+      setLoadingCourses(true);
+      const url = `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-courses/unique-names`;
+      const res = await fetch(url, {
+        headers: {
+          "Accept-Language": locale,
+          Accept: "application/json",
+          authorization: `Bearer ${token}`,
+        },
+      });
+
+      if (!res.ok) {
+        throw new Error("Failed to fetch unique course names");
+      }
+
+      const response = await res.json();
+      const resData = response.data || [];
+
+      setCoursesOptions(
+        resData.map((item) => ({
+          value: item.name,
+          label: item.name,
+        })),
+      );
+    } catch (error) {
+      console.error("Error fetching unique course names:", error);
+    } finally {
+      setLoadingCourses(false);
+    }
+  };
 
   useEffect(() => {
-    fetchGrades(locale);
+    fetchGrades();
+    fetchUniqueCourses();
   }, []);
 
   //   Get Current Data For Edit
@@ -182,11 +218,26 @@ export const useOnlineTeachersHook = () => {
     formData.append("years_of_experience", values["years_of_experience"] ?? "");
     formData.append("type", "online_course");
 
-    // course_ids
+    /*
+    // course_ids (old payload format commented out)
     if (values["course_ids"] && values["course_ids"].length > 0) {
       values["course_ids"].forEach((course, index) => {
         const id = course?.value ?? course?.id ?? course;
         formData.append(`course_ids[${index}]`, id);
+      });
+    }
+    */
+
+    // course_names: Array of strings
+    if (values["course_names"] && Array.isArray(values["course_names"])) {
+      values["course_names"].forEach((course, index) => {
+        const name =
+          typeof course === "object"
+            ? course?.value || course?.label || course?.name
+            : course;
+        if (name) {
+          formData.append(`course_names[${index}]`, name);
+        }
       });
     }
 
@@ -278,7 +329,8 @@ export const useOnlineTeachersHook = () => {
     formData.append("phone", values["phone"] ?? "");
     formData.append("type", "online_course");
 
-    // course_ids
+    /*
+    // course_ids (old payload format commented out)
     if (values["course_ids"] && values["course_ids"].length > 0) {
       values["course_ids"].forEach((course, index) => {
         const cId = course?.value ?? course?.id ?? course;
@@ -286,6 +338,20 @@ export const useOnlineTeachersHook = () => {
       });
     } else {
       formData.append("course_ids", []);
+    }
+    */
+
+    // course_names: Array of strings
+    if (values["course_names"] && Array.isArray(values["course_names"])) {
+      values["course_names"].forEach((course, index) => {
+        const name =
+          typeof course === "object"
+            ? course?.value || course?.label || course?.name
+            : course;
+        if (name) {
+          formData.append(`course_names[${index}]`, name);
+        }
+      });
     }
 
     // grade_salary
@@ -410,6 +476,7 @@ export const useOnlineTeachersHook = () => {
     searchQuery = "",
     fromDateQuery = "",
     toDateQuery = "",
+    monthQuery = "",
   ) {
     setLoading(true);
     try {
@@ -425,6 +492,10 @@ export const useOnlineTeachersHook = () => {
 
       if (toDateQuery) {
         queryParams += `&to_date=${toDateQuery}`;
+      }
+
+      if (monthQuery) {
+        queryParams += `&month=${monthQuery}`;
       }
 
       const res = await fetch(
@@ -451,11 +522,17 @@ export const useOnlineTeachersHook = () => {
   }
 
   // POST /api/admin/teachers/settlement (settle all)
-  async function settleAllAccounts(searchQuery, fromDateQuery, toDateQuery) {
+  async function settleAllAccounts(
+    page = 1,
+    searchQuery = "",
+    fromDateQuery = "",
+    toDateQuery = "",
+    monthQuery = "",
+  ) {
     setLoading(true);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/settlement`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/settlement${monthQuery ? `?month=${monthQuery}` : ""}`,
         {
           method: "POST",
           headers: {
@@ -469,10 +546,11 @@ export const useOnlineTeachersHook = () => {
       if (res.ok) {
         toast.success(t("settlements.toast.success"));
         fetchSettlementAccounts(
-          settlementsPage,
+          page || settlementsPage,
           searchQuery,
           fromDateQuery,
           toDateQuery,
+          monthQuery,
         );
       } else {
         toast.error(result.message || t("settlements.toast.failed"));
@@ -484,11 +562,18 @@ export const useOnlineTeachersHook = () => {
     }
   }
 
-  async function settleOneAccount(id, searchQuery, fromDateQuery, toDateQuery) {
+  async function settleOneAccount(
+    id,
+    page = 1,
+    searchQuery = "",
+    fromDateQuery = "",
+    toDateQuery = "",
+    monthQuery = "",
+  ) {
     setLoading(true);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/single-settlement/${id}`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/single-settlement/${id}${monthQuery ? `?month=${monthQuery}` : ""}`,
         {
           method: "POST",
           headers: {
@@ -502,10 +587,11 @@ export const useOnlineTeachersHook = () => {
       if (res.ok) {
         toast.success(result.message || t("settlements.toast.success"));
         fetchSettlementAccounts(
-          settlementsPage,
+          page || settlementsPage,
           searchQuery,
           fromDateQuery,
           toDateQuery,
+          monthQuery,
         );
       } else {
         toast.error(result.message || t("settlements.toast.failed"));
@@ -538,7 +624,8 @@ export const useOnlineTeachersHook = () => {
     coursesOptions,
     setCoursesOptions,
     fetchGrades,
-    fetchCoursesByGrade,
+    fetchUniqueCourses,
+    // fetchCoursesByGrade: () => {}, // commented out / replaced by fetchUniqueCourses
     loadingGrades,
     loadingCourses,
     getData,
