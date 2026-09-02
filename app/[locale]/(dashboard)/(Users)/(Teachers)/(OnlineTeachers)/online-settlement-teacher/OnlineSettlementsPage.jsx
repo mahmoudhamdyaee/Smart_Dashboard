@@ -36,6 +36,9 @@ export default function OnlineSettlementsPage({ hook, session }) {
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [debouncedFromDate, setDebouncedFromDate] = useState("");
   const [debouncedToDate, setDebouncedToDate] = useState("");
+  const [selectedMonth, setSelectedMonth] = useState(
+    format(new Date(), "yyyy-MM"),
+  );
   const [oneopen, setoneopen] = useState(false);
   const [settlementId, setSettlementId] = useState(null);
   const {
@@ -52,7 +55,7 @@ export default function OnlineSettlementsPage({ hook, session }) {
 
   const allowedRoles = ["super_admin"];
   const userHasAccess = session?.roles?.some((role) =>
-    allowedRoles.includes(role.name)
+    allowedRoles.includes(role.name),
   );
 
   // Debounced search for name
@@ -89,25 +92,34 @@ export default function OnlineSettlementsPage({ hook, session }) {
     return () => clearTimeout(timer);
   }, [toDate]);
 
-  // Reset page to 1 on search
+  // Reset page to 1 on search or month change
   useEffect(() => {
-    if (
-      debouncedSearch !== "" ||
-      debouncedFromDate !== "" ||
-      debouncedToDate !== ""
-    ) {
-      setSettlementsPage(1);
-    }
-  }, [debouncedSearch, debouncedFromDate, debouncedToDate, setSettlementsPage]);
+    setSettlementsPage(1);
+  }, [
+    debouncedSearch,
+    debouncedFromDate,
+    debouncedToDate,
+    selectedMonth,
+    setSettlementsPage,
+  ]);
 
   useEffect(() => {
-    fetchSettlementAccounts(
-      settlementsPage,
-      debouncedSearch,
-      debouncedFromDate,
-      debouncedToDate
-    );
-  }, [settlementsPage, debouncedSearch, debouncedFromDate, debouncedToDate]);
+    if (fetchSettlementAccounts) {
+      fetchSettlementAccounts(
+        settlementsPage,
+        debouncedSearch,
+        debouncedFromDate,
+        debouncedToDate,
+        selectedMonth,
+      );
+    }
+  }, [
+    settlementsPage,
+    debouncedSearch,
+    debouncedFromDate,
+    debouncedToDate,
+    selectedMonth,
+  ]);
 
   return (
     <section className="py-6">
@@ -129,7 +141,7 @@ export default function OnlineSettlementsPage({ hook, session }) {
               </span>
             </p>
             <p>
-              {t("settlements.academyAccount")}:{" "}aaa
+              {t("settlements.academyAccount")}:{" "}
               <span className="font-medium text-black">
                 {settlementOptions?.percentage_45 || 0}
               </span>
@@ -145,15 +157,21 @@ export default function OnlineSettlementsPage({ hook, session }) {
 
         {/* Settle Button & Dialog - Restricted */}
         {userHasAccess && (
-          <Button
-            color="primary"
-            onClick={() => {
-              setSettlementId("all");
-              setoneopen(true);
-            }}
-          >
-            {t("settlements.settleAll")}
-          </Button>
+          <div className="flex flex-col items-end gap-1">
+            <Button
+              color="primary"
+              onClick={() => {
+                setSettlementId("all");
+                setoneopen(true);
+              }}
+            >
+              {t("settlements.settleAll")}
+            </Button>
+            <span className="text-xs text-muted-foreground">
+              {t("settlements.monthWarning", { month: selectedMonth }) ||
+                `سيتم تسوية بيانات شهر [${selectedMonth}] فقط`}
+            </span>
+          </div>
         )}
       </div>
 
@@ -161,7 +179,20 @@ export default function OnlineSettlementsPage({ hook, session }) {
       <Card>
         {/* Search Filters */}
         <div className="p-4 space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            {/* Month Filter */}
+            <div>
+              <label className="text-sm font-medium mb-2 block">
+                {t("settlements.filters.month")}
+              </label>
+              <Input
+                type="month"
+                value={selectedMonth}
+                onChange={(e) => setSelectedMonth(e.target.value)}
+                className="w-full"
+              />
+            </div>
+
             {/* Name Search */}
             <div>
               <label className="text-sm font-medium mb-2 block">
@@ -187,7 +218,7 @@ export default function OnlineSettlementsPage({ hook, session }) {
                     variant="outline"
                     className={cn(
                       "w-full justify-start text-left font-normal",
-                      !fromDate && "text-muted-foreground"
+                      !fromDate && "text-muted-foreground",
                     )}
                   >
                     <CalendarIcon className="mr-2 h-4 w-4" />
@@ -220,7 +251,7 @@ export default function OnlineSettlementsPage({ hook, session }) {
                     variant="outline"
                     className={cn(
                       "w-full justify-start text-left font-normal",
-                      !toDate && "text-muted-foreground"
+                      !toDate && "text-muted-foreground",
                     )}
                   >
                     <CalendarIcon className="mr-2 h-4 w-4" />
@@ -263,7 +294,11 @@ export default function OnlineSettlementsPage({ hook, session }) {
             {loading ? (
               <TableRow>
                 <TableCell colSpan={7} className="text-center h-[200px]">
-                  <CircularProgress loading size="xs" className="w-6 h-6 mx-auto" />
+                  <CircularProgress
+                    loading
+                    size="xs"
+                    className="w-6 h-6 mx-auto"
+                  />
                 </TableCell>
               </TableRow>
             ) : settlements?.length === 0 ? (
@@ -317,16 +352,33 @@ export default function OnlineSettlementsPage({ hook, session }) {
         }}
         onConfirm={async () => {
           if (settlementId === "all") {
-            await settleAllAccounts(debouncedSearch, debouncedFromDate, debouncedToDate);
+            if (settleAllAccounts) {
+              await settleAllAccounts(
+                settlementsPage,
+                debouncedSearch,
+                debouncedFromDate,
+                debouncedToDate,
+                selectedMonth,
+              );
+            }
           } else if (settlementId) {
-            await settleOneAccount(settlementId, debouncedSearch, debouncedFromDate, debouncedToDate);
+            if (settleOneAccount) {
+              await settleOneAccount(
+                settlementId,
+                settlementsPage,
+                debouncedSearch,
+                debouncedFromDate,
+                debouncedToDate,
+                selectedMonth,
+              );
+            }
           }
         }}
         title={t("settlements.confirmTitle")}
         description={
           settlementId === "all"
-            ? t("settlements.confirmMessageAll")
-            : t("settlements.confirmMessage")
+            ? `${t("settlements.confirmMessageAll")} (${t("settlements.monthWarning", { month: selectedMonth })})`
+            : `${t("settlements.confirmMessage")} (${t("settlements.monthWarning", { month: selectedMonth })})`
         }
         cancelText={t("settlements.cancel")}
         actionText={t("settlements.confirm")}
@@ -334,7 +386,7 @@ export default function OnlineSettlementsPage({ hook, session }) {
         defaultToast={false}
         dir={locale === "ar" ? "rtl" : "ltr"}
       />
-      <ToastContainer/>
+      <ToastContainer />
     </section>
   );
 }
