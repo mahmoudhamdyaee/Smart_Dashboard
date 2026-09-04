@@ -49,7 +49,9 @@ export default function SettlementsTable({
   const [debouncedSearch, setDebouncedSearch] = useState("");
   // const [debouncedFromDate, setDebouncedFromDate] = useState("");
   // const [debouncedToDate, setDebouncedToDate] = useState("");
-  const [selectedMonth, setSelectedMonth] = useState(format(new Date(), "yyyy-MM"));
+  const [selectedMonth, setSelectedMonth] = useState(
+    format(new Date(), "yyyy-MM"),
+  );
   const [oneopen, setoneopen] = useState(false);
   const [settlementId, setSettlementId] = useState(null);
   const [settlementsPage, setSettlementsPage] = useState(1);
@@ -95,10 +97,12 @@ export default function SettlementsTable({
   // Reset page to 1 on search or month change
   useEffect(() => {
     setSettlementsPage(1);
-  }, [debouncedSearch, 
-    // debouncedFromDate, 
+  }, [
+    debouncedSearch,
+    // debouncedFromDate,
     // debouncedToDate,
-     selectedMonth]);
+    selectedMonth,
+  ]);
 
   useEffect(() => {
     if (fetchSettlementAccounts) {
@@ -107,13 +111,16 @@ export default function SettlementsTable({
         debouncedSearch,
         // debouncedFromDate,
         // debouncedToDate,
-        selectedMonth
+        selectedMonth,
       );
     }
-  }, [settlementsPage, debouncedSearch, 
-    // debouncedFromDate, 
+  }, [
+    settlementsPage,
+    debouncedSearch,
+    // debouncedFromDate,
     // debouncedToDate,
-     selectedMonth]);
+    selectedMonth,
+  ]);
 
   const refreshData = () => {
     if (fetchSettlementAccounts) {
@@ -122,7 +129,7 @@ export default function SettlementsTable({
         debouncedSearch,
         // debouncedFromDate,
         // debouncedToDate,
-        selectedMonth
+        selectedMonth,
       );
     }
   };
@@ -135,22 +142,23 @@ export default function SettlementsTable({
       </div>
 
       {/* Percentages / Overview - Always visible */}
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between pb-6">
-        <div>
-          <div className="mt-2 space-y-1 text-sm text-muted-foreground">
-            <p>
-              {t("settlements.platformAccount")}:{" "}
-              <span className="font-medium text-black dark:text-white">
-                {settlementOptions?.percentage_55 || 0}
-              </span>
-            </p>
-            <p>
-              {t("settlements.academyAccount")}:{" "}
-              <span className="font-medium text-black dark:text-white">
-                {settlementOptions?.percentage_45 || 0}
-              </span>
-            </p>
-            {/* <p>
+      {!isArchive && (
+        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between pb-6">
+          <div>
+            <div className="mt-2 space-y-1 text-sm text-muted-foreground">
+              <p>
+                {t("settlements.platformAccount")}:{" "}
+                <span className="font-medium text-black dark:text-white">
+                  {settlementOptions?.percentage_55 || 0}
+                </span>
+              </p>
+              <p>
+                {t("settlements.academyAccount")}:{" "}
+                <span className="font-medium text-black dark:text-white">
+                  {settlementOptions?.percentage_45 || 0}
+                </span>
+              </p>
+              {/* <p>
               {t("settlements.teachingProfit")}:{" "}
               <span className="font-medium text-black dark:text-white">
                 {settlementOptions?.teaching_profit ?? settlementOptions?.total_teaching_profit ?? 0}
@@ -162,40 +170,41 @@ export default function SettlementsTable({
                 {settlementOptions?.supervisor_profit ?? settlementOptions?.total_supervisor_profit ?? 0}
               </span>
             </p> */}
-            <p>
-              {t("settlements.totalPrice")}:{" "}
-              <span className="font-medium text-black dark:text-white">
-                {settlementOptions?.total_price || 0}
-              </span>
-            </p>
+              <p>
+                {t("settlements.totalPrice")}:{" "}
+                <span className="font-medium text-black dark:text-white">
+                  {settlementOptions?.total_price || 0}
+                </span>
+              </p>
+            </div>
           </div>
-        </div>
 
-        {/* Settle Button - Hidden in archive */}
-        {!isArchive && (
-          <div className="flex flex-col items-end gap-1">
-            <Button
-              color="primary"
-              onClick={() => {
-                setSettlementId("all");
-                setoneopen(true);
-              }}
-            >
-              {t("settlements.settleAll")}
-            </Button>
-            <span className="text-xs text-muted-foreground">
-              {t("settlements.monthWarning", { month: selectedMonth }) || `سيتم تسوية بيانات شهر [${selectedMonth}] فقط`}
-            </span>
-          </div>
-        )}
-      </div>
+          {/* Settle Button - Hidden in archive */}
+          {!isArchive && (
+            <div className="flex flex-col items-end gap-1">
+              <Button
+                color="primary"
+                onClick={() => {
+                  setSettlementId("all");
+                  setoneopen(true);
+                }}
+              >
+                {t("settlements.settleAll")}
+              </Button>
+              <span className="text-xs text-muted-foreground">
+                {t("settlements.monthWarning", { month: selectedMonth }) ||
+                  `سيتم تسوية بيانات شهر [${selectedMonth}] فقط`}
+              </span>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Table */}
       <Card>
         {/* Search Filters */}
         <div className="p-4 space-y-4">
           <div className="flex flex-col sm:flex-row gap-4">
-
             {/* Name Search */}
             <div className="flex-1">
               <label className="text-sm font-medium mb-2 block">
@@ -210,17 +219,19 @@ export default function SettlementsTable({
               />
             </div>
             {/* Month Filter */}
-            <div>
-              <label className="text-sm font-medium mb-2 block">
-                {t("settlements.filters.month")}
-              </label>
-              <Input
-                type="month"
-                value={selectedMonth}
-                onChange={(e) => setSelectedMonth(e.target.value)}
-                className="w-full min-w-[200px]"
-              />
-            </div>
+            {!isArchive && (
+              <div>
+                <label className="text-sm font-medium mb-2 block">
+                  {t("settlements.filters.month")}
+                </label>
+                <Input
+                  type="month"
+                  value={selectedMonth}
+                  onChange={(e) => setSelectedMonth(e.target.value)}
+                  className="w-full min-w-[200px]"
+                />
+              </div>
+            )}
 
             {/* From Date Picker */}
             {/* <div>
@@ -405,7 +416,10 @@ export default function SettlementsTable({
               </TableRow>
             ) : settlements?.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={isArchive ? 12 : 13} className="text-center">
+                <TableCell
+                  colSpan={isArchive ? 12 : 13}
+                  className="text-center"
+                >
                   <div className="flex justify-center items-center h-[200px] text-muted-foreground">
                     {t("settlements.noData")}
                   </div>
@@ -413,12 +427,29 @@ export default function SettlementsTable({
               </TableRow>
             ) : (
               settlements?.map((item) => {
-                const teachingProfit = item.total?.teaching_profit ?? item.teaching_profit ?? item.total?.price ?? 0;
-                const supervisorProfit = item.total?.supervisor_profit ?? item.supervisor_profit ?? 0;
-                const totalDue = item.total?.total_due ?? item.total?.grand_total_profit ?? item.total_due ?? (Number(teachingProfit) + Number(supervisorProfit));
-                const advancePaid = item.total?.advance_paid ?? item.advance_paid ?? 0;
-                const netDue = item.total?.net_due ?? item.net_due ?? (Number(totalDue) - Number(advancePaid));
-                const isSupervisor = (Number(supervisorProfit) > 0) || item.is_supervisor || (item.supervised_teachers && item.supervised_teachers.length > 0);
+                const teachingProfit =
+                  item.total?.teaching_profit ??
+                  item.teaching_profit ??
+                  item.total?.price ??
+                  0;
+                const supervisorProfit =
+                  item.total?.supervisor_profit ?? item.supervisor_profit ?? 0;
+                const totalDue =
+                  item.total?.total_due ??
+                  item.total?.grand_total_profit ??
+                  item.total_due ??
+                  Number(teachingProfit) + Number(supervisorProfit);
+                const advancePaid =
+                  item.total?.advance_paid ?? item.advance_paid ?? 0;
+                const netDue =
+                  item.total?.net_due ??
+                  item.net_due ??
+                  Number(totalDue) - Number(advancePaid);
+                const isSupervisor =
+                  Number(supervisorProfit) > 0 ||
+                  item.is_supervisor ||
+                  (item.supervised_teachers &&
+                    item.supervised_teachers.length > 0);
 
                 return (
                   <TableRow
@@ -509,7 +540,9 @@ export default function SettlementsTable({
                       onClick={(e) => {
                         if (isSupervisor) {
                           e.stopPropagation();
-                          router.push(`/${locale}/show-online-teachers?supervisor_id=${item.teacher_id}`);
+                          router.push(
+                            `/${locale}/show-online-teachers?supervisor_id=${item.teacher_id}`,
+                          );
                         }
                       }}
                     >
@@ -599,7 +632,7 @@ export default function SettlementsTable({
                   debouncedSearch,
                   // debouncedFromDate,
                   // debouncedToDate,
-                  selectedMonth
+                  selectedMonth,
                 );
               }
             } else if (settlementId) {
@@ -610,7 +643,7 @@ export default function SettlementsTable({
                   debouncedSearch,
                   // debouncedFromDate,
                   // debouncedToDate,
-                  selectedMonth
+                  selectedMonth,
                 );
               }
             }
@@ -645,4 +678,3 @@ export default function SettlementsTable({
     </section>
   );
 }
-
