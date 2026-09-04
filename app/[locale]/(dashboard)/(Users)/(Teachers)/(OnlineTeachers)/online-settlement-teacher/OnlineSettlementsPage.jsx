@@ -1,18 +1,18 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Button } from "@/components/ui/button";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 import { CircularProgress } from "@/components/ui/progress";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Calendar } from "@/components/ui/calendar";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+// import { Calendar } from "@/components/ui/calendar";
+// import {
+//   Popover,
+//   PopoverContent,
+//   PopoverTrigger,
+// } from "@/components/ui/popover";
 import {
   Table,
   TableBody,
@@ -21,21 +21,20 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { CalendarIcon } from "lucide-react";
+// import { CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
-import { cn } from "@/lib/utils";
 import PaginationSection from "./PaginationSection";
 import { ToastContainer } from "react-toastify";
 
 export default function OnlineSettlementsPage({ hook, session }) {
   const t = useTranslations();
   const locale = useLocale();
-  const [fromDate, setFromDate] = useState(null);
-  const [toDate, setToDate] = useState(null);
+  // const [fromDate, setFromDate] = useState(null);
+  // const [toDate, setToDate] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
-  const [debouncedFromDate, setDebouncedFromDate] = useState("");
-  const [debouncedToDate, setDebouncedToDate] = useState("");
+  // const [debouncedFromDate, setDebouncedFromDate] = useState("");
+  // const [debouncedToDate, setDebouncedToDate] = useState("");
   const [selectedMonth, setSelectedMonth] = useState(
     format(new Date(), "yyyy-MM"),
   );
@@ -67,38 +66,38 @@ export default function OnlineSettlementsPage({ hook, session }) {
   }, [searchQuery]);
 
   // Debounced search for from date
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (fromDate) {
-        const formattedDate = format(fromDate, "yyyy-MM-dd");
-        setDebouncedFromDate(formattedDate);
-      } else {
-        setDebouncedFromDate("");
-      }
-    }, 500);
-    return () => clearTimeout(timer);
-  }, [fromDate]);
+  // useEffect(() => {
+  //   const timer = setTimeout(() => {
+  //     if (fromDate) {
+  //       const formattedDate = format(fromDate, "yyyy-MM-dd");
+  //       setDebouncedFromDate(formattedDate);
+  //     } else {
+  //       setDebouncedFromDate("");
+  //     }
+  //   }, 500);
+  //   return () => clearTimeout(timer);
+  // }, [fromDate]);
 
   // Debounced search for to date
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (toDate) {
-        const formattedDate = format(toDate, "yyyy-MM-dd");
-        setDebouncedToDate(formattedDate);
-      } else {
-        setDebouncedToDate("");
-      }
-    }, 500);
-    return () => clearTimeout(timer);
-  }, [toDate]);
+  // useEffect(() => {
+  //   const timer = setTimeout(() => {
+  //     if (toDate) {
+  //       const formattedDate = format(toDate, "yyyy-MM-dd");
+  //       setDebouncedToDate(formattedDate);
+  //     } else {
+  //       setDebouncedToDate("");
+  //     }
+  //   }, 500);
+  //   return () => clearTimeout(timer);
+  // }, [toDate]);
 
   // Reset page to 1 on search or month change
   useEffect(() => {
     setSettlementsPage(1);
   }, [
     debouncedSearch,
-    debouncedFromDate,
-    debouncedToDate,
+    // debouncedFromDate,
+    // debouncedToDate,
     selectedMonth,
     setSettlementsPage,
   ]);
@@ -108,16 +107,16 @@ export default function OnlineSettlementsPage({ hook, session }) {
       fetchSettlementAccounts(
         settlementsPage,
         debouncedSearch,
-        debouncedFromDate,
-        debouncedToDate,
+        // debouncedFromDate,
+        // debouncedToDate,
         selectedMonth,
       );
     }
   }, [
     settlementsPage,
     debouncedSearch,
-    debouncedFromDate,
-    debouncedToDate,
+    // debouncedFromDate,
+    // debouncedToDate,
     selectedMonth,
   ]);
 
@@ -179,22 +178,10 @@ export default function OnlineSettlementsPage({ hook, session }) {
       <Card>
         {/* Search Filters */}
         <div className="p-4 space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            {/* Month Filter */}
-            <div>
-              <label className="text-sm font-medium mb-2 block">
-                {t("settlements.filters.month")}
-              </label>
-              <Input
-                type="month"
-                value={selectedMonth}
-                onChange={(e) => setSelectedMonth(e.target.value)}
-                className="w-full"
-              />
-            </div>
+          <div className="flex flex-col sm:flex-row gap-4">
 
             {/* Name Search */}
-            <div>
+            <div className="flex-1">
               <label className="text-sm font-medium mb-2 block">
                 {t("settlements.filters.name")}
               </label>
@@ -206,9 +193,21 @@ export default function OnlineSettlementsPage({ hook, session }) {
                 className="w-full"
               />
             </div>
+            {/* Month Filter */}
+            <div>
+              <label className="text-sm font-medium mb-2 block">
+                {t("settlements.filters.month")}
+              </label>
+              <Input
+                type="month"
+                value={selectedMonth}
+                onChange={(e) => setSelectedMonth(e.target.value)}
+                className="w-full min-w-[200px]"
+              />
+            </div>
 
             {/* From Date Picker */}
-            <div>
+            {/* <div>
               <label className="text-sm font-medium mb-2 block">
                 {t("settlements.filters.fromDate")}
               </label>
@@ -238,10 +237,10 @@ export default function OnlineSettlementsPage({ hook, session }) {
                   />
                 </PopoverContent>
               </Popover>
-            </div>
+            </div> */}
 
             {/* To Date Picker */}
-            <div>
+            {/* <div>
               <label className="text-sm font-medium mb-2 block">
                 {t("settlements.filters.toDate")}
               </label>
@@ -271,7 +270,7 @@ export default function OnlineSettlementsPage({ hook, session }) {
                   />
                 </PopoverContent>
               </Popover>
-            </div>
+            </div> */}
           </div>
         </div>
 
@@ -356,8 +355,8 @@ export default function OnlineSettlementsPage({ hook, session }) {
               await settleAllAccounts(
                 settlementsPage,
                 debouncedSearch,
-                debouncedFromDate,
-                debouncedToDate,
+                // debouncedFromDate,
+                // debouncedToDate,
                 selectedMonth,
               );
             }
@@ -367,8 +366,8 @@ export default function OnlineSettlementsPage({ hook, session }) {
                 settlementId,
                 settlementsPage,
                 debouncedSearch,
-                debouncedFromDate,
-                debouncedToDate,
+                // debouncedFromDate,
+                // debouncedToDate,
                 selectedMonth,
               );
             }
