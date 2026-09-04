@@ -474,8 +474,8 @@ export const useOnlineTeachersHook = () => {
   async function fetchSettlementAccounts(
     page = 1,
     searchQuery = "",
-    fromDateQuery = "",
-    toDateQuery = "",
+    // fromDateQuery = "",
+    // toDateQuery = "",
     monthQuery = "",
   ) {
     setLoading(true);
@@ -486,13 +486,13 @@ export const useOnlineTeachersHook = () => {
         queryParams += `&name=${encodeURIComponent(searchQuery)}`;
       }
 
-      if (fromDateQuery) {
-        queryParams += `&from_date=${fromDateQuery}`;
-      }
+      // if (fromDateQuery) {
+      //   queryParams += `&from_date=${fromDateQuery}`;
+      // }
 
-      if (toDateQuery) {
-        queryParams += `&to_date=${toDateQuery}`;
-      }
+      // if (toDateQuery) {
+      //   queryParams += `&to_date=${toDateQuery}`;
+      // }
 
       if (monthQuery) {
         queryParams += `&month=${monthQuery}`;
@@ -525,8 +525,8 @@ export const useOnlineTeachersHook = () => {
   async function settleAllAccounts(
     page = 1,
     searchQuery = "",
-    fromDateQuery = "",
-    toDateQuery = "",
+    // fromDateQuery = "",
+    // toDateQuery = "",
     monthQuery = "",
   ) {
     setLoading(true);
@@ -548,8 +548,8 @@ export const useOnlineTeachersHook = () => {
         fetchSettlementAccounts(
           page || settlementsPage,
           searchQuery,
-          fromDateQuery,
-          toDateQuery,
+          // fromDateQuery,
+          // toDateQuery,
           monthQuery,
         );
       } else {
@@ -566,8 +566,8 @@ export const useOnlineTeachersHook = () => {
     id,
     page = 1,
     searchQuery = "",
-    fromDateQuery = "",
-    toDateQuery = "",
+    // fromDateQuery = "",
+    // toDateQuery = "",
     monthQuery = "",
   ) {
     setLoading(true);
@@ -589,8 +589,8 @@ export const useOnlineTeachersHook = () => {
         fetchSettlementAccounts(
           page || settlementsPage,
           searchQuery,
-          fromDateQuery,
-          toDateQuery,
+          // fromDateQuery,
+          // toDateQuery,
           monthQuery,
         );
       } else {

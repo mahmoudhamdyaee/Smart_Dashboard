@@ -20,9 +20,9 @@ export const useSettlementTeacherHook = () => {
   async function fetchSettlementAccounts(
     page = 1,
     searchQuery = "",
-    fromDateQuery = "",
-    toDateQuery = "",
-    monthQuery = ""
+    // fromDateQuery = "",
+    // toDateQuery = "",
+    monthQuery = "",
   ) {
     setLoading(true);
     try {
@@ -33,13 +33,13 @@ export const useSettlementTeacherHook = () => {
         queryParams += `&name=${encodeURIComponent(searchQuery)}`;
       }
 
-      if (fromDateQuery) {
-        queryParams += `&from_date=${fromDateQuery}`;
-      }
+      // if (fromDateQuery) {
+      //   queryParams += `&from_date=${fromDateQuery}`;
+      // }
 
-      if (toDateQuery) {
-        queryParams += `&to_date=${toDateQuery}`;
-      }
+      // if (toDateQuery) {
+      //   queryParams += `&to_date=${toDateQuery}`;
+      // }
 
       if (monthQuery) {
         queryParams += `&month=${monthQuery}`;
@@ -69,7 +69,13 @@ export const useSettlementTeacherHook = () => {
   }
 
   // POST /api/admin/teachers/settlement (settle all)
-  async function settleAllAccounts(page = 1, searchQuery = "", fromDateQuery = "", toDateQuery = "", monthQuery = "") {
+  async function settleAllAccounts(
+    page = 1,
+    searchQuery = "",
+    // fromDateQuery = "",
+    // toDateQuery = "",
+    monthQuery = "",
+  ) {
     setLoading(true);
     try {
       const res = await fetch(
@@ -86,7 +92,13 @@ export const useSettlementTeacherHook = () => {
       const result = await res.json();
       if (res.ok) {
         toast.success(t("settlements.toast.success"));
-        fetchSettlementAccounts(page, searchQuery, fromDateQuery, toDateQuery, monthQuery);
+        fetchSettlementAccounts(
+          page,
+          searchQuery,
+          // fromDateQuery,
+          // toDateQuery,
+          monthQuery,
+        );
       } else {
         toast.error(result.message || t("settlements.toast.failed"));
       }
@@ -96,7 +108,14 @@ export const useSettlementTeacherHook = () => {
       setLoading(false);
     }
   }
-  async function settleOneAccount(id, page = 1, searchQuery = "", fromDateQuery = "", toDateQuery = "", monthQuery = "") {
+  async function settleOneAccount(
+    id,
+    page = 1,
+    searchQuery = "",
+    // fromDateQuery = "",
+    // toDateQuery = "",
+    monthQuery = "",
+  ) {
     setLoading(true);
     try {
       const res = await fetch(
@@ -113,7 +132,13 @@ export const useSettlementTeacherHook = () => {
       const result = await res.json();
       if (res.ok) {
         toast.success(result.message || t("settlements.toast.success"));
-        fetchSettlementAccounts(page, searchQuery, fromDateQuery, toDateQuery, monthQuery);
+        fetchSettlementAccounts(
+          page,
+          searchQuery,
+          // fromDateQuery,
+          // toDateQuery,
+          monthQuery,
+        );
       } else {
         toast.error(result.message || t("settlements.toast.failed"));
       }
