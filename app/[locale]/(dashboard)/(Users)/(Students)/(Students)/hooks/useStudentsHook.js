@@ -260,6 +260,7 @@ export const useStudentsHook = () => {
         .map((course) => ({
           value: course.id,
           label: course.name,
+          teachers: Array.isArray(course.teachers) ? course.teachers : [],
         }));
 
       setCoursesData(formattedCourses);
@@ -312,27 +313,75 @@ export const useStudentsHook = () => {
     }
   }
 
+  // Get package details (with courses and their teachers)
+  async function getPackageDetails(packageId) {
+    if (!packageId) return null;
+    const authToken =
+      typeof window !== "undefined" ? localStorage.getItem("token") : token;
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/packages/${packageId}`,
+        {
+          next: { revalidate: 0 },
+          headers: {
+            "Accept-Language": locale,
+            Accept: "application/json",
+            authorization: `Bearer ${authToken}`,
+          },
+        },
+      );
+
+      if (!res.ok) throw new Error("Failed to fetch package details");
+
+      const response = await res.json();
+      return response.data || response;
+    } catch (error) {
+      console.error("Error fetching package details:", error);
+      return null;
+    }
+  }
+
   //   activate Data
   const activateData = async (values, locale, resetForm) => {
-    const formData = new FormData();
-
-    formData.append("course_id", values["course_id"]?.value ?? "");
-    formData.append("package_id", values["package_id"]?.value ?? "");
-    formData.append("status", values["status"] ?? "");
-    formData.append("user_id", values["user_id"] ?? "");
-    formData.append("subscription_type", values["subscription_type"] ?? "");
-    formData.append("custom_price", values["custom_price"] ?? "");
-    formData.append("city_id", values["city"]?.value ?? "");
-    formData.append("address", values["address"] ?? "");
+    const payload = {
+      user_id: values.user_id,
+      status: values.status,
+    };
+    if (values.status !== "free") {
+      payload.custom_price = Number(values.custom_price) || null;
+    }
+    if (values.course_id) {
+      payload.course_id = values.course_id?.value ?? values.course_id;
+    }
+    if (values.teacher_id) {
+      payload.teacher_id = values.teacher_id?.value ?? values.teacher_id;
+    }
+    if (values.package_id) {
+      payload.package_id = values.package_id?.value ?? values.package_id;
+    }
+    if (values.subscription_type) {
+      payload.subscription_type =
+        values.subscription_type?.value ?? values.subscription_type;
+    }
+    if (Array.isArray(values.teachers) && values.teachers.length > 0) {
+      payload.teachers = values.teachers;
+    }
+    if (values.city?.value || values.city_id) {
+      payload.city_id = values.city?.value ?? values.city_id;
+    }
+    if (values.address) {
+      payload.address = values.address;
+    }
 
     try {
       setLoading(true);
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/users/subscribe`,
         {
-          body: formData,
+          body: JSON.stringify(payload),
           method: "POST",
           headers: {
+            "Content-Type": "application/json",
             "Accept-Language": locale,
             Accept: "application/json",
             authorization: `Bearer ${token}`,
@@ -668,6 +717,7 @@ export const useStudentsHook = () => {
       customPrice = null,
       cityId = null,
       address = null,
+      teachers = null,
     },
     onSuccess,
   ) {
@@ -688,6 +738,7 @@ export const useStudentsHook = () => {
         ...(customPrice ? { custom_price: Number(customPrice) } : {}),
         ...(cityId ? { city_id: cityId } : {}),
         ...(address ? { address } : {}),
+        ...(teachers && teachers.length > 0 ? { teachers } : {}),
         success_url: `${process.env.NEXT_PUBLIC_Main_SITE_URL || ""}/${locale}/profile`,
         error_url: `${process.env.NEXT_PUBLIC_Main_SITE_URL || ""}/${locale}/checkout`,
       };
@@ -751,6 +802,7 @@ export const useStudentsHook = () => {
     loadingCourses,
     getPackages,
     packagesData,
+    getPackageDetails,
     getCitiesData,
     citiesData,
     loadingCites,

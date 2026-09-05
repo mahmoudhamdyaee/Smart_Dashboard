@@ -106,9 +106,9 @@ export const useSuperTeachersHook = () => {
       setLoadingCourses(true);
       let url = "";
       if ((gradeId == "11" || gradeId == "12") && type) {
-        url = `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/grades/${gradeId}/${type}?without_teacher=1`;
+        url = `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/grades/${gradeId}/${type}`;
       } else {
-        url = `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/grades/${gradeId}/courses?without_teacher=1`;
+        url = `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/grades/${gradeId}/courses`;
       }
 
       const res = await fetch(url, {

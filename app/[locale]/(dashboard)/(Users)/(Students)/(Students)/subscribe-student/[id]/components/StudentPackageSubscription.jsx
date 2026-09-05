@@ -17,6 +17,8 @@ export default function StudentPackageSubscription({
   cityId = null,
   address = null,
   onBookingSuccess,
+  packageTeachers = {},
+  packageCourses = [],
 }) {
   const t = useTranslations();
 
@@ -82,10 +84,34 @@ export default function StudentPackageSubscription({
   const handleSubscribe = async (e) => {
     e?.preventDefault();
 
+    // Validate package courses teacher selection (mandatory when course has > 1 teacher)
+    if (packageCourses && packageCourses.length > 0) {
+      const missingTeacherCourses = packageCourses.filter((course) => {
+        const teachers = Array.isArray(course.teachers)
+          ? course.teachers
+          :  [];
+        return teachers.length > 1 && !packageTeachers[course.id];
+      });
+
+      if (missingTeacherCourses.length > 0) {
+        toast.error(
+          `${t("Students.subscribe.selectPackageTeachersError")} (${missingTeacherCourses.map((c) => c.name).join("، ")})`,
+        );
+        return;
+      }
+    }
+
     if (selectedPackages.length === 0) {
       toast.error(t("Students.subscribe.selectPackageError"));
       return;
     }
+
+    const teachersPayload = Object.entries(packageTeachers || {})
+      .filter(([_, tId]) => Boolean(tId))
+      .map(([cId, tId]) => ({
+        course_id: Number(cId),
+        teacher_id: Number(tId),
+      }));
 
     const packageIds = selectedPackages.map((pkg) => pkg.id);
 
@@ -97,6 +123,7 @@ export default function StudentPackageSubscription({
         packageIds,
         cityId,
         address,
+        ...(teachersPayload.length > 0 ? { teachers: teachersPayload } : {}),
       },
       (paymentUrl) => {
         setSelectedPackages([]);
