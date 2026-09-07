@@ -315,6 +315,17 @@ export const menusConfig = {
         ],
         child: [
           {
+            title: "OnlineTeacherSettlement",
+            href: "/online-settlement-teacher",
+            icon: BarTop,
+            permissions: [
+              {
+                id: 8,
+                name: "super_admin",
+              },
+            ],
+          },
+          {
             title: "StudentsPackage",
             href: "/show-all-users/online",
             icon: User,
@@ -358,26 +369,6 @@ export const menusConfig = {
               { title: "archived_settlements", href: "/archived-settlements" },
             ],
           },
-          {
-            title: "OnlineTeacherSettlement",
-            icon: BarTop,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-              {
-                id: 10,
-                name: "online_teacher",
-              },
-            ],
-            nested: [
-              {
-                title: "OnlineTeacherSettlement",
-                href: "/online-settlement-teacher",
-              },
-            ],
-          },
           // PRIVATE TEACHERS
           {
             title: "ShowOnlineReservations",
@@ -414,10 +405,9 @@ export const menusConfig = {
                 title: "ShowOnlinePackagesBookings",
                 href: "/show-online-packages-bookings",
               },
-             
             ],
           },
-           {
+          {
             title: "AdminMeetings",
             href: "/show-admin-meetings",
             icon: BarTop,

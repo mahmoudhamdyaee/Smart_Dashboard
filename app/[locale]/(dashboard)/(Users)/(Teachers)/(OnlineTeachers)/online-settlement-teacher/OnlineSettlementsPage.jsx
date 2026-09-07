@@ -7,12 +7,8 @@ import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 import { CircularProgress } from "@/components/ui/progress";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-// import { Calendar } from "@/components/ui/calendar";
-// import {
-//   Popover,
-//   PopoverContent,
-//   PopoverTrigger,
-// } from "@/components/ui/popover";
+import Select from "react-select";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Table,
   TableBody,
@@ -21,7 +17,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-// import { CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
 import PaginationSection from "./PaginationSection";
 import { ToastContainer } from "react-toastify";
@@ -29,27 +24,42 @@ import { ToastContainer } from "react-toastify";
 export default function OnlineSettlementsPage({ hook, session }) {
   const t = useTranslations();
   const locale = useLocale();
-  // const [fromDate, setFromDate] = useState(null);
-  // const [toDate, setToDate] = useState(null);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
-  // const [debouncedFromDate, setDebouncedFromDate] = useState("");
-  // const [debouncedToDate, setDebouncedToDate] = useState("");
+
+  // Date Filter Mode: "month" or "range"
+  const [filterMode, setFilterMode] = useState("month");
   const [selectedMonth, setSelectedMonth] = useState(
     format(new Date(), "yyyy-MM"),
   );
+  const [fromDate, setFromDate] = useState("");
+  const [toDate, setToDate] = useState("");
+
+  // Teacher Filter
+  const [selectedTeacher, setSelectedTeacher] = useState(null);
+
+  // Selected package_ids for unfinished rows
+  const [selectedPackageIds, setSelectedPackageIds] = useState([]);
+
+  // Modal dialog states
   const [oneopen, setoneopen] = useState(false);
-  const [settlementId, setSettlementId] = useState(null);
+  const [singleItemOpen, setSingleItemOpen] = useState(false);
+  const [itemToSettle, setItemToSettle] = useState(null);
+
+  // Commented out search state as requested
+  // const [searchQuery, setSearchQuery] = useState("");
+  // const [debouncedSearch, setDebouncedSearch] = useState("");
+
   const {
     settlements,
     fetchSettlementAccounts,
     settleAllAccounts,
+    settleSettlementItem,
+    teachersList,
     loading,
     settlementsPage,
     setSettlementsPage,
     settlementsPagination,
     settlementOptions,
-    settleOneAccount,
+    // settleOneAccount,
   } = hook;
 
   const allowedRoles = ["super_admin"];
@@ -57,68 +67,96 @@ export default function OnlineSettlementsPage({ hook, session }) {
     allowedRoles.includes(role.name),
   );
 
-  // Debounced search for name
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setDebouncedSearch(searchQuery);
-    }, 500);
-    return () => clearTimeout(timer);
-  }, [searchQuery]);
-
-  // Debounced search for from date
+  // Debounced search for name - Commented out as requested
   // useEffect(() => {
   //   const timer = setTimeout(() => {
-  //     if (fromDate) {
-  //       const formattedDate = format(fromDate, "yyyy-MM-dd");
-  //       setDebouncedFromDate(formattedDate);
-  //     } else {
-  //       setDebouncedFromDate("");
-  //     }
+  //     setDebouncedSearch(searchQuery);
   //   }, 500);
   //   return () => clearTimeout(timer);
-  // }, [fromDate]);
+  // }, [searchQuery]);
 
-  // Debounced search for to date
-  // useEffect(() => {
-  //   const timer = setTimeout(() => {
-  //     if (toDate) {
-  //       const formattedDate = format(toDate, "yyyy-MM-dd");
-  //       setDebouncedToDate(formattedDate);
-  //     } else {
-  //       setDebouncedToDate("");
-  //     }
-  //   }, 500);
-  //   return () => clearTimeout(timer);
-  // }, [toDate]);
-
-  // Reset page to 1 on search or month change
+  // Reset page and selections on filter changes
   useEffect(() => {
     setSettlementsPage(1);
+    setSelectedPackageIds([]);
   }, [
-    debouncedSearch,
-    // debouncedFromDate,
-    // debouncedToDate,
+    filterMode,
     selectedMonth,
+    fromDate,
+    toDate,
+    selectedTeacher,
     setSettlementsPage,
   ]);
 
+  // Fetch settlements when page or any filter changes
   useEffect(() => {
     if (fetchSettlementAccounts) {
-      fetchSettlementAccounts(
-        settlementsPage,
-        debouncedSearch,
-        // debouncedFromDate,
-        // debouncedToDate,
-        selectedMonth,
-      );
+      fetchSettlementAccounts({
+        page: settlementsPage,
+        month: filterMode === "month" ? selectedMonth : "",
+        fromDate: filterMode === "range" ? fromDate : "",
+        toDate: filterMode === "range" ? toDate : "",
+        teacherId: selectedTeacher || "",
+      });
     }
   }, [
     settlementsPage,
-    debouncedSearch,
-    // debouncedFromDate,
-    // debouncedToDate,
+    filterMode,
     selectedMonth,
+    fromDate,
+    toDate,
+    selectedTeacher,
   ]);
+
+  // Options for Teacher Select Dropdown
+  const teacherOptions = (teachersList || []).map((teacher) => ({
+    value: teacher.id,
+    label: teacher.name,
+  }));
+
+  const selectedTeacherObj = teacherOptions.find(
+    (opt) => opt.value === selectedTeacher,
+  );
+  const selectedTeacherName = selectedTeacherObj?.label || "";
+
+  // Dynamic warning label based on date mode and teacher
+  let periodWarning = "";
+  if (filterMode === "month") {
+    periodWarning = selectedMonth
+      ? `${t("settlements.monthWarning", { month: selectedMonth })}${
+          selectedTeacherName
+            ? t("settlements.forTeacher", { teacher: selectedTeacherName })
+            : ""
+        }`
+      : t("settlements.pleaseSelectMonth");
+  } else {
+    periodWarning =
+      fromDate && toDate
+        ? `${t("settlements.rangeWarning", { from: fromDate, to: toDate })}${
+            selectedTeacherName
+              ? t("settlements.forTeacher", { teacher: selectedTeacherName })
+              : ""
+          }`
+        : t("settlements.pleaseSelectDateRange");
+  }
+
+  const isSettleDisabled =
+    filterMode === "month" ? !selectedMonth : !fromDate || !toDate;
+  const handleToggleItem = (id) => {
+    setSelectedPackageIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  };
+
+  // Helper to determine single settlement item type ("package" or "booking")
+  const getItemType = (item) => {
+    if (item?.settlement_type) return item.settlement_type;
+    if (item?.item_type) return item.item_type;
+    const typeStr = String(item?.type || "").toLowerCase();
+    if (typeStr.includes("package") || typeStr.includes("باق"))
+      return "package";
+    return "booking";
+  };
 
   return (
     <section className="py-6">
@@ -159,16 +197,15 @@ export default function OnlineSettlementsPage({ hook, session }) {
           <div className="flex flex-col items-end gap-1">
             <Button
               color="primary"
+              disabled={isSettleDisabled}
               onClick={() => {
-                setSettlementId("all");
                 setoneopen(true);
               }}
             >
               {t("settlements.settleAll")}
             </Button>
             <span className="text-xs text-muted-foreground">
-              {t("settlements.monthWarning", { month: selectedMonth }) ||
-                `سيتم تسوية بيانات شهر [${selectedMonth}] فقط`}
+              {periodWarning}
             </span>
           </div>
         )}
@@ -178,10 +215,9 @@ export default function OnlineSettlementsPage({ hook, session }) {
       <Card>
         {/* Search Filters */}
         <div className="p-4 space-y-4">
-          <div className="flex flex-col sm:flex-row gap-4">
-
-            {/* Name Search */}
-            <div className="flex-1">
+          <div className="flex flex-col lg:flex-row gap-4 justify-between items-start lg:items-end">
+            {/* Name Search - Commented out as requested */}
+            {/* <div className="flex-1">
               <label className="text-sm font-medium mb-2 block">
                 {t("settlements.filters.name")}
               </label>
@@ -192,91 +228,116 @@ export default function OnlineSettlementsPage({ hook, session }) {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full"
               />
-            </div>
-            {/* Month Filter */}
-            <div>
+            </div> */}
+
+            {/* Teacher Select Filter */}
+            <div className="w-full sm:w-64">
               <label className="text-sm font-medium mb-2 block">
-                {t("settlements.filters.month")}
+                {t("settlements.filters.teacher")}
               </label>
-              <Input
-                type="month"
-                value={selectedMonth}
-                onChange={(e) => setSelectedMonth(e.target.value)}
-                className="w-full min-w-[200px]"
+              <Select
+                isClearable
+                isSearchable={true}
+                name="teacher_id"
+                className="react-select"
+                classNamePrefix="select"
+                placeholder={t("settlements.filters.allTeachers")}
+                options={teacherOptions}
+                onChange={(selectedOption) => {
+                  setSelectedTeacher(
+                    selectedOption ? selectedOption.value : null,
+                  );
+                }}
+                value={
+                  teacherOptions.find(
+                    (option) => option.value === selectedTeacher,
+                  ) || null
+                }
               />
             </div>
-
-            {/* From Date Picker */}
-            {/* <div>
-              <label className="text-sm font-medium mb-2 block">
-                {t("settlements.filters.fromDate")}
-              </label>
-              <Popover>
-                <PopoverTrigger asChild>
+            <div className="flex flex-col sm:flex-row items-center gap-4">
+              {/* Date Filter Mode Selector */}
+              <div>
+                <label className="text-sm font-medium mb-2 block">
+                  {t("settlements.filters.filterType")}
+                </label>
+                <div className="flex items-center gap-2">
                   <Button
-                    variant="outline"
-                    className={cn(
-                      "w-full justify-start text-left font-normal",
-                      !fromDate && "text-muted-foreground",
-                    )}
+                    type="button"
+                    variant={filterMode === "month" ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => {
+                      setFilterMode("month");
+                      setFromDate("");
+                      setToDate("");
+                      if (!selectedMonth) {
+                        setSelectedMonth(format(new Date(), "yyyy-MM"));
+                      }
+                    }}
                   >
-                    <CalendarIcon className="mr-2 h-4 w-4" />
-                    {fromDate ? (
-                      format(fromDate, "PPP")
-                    ) : (
-                      <span>{t("settlements.filters.selectFromDate")}</span>
-                    )}
+                    {t("settlements.filters.byMonth")}
                   </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0" align="start">
-                  <Calendar
-                    mode="single"
-                    selected={fromDate}
-                    onSelect={setFromDate}
-                    initialFocus
-                  />
-                </PopoverContent>
-              </Popover>
-            </div> */}
-
-            {/* To Date Picker */}
-            {/* <div>
-              <label className="text-sm font-medium mb-2 block">
-                {t("settlements.filters.toDate")}
-              </label>
-              <Popover>
-                <PopoverTrigger asChild>
                   <Button
-                    variant="outline"
-                    className={cn(
-                      "w-full justify-start text-left font-normal",
-                      !toDate && "text-muted-foreground",
-                    )}
+                    type="button"
+                    variant={filterMode === "range" ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => {
+                      setFilterMode("range");
+                      setSelectedMonth("");
+                    }}
                   >
-                    <CalendarIcon className="mr-2 h-4 w-4" />
-                    {toDate ? (
-                      format(toDate, "PPP")
-                    ) : (
-                      <span>{t("settlements.filters.selectToDate")}</span>
-                    )}
+                    {t("settlements.filters.byRange")}
                   </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0" align="start">
-                  <Calendar
-                    mode="single"
-                    selected={toDate}
-                    onSelect={setToDate}
-                    initialFocus
+                </div>
+              </div>
+
+              {/* Date Inputs depending on filterMode */}
+              {filterMode === "month" ? (
+                <div className="w-full sm:w-56">
+                  <label className="text-sm font-medium mb-2 block">
+                    {t("settlements.filters.month")}
+                  </label>
+                  <Input
+                    type="month"
+                    value={selectedMonth}
+                    onChange={(e) => setSelectedMonth(e.target.value)}
+                    className="w-full"
                   />
-                </PopoverContent>
-              </Popover>
-            </div> */}
+                </div>
+              ) : (
+                <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                  <div className="w-full sm:w-44">
+                    <label className="text-sm font-medium mb-2 block">
+                      {t("settlements.filters.fromDate")}
+                    </label>
+                    <Input
+                      type="date"
+                      value={fromDate}
+                      onChange={(e) => setFromDate(e.target.value)}
+                      className="w-full"
+                    />
+                  </div>
+                  <div className="w-full sm:w-44">
+                    <label className="text-sm font-medium mb-2 block">
+                      {t("settlements.filters.toDate")}
+                    </label>
+                    <Input
+                      type="date"
+                      value={toDate}
+                      onChange={(e) => setToDate(e.target.value)}
+                      className="w-full"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
         <Table>
           <TableHeader>
             <TableRow>
+              <TableHead className="w-[50px] text-center"></TableHead>
               <TableHead>{t("settlements.table.date")}</TableHead>
               {/* <TableHead>{t("settlements.table.time")}</TableHead> */}
               <TableHead>{t("settlements.table.hours")}</TableHead>
@@ -286,13 +347,15 @@ export default function OnlineSettlementsPage({ hook, session }) {
               <TableHead>{t("settlements.table.teacherName")}</TableHead>
               <TableHead>{t("settlements.table.userName")}</TableHead>
               <TableHead>{t("settlements.table.salary")}</TableHead>
-              {/* <TableHead>{t("settlements.table.actions")}</TableHead> */}
+              <TableHead className="text-center">
+                {t("settlements.table.actions")}
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {loading ? (
               <TableRow>
-                <TableCell colSpan={7} className="text-center h-[200px]">
+                <TableCell colSpan={10} className="text-center h-[200px]">
                   <CircularProgress
                     loading
                     size="xs"
@@ -302,7 +365,7 @@ export default function OnlineSettlementsPage({ hook, session }) {
               </TableRow>
             ) : settlements?.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={7} className="text-center">
+                <TableCell colSpan={10} className="text-center">
                   <div className="flex justify-center items-center h-[200px] text-muted-foreground">
                     {t("settlements.noData")}
                   </div>
@@ -310,8 +373,27 @@ export default function OnlineSettlementsPage({ hook, session }) {
               </TableRow>
             ) : (
               settlements?.map((item) => (
-                <TableRow key={item.id}>
-                  <TableCell>{item.date}</TableCell>
+                <TableRow
+                  key={item.id}
+                  className={!item.is_finished ? "bg-muted/40 opacity-75" : ""}
+                >
+                  <TableCell className="text-center">
+                    {!item.is_finished && (
+                      <Checkbox
+                        checked={selectedPackageIds.includes(item.id)}
+                        onCheckedChange={() => handleToggleItem(item.id)}
+                        title={t("settlements.selectForSettlement")}
+                      />
+                    )}
+                  </TableCell>
+                  <TableCell className="relative">
+                    <div
+                      className={`w-1.5 h-1.5 rounded-full absolute top-1/2 start-1 -translate-y-1/2 ${
+                        item.is_finished ? "bg-green-500" : "bg-red-500"
+                      }`}
+                    ></div>
+                    {item.date}
+                  </TableCell>
                   {/* <TableCell>{item.start_time}</TableCell> */}
                   <TableCell>{item.hours}</TableCell>
                   <TableCell>{item.grade}</TableCell>
@@ -320,16 +402,19 @@ export default function OnlineSettlementsPage({ hook, session }) {
                   <TableCell>{item.teacher}</TableCell>
                   <TableCell>{item.user}</TableCell>
                   <TableCell>{item.salary}</TableCell>
-                  {/* <TableCell>
+                  <TableCell className="text-center">
                     <Button
+                      size="sm"
+                      variant="outline"
+                      className="h-8 px-3 text-xs"
                       onClick={() => {
-                        setSettlementId(item.id);
-                        setoneopen(true);
+                        setItemToSettle(item);
+                        setSingleItemOpen(true);
                       }}
                     >
                       {t("settlements.table.settle")}
                     </Button>
-                  </TableCell> */}
+                  </TableCell>
                 </TableRow>
               ))
             )}
@@ -343,48 +428,78 @@ export default function OnlineSettlementsPage({ hook, session }) {
         onPageChange={(val) => setSettlementsPage(val)}
       />
 
+      {/* Bulk Settlement Confirmation Dialog */}
       <DeleteConfirmationDialog
         open={oneopen}
         onClose={() => {
           setoneopen(false);
-          setSettlementId(null);
         }}
         onConfirm={async () => {
-          if (settlementId === "all") {
-            if (settleAllAccounts) {
-              await settleAllAccounts(
-                settlementsPage,
-                debouncedSearch,
-                // debouncedFromDate,
-                // debouncedToDate,
-                selectedMonth,
-              );
-            }
-          } else if (settlementId) {
-            if (settleOneAccount) {
-              await settleOneAccount(
-                settlementId,
-                settlementsPage,
-                debouncedSearch,
-                // debouncedFromDate,
-                // debouncedToDate,
-                selectedMonth,
-              );
+          if (settleAllAccounts) {
+            const success = await settleAllAccounts({
+              page: settlementsPage,
+              month: filterMode === "month" ? selectedMonth : "",
+              fromDate: filterMode === "range" ? fromDate : "",
+              toDate: filterMode === "range" ? toDate : "",
+              teacherId: selectedTeacher || "",
+              packageIds: selectedPackageIds,
+            });
+            if (success) {
+              setSelectedPackageIds([]);
             }
           }
         }}
         title={t("settlements.confirmTitle")}
-        description={
-          settlementId === "all"
-            ? `${t("settlements.confirmMessageAll")} (${t("settlements.monthWarning", { month: selectedMonth })})`
-            : `${t("settlements.confirmMessage")} (${t("settlements.monthWarning", { month: selectedMonth })})`
-        }
+        description={`${t("settlements.confirmMessageAll")} (${periodWarning}). ${
+          selectedPackageIds.length > 0
+            ? t("settlements.completedWithUnfinished", {
+                count: selectedPackageIds.length,
+              })
+            : t("settlements.completedOnly")
+        }`}
         cancelText={t("settlements.cancel")}
         actionText={t("settlements.confirm")}
         loadingText={t("settlements.confirm")}
         defaultToast={false}
         dir={locale === "ar" ? "rtl" : "ltr"}
       />
+
+      {/* Single Item Settlement Confirmation Dialog */}
+      <DeleteConfirmationDialog
+        open={singleItemOpen}
+        onClose={() => {
+          setSingleItemOpen(false);
+          setItemToSettle(null);
+        }}
+        onConfirm={async () => {
+          if (itemToSettle && settleSettlementItem) {
+            const itemType = getItemType(itemToSettle);
+            const success = await settleSettlementItem({
+              type: itemType,
+              id: itemToSettle.id,
+            });
+            if (success && fetchSettlementAccounts) {
+              fetchSettlementAccounts({
+                page: settlementsPage,
+                month: filterMode === "month" ? selectedMonth : "",
+                fromDate: filterMode === "range" ? fromDate : "",
+                toDate: filterMode === "range" ? toDate : "",
+                teacherId: selectedTeacher || "",
+              });
+            }
+          }
+        }}
+        title={t("settlements.confirmTitle")}
+        description={t("settlements.confirmSingleItem", {
+          details: `${itemToSettle?.teacher || ""} - ${itemToSettle?.course || ""} - ${itemToSettle?.salary || 0}`,
+        })}
+        cancelText={t("settlements.cancel")}
+        actionText={t("settlements.confirm")}
+        loadingText={t("settlements.confirm")}
+        defaultToast={false}
+        dir={locale === "ar" ? "rtl" : "ltr"}
+      />
+
       <ToastContainer />
     </section>
   );

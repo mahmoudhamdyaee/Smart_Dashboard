@@ -27,6 +27,7 @@ export const useOnlineTeachersHook = () => {
     percentage_55: 0,
     percentage_45: 0,
   });
+  const [teachersList, setTeachersList] = useState([]);
 
   const token = localStorage.getItem("token");
 
@@ -471,35 +472,23 @@ export const useOnlineTeachersHook = () => {
   }
 
   // GET /api/admin/teachers/settlement-account
-  async function fetchSettlementAccounts(
-    page = 1,
-    searchQuery = "",
-    // fromDateQuery = "",
-    // toDateQuery = "",
-    monthQuery = "",
-  ) {
+  async function fetchSettlementAccounts({
+    page = settlementsPage || 1,
+    month = "",
+    fromDate = "",
+    toDate = "",
+    teacherId = "",
+  } = {}) {
     setLoading(true);
     try {
-      let queryParams = `page=${page}`;
-
-      if (searchQuery) {
-        queryParams += `&name=${encodeURIComponent(searchQuery)}`;
-      }
-
-      // if (fromDateQuery) {
-      //   queryParams += `&from_date=${fromDateQuery}`;
-      // }
-
-      // if (toDateQuery) {
-      //   queryParams += `&to_date=${toDateQuery}`;
-      // }
-
-      if (monthQuery) {
-        queryParams += `&month=${monthQuery}`;
-      }
+      const params = new URLSearchParams({ page });
+      if (fromDate) params.append("from_date", fromDate);
+      if (toDate) params.append("to_date", toDate);
+      if (month) params.append("month", month);
+      if (teacherId) params.append("teacher_id", teacherId);
 
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/settlement-account?${queryParams}`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/settlement-account?${params.toString()}`,
         {
           headers: {
             authorization: `Bearer ${token}`,
@@ -510,9 +499,12 @@ export const useOnlineTeachersHook = () => {
       );
       const result = await res.json();
       if (res.ok) {
-        setSettlements(result.data);
-        setSettlementsPagination(result.meta);
-        setSettlementOptions(result.options);
+        setSettlements(result.data || []);
+        setSettlementsPagination(result.meta || {});
+        setSettlementOptions(
+          result.options?.salary || { percentage_55: 0, percentage_45: 0 },
+        );
+        setTeachersList(result.options?.teachers_list || []);
       }
     } catch (err) {
       console.error("Settlement fetch failed:", err);
@@ -521,93 +513,145 @@ export const useOnlineTeachersHook = () => {
     }
   }
 
-  // POST /api/admin/teachers/settlement (settle all)
-  async function settleAllAccounts(
-    page = 1,
-    searchQuery = "",
-    // fromDateQuery = "",
-    // toDateQuery = "",
-    monthQuery = "",
-  ) {
+  // POST /api/admin/teachers/settlement (settle all or selected)
+  async function settleAllAccounts({
+    page = settlementsPage || 1,
+    month = "",
+    fromDate = "",
+    toDate = "",
+    teacherId = "",
+    packageIds = [],
+  } = {}) {
     setLoading(true);
     try {
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/settlement${monthQuery ? `?month=${monthQuery}` : ""}`,
-        {
-          method: "POST",
-          headers: {
-            authorization: `Bearer ${token}`,
-            "Accept-Language": locale,
-            Accept: "application/json",
-          },
-        },
-      );
-      const result = await res.json();
-      if (res.ok) {
-        toast.success(t("settlements.toast.success"));
-        fetchSettlementAccounts(
-          page || settlementsPage,
-          searchQuery,
-          // fromDateQuery,
-          // toDateQuery,
-          monthQuery,
-        );
-      } else {
-        toast.error(result.message || t("settlements.toast.failed"));
-      }
-    } catch (err) {
-      toast.error(t("settlements.toast.failed"));
-    } finally {
-      setLoading(false);
-    }
-  }
+      const params = new URLSearchParams();
+      if (month) params.append("month", month);
+      if (fromDate) params.append("from_date", fromDate);
+      if (toDate) params.append("to_date", toDate);
+      if (teacherId) params.append("teacher_id", teacherId);
+      const queryString = params.toString() ? `?${params.toString()}` : "";
 
-  async function settleOneAccount(
-    id,
-    page = 1,
-    searchQuery = "",
-    // fromDateQuery = "",
-    // toDateQuery = "",
-    monthQuery = "",
-  ) {
-    setLoading(true);
-    try {
+      const bodyPayload = {
+        package_ids: Array.isArray(packageIds) ? packageIds : [],
+        ...(teacherId && { teacher_id: teacherId }),
+        ...(month && { month }),
+        ...(fromDate && { from_date: fromDate }),
+        ...(toDate && { to_date: toDate }),
+      };
+
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/single-settlement/${id}${monthQuery ? `?month=${monthQuery}` : ""}`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/settlement${queryString}`,
         {
           method: "POST",
           headers: {
             authorization: `Bearer ${token}`,
             "Accept-Language": locale,
             Accept: "application/json",
+            "Content-Type": "application/json",
           },
+          body: JSON.stringify(bodyPayload),
         },
       );
       const result = await res.json();
       if (res.ok) {
         toast.success(result.message || t("settlements.toast.success"));
-        fetchSettlementAccounts(
-          page || settlementsPage,
-          searchQuery,
-          // fromDateQuery,
-          // toDateQuery,
-          monthQuery,
-        );
+        fetchSettlementAccounts({
+          page,
+          month,
+          fromDate,
+          toDate,
+          teacherId,
+        });
+        return true;
       } else {
         toast.error(result.message || t("settlements.toast.failed"));
+        return false;
       }
     } catch (err) {
       toast.error(t("settlements.toast.failed"));
+      return false;
     } finally {
       setLoading(false);
     }
   }
+
+  // POST /api/admin/teachers/settlement-item
+  async function settleSettlementItem({ type, id }) {
+    setLoading(true);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/settlement-item`,
+        {
+          method: "POST",
+          headers: {
+            authorization: `Bearer ${token}`,
+            "Accept-Language": locale,
+            Accept: "application/json",
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ type, id }),
+        },
+      );
+      const result = await res.json();
+      if (res.ok) {
+        toast.success(result.message || t("settlements.toast.success"));
+        return true;
+      } else {
+        toast.error(result.message || t("settlements.toast.failed"));
+        return false;
+      }
+    } catch (err) {
+      toast.error(t("settlements.toast.failed"));
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  // async function settleOneAccount(
+  //   id,
+  //   page = 1,
+  //   searchQuery = "",
+  //   monthQuery = "",
+  // ) {
+  //   setLoading(true);
+  //   try {
+  //     const res = await fetch(
+  //       `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/single-settlement/${id}${monthQuery ? `?month=${monthQuery}` : ""}`,
+  //       {
+  //         method: "POST",
+  //         headers: {
+  //           authorization: `Bearer ${token}`,
+  //           "Accept-Language": locale,
+  //           Accept: "application/json",
+  //         },
+  //       },
+  //     );
+  //     const result = await res.json();
+  //     if (res.ok) {
+  //       toast.success(result.message || t("settlements.toast.success"));
+  //       fetchSettlementAccounts(
+  //         page || settlementsPage,
+  //         searchQuery,
+  //         monthQuery,
+  //       );
+  //     } else {
+  //       toast.error(result.message || t("settlements.toast.failed"));
+  //     }
+  //   } catch (err) {
+  //     toast.error(t("settlements.toast.failed"));
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // }
 
   return {
     fetchSettlementAccounts,
     settlementOptions,
     settlements,
     settleAllAccounts,
+    settleSettlementItem,
+    teachersList,
     settlementsPagination,
     settlementsPage,
     setSettlementsPage,
@@ -632,6 +676,6 @@ export const useOnlineTeachersHook = () => {
     page,
     setPage,
     loginAsTeacher,
-    settleOneAccount,
+    // settleOneAccount,
   };
 };
