@@ -136,14 +136,29 @@ export default function CoursesTable({ locale }) {
                   {item.monthly_price}
                 </TableCell>
                 <TableCell className="font-medium text-card-foreground/80">
-                  {Array.isArray(item.teacher)
-                    ? item.teacher[0]?.name || "-"
-                    : item.teacher?.name || "-"}
+                  {(() => {
+
+                    if (item.teachers?.length === 0) return "-";
+                    return (
+                      <div className="flex flex-col gap-1.5 py-1">
+                        {item.teachers?.map((t, idx) => (
+                          <span key={t.id || idx} className="text-sm">
+                            {t.name || "-"}
+                          </span>
+                        ))}
+                      </div>
+                    );
+                  })()}
                 </TableCell>
                 <TableCell className="font-medium text-card-foreground/80">
-                  {Array.isArray(item.teacher)
-                    ? item.teacher[0]?.profit || "-"
-                    : item.teacher?.profit || item.teacher_profit || "-"}
+                      <div className="flex flex-col gap-1.5 py-1">
+                        {item?.teachers?.map((t, idx) => (
+                            <p key={t.id || idx}>
+                           
+                                  {t.profit}
+                            </p>
+                        ))}
+                        </div>
                 </TableCell>
                 <TableCell className="ltr:pr-5 rtl:pl-5">
                   <DropdownMenu>

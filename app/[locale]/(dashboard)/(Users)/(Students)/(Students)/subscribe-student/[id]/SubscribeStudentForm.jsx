@@ -41,6 +41,7 @@ export default function SubscribeStudentForm() {
     getCourses,
     getPackages,
     packagesData,
+    getPackageDetails,
     loadingPackages,
     getCitiesData,
     citiesData,
@@ -56,12 +57,13 @@ export default function SubscribeStudentForm() {
 
   const locale = t("locale");
 
-  const [stage, setStage] = useState(null);
   const [coursesPaymentType, setCoursesPaymentType] = useState("free");
   const [packagesPaymentType, setPackagesPaymentType] = useState("free");
   const [subscriptionType, setSubscriptionType] = useState(null);
   const [selectedPackage, setSelectedPackage] = useState(null);
-  const [selectedPackageType, setSelectedPackageType] = useState(null);
+  const [packageCourses, setPackageCourses] = useState([]);
+  const [loadingPackageDetails, setLoadingPackageDetails] = useState(false);
+  const [packageTeachers, setPackageTeachers] = useState({});
   const [isAddressModalOpen, setIsAddressModalOpen] = useState(false);
 
   // Online booking state
@@ -85,7 +87,7 @@ export default function SubscribeStudentForm() {
 
   // 2. Fetch courses ONLY on-demand when subscriptionType is 1 (Course)
   useEffect(() => {
-    const gradeId = currentData?.grade_id ;
+    const gradeId = currentData?.grade_id;
     if (subscriptionType === 1 && gradeId) {
       getCourses(gradeId, locale);
     }
@@ -93,17 +95,12 @@ export default function SubscribeStudentForm() {
 
   // 3. Fetch packages ONLY on-demand when subscriptionType is 2 (Package)
   useEffect(() => {
-    const gradeId = currentData?.grade_id ;
+    const gradeId = currentData?.grade_id;
     if (subscriptionType === 2 && gradeId) {
       const specialityValue = currentData?.specialty ?? "";
       getPackages(gradeId, specialityValue, locale);
     }
-  }, [
-    subscriptionType,
-    currentData?.grade_id,
-    currentData?.specialty,
-    locale,
-  ]);
+  }, [subscriptionType, currentData?.grade_id, currentData?.specialty, locale]);
 
   // 4. Fetch online teachers ONLY on-demand when subscriptionType is 3 (Online)
   useEffect(() => {
@@ -167,16 +164,75 @@ export default function SubscribeStudentForm() {
       return;
     }
 
+    const isPackageSub = subscriptionType === 2;
+    const isCourseSub = subscriptionType === 1;
+    const paymentStatus = isPackageSub
+      ? packagesPaymentType
+      : coursesPaymentType;
+
+    // Validation: Teacher selection is mandatory only when there are multiple teachers (> 1)
+    if (isCourseSub) {
+      const currentCourseId = values.course_id?.value ?? values.course_id;
+      const selectedCourse = coursesData?.find(
+        (c) => String(c.value) === String(currentCourseId),
+      );
+      const teacherCount = (selectedCourse?.teachers || []).length;
+
+      if (teacherCount > 1) {
+        const selectedTeacherId = values.teacher_id?.value ?? values.teacher_id;
+        if (!selectedTeacherId) {
+          toast.error(t("Students.subscribe.selectCourseTeacherError"));
+          return;
+        }
+      }
+    }
+
+    if (isPackageSub && !isInteractivePackage) {
+      if (packageCourses.length > 0) {
+        const missingTeacherCourses = packageCourses.filter((course) => {
+          const teachers = Array.isArray(course.teachers)
+            ? course.teachers
+            : [];
+          return teachers.length > 1 && !packageTeachers[course.id];
+        });
+
+        if (missingTeacherCourses.length > 0) {
+          toast.error(
+            `${t("Students.subscribe.selectPackageTeachersError")} (${missingTeacherCourses.map((c) => c.name).join("، ")})`,
+          );
+          return;
+        }
+      }
+    }
+
+    const packageTeachersPayload = Object.entries(packageTeachers)
+      .filter(([_, tId]) => Boolean(tId))
+      .map(([cId, tId]) => ({
+        course_id: Number(cId),
+        teacher_id: Number(tId),
+      }));
+
     const formData = {
       ...values,
-      status: packagesPaymentType,
-      status: coursesPaymentType,
+      user_id: values.user_id || id,
+      status: paymentStatus,
+      ...(isCourseSub
+        ? {
+            teacher_id: values.teacher_id?.value ?? values.teacher_id,
+          }
+        : {}),
+      ...(isPackageSub && packageTeachersPayload.length > 0
+        ? {
+            teachers: packageTeachersPayload,
+          }
+        : {}),
     };
 
     activateData(formData, locale, () => {
       reset({
         subscription_options: null,
         course_id: null,
+        teacher_id: null,
         package_id: null,
         subscription_type: null,
         custom_price: "",
@@ -185,7 +241,8 @@ export default function SubscribeStudentForm() {
       });
       setSubscriptionType(null);
       setSelectedPackage(null);
-      setSelectedPackageType(null);
+      setPackageCourses([]);
+      setPackageTeachers({});
       setCoursesPaymentType("free");
       setPackagesPaymentType("free");
     });
@@ -208,8 +265,6 @@ export default function SubscribeStudentForm() {
     (selectedPackage.type.toLowerCase() === "daheh" ||
       selectedPackage.type.toLowerCase() === "vip" ||
       selectedPackage.type.toLowerCase() === "online");
-
-  // console.log("This is speciality", currentData?.specialty);
 
   return (
     <>
@@ -238,7 +293,6 @@ export default function SubscribeStudentForm() {
                     onChange(val);
                     setSubscriptionType(val);
                     setSelectedPackage(null);
-                    setSelectedPackageType(null);
                     setValue("course_id", null);
                     setValue("package_id", null);
                     setValue("subscription_type", null);
@@ -277,7 +331,22 @@ export default function SubscribeStudentForm() {
                       options={coursesData}
                       className="react-select"
                       classNamePrefix="select"
-                      onChange={(val) => onChange(val)}
+                      onChange={(val) => {
+                        onChange(val);
+                        const currentCourseId = val?.value ?? val;
+                        const selectedCourse = coursesData?.find(
+                          (c) => String(c.value) === String(currentCourseId),
+                        );
+                        const firstTeacher = selectedCourse?.teachers?.[0];
+                        if (firstTeacher) {
+                          setValue("teacher_id", {
+                            value: firstTeacher.id,
+                            label: firstTeacher.name,
+                          });
+                        } else {
+                          setValue("teacher_id", null);
+                        }
+                      }}
                       value={value}
                       isDisabled={loadingCourses}
                     />
@@ -289,6 +358,84 @@ export default function SubscribeStudentForm() {
                   </Label>
                 )}
               </div>
+
+              {/* Teacher select (Required) */}
+              {(() => {
+                const currentCourseId =
+                  watch("course_id")?.value ?? watch("course_id");
+                const selectedCourse = coursesData?.find(
+                  (c) => String(c.value) === String(currentCourseId),
+                );
+                const teacherOptions = (selectedCourse?.teachers || []).map(
+                  (t) => ({
+                    value: t.id,
+                    label: t.name,
+                  }),
+                );
+
+                // Only show teacher selector when there are multiple teachers (> 1)
+                if (teacherOptions.length <= 1) {
+                  return null;
+                }
+
+                return (
+                  <div className="col-span-2 flex flex-col gap-2">
+                    <Label htmlFor="teacher_id">
+                      {t("Students.StoreStudents.teacher")}{" "}
+                    </Label>
+                    <Controller
+                      control={control}
+                      name="teacher_id"
+                      rules={{
+                        required:
+                          t(
+                            "Students.StoreStudents.formErrors.teacherRequired",
+                          ) || t("Students.StoreStudents.formErrors.required"),
+                      }}
+                      render={({ field: { onChange, value, ref } }) => {
+                        const selectedTeacherOption =
+                          teacherOptions.find(
+                            (opt) =>
+                              String(opt.value) ===
+                              String(value?.value ?? value),
+                          ) || null;
+
+                        return (
+                          <Select
+                            inputRef={ref}
+                            isClearable={false}
+                            isSearchable={true}
+                            name="teacher_id"
+                            options={teacherOptions}
+                            placeholder={
+                              !currentCourseId
+                                ? t("Students.subscribe.selectCourseFirst")
+                                : teacherOptions.length === 0
+                                  ? t("Students.subscribe.noTeachersAvailable")
+                                  : t("Students.subscribe.selectTeacher")
+                            }
+                            className="react-select"
+                            classNamePrefix="select"
+                            onChange={(val) => onChange(val)}
+                            value={selectedTeacherOption}
+                            isDisabled={
+                              !currentCourseId || teacherOptions.length === 0
+                            }
+                            noOptionsMessage={() =>
+                              t("Students.subscribe.noTeachersAvailable")
+                            }
+                          />
+                        );
+                      }}
+                    />
+                    {errors["teacher_id"] && (
+                      <Label htmlFor="teacher_id" className="text-red-600 mt-2">
+                        {errors["teacher_id"].message}
+                      </Label>
+                    )}
+                  </div>
+                );
+              })()}
 
               {/*courses subscription_type */}
               <div className="col-span-2 flex flex-col gap-2">
@@ -312,7 +459,6 @@ export default function SubscribeStudentForm() {
                       classNamePrefix="select"
                       onChange={(selectedOption) => {
                         onChange(selectedOption ? selectedOption.value : null);
-                        setStage(selectedOption ? selectedOption.value : null);
                       }}
                       value={
                         options.find((option) => option.value === value) || null
@@ -403,6 +549,9 @@ export default function SubscribeStudentForm() {
                 <Controller
                   control={control}
                   name="package_id"
+                  rules={{
+                    required: t("Students.StoreStudents.formErrors.required"),
+                  }}
                   render={({ field: { onChange, value, ref } }) => (
                     <Select
                       inputRef={ref}
@@ -415,7 +564,8 @@ export default function SubscribeStudentForm() {
                       onChange={(selectedOption) => {
                         onChange(selectedOption);
                         setSelectedPackage(selectedOption);
-                        setSelectedPackageType(selectedOption?.type);
+                        setPackageTeachers({});
+                        setPackageCourses([]);
 
                         // Check if package type requires Address Modal (Diamond, Book, Silver, Daheh, Vip)
                         const pkgType = selectedOption?.type?.toLowerCase();
@@ -430,13 +580,152 @@ export default function SubscribeStudentForm() {
                         } else {
                           setIsAddressModalOpen(false);
                         }
+
+                        // Fetch package details to get courses & teachers if not purely online
+                        const isPureOnline = pkgType === "online";
+
+                        if (selectedOption?.value && !isPureOnline) {
+                          setLoadingPackageDetails(true);
+                          getPackageDetails(selectedOption.value, locale)
+                            .then((pkgDetails) => {
+                              if (
+                                pkgDetails?.courses &&
+                                Array.isArray(pkgDetails.courses)
+                              ) {
+                                setPackageCourses(pkgDetails.courses);
+                                const defaultTeachers = {};
+                                pkgDetails.courses.forEach((course) => {
+                                  const teachers = Array.isArray(
+                                    course.teachers,
+                                  )
+                                    ? course.teachers
+                                    : [];
+                                  if (teachers.length > 0) {
+                                    defaultTeachers[course.id] = teachers[0].id;
+                                  }
+                                });
+                                setPackageTeachers(defaultTeachers);
+                              } else {
+                                setPackageCourses([]);
+                                setPackageTeachers({});
+                              }
+                            })
+                            .finally(() => {
+                              setLoadingPackageDetails(false);
+                            });
+                        }
                       }}
                       value={value}
                       isDisabled={loadingPackages}
                     />
                   )}
                 />
+                {errors["package_id"] && (
+                  <Label htmlFor="package_id" className="text-red-600 mt-2">
+                    {errors["package_id"].message}
+                  </Label>
+                )}
               </div>
+
+              {/* Package Courses & Teachers Selection (Rendered when package has courses with > 1 teacher) */}
+              {loadingPackageDetails && (
+                <div className="col-span-2 flex items-center justify-center p-4 bg-muted/20 rounded-md">
+                  <CircularProgress size="sm" />
+                  <span className="ltr:ml-2 rtl:mr-2 text-sm text-muted-foreground">
+                    {t("Students.subscribe.loadingPackageDetails")}
+                  </span>
+                </div>
+              )}
+
+              {!loadingPackageDetails &&
+                (() => {
+                  const coursesWithMultipleTeachers = packageCourses.filter(
+                    (course) => {
+                      const teachers = Array.isArray(course.teachers)
+                        ? course.teachers
+                        : course.teacher
+                          ? [course.teacher]
+                          : [];
+                      return teachers.length > 1;
+                    },
+                  );
+
+                  if (coursesWithMultipleTeachers.length === 0) {
+                    return null;
+                  }
+
+                  return (
+                    <div className="col-span-2 flex flex-col gap-3 p-4 border border-default-200 rounded-lg bg-default-50/50">
+                      <div className="flex flex-col gap-1">
+                        <Label className="text-sm font-semibold text-foreground">
+                          {t(
+                            "Students.subscribe.packageCoursesTeachersTitle",
+                          )}{" "}
+                        </Label>
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-4 mt-2">
+                        {coursesWithMultipleTeachers.map((course) => {
+                          const teachers = Array.isArray(course.teachers)
+                            ? course.teachers
+                            : course.teacher
+                              ? [course.teacher]
+                              : [];
+                          const teacherOpts = teachers.map((t) => ({
+                            value: t.id,
+                            label: t.name,
+                          }));
+                          const currentTeacherId = packageTeachers[course.id];
+                          const selectedVal =
+                            teacherOpts.find(
+                              (opt) =>
+                                String(opt.value) === String(currentTeacherId),
+                            ) || null;
+
+                          return (
+                            <div
+                              key={course.id}
+                              className="flex flex-col gap-1.5 p-3 bg-background border border-default-200 rounded-md"
+                            >
+                              <div className="flex items-center justify-between">
+                                <span className="text-sm font-medium text-foreground">
+                                  {course.name}
+                                </span>
+                              </div>
+                              <Select
+                                isClearable={false}
+                                isSearchable={true}
+                                options={teacherOpts}
+                                value={selectedVal}
+                                onChange={(opt) => {
+                                  setPackageTeachers((prev) => ({
+                                    ...prev,
+                                    [course.id]: opt ? opt.value : null,
+                                  }));
+                                }}
+                                placeholder={t(
+                                  "Students.subscribe.selectTeacher",
+                                )}
+                                className="react-select"
+                                classNamePrefix="select"
+                                noOptionsMessage={() =>
+                                  t("Students.subscribe.noTeachers")
+                                }
+                              />
+                              {!currentTeacherId && (
+                                <span className="text-xs text-destructive">
+                                  {t(
+                                    "Students.subscribe.teacherSelectionRequired",
+                                  )}
+                                </span>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                })()}
 
               {/* If package is Daheh, Vip, or Online -> Interactive Booking Flow */}
               {isInteractivePackage ? (
@@ -447,6 +736,8 @@ export default function SubscribeStudentForm() {
                   useStudentsHookInstance={studentsHook}
                   cityId={watch("city")?.value}
                   address={watch("address")}
+                  packageTeachers={packageTeachers}
+                  packageCourses={packageCourses}
                   onBookingSuccess={(paymentUrl) => {
                     if (paymentUrl) {
                       setPaymentInvoiceUrl(paymentUrl);
@@ -783,7 +1074,10 @@ export default function SubscribeStudentForm() {
                                         {t("Students.subscribe.secondHour")}
                                       </span>
                                     </div>
-                                    <span dir="ltr" className="text-[11px] opacity-90">
+                                    <span
+                                      dir="ltr"
+                                      className="text-[11px] opacity-90"
+                                    >
                                       {h2Option.label?.split("(")[0]?.trim()}
                                     </span>
                                   </button>
