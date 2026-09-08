@@ -20,6 +20,7 @@ import {
 import { format } from "date-fns";
 import PaginationSection from "./PaginationSection";
 import { ToastContainer } from "react-toastify";
+import { getDateRangeForMonth } from "@/lib/utils";
 
 export default function OnlineSettlementsPage({ hook, session }) {
   const t = useTranslations();
@@ -27,11 +28,24 @@ export default function OnlineSettlementsPage({ hook, session }) {
 
   // Date Filter Mode: "month" or "range"
   const [filterMode, setFilterMode] = useState("month");
-  const [selectedMonth, setSelectedMonth] = useState(
+  const [selectedMonth, setSelectedMonth] = useState(() =>
     format(new Date(), "yyyy-MM"),
   );
-  const [fromDate, setFromDate] = useState("");
-  const [toDate, setToDate] = useState("");
+  const [fromDate, setFromDate] = useState(() =>
+    getDateRangeForMonth(format(new Date(), "yyyy-MM")).from,
+  );
+  const [toDate, setToDate] = useState(() =>
+    getDateRangeForMonth(format(new Date(), "yyyy-MM")).to,
+  );
+
+  // Sync fromDate and toDate when selectedMonth changes
+  useEffect(() => {
+    if (selectedMonth) {
+      const { from, to } = getDateRangeForMonth(selectedMonth);
+      setFromDate(from);
+      setToDate(to);
+    }
+  }, [selectedMonth]);
 
   // Teacher Filter
   const [selectedTeacher, setSelectedTeacher] = useState(null);
@@ -268,8 +282,6 @@ export default function OnlineSettlementsPage({ hook, session }) {
                     size="sm"
                     onClick={() => {
                       setFilterMode("month");
-                      setFromDate("");
-                      setToDate("");
                       if (!selectedMonth) {
                         setSelectedMonth(format(new Date(), "yyyy-MM"));
                       }
@@ -283,7 +295,13 @@ export default function OnlineSettlementsPage({ hook, session }) {
                     size="sm"
                     onClick={() => {
                       setFilterMode("range");
-                      setSelectedMonth("");
+                      if (!fromDate || !toDate) {
+                        const { from, to } = getDateRangeForMonth(
+                          selectedMonth || format(new Date(), "yyyy-MM"),
+                        );
+                        setFromDate(from);
+                        setToDate(to);
+                      }
                     }}
                   >
                     {t("settlements.filters.byRange")}
