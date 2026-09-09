@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Button } from "@/components/ui/button";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
@@ -31,11 +31,11 @@ export default function OnlineSettlementsPage({ hook, session }) {
   const [selectedMonth, setSelectedMonth] = useState(() =>
     format(new Date(), "yyyy-MM"),
   );
-  const [fromDate, setFromDate] = useState(() =>
-    getDateRangeForMonth(format(new Date(), "yyyy-MM")).from,
+  const [fromDate, setFromDate] = useState(
+    () => getDateRangeForMonth(format(new Date(), "yyyy-MM")).from,
   );
-  const [toDate, setToDate] = useState(() =>
-    getDateRangeForMonth(format(new Date(), "yyyy-MM")).to,
+  const [toDate, setToDate] = useState(
+    () => getDateRangeForMonth(format(new Date(), "yyyy-MM")).to,
   );
 
   // Sync fromDate and toDate when selectedMonth changes
@@ -50,8 +50,8 @@ export default function OnlineSettlementsPage({ hook, session }) {
   // Teacher Filter
   const [selectedTeacher, setSelectedTeacher] = useState(null);
 
-  // Selected package_ids for unfinished rows
-  const [selectedPackageIds, setSelectedPackageIds] = useState([]);
+  // Selected items map: { [id]: item }
+  const [selectedItemsMap, setSelectedItemsMap] = useState({});
 
   // Modal dialog states
   const [oneopen, setoneopen] = useState(false);
@@ -92,7 +92,7 @@ export default function OnlineSettlementsPage({ hook, session }) {
   // Reset page and selections on filter changes
   useEffect(() => {
     setSettlementsPage(1);
-    setSelectedPackageIds([]);
+    setSelectedItemsMap({});
   }, [
     filterMode,
     selectedMonth,
@@ -156,11 +156,50 @@ export default function OnlineSettlementsPage({ hook, session }) {
 
   const isSettleDisabled =
     filterMode === "month" ? !selectedMonth : !fromDate || !toDate;
-  const handleToggleItem = (id) => {
-    setSelectedPackageIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
-    );
+
+  const handleToggleItem = (item) => {
+    const id = item?.id;
+    if (!id) return;
+    setSelectedItemsMap((prev) => {
+      const copy = { ...prev };
+      if (copy[id]) {
+        delete copy[id];
+      } else {
+        copy[id] = item;
+      }
+      return copy;
+    });
   };
+
+  const formatAmount = (num) => {
+    return Math.round((num + Number.EPSILON) * 100) / 100;
+  };
+
+  // Sum of salary of all selected items
+  const selectedSalaryTotal = useMemo(() => {
+    return Object.values(selectedItemsMap).reduce((sum, item) => {
+      const salary = parseFloat(item?.salary) || 0;
+      return sum + salary;
+    }, 0);
+  }, [selectedItemsMap]);
+
+  // حساب المنصة: settlementOptions?.percentage_55 + 92% of selected items' salary
+  const calculatedPlatformAccount = useMemo(() => {
+    const base = parseFloat(settlementOptions?.percentage_55) || 0;
+    return formatAmount(base + selectedSalaryTotal * 0.92);
+  }, [settlementOptions?.percentage_55, selectedSalaryTotal]);
+
+  // حساب معهد اسكندرية: settlementOptions?.percentage_45 + 8% of selected items' salary
+  const calculatedAcademyAccount = useMemo(() => {
+    const base = parseFloat(settlementOptions?.percentage_45) || 0;
+    return formatAmount(base + selectedSalaryTotal * 0.08);
+  }, [settlementOptions?.percentage_45, selectedSalaryTotal]);
+
+  // حساب المدرسين: settlementOptions?.total_price + 100% of selected items' salary
+  const calculatedTotalPrice = useMemo(() => {
+    const base = parseFloat(settlementOptions?.total_price) || 0;
+    return formatAmount(base + selectedSalaryTotal);
+  }, [settlementOptions?.total_price, selectedSalaryTotal]);
 
   // Helper to determine single settlement item type ("package" or "booking")
   const getItemType = (item) => {
@@ -188,19 +227,19 @@ export default function OnlineSettlementsPage({ hook, session }) {
             <p>
               {t("settlements.platformAccount")}:{" "}
               <span className="font-medium text-black">
-                {settlementOptions?.percentage_55 || 0}
+                {calculatedPlatformAccount}
               </span>
             </p>
             <p>
               {t("settlements.academyAccount")}:{" "}
               <span className="font-medium text-black">
-                {settlementOptions?.percentage_45 || 0}
+                {calculatedAcademyAccount}
               </span>
             </p>
             <p>
               {t("settlements.totalPrice")}:{" "}
               <span className="font-medium text-black">
-                {settlementOptions?.total_price || 0}
+                {calculatedTotalPrice}
               </span>
             </p>
           </div>
@@ -390,51 +429,61 @@ export default function OnlineSettlementsPage({ hook, session }) {
                 </TableCell>
               </TableRow>
             ) : (
-              settlements?.map((item) => (
-                <TableRow
-                  key={item.id}
-                  className={!item.is_finished ? "bg-muted/40 opacity-75" : ""}
-                >
-                  <TableCell className="text-center">
-                    {!item.is_finished && (
-                      <Checkbox
-                        checked={selectedPackageIds.includes(item.id)}
-                        onCheckedChange={() => handleToggleItem(item.id)}
-                        title={t("settlements.selectForSettlement")}
-                      />
-                    )}
-                  </TableCell>
-                  <TableCell className="relative">
-                    <div
-                      className={`w-1.5 h-1.5 rounded-full absolute top-1/2 start-1 -translate-y-1/2 ${
-                        item.is_finished ? "bg-green-500" : "bg-red-500"
-                      }`}
-                    ></div>
-                    {item.date}
-                  </TableCell>
-                  {/* <TableCell>{item.start_time}</TableCell> */}
-                  <TableCell>{item.hours}</TableCell>
-                  <TableCell>{item.grade}</TableCell>
-                  <TableCell>{item.course}</TableCell>
-                  <TableCell>{item.type}</TableCell>
-                  <TableCell>{item.teacher}</TableCell>
-                  <TableCell>{item.user}</TableCell>
-                  <TableCell>{item.salary}</TableCell>
-                  <TableCell className="text-center">
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="h-8 px-3 text-xs"
-                      onClick={() => {
-                        setItemToSettle(item);
-                        setSingleItemOpen(true);
-                      }}
-                    >
-                      {t("settlements.table.settle")}
-                    </Button>
-                  </TableCell>
-                </TableRow>
-              ))
+              settlements?.map((item) => {
+                const isUnSelectedFinished =
+                  !item.is_finished &&
+                  Object.values(selectedItemsMap).filter(
+                    (selected) => selected.id === item.id,
+                  ).length === 0;
+
+                return (
+                  <TableRow
+                    key={item.id}
+                    className={
+                      isUnSelectedFinished ? "bg-muted/40 opacity-75" : ""
+                    }
+                  >
+                    <TableCell className="text-center">
+                      {!item.is_finished && (
+                        <Checkbox
+                          checked={Boolean(selectedItemsMap[item.id])}
+                          onCheckedChange={() => handleToggleItem(item)}
+                          title={t("settlements.selectForSettlement")}
+                        />
+                      )}
+                    </TableCell>
+                    <TableCell className="relative">
+                      <div
+                        className={`w-1.5 h-1.5 rounded-full absolute top-1/2 start-1 -translate-y-1/2 ${
+                          !isUnSelectedFinished ? "bg-green-500" : "bg-red-500"
+                        }`}
+                      ></div>
+                      {item.date}
+                    </TableCell>
+                    {/* <TableCell>{item.start_time}</TableCell> */}
+                    <TableCell>{item.hours}</TableCell>
+                    <TableCell>{item.grade}</TableCell>
+                    <TableCell>{item.course}</TableCell>
+                    <TableCell>{item.type}</TableCell>
+                    <TableCell>{item.teacher}</TableCell>
+                    <TableCell>{item.user}</TableCell>
+                    <TableCell>{item.salary}</TableCell>
+                    <TableCell className="text-center">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="h-8 px-3 text-xs"
+                        onClick={() => {
+                          setItemToSettle(item);
+                          setSingleItemOpen(true);
+                        }}
+                      >
+                        {t("settlements.table.settle")}
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                );
+              })
             )}
           </TableBody>
         </Table>
@@ -460,18 +509,20 @@ export default function OnlineSettlementsPage({ hook, session }) {
               fromDate: filterMode === "range" ? fromDate : "",
               toDate: filterMode === "range" ? toDate : "",
               teacherId: selectedTeacher || "",
-              packageIds: selectedPackageIds,
+              packageIds: Object.values(selectedItemsMap).map(
+                (item) => item.id,
+              ),
             });
             if (success) {
-              setSelectedPackageIds([]);
+              setSelectedItemsMap({});
             }
           }
         }}
         title={t("settlements.confirmTitle")}
         description={`${t("settlements.confirmMessageAll")} (${periodWarning}). ${
-          selectedPackageIds.length > 0
+          Object.keys(selectedItemsMap).length > 0
             ? t("settlements.completedWithUnfinished", {
-                count: selectedPackageIds.length,
+                count: Object.keys(selectedItemsMap).length,
               })
             : t("settlements.completedOnly")
         }`}
@@ -496,14 +547,22 @@ export default function OnlineSettlementsPage({ hook, session }) {
               type: itemType,
               id: itemToSettle.id,
             });
-            if (success && fetchSettlementAccounts) {
-              fetchSettlementAccounts({
-                page: settlementsPage,
-                month: filterMode === "month" ? selectedMonth : "",
-                fromDate: filterMode === "range" ? fromDate : "",
-                toDate: filterMode === "range" ? toDate : "",
-                teacherId: selectedTeacher || "",
+            if (success) {
+              setSelectedItemsMap((prev) => {
+                if (!prev[itemToSettle.id]) return prev;
+                const copy = { ...prev };
+                delete copy[itemToSettle.id];
+                return copy;
               });
+              if (fetchSettlementAccounts) {
+                fetchSettlementAccounts({
+                  page: settlementsPage,
+                  month: filterMode === "month" ? selectedMonth : "",
+                  fromDate: filterMode === "range" ? fromDate : "",
+                  toDate: filterMode === "range" ? toDate : "",
+                  teacherId: selectedTeacher || "",
+                });
+              }
             }
           }
         }}
