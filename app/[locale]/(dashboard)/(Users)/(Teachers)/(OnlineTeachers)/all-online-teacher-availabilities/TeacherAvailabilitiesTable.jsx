@@ -18,7 +18,6 @@ import {
 } from "@/components/ui/table";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Calendar } from "@/components/ui/calendar";
 import {
   Popover,
@@ -85,12 +84,12 @@ export default function TeacherAvailabilitiesTable() {
     });
   }, [page, selectedTeacher, selectedGrade, selectedCourse, selectedDate]);
 
-
   const columns = [
     { key: "teacher", label: t("TeacherAvailabilities.table.teacher") },
     { key: "student", label: t("TeacherAvailabilities.table.student") },
     { key: "date", label: t("TeacherAvailabilities.table.date") },
-    { key: "time", label: t("TeacherAvailabilities.table.time") },
+    { key: "from", label: t("TeacherAvailabilities.table.from") },
+    { key: "to", label: t("TeacherAvailabilities.table.to") },
     // { key: "bookingType", label: t("TeacherAvailabilities.table.bookingType") },
     { key: "status", label: t("TeacherAvailabilities.table.status") },
   ];
@@ -287,19 +286,22 @@ export default function TeacherAvailabilitiesTable() {
 
                   {/* Date */}
                   <TableCell className="whitespace-nowrap font-medium text-default-700">
-                <span dir="ltr">
-                  {item.date_formatted || item.date || "-"}
-                  </span>    
+                    <span dir="ltr">
+                      {item.date_formatted || item.date || "-"}
+                    </span>
                   </TableCell>
 
                   {/* Time */}
                   <TableCell className="whitespace-nowrap font-medium text-default-700">
                     <span dir="ltr">
+                      {item.start_time}
+                    </span>
 
-                    {item.start_time && item.end_time
-                      ? `${item.start_time} - ${item.end_time}`
-                      : item.start_time || item.end_time || "-"}
-                      </span>
+                  </TableCell>
+                  <TableCell className="whitespace-nowrap font-medium text-default-700">
+                    <span dir="ltr">
+                      {item.end_time}
+                    </span>
                   </TableCell>
 
                   {/* Status */}

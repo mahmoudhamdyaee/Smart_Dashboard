@@ -126,7 +126,7 @@ export const useOnlineTeachersHook = () => {
       setCoursesOptions([]);
 
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/grades/${gradeId}/courses`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-grades/${gradeId}/courses`,
         {
           headers: {
             "Accept-Language": locale,

@@ -34,7 +34,7 @@ export const useTeacherAvailabilitiesHook = () => {
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-teachers?search=${encodeURIComponent(
           searchQuery
-        )}&per_page=20`,
+        )}&per_page=30`,
         {
           headers: {
             Accept: "application/json",
@@ -110,7 +110,7 @@ export const useTeacherAvailabilitiesHook = () => {
       setCoursesOptions([]);
       try {
         const res = await fetch(
-          `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/grades/${gradeId}/courses`,
+          `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-grades/${gradeId}/courses`,
           {
             headers: {
               Accept: "application/json",
