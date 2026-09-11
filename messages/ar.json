@@ -83,6 +83,7 @@
     "Teachers": "المعلمين",
     "OnlineTeachers": "المعلمين الاونلاين",
     "ShowTeachers": "عرض المعلمين الاونلاين",
+    "TeacherAvailabilities": "مواعيد المعلمين الاونلاين",
     "OnlineCourses": "الكورسات الاونلاين",
     "AddTeacher": "اضافة معلم اونلاين",
     "SuperTeachers": "معلمين الكورسات المسجله",
@@ -338,7 +339,12 @@
       "recordingId": "التسجيل",
       "retry": "إعادة المحاولة",
       "unauthorized": "غير مصرح لك بمشاهدة هذا التسجيل",
-      "playbackError": "فشل التشغيل. جاري التحديث..."
+      "playbackError": "فشل التشغيل. جاري التحديث...",
+      "recordVideo": "تسجيل فيديو",
+      "videoAndAudio": "فيديو وصوت",
+      "audioOnly": "صوت فقط",
+      "recordVideoNote": "يجب تفعيل هذا الخيار قبل بدء الجلسات",
+      "recordVideoSuccess": "تم تحديث وضع تسجيل الفيديو بنجاح."
     },
     "form": {
       "editSchedule": "تعديل جدول الحصة",
@@ -2267,7 +2273,8 @@
       "error": "حدث خطأ.",
       "cancel": "تم إلغاء الحجز بنجاح.",
       "updateSuccess": "تم تحديث الحجز بنجاح.",
-      "updateError": "فشل في تحديث الحجز."
+      "updateError": "فشل في تحديث الحجز.",
+      "recordVideoSuccess": "تم تحديث وضع تسجيل الفيديو بنجاح."
     },
     "table": {
       "startDate": "تاريخ البدء",
@@ -2291,6 +2298,10 @@
       "time": "الوقت",
       "action": "الإجراء",
       "actions": "الإجراءات",
+      "recordVideo": "تسجيل فيديو",
+      "recordVideoNote": "يجب التفعيل قبل بدء الجلسة",
+      "videoAndAudio": "فيديو وصوت",
+      "audioOnly": "صوت فقط",
       "ActionCenter": {
         "title": "الإجراءات",
         "name": "الإجراءات",
@@ -2885,6 +2896,38 @@
       "total": "إجمالي الأرباح",
       "cleared_at": "تاريخ التصفير",
       "noArchives": "لا يوجد أرشيف"
+    }
+  },
+  "TeacherAvailabilities": {
+    "title": "مواعيد المعلمين الاونلاين",
+    "total": "إجمالي المواعيد",
+    "filterTeacher": "اختر المعلم",
+    "filterGrade": "اختر المرحلة الدراسية",
+    "filterCourse": "اختر المادة",
+    "filterDate": "التاريخ",
+    "clearFilters": "إعادة ضبط الفلاتر",
+    "table": {
+      "teacher": "المعلم",
+      "student": "الطالب",
+      "phone": "رقم الهاتف",
+      "date": "التاريخ",
+      "time": "الوقت",
+      "from": "من",
+      "to": "إلى",
+      "bookingType": "نوع الحجز",
+      "status": "الحالة",
+      "noData": "لا توجد مواعيد متاحة"
+    },
+    "status": {
+      "booked": "محجوز",
+      "notBooked": "غير محجوز",
+      "paid": "محجوز",
+      "pending": "معلق",
+      "false": "ملغي / فاشل"
+    },
+    "types": {
+      "single_session": "حصة فردية",
+      "whole_term": "فصل دراسي كامل"
     }
   },
   "onlineTeacher": {
@@ -4351,6 +4394,10 @@
       "status": "الحالة",
       "roomName": "اسم الغرفة",
       "actions": "الإجراءات",
+      "recordVideo": "تسجيل فيديو",
+      "recordVideoNote": "يجب تفعيل هذا الخيار قبل بدء الاجتماع",
+      "videoAndAudio": "فيديو وصوت",
+      "audioOnly": "صوت فقط",
       "ActionCenter": {
         "title": "مركز الإجراءات",
         "view": "عرض التفاصيل",
@@ -4406,7 +4453,8 @@
       "createSuccess": "تم إنشاء الاجتماع بنجاح.",
       "updateSuccess": "تم تحديث الاجتماع بنجاح.",
       "deleteSuccess": "تم حذف الاجتماع بنجاح.",
-      "copySuccess": "تم نسخ الرابط بنجاح."
+      "copySuccess": "تم نسخ الرابط بنجاح.",
+      "recordVideoSuccess": "تم تحديث وضع تسجيل الفيديو بنجاح."
     },
     "deleteDialog": {
       "title": "حذف الاجتماع",

@@ -37,6 +37,7 @@ import { Icon } from "@iconify/react";
 import { useRouter } from "next/navigation";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
 
 export default function AdminMeetingsTable({ adminMeetingsHook }) {
   const {
@@ -48,6 +49,7 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
     deletingId,
     deleteMeeting,
     joinMeetingAsAdmin,
+    toggleMeetingRecordVideo,
   } = adminMeetingsHook;
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -56,6 +58,7 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [deletedData, setDeletedData] = useState(null);
   const [joiningId, setJoiningId] = useState(null);
+  const [togglingVideoMeetingId, setTogglingVideoMeetingId] = useState(null);
 
   const locale = useLocale();
   const router = useRouter();
@@ -67,6 +70,7 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
     { key: "start_time", label: t("AdminMeetings.table.startTime") },
     { key: "end_time", label: t("AdminMeetings.table.endTime") },
     { key: "status", label: t("AdminMeetings.table.status") },
+    { key: "record_video", label: t("AdminMeetings.table.recordVideo") },
     { key: "actions", label: t("AdminMeetings.table.actions") },
   ];
 
@@ -95,6 +99,12 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
     setJoiningId(null);
   };
 
+  const handleToggleRecordVideo = async (meetingId, checked) => {
+    setTogglingVideoMeetingId(meetingId);
+    await toggleMeetingRecordVideo(meetingId, checked);
+    setTogglingVideoMeetingId(null);
+  };
+
   const copyToClipboard = (text) => {
     if (!text) return;
     navigator.clipboard.writeText(text);
@@ -111,7 +121,7 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
   const renderStatusBadge = (status) => {
     const found = statusOptions.find((opt) => opt.value === status);
     const label = found ? found.label : status || "---";
-    return <Badge >{label}</Badge>;
+    return <Badge>{label}</Badge>;
   };
 
   return (
@@ -134,7 +144,7 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
               variant="outline"
               className={cn(
                 "justify-start text-left font-normal min-w-[200px]",
-                !selectedDate && "text-muted-foreground"
+                !selectedDate && "text-muted-foreground",
               )}
             >
               <CalendarIcon className="mr-2 h-4 w-4" />
@@ -162,7 +172,9 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
           placeholder={t("AdminMeetings.selectStatus")}
           classNamePrefix="select"
           options={statusOptions}
-          onChange={(selected) => setStatusValue(selected ? selected.value : null)}
+          onChange={(selected) =>
+            setStatusValue(selected ? selected.value : null)
+          }
           value={statusOptions.find((opt) => opt.value === statusValue) || null}
         />
       </div>
@@ -223,6 +235,24 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
                     {item.end_time || item.to_time}
                   </TableCell>
                   <TableCell>{renderStatusBadge(item.status)}</TableCell>
+                  <TableCell className="font-medium text-card-foreground/80">
+                    <div className="flex items-center gap-2">
+                      <Switch
+                        size="sm"
+                        disabled={togglingVideoMeetingId === item.id}
+                        checked={Boolean(item.record_video)}
+                        onCheckedChange={(checked) =>
+                          handleToggleRecordVideo(item.id, checked)
+                        }
+                        title={t("AdminMeetings.table.recordVideoNote")}
+                      />
+                      <span className="text-xs text-muted-foreground whitespace-nowrap">
+                        {item.record_video
+                          ? t("AdminMeetings.table.videoAndAudio")
+                          : t("AdminMeetings.table.audioOnly")}
+                      </span>
+                    </div>
+                  </TableCell>
                   <TableCell className="ltr:pr-5 rtl:pl-5">
                     {deletingId === item.id || joiningId === item.id ? (
                       <div>
@@ -253,36 +283,67 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
                             {t("AdminMeetings.table.ActionCenter.title")}
                           </DropdownMenuLabel>
                           <DropdownMenuSeparator />
-                          <DropdownMenuItem
-                            onClick={() => handleJoin(item.id)}
-                          >
-                            <Icon icon="heroicons:video-camera" className="h-4 w-4 mx-2" />
+                          <DropdownMenuItem onClick={() => handleJoin(item.id)}>
+                            <Icon
+                              icon="heroicons:video-camera"
+                              className="h-4 w-4 mx-2"
+                            />
                             {t("AdminMeetings.table.ActionCenter.joinAsAdmin")}
                           </DropdownMenuItem>
                           <DropdownMenuItem
-                            onClick={() => router.push(`/${locale}/show-admin-meetings/${item.id}/recordings?title=${encodeURIComponent(item.title || "")}`)}
+                            onClick={() =>
+                              router.push(
+                                `/${locale}/show-admin-meetings/${item.id}/recordings?title=${encodeURIComponent(item.title || "")}`,
+                              )
+                            }
                           >
-                            <Icon icon="heroicons:video-camera-solid" className="h-4 w-4 mx-2" />
+                            <Icon
+                              icon="heroicons:video-camera-solid"
+                              className="h-4 w-4 mx-2"
+                            />
                             {t("OnlinePackageBookings.view.recordingsTitle")}
                           </DropdownMenuItem>
                           <DropdownMenuItem
-                            onClick={() => copyToClipboard(item.teacher_join_url || item.teacher_url)}
+                            onClick={() =>
+                              copyToClipboard(
+                                item.teacher_join_url || item.teacher_url,
+                              )
+                            }
                           >
-                            <Icon icon="heroicons:clipboard-document" className="h-4 w-4 mx-2" />
-                            {t("AdminMeetings.table.ActionCenter.copyTeacherLink")}
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onClick={() => copyToClipboard(item.student_join_url || item.student_url)}
-                          >
-                            <Icon icon="heroicons:clipboard-document" className="h-4 w-4 mx-2" />
-                            {t("AdminMeetings.table.ActionCenter.copyStudentLink")}
+                            <Icon
+                              icon="heroicons:clipboard-document"
+                              className="h-4 w-4 mx-2"
+                            />
+                            {t(
+                              "AdminMeetings.table.ActionCenter.copyTeacherLink",
+                            )}
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             onClick={() =>
-                              router.push(`/${locale}/edit-admin-meeting/${item.id}`)
+                              copyToClipboard(
+                                item.student_join_url || item.student_url,
+                              )
                             }
                           >
-                            <Icon icon="heroicons:pencil" className="h-4 w-4 mx-2" />
+                            <Icon
+                              icon="heroicons:clipboard-document"
+                              className="h-4 w-4 mx-2"
+                            />
+                            {t(
+                              "AdminMeetings.table.ActionCenter.copyStudentLink",
+                            )}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onClick={() =>
+                              router.push(
+                                `/${locale}/edit-admin-meeting/${item.id}`,
+                              )
+                            }
+                          >
+                            <Icon
+                              icon="heroicons:pencil"
+                              className="h-4 w-4 mx-2"
+                            />
                             {t("AdminMeetings.table.ActionCenter.edit")}
                           </DropdownMenuItem>
                           <DropdownMenuItem
@@ -291,7 +352,10 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
                               setIsDeleteDialogOpen(true);
                             }}
                           >
-                            <Icon icon="heroicons:trash" className="h-4 w-4 mx-2" />
+                            <Icon
+                              icon="heroicons:trash"
+                              className="h-4 w-4 mx-2"
+                            />
                             {t("AdminMeetings.table.ActionCenter.delete")}
                           </DropdownMenuItem>
                         </DropdownMenuContent>

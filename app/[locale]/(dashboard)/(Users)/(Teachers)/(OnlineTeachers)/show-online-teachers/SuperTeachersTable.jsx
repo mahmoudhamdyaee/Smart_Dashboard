@@ -25,6 +25,7 @@ import { useRouter } from "next/navigation";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useState, useEffect } from "react";
+import Select from "react-select";
 
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 
@@ -38,11 +39,19 @@ export default function TeachersTable({ superTeacherHook }) {
     page,
     setPage,
     loginAsTeacher,
+    gradesOptions,
+    coursesOptions,
+    loadingGrades,
+    loadingCourses,
+    fetchGrades,
+    fetchCoursesByGrade,
     // clearAllOnlineBalances,
     // clearSingleTeacherBalance,
   } = superTeacherHook;
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [selectedGrade, setSelectedGrade] = useState(null);
+  const [selectedCourse, setSelectedCourse] = useState(null);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [deletedData, setDeletedData] = useState(null);
 
@@ -87,16 +96,20 @@ export default function TeachersTable({ superTeacherHook }) {
     return () => clearTimeout(timer);
   }, [searchQuery]);
 
-  // reset page to 1 on search
+  // reset page to 1 on search or filter change
   useEffect(() => {
-    if (debouncedSearch !== "") {
-      setPage(1);
-    }
-  }, [debouncedSearch, setPage]);
+    setPage(1);
+  }, [debouncedSearch, selectedGrade, selectedCourse]);
 
   useEffect(() => {
-    getData(locale, debouncedSearch, page);
-  }, [locale, debouncedSearch, page]);
+    if (fetchGrades) {
+      fetchGrades();
+    }
+  }, []);
+
+  useEffect(() => {
+    getData(locale, debouncedSearch, page, 15, selectedGrade, selectedCourse);
+  }, [locale, debouncedSearch, page, selectedGrade, selectedCourse]);
   const router = useRouter();
   return (
     <>
@@ -112,16 +125,71 @@ export default function TeachersTable({ superTeacherHook }) {
       </div> */}
 
       <Card>
-        {/*  Search Input */}
-        <div className="p-4">
-          <input
-            dir="rtl"
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={t("onlineTeacher.searchPlaceholder")}
-            className="w-full p-2 border rounded outline-none"
-          />
+        {/*  Search & Filters */}
+        <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+          <div>
+            <input
+              dir="rtl"
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={t("onlineTeacher.searchPlaceholder")}
+              className="w-full p-2 border rounded outline-none h-[38px]"
+            />
+          </div>
+
+          <div>
+            <Select
+              isClearable
+              isSearchable={false}
+              name="grade_id"
+              className="react-select"
+              classNamePrefix="select"
+              placeholder={
+                t("TeacherAvailabilities.filterGrade") ||
+                t("Packages.StoreOnlinePackages.placeholders.selectGrade")
+              }
+              options={gradesOptions}
+              onChange={(selectedOption) => {
+                const val = selectedOption ? selectedOption.value : null;
+                setSelectedGrade(val);
+                setSelectedCourse(null);
+                if (fetchCoursesByGrade) {
+                  fetchCoursesByGrade(val);
+                }
+              }}
+              value={
+                gradesOptions?.find((option) => option.value === selectedGrade) ||
+                null
+              }
+              isDisabled={loadingGrades}
+            />
+          </div>
+
+          <div>
+            <Select
+              isClearable
+              isSearchable={false}
+              name="course_id"
+              className="react-select"
+              classNamePrefix="select"
+              options={coursesOptions}
+              onChange={(selectedOption) => {
+                setSelectedCourse(selectedOption ? selectedOption.value : null);
+              }}
+              value={
+                coursesOptions?.find((option) => option.value === selectedCourse) ||
+                null
+              }
+              isDisabled={loadingCourses || !selectedGrade}
+              placeholder={
+                t("TeacherAvailabilities.filterCourse") ||
+                t(
+                  "Packages.StoreOnlinePackages.placeholders.selectCoursesPlaceholder"
+                )
+              }
+            />
+          </div>
         </div>
         <Table>
           <TableHeader>

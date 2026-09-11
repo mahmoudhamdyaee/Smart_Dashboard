@@ -241,6 +241,52 @@ export const useAdminMeetingsHook = () => {
     }
   }
 
+  // Toggle Video Recording mode
+  async function toggleMeetingRecordVideo(meetingId, recordVideo) {
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/admin-meetings/${meetingId}/record-video`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept-Language": locale,
+            Accept: "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ record_video: recordVideo }),
+        },
+      );
+
+      const response = await res.json();
+      if (!res.ok) {
+        toast.error(response?.message || "Failed to update recording mode");
+        return { success: false, message: response?.message };
+      }
+
+      toast.success(
+        response?.message || t("AdminMeetings.toast.recordVideoSuccess"),
+      );
+      setData((prev) =>
+        Array.isArray(prev)
+          ? prev.map((m) =>
+              m.id === meetingId ? { ...m, record_video: recordVideo } : m,
+            )
+          : prev,
+      );
+      if (meeting && meeting.id === meetingId) {
+        setMeeting((prev) =>
+          prev ? { ...prev, record_video: recordVideo } : prev,
+        );
+      }
+      return { success: true, data: response.data || response };
+    } catch (error) {
+      console.error("Error updating recording mode:", error);
+      toast.error(error?.message || "Failed to update recording mode");
+      return { success: false, message: error?.message };
+    }
+  }
+
   return {
     data,
     meeting,
@@ -256,5 +302,6 @@ export const useAdminMeetingsHook = () => {
     updateMeeting,
     deleteMeeting,
     joinMeetingAsAdmin,
+    toggleMeetingRecordVideo,
   };
 };
