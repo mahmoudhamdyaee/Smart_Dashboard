@@ -36,20 +36,35 @@ export const useOnlineTeachersHook = () => {
   const router = useRouter();
 
   //   Get Data
-  async function getData(locale, searchQuery = "", page = 1, per_page = 15) {
+  async function getData(
+    locale,
+    searchQuery = "",
+    page = 1,
+    per_page = 15,
+    grade_id = null,
+    course_id = null
+  ) {
     setLoading(true);
     try {
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-teachers?search=${searchQuery}&page=${page}&per_page=${per_page}`,
-        {
-          next: { revalidate: 0 },
-          headers: {
-            "Accept-Language": locale,
-            Accept: "application/json",
-            authorization: `Bearer ${token}`,
-          },
+      let url = `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-teachers?search=${encodeURIComponent(
+        searchQuery
+      )}&page=${page}&per_page=${per_page}`;
+
+      if (grade_id) {
+        url += `&grade_id=${grade_id}`;
+      }
+      if (course_id) {
+        url += `&course_id=${course_id}`;
+      }
+
+      const res = await fetch(url, {
+        next: { revalidate: 0 },
+        headers: {
+          "Accept-Language": locale,
+          Accept: "application/json",
+          authorization: `Bearer ${token}`,
         },
-      );
+      });
 
       if (!res.ok) {
         throw new Error("Failed to fetch data");
@@ -100,25 +115,26 @@ export const useOnlineTeachersHook = () => {
     }
   };
 
-  /*
-  // Fetch courses by grade_id and optional type (old endpoint commented out)
-  const fetchCoursesByGrade = async (gradeId, locale) => {
+  // Fetch courses by grade
+  const fetchCoursesByGrade = async (gradeId) => {
     if (!gradeId) {
       setCoursesOptions([]);
       return;
     }
     try {
       setLoadingCourses(true);
+      setCoursesOptions([]);
 
-      const url = `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-courses?online_grade_id=${gradeId}`;
-
-      const res = await fetch(url, {
-        headers: {
-          "Accept-Language": locale,
-          Accept: "application/json",
-          authorization: `Bearer ${token}`,
-        },
-      });
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/grades/${gradeId}/courses`,
+        {
+          headers: {
+            "Accept-Language": locale,
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+          },
+        }
+      );
 
       if (!res.ok) {
         throw new Error("Failed to fetch courses by grade");
@@ -130,8 +146,8 @@ export const useOnlineTeachersHook = () => {
       setCoursesOptions(
         resData.map((course) => ({
           value: course.id,
-          label: locale == "ar" ? course.name_ar : course.name_en,
-        })),
+          label: course.name,
+        }))
       );
     } catch (error) {
       console.error("Error fetching courses by grade:", error);
@@ -139,7 +155,6 @@ export const useOnlineTeachersHook = () => {
       setLoadingCourses(false);
     }
   };
-  */
 
   // Fetch unique course names
   const fetchUniqueCourses = async () => {
@@ -669,7 +684,7 @@ export const useOnlineTeachersHook = () => {
     setCoursesOptions,
     fetchGrades,
     fetchUniqueCourses,
-    // fetchCoursesByGrade: () => {}, // commented out / replaced by fetchUniqueCourses
+    fetchCoursesByGrade,
     loadingGrades,
     loadingCourses,
     getData,

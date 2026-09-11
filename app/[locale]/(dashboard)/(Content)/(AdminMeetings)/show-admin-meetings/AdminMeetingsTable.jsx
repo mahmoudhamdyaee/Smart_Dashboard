@@ -37,6 +37,7 @@ import { Icon } from "@iconify/react";
 import { useRouter } from "next/navigation";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
 
 export default function AdminMeetingsTable({ adminMeetingsHook }) {
   const {
@@ -48,6 +49,7 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
     deletingId,
     deleteMeeting,
     joinMeetingAsAdmin,
+    toggleMeetingRecordVideo,
   } = adminMeetingsHook;
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -56,6 +58,7 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [deletedData, setDeletedData] = useState(null);
   const [joiningId, setJoiningId] = useState(null);
+  const [togglingVideoMeetingId, setTogglingVideoMeetingId] = useState(null);
 
   const locale = useLocale();
   const router = useRouter();
@@ -67,6 +70,7 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
     { key: "start_time", label: t("AdminMeetings.table.startTime") },
     { key: "end_time", label: t("AdminMeetings.table.endTime") },
     { key: "status", label: t("AdminMeetings.table.status") },
+    { key: "record_video", label: t("AdminMeetings.table.recordVideo") },
     { key: "actions", label: t("AdminMeetings.table.actions") },
   ];
 
@@ -93,6 +97,12 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
     setJoiningId(id);
     await joinMeetingAsAdmin(id);
     setJoiningId(null);
+  };
+
+  const handleToggleRecordVideo = async (meetingId, checked) => {
+    setTogglingVideoMeetingId(meetingId);
+    await toggleMeetingRecordVideo(meetingId, checked);
+    setTogglingVideoMeetingId(null);
   };
 
   const copyToClipboard = (text) => {
@@ -223,6 +233,33 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
                     {item.end_time || item.to_time}
                   </TableCell>
                   <TableCell>{renderStatusBadge(item.status)}</TableCell>
+                  <TableCell className="font-medium text-card-foreground/80">
+                    <div className="flex items-center gap-2">
+                      {togglingVideoMeetingId === item.id ? (
+                        <CircularProgress
+                          value="50"
+                          color="primary"
+                          loading
+                          size="xs"
+                          className="w-4 h-4"
+                        />
+                      ) : (
+                        <Switch
+                          size="sm"
+                          checked={Boolean(item.record_video)}
+                          onCheckedChange={(checked) =>
+                            handleToggleRecordVideo(item.id, checked)
+                          }
+                          title={t("AdminMeetings.table.recordVideoNote")}
+                        />
+                      )}
+                      <span className="text-xs text-muted-foreground whitespace-nowrap">
+                        {item.record_video
+                          ? t("AdminMeetings.table.videoAndAudio")
+                          : t("AdminMeetings.table.audioOnly")}
+                      </span>
+                    </div>
+                  </TableCell>
                   <TableCell className="ltr:pr-5 rtl:pl-5">
                     {deletingId === item.id || joiningId === item.id ? (
                       <div>

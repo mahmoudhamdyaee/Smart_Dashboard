@@ -201,6 +201,46 @@ export const useOnlinePackageBookingsHook = () => {
     }
   }
 
+  async function togglePackageRecordVideo(packageBookingId, recordVideo) {
+    setIsPending(true);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/bookings-online-packages/${packageBookingId}/record-video`,
+        {
+          method: "PATCH",
+          headers: {
+            "Accept-Language": locale,
+            Accept: "application/json",
+            "Content-Type": "application/json",
+            authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ record_video: recordVideo }),
+        }
+      );
+
+      const data = await res.json();
+      if (!res.ok) {
+        if (data?.message) {
+          toast.error(data?.message);
+        }
+        throw new Error(data?.message || "Failed to update recording mode");
+      }
+
+      toast.success(
+        data?.message || t("OnlinePackageBookings.view.recordVideoSuccess")
+      );
+      setCurrentData((prev) =>
+        prev ? { ...prev, record_video: recordVideo } : prev
+      );
+      return data;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    } finally {
+      setIsPending(false);
+    }
+  }
+
   return {
     data,
     loading,
@@ -212,6 +252,7 @@ export const useOnlinePackageBookingsHook = () => {
     updateBookingItem,
     getBookingItem,
     updateBookingTeacher,
+    togglePackageRecordVideo,
     bookingItem,
   };
 };

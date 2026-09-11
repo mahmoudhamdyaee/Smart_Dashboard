@@ -174,6 +174,44 @@ export const useOnlineReservationsHook = () => {
     }
   }
 
+  async function toggleRecordVideo(bookingId, recordVideo) {
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/bookings/${bookingId}/record-video`,
+        {
+          method: "PATCH",
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+            authorization: `Bearer ${token}`,
+            "Accept-Language": locale,
+          },
+          body: JSON.stringify({ record_video: recordVideo }),
+        },
+      );
+
+      const response = await res.json();
+      if (!res.ok) {
+        toast.error(response.message || t("Reservations.toast.updateError"));
+        return { success: false, error: response.message };
+      }
+
+      toast.success(
+        response.message || t("Reservations.toast.recordVideoSuccess"),
+      );
+      setData((prev) =>
+        prev?.map((item) =>
+          item.id === bookingId ? { ...item, record_video: recordVideo } : item,
+        ),
+      );
+      return { success: true, data: response };
+    } catch (error) {
+      console.log(error);
+      toast.error(error.message || t("Reservations.toast.updateError"));
+      return { success: false, error };
+    }
+  }
+
   return {
     pagination,
     data,
@@ -184,6 +222,7 @@ export const useOnlineReservationsHook = () => {
     updateBooking,
     changeSchedule,
     rescheduleAdminBooking,
+    toggleRecordVideo,
     teachers,
     loadingTeachers,
     fetchTeachers,

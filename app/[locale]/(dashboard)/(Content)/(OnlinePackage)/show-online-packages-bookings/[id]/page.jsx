@@ -29,6 +29,7 @@ import CommonPagination from "@/components/CommonPagination";
 import { CircularProgress } from "@/components/ui/progress";
 import UpdatingTeacher from "./UpdatingTeacher";
 import { useLiveClassToken } from "../../hooks/useLiveClassToken";
+import { Switch } from "@/components/ui/switch";
 
 export default function ShowOnlinePackageBooking({ params }) {
   const { id } = params;
@@ -53,7 +54,12 @@ export default function ShowOnlinePackageBooking({ params }) {
     pagination,
     getCurrentData,
     updateBookingTeacher,
+    togglePackageRecordVideo,
   } = useOnlinePackageBookingsHook();
+
+  const handleToggleRecordVideo = async (checked) => {
+    await togglePackageRecordVideo(id, checked);
+  };
 
   useEffect(() => {
     getCurrentData(id);
@@ -125,6 +131,23 @@ export default function ShowOnlinePackageBooking({ params }) {
                     {user.name} {i < currentData?.users?.length - 1 ? "-" : ""}
                   </span>
                 ))}
+              </div>
+              <div className="flex items-center gap-4 flex-wrap">
+                <span className="font-semibold">
+                  {t("OnlinePackageBookings.view.recordVideo")}:
+                </span>
+                <div className="flex items-center gap-3">
+                  <Switch
+                    checked={Boolean(currentData?.record_video)}
+                    onCheckedChange={handleToggleRecordVideo}
+                    disabled={isPending}
+                  />
+                  <span className="text-sm font-medium">
+                    {currentData?.record_video
+                      ? t("OnlinePackageBookings.view.videoAndAudio")
+                      : t("OnlinePackageBookings.view.audioOnly")}
+                  </span>
+                </div>
               </div>
             </div>
           </div>

@@ -88,6 +88,7 @@
     "Teachers": "Teachers",
     "OnlineTeachers": "Online Teachers",
     "ShowTeachers": "Show Online Teachers",
+    "TeacherAvailabilities": "Online Teacher Availabilities",
     "AddTeacher": "Add Online Teacher",
     "SuperTeachers": "Super Teachers",
     "ShowSuperTeachers": "Show Super Teachers",
@@ -343,7 +344,12 @@
       "recordingId": "Recording",
       "retry": "Retry",
       "unauthorized": "You are not authorized to view this recording",
-      "playbackError": "Playback failed. Trying to refresh..."
+      "playbackError": "Playback failed. Trying to refresh...",
+      "recordVideo": "Video Recording",
+      "videoAndAudio": "Video & Audio",
+      "audioOnly": "Audio only (Default)",
+      "recordVideoNote": "Must be enabled before session starts",
+      "recordVideoSuccess": "Video recording mode updated successfully."
     },
     "form": {
       "editSchedule": "Edit Session Schedule",
@@ -2267,7 +2273,8 @@
       "error": "An error occurred.",
       "cancel": "Reservation canceled successfully.",
       "updateSuccess": "Booking updated successfully.",
-      "updateError": "Failed to update booking."
+      "updateError": "Failed to update booking.",
+      "recordVideoSuccess": "Video recording mode updated successfully."
     },
     "table": {
       "startDate": "Start Date",
@@ -2291,6 +2298,10 @@
       "time": "Time",
       "action": "Action",
       "actions": "Actions",
+      "recordVideo": "Video Recording",
+      "recordVideoNote": "Must be enabled before session starts",
+      "videoAndAudio": "Video & Audio",
+      "audioOnly": "Audio only",
       "ActionCenter": {
         "title": "Actions",
         "name": "Actions",
@@ -2885,6 +2896,37 @@
       "total": "Total Profit",
       "cleared_at": "Cleared At",
       "noArchives": "No archive"
+    }
+  },
+  "TeacherAvailabilities": {
+    "title": "Online Teacher Availabilities",
+    "total": "Total Availabilities",
+    "filterTeacher": "Select Teacher",
+    "filterGrade": "Select Grade",
+    "filterCourse": "Select Course",
+    "filterDate": "Date",
+    "clearFilters": "Reset Filters",
+    "table": {
+      "index": "#",
+      "teacher": "Teacher",
+      "student": "Student",
+      "phone": "Phone Number",
+      "date": "Date",
+      "time": "Time",
+      "bookingType": "Booking Type",
+      "status": "Status",
+      "noData": "No availabilities found"
+    },
+    "status": {
+      "booked": "Booked",
+      "notBooked": "Not Booked",
+      "paid": "Paid",
+      "pending": "Pending",
+      "false": "Cancelled / Failed"
+    },
+    "types": {
+      "single_session": "Single Session",
+      "whole_term": "Whole Term"
     }
   },
   "onlineTeacher": {
@@ -4343,6 +4385,10 @@
       "status": "Status",
       "roomName": "Room Name",
       "actions": "Actions",
+      "recordVideo": "Video Recording",
+      "recordVideoNote": "Must be enabled before meeting starts",
+      "videoAndAudio": "Video & Audio",
+      "audioOnly": "Audio only",
       "ActionCenter": {
         "title": "Actions",
         "view": "View Details",
@@ -4398,7 +4444,8 @@
       "createSuccess": "Meeting created successfully.",
       "updateSuccess": "Meeting updated successfully.",
       "deleteSuccess": "Meeting deleted successfully.",
-      "copySuccess": "Link copied to clipboard."
+      "copySuccess": "Link copied to clipboard.",
+      "recordVideoSuccess": "Video recording mode updated successfully."
     },
     "deleteDialog": {
       "title": "Delete Meeting",

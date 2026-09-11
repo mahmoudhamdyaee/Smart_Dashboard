@@ -37,6 +37,7 @@ import "react-toastify/dist/ReactToastify.css";
 import UpdateBookingDialog from "./UpdateBookingDialog";
 import ChangeScheduleDialog from "./ChangeScheduleDialog";
 import { useLiveClassToken } from "@/app/[locale]/(dashboard)/(Content)/(OnlinePackage)/hooks/useLiveClassToken";
+import { Switch } from "@/components/ui/switch";
 
 export default function ReservationsTable({ reservationsHook }) {
   const {
@@ -47,6 +48,7 @@ export default function ReservationsTable({ reservationsHook }) {
     setPage,
     updateBooking,
     changeSchedule,
+    toggleRecordVideo,
     teachers,
     loadingTeachers,
     fetchTeachers,
@@ -56,6 +58,7 @@ export default function ReservationsTable({ reservationsHook }) {
   const [search, setSearch] = useState("");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [selectedBooking, setSelectedBooking] = useState(null);
+  const [togglingRecordVideoId, setTogglingRecordVideoId] = useState(null);
 
   const [isScheduleDialogOpen, setIsScheduleDialogOpen] = useState(false);
   const [selectedScheduleBooking, setSelectedScheduleBooking] = useState(null);
@@ -68,6 +71,12 @@ export default function ReservationsTable({ reservationsHook }) {
     setLoadingItemId(bookingId);
     await getLiveClassToken({ bookingId, bookingType });
     setLoadingItemId(null);
+  };
+
+  const handleToggleRecordVideo = async (bookingId, checked) => {
+    setTogglingRecordVideoId(bookingId);
+    await toggleRecordVideo(bookingId, checked);
+    setTogglingRecordVideoId(null);
   };
 
   const t = useTranslations();
@@ -116,6 +125,10 @@ export default function ReservationsTable({ reservationsHook }) {
     {
       key: "url",
       label: t("OnlinePackageBookings.view.url"),
+    },
+    {
+      key: "record_video",
+      label: t("Reservations.table.recordVideo"),
     },
     {
       key: "actions",
@@ -320,6 +333,34 @@ export default function ReservationsTable({ reservationsHook }) {
                     )}
                     {t("OnlinePackageBookings.view.url")}
                   </Button>
+                </TableCell>
+
+                <TableCell className="font-medium text-card-foreground/80">
+                  <div className="flex items-center gap-2">
+                    {togglingRecordVideoId === item.id ? (
+                      <CircularProgress
+                        value="50"
+                        color="primary"
+                        loading
+                        size="xs"
+                        className="w-4 h-4"
+                      />
+                    ) : (
+                      <Switch
+                        size="sm"
+                        checked={Boolean(item.record_video)}
+                        onCheckedChange={(checked) =>
+                          handleToggleRecordVideo(item.id, checked)
+                        }
+                        title={t("Reservations.table.recordVideoNote")}
+                      />
+                    )}
+                    <span className="text-xs text-muted-foreground whitespace-nowrap">
+                      {item.record_video
+                        ? t("Reservations.table.videoAndAudio")
+                        : t("Reservations.table.audioOnly")}
+                    </span>
+                  </div>
                 </TableCell>
 
                 <TableCell className="text-card-foreground/80">
