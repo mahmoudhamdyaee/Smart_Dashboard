@@ -342,7 +342,7 @@
       "playbackError": "فشل التشغيل. جاري التحديث...",
       "recordVideo": "تسجيل فيديو",
       "videoAndAudio": "فيديو وصوت",
-      "audioOnly": "صوت فقط (افتراضي)",
+      "audioOnly": "صوت فقط",
       "recordVideoNote": "يجب تفعيل هذا الخيار قبل بدء الجلسات",
       "recordVideoSuccess": "تم تحديث وضع تسجيل الفيديو بنجاح."
     },

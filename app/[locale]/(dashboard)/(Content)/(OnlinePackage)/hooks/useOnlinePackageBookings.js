@@ -201,11 +201,11 @@ export const useOnlinePackageBookingsHook = () => {
     }
   }
 
-  async function togglePackageRecordVideo(packageBookingId, recordVideo) {
-    setIsPending(true);
+
+  async function togglePackageItemRecordVideo(itemId, recordVideo) {
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/bookings-online-packages/${packageBookingId}/record-video`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/bookings-online-package-items/${itemId}/record-video`,
         {
           method: "PATCH",
           headers: {
@@ -229,15 +229,19 @@ export const useOnlinePackageBookingsHook = () => {
       toast.success(
         data?.message || t("OnlinePackageBookings.view.recordVideoSuccess")
       );
-      setCurrentData((prev) =>
-        prev ? { ...prev, record_video: recordVideo } : prev
-      );
+      setCurrentData((prev) => {
+        if (!prev) return prev;
+        return {
+          ...prev,
+          items: prev.items?.map((item) =>
+            item.id === itemId ? { ...item, record_video: recordVideo } : item
+          ),
+        };
+      });
       return data;
     } catch (error) {
       console.log(error);
       throw error;
-    } finally {
-      setIsPending(false);
     }
   }
 
@@ -252,7 +256,7 @@ export const useOnlinePackageBookingsHook = () => {
     updateBookingItem,
     getBookingItem,
     updateBookingTeacher,
-    togglePackageRecordVideo,
+    togglePackageItemRecordVideo,
     bookingItem,
   };
 };

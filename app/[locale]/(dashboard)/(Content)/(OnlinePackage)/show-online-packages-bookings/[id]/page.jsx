@@ -38,10 +38,14 @@ export default function ShowOnlinePackageBooking({ params }) {
   const [page, setPage] = useState(1);
   const [isEditTeacher, setIsEditTeacher] = useState(false);
   const [loadingItemId, setLoadingItemId] = useState(null);
+  const [togglingVideoItemId, setTogglingVideoItemId] = useState(null);
 
   const { getLiveClassToken } = useLiveClassToken();
 
-  const handleMeetingClick = async (bookingId, bookingType = "package_item") => {
+  const handleMeetingClick = async (
+    bookingId,
+    bookingType = "package_item",
+  ) => {
     setLoadingItemId(bookingId);
     await getLiveClassToken({ bookingId, bookingType });
     setLoadingItemId(null);
@@ -54,11 +58,16 @@ export default function ShowOnlinePackageBooking({ params }) {
     pagination,
     getCurrentData,
     updateBookingTeacher,
-    togglePackageRecordVideo,
+    togglePackageItemRecordVideo,
   } = useOnlinePackageBookingsHook();
 
-  const handleToggleRecordVideo = async (checked) => {
-    await togglePackageRecordVideo(id, checked);
+  const handleToggleItemRecordVideo = async (itemId, checked) => {
+    setTogglingVideoItemId(itemId);
+    try {
+      await togglePackageItemRecordVideo(itemId, checked);
+    } finally {
+      setTogglingVideoItemId(null);
+    }
   };
 
   useEffect(() => {
@@ -82,6 +91,7 @@ export default function ShowOnlinePackageBooking({ params }) {
     { key: "from_time", label: t("OnlinePackageBookings.view.fromTime") },
     { key: "to_time", label: t("OnlinePackageBookings.view.toTime") },
     { key: "url", label: t("OnlinePackageBookings.view.url") },
+    { key: "record_video", label: t("OnlinePackageBookings.view.recordVideo") },
     { key: "action", label: t("OnlinePackageBookings.view.action") },
   ];
 
@@ -93,7 +103,7 @@ export default function ShowOnlinePackageBooking({ params }) {
             <div className="flex justify-between items-center mb-4 flex-wrap gap-2">
               <h3 className="text-2xl font-medium text-default-800">
                 {t("OnlinePackageBookings.view.title")}
-              </h3>         
+              </h3>
             </div>
             <hr className="mb-4" />
             <div className="grid grid-cols-1 gap-4">
@@ -131,23 +141,6 @@ export default function ShowOnlinePackageBooking({ params }) {
                     {user.name} {i < currentData?.users?.length - 1 ? "-" : ""}
                   </span>
                 ))}
-              </div>
-              <div className="flex items-center gap-4 flex-wrap">
-                <span className="font-semibold">
-                  {t("OnlinePackageBookings.view.recordVideo")}:
-                </span>
-                <div className="flex items-center gap-3">
-                  <Switch
-                    checked={Boolean(currentData?.record_video)}
-                    onCheckedChange={handleToggleRecordVideo}
-                    disabled={isPending}
-                  />
-                  <span className="text-sm font-medium">
-                    {currentData?.record_video
-                      ? t("OnlinePackageBookings.view.videoAndAudio")
-                      : t("OnlinePackageBookings.view.audioOnly")}
-                  </span>
-                </div>
               </div>
             </div>
           </div>
@@ -219,6 +212,24 @@ export default function ShowOnlinePackageBooking({ params }) {
                       {t("OnlinePackageBookings.view.url")}
                     </Button>
                   </TableCell>
+                  <TableCell className="font-medium text-card-foreground/80">
+                    <div className="flex items-center gap-2">
+                      <Switch
+                        size="sm"
+                        disabled={togglingVideoItemId === item.id}
+                        checked={Boolean(item.record_video)}
+                        onCheckedChange={(checked) =>
+                          handleToggleItemRecordVideo(item.id, checked)
+                        }
+                        title={t("OnlinePackageBookings.view.recordVideoNote")}
+                      />
+                      <span className="text-xs text-muted-foreground whitespace-nowrap">
+                        {item.record_video
+                          ? t("OnlinePackageBookings.view.videoAndAudio")
+                          : t("OnlinePackageBookings.view.audioOnly")}
+                      </span>
+                    </div>
+                  </TableCell>
                   <TableCell className="ltr:pr-5 rtl:pl-5">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
@@ -252,7 +263,8 @@ export default function ShowOnlinePackageBooking({ params }) {
                             icon="heroicons:video-camera"
                             className="h-4 w-4 mx-2"
                           />
-                          {t("OnlinePackageBookings.view.recordingsTitle") || "Recordings"}
+                          {t("OnlinePackageBookings.view.recordingsTitle") ||
+                            "Recordings"}
                         </DropdownMenuItem>
 
                         <DropdownMenuItem

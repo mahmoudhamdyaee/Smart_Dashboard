@@ -262,15 +262,21 @@ export default function TeacherAvailabilitiesTable() {
                   {/* Student info */}
                   <TableCell>
                     <div className="flex items-center gap-3">
-                      <Avatar className="w-9 h-9">
-                        <AvatarImage
-                          src={item.student_image || "/images/placeholder.jpg"}
-                          alt={item.student_name || "Student"}
-                        />
-                        <AvatarFallback>
-                          {item.student_name?.charAt(0) || "S"}
-                        </AvatarFallback>
-                      </Avatar>
+                      {item.student_image && (
+                        <>
+                          <Avatar className="w-9 h-9">
+                            <AvatarImage
+                              src={
+                                item.student_image || "/images/placeholder.jpg"
+                              }
+                              alt={item.student_name || "Student"}
+                            />
+                            <AvatarFallback>
+                              {item.student_name?.charAt(0) || "S"}
+                            </AvatarFallback>
+                          </Avatar>
+                        </>
+                      )}
                       <div>
                         <div className="font-medium text-default-800">
                           {item.student_name || "-"}
@@ -286,22 +292,14 @@ export default function TeacherAvailabilitiesTable() {
 
                   {/* Date */}
                   <TableCell className="whitespace-nowrap font-medium text-default-700">
-                    <span dir="ltr">
                       {item.date_formatted || item.date || "-"}
-                    </span>
                   </TableCell>
-
                   {/* Time */}
                   <TableCell className="whitespace-nowrap font-medium text-default-700">
-                    <span dir="ltr">
                       {item.start_time}
-                    </span>
-
                   </TableCell>
                   <TableCell className="whitespace-nowrap font-medium text-default-700">
-                    <span dir="ltr">
                       {item.end_time}
-                    </span>
                   </TableCell>
 
                   {/* Status */}

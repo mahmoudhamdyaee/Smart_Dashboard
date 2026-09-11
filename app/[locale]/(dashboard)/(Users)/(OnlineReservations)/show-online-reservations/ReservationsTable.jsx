@@ -337,24 +337,15 @@ export default function ReservationsTable({ reservationsHook }) {
 
                 <TableCell className="font-medium text-card-foreground/80">
                   <div className="flex items-center gap-2">
-                    {togglingRecordVideoId === item.id ? (
-                      <CircularProgress
-                        value="50"
-                        color="primary"
-                        loading
-                        size="xs"
-                        className="w-4 h-4"
-                      />
-                    ) : (
-                      <Switch
-                        size="sm"
-                        checked={Boolean(item.record_video)}
-                        onCheckedChange={(checked) =>
-                          handleToggleRecordVideo(item.id, checked)
-                        }
-                        title={t("Reservations.table.recordVideoNote")}
-                      />
-                    )}
+                    <Switch
+                      size="sm"
+                      disabled={togglingRecordVideoId === item.id}
+                      checked={Boolean(item.record_video)}
+                      onCheckedChange={(checked) =>
+                        handleToggleRecordVideo(item.id, checked)
+                      }
+                      title={t("Reservations.table.recordVideoNote")}
+                    />
                     <span className="text-xs text-muted-foreground whitespace-nowrap">
                       {item.record_video
                         ? t("Reservations.table.videoAndAudio")
@@ -384,7 +375,11 @@ export default function ReservationsTable({ reservationsHook }) {
                       <DropdownMenuSeparator />
                       <DropdownMenuItem
                         className="cursor-pointer"
-                        onClick={() => router.push(`/${locale}/show-online-reservations/${item.id}/recordings`)}
+                        onClick={() =>
+                          router.push(
+                            `/${locale}/show-online-reservations/${item.id}/recordings`,
+                          )
+                        }
                       >
                         <Icon
                           icon="heroicons:video-camera"
@@ -396,10 +391,7 @@ export default function ReservationsTable({ reservationsHook }) {
                         className="cursor-pointer"
                         onClick={() => handleOpenScheduleDialog(item)}
                       >
-                        <Icon
-                          icon="heroicons:clock"
-                          className="h-4 w-4 mx-2"
-                        />
+                        <Icon icon="heroicons:clock" className="h-4 w-4 mx-2" />
                         {t("Reservations.table.ActionCenter.changeSchedule")}
                       </DropdownMenuItem>
                       <DropdownMenuItem
