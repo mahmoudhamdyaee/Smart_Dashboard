@@ -1,9 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { CircularProgress } from "@/components/ui/progress";
 import {
   Table,
@@ -13,19 +11,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { CalendarClock } from "lucide-react";
-import ChangeScheduleDialog from "@/app/[locale]/(dashboard)/(Users)/(OnlineReservations)/show-online-reservations/ChangeScheduleDialog";
 
-export default function TeacherBookingsTable({ loading, teacher, bookings, onRefresh }) {
+export default function TeacherBookingsTable({ loading, teacher, bookings }) {
   const t = useTranslations();
-  const [selectedBooking, setSelectedBooking] = useState(null);
-  const [isScheduleOpen, setIsScheduleOpen] = useState(false);
 
   const isBookingPassed = (item) => {
     if (item?.is_passed !== undefined) return Boolean(item.is_passed);
@@ -111,7 +99,6 @@ export default function TeacherBookingsTable({ loading, teacher, bookings, onRef
               <TableHead>{t("settlements.table.type")}</TableHead>
               <TableHead>{t("settlements.table.userName")}</TableHead>
               <TableHead>{t("settlements.table.salary")}</TableHead>
-              <TableHead className="text-center">{t("settlements.table.actions")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -152,38 +139,6 @@ export default function TeacherBookingsTable({ loading, teacher, bookings, onRef
                     <TableCell className="font-semibold">
                       {item.salary ?? 0}
                     </TableCell>
-                    <TableCell className="text-center">
-                      <TooltipProvider>
-                        <Tooltip>
-                          <TooltipTrigger asChild>
-                            <span>
-                              <Button
-                                size="sm"
-                                variant="outline"
-                                disabled={passed}
-                                onClick={() => {
-                                  if (!passed) {
-                                    setSelectedBooking(item);
-                                    setIsScheduleOpen(true);
-                                  }
-                                }}
-                                className="gap-1 text-xs"
-                              >
-                                <CalendarClock className="w-3.5 h-3.5" />
-                                {t("Reservations.reschedule")}
-                              </Button>
-                            </span>
-                          </TooltipTrigger>
-                          {passed && (
-                            <TooltipContent color="destructive">
-                              <p className="text-xs">
-                                {t("Reservations.cannotReschedulePassed")}
-                              </p>
-                            </TooltipContent>
-                          )}
-                        </Tooltip>
-                      </TooltipProvider>
-                    </TableCell>
                   </TableRow>
                 );
               })
@@ -191,19 +146,6 @@ export default function TeacherBookingsTable({ loading, teacher, bookings, onRef
           </TableBody>
         </Table>
       </Card>
-
-      {/* Reschedule Dialog (Admin Only) */}
-      <ChangeScheduleDialog
-        isOpen={isScheduleOpen}
-        onClose={() => {
-          setIsScheduleOpen(false);
-          setSelectedBooking(null);
-        }}
-        booking={selectedBooking}
-        onSuccess={() => {
-          if (onRefresh) onRefresh();
-        }}
-      />
     </section>
   );
 }
