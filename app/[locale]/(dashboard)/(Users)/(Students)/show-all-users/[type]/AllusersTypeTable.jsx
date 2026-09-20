@@ -45,6 +45,7 @@ export default function AllusersTypeTable({ type }) {
     data,
     loading,
     getData,
+    totalPaid,
     page,
     setPage,
     pagination,
@@ -119,9 +120,15 @@ export default function AllusersTypeTable({ type }) {
                 ? t("Users.allUsers.homeeUsersTitle")
                 : t("Users.allUsers.recordedUsersTitle")}
         </div>
-        {/* Show total users */}
-        <div className="text-2xl font-medium text-default-800 py-8">
-          {t("Users.total")}: {pagination?.total}
+        <div className="flex  items-center gap-4 flex-wrap">
+          {/* Show total users */}
+          <div className="text-2xl font-medium text-default-800 py-8">
+            {t("Users.total")}: {pagination?.total}
+          </div>
+          {/* Show total paid */}
+          <div className="text-2xl font-medium text-default-800 py-8">
+            {t("Users.totalPaid")}: {totalPaid}
+          </div>
         </div>
       </div>
       <div className="mb-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-4">
@@ -335,7 +342,10 @@ export default function AllusersTypeTable({ type }) {
           setDeletedData(null);
         }}
         onConfirm={() =>
-          handleDeleteConfirmed(deletedData?.id, deletedData.has_paid_home_course)
+          handleDeleteConfirmed(
+            deletedData?.id,
+            deletedData.has_paid_home_course,
+          )
         }
         title={t("Students.table.DeleteConfirmationDialog.title")}
         description={t("Students.table.DeleteConfirmationDialog.description", {

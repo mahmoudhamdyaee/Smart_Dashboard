@@ -52,14 +52,18 @@ export default function EditOnlineTeacher() {
   const [teacherSearch, setTeacherSearch] = useState("");
   const debouncedTeacherSearch = useDebounce(teacherSearch, 500);
   const [teacherNameMap, setTeacherNameMap] = useState({});
+  const [isInitialLoaded, setIsInitialLoaded] = useState(false);
 
   const filteredTeachers = (teachers || []).filter(
     (item) => String(item.id) !== String(id),
   );
 
   useEffect(() => {
-    getTeachers(locale, debouncedTeacherSearch, 1, 100);
-  }, [debouncedTeacherSearch]);
+    if (!isInitialLoaded) return;
+    if (selectedCourses.length > 0) {
+      getTeachers(locale, debouncedTeacherSearch, 1, 100, null, null, selectedCourses);
+    }
+  }, [debouncedTeacherSearch, selectedCourses, isInitialLoaded]);
 
   // Track teacher names from currentData
   useEffect(() => {
@@ -114,6 +118,7 @@ export default function EditOnlineTeacher() {
   // Fetch current teacher data
   useEffect(() => {
     setLoadingData(true);
+    setIsInitialLoaded(false);
     getCurrentData(id).finally(() => setLoadingData(false));
   }, [id]);
 
@@ -240,6 +245,8 @@ export default function EditOnlineTeacher() {
       if (currentData?.image) {
         setImagePreview(currentData.image);
       }
+
+      setIsInitialLoaded(true);
     }
   }, [currentData, reset, locale, setValue]);
 
@@ -247,12 +254,18 @@ export default function EditOnlineTeacher() {
     const names = selectedOptions ? selectedOptions.map((opt) => opt.value) : [];
     setSelectedCourses(names);
     setValue("course_names", names, { shouldValidate: true });
+    if (names.length === 0) {
+      setValue("supervised_teachers", []);
+    }
   };
 
   const handleRemoveCourse = (courseName) => {
     const updated = selectedCourses.filter((c) => c !== courseName);
     setSelectedCourses(updated);
     setValue("course_names", updated, { shouldValidate: true });
+    if (updated.length === 0) {
+      setValue("supervised_teachers", []);
+    }
   };
 
   const handleAddGrade = (gradeOption) => {
@@ -608,11 +621,18 @@ export default function EditOnlineTeacher() {
               return (
                 <div className="flex flex-col gap-2">
                   <BackendSearchSelect
-                    placeholder={t(
-                      "onlineTeacher.StoreSuperTeachers.placeholders.supervisedTeachers",
-                    )}
-                    options={filteredTeachers}
+                    placeholder={
+                      selectedCourses.length === 0
+                        ? locale === "ar"
+                          ? "يرجى اختيار المواد أولاً"
+                          : "Please select courses first"
+                        : t(
+                            "onlineTeacher.StoreSuperTeachers.placeholders.supervisedTeachers",
+                          ) || "اختر المدرسين المشرف عليهم"
+                    }
+                    options={selectedCourses.length > 0 ? filteredTeachers : []}
                     loading={loadingTeachers}
+                    disabled={selectedCourses.length === 0}
                     onSearchChange={(val) => setTeacherSearch(val)}
                     onValueChange={(val) => onChange(val)}
                     value={selectedIds}

@@ -46,15 +46,34 @@ export default function StoreSuperTeacherForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [teacherSearch, setTeacherSearch] = useState("");
   const debouncedTeacherSearch = useDebounce(teacherSearch, 500);
+  const [teacherNameMap, setTeacherNameMap] = useState({});
 
   useEffect(() => {
-    getTeachers(locale, debouncedTeacherSearch, 1, 100);
-  }, [debouncedTeacherSearch]);
+    if (selectedCourses.length > 0) {
+      getTeachers(locale, debouncedTeacherSearch, 1, 100, null, null, selectedCourses);
+    }
+  }, [debouncedTeacherSearch, selectedCourses]);
+
+  // Track teacher names from search results
+  useEffect(() => {
+    if (Array.isArray(teachers)) {
+      const map = {};
+      teachers.forEach((t) => {
+        if (t.id && t.name) {
+          map[String(t.id)] = t.name;
+        }
+      });
+      setTeacherNameMap((prev) => ({ ...prev, ...map }));
+    }
+  }, [teachers]);
 
   const handleCourseChange = (selectedOptions) => {
     const names = selectedOptions ? selectedOptions.map((opt) => opt.value) : [];
     setSelectedCourses(names);
     setValue("course_names", names, { shouldValidate: true });
+    if (names.length === 0) {
+      setValue("supervised_teachers", []);
+    }
   };
 
   const handleRemoveCourse = (courseName) => {
@@ -412,12 +431,19 @@ export default function StoreSuperTeacherForm() {
               return (
                 <div className="flex flex-col gap-2">
                   <BackendSearchSelect
-                    placeholder={t(
-                      "onlineTeacher.StoreSuperTeachers.placeholders.supervisedTeachers",
-                    )}
+                    placeholder={
+                      selectedCourses.length === 0
+                        ? locale === "ar"
+                          ? "يرجى اختيار المواد أولاً"
+                          : "Please select courses first"
+                        : t(
+                            "onlineTeacher.StoreSuperTeachers.placeholders.supervisedTeachers",
+                          )
+                    }
                     searchPlaceholder={t("onlineTeacher.searchPlaceholder")}
-                    options={teachers || []}
+                    options={selectedCourses.length > 0 ? teachers || [] : []}
                     loading={loadingTeachers}
+                    disabled={selectedCourses.length === 0}
                     onSearchChange={(val) => setTeacherSearch(val)}
                     onValueChange={(val) => onChange(val)}
                     value={selectedIds}
@@ -429,7 +455,10 @@ export default function StoreSuperTeacherForm() {
                         const teacherObj = (teachers || []).find(
                           (t) => String(t.id) === String(idVal),
                         );
-                        const teacherName = teacherObj?.name || String(idVal);
+                        const teacherName =
+                          teacherNameMap[String(idVal)] ||
+                          teacherObj?.name ||
+                          String(idVal);
 
                         return (
                           <Badge
