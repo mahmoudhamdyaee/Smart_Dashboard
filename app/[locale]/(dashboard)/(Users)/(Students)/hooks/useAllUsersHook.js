@@ -11,6 +11,7 @@ export const useAllUsersHook = () => {
   const [pagination, setPagination] = useState(null);
   const [page, setPage] = useState(1);
   const [typeValue, setTypeValue] = useState(null);
+  const [totalPaid ,setTotalPaid] = useState(null);
 
   const token = localStorage.getItem("token");
 
@@ -55,6 +56,7 @@ export const useAllUsersHook = () => {
         current_page: response.meta.current_page,
         per_page: response.meta.per_page,
       });
+      setTotalPaid(response.total_paid);
     } catch (error) {
       console.log(error);
     } finally {
@@ -238,6 +240,7 @@ export const useAllUsersHook = () => {
 
   return {
     pagination,
+    totalPaid,
     data,
     deletingId,
     loading,

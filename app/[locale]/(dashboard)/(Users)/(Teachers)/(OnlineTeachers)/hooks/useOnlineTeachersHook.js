@@ -42,7 +42,8 @@ export const useOnlineTeachersHook = () => {
     page = 1,
     per_page = 15,
     grade_id = null,
-    course_id = null
+    course_id = null,
+    course_names = []
   ) {
     setLoading(true);
     try {
@@ -55,6 +56,15 @@ export const useOnlineTeachersHook = () => {
       }
       if (course_id) {
         url += `&course_id=${course_id}`;
+      }
+      if (Array.isArray(course_names) && course_names.length > 0) {
+        course_names.forEach((name) => {
+          if (name) {
+            url += `&course_names[]=${encodeURIComponent(name)}`;
+          }
+        });
+      } else if (typeof course_names === "string" && course_names.trim()) {
+        url += `&course_names[]=${encodeURIComponent(course_names.trim())}`;
       }
 
       const res = await fetch(url, {

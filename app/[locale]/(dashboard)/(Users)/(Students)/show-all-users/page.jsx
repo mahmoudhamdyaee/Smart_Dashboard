@@ -24,10 +24,15 @@ export default function ShowAllUsers() {
 
           {/* Delete All Students Button */}
           <DeleteAllStudentsButton allUsersHook={allUsersHook} />
-
-          {/* Show total users */}
-          <div className="text-xl font-medium text-default-800 border-s ps-4 border-default-300">
-            {t("Users.total")}: {allUsersHook.pagination?.total}
+          <div className="flex items-center gap-4 flex-wrap">
+            {/* Show total users */}
+            <div className="text-xl font-medium text-default-800 border-s ps-4 border-default-300">
+              {t("Users.total")}: {allUsersHook.pagination?.total}
+            </div>
+            {/* Show total paid */}
+            <div className="text-xl font-medium text-default-800 border-s ps-4 border-default-300">
+              {t("Users.totalPaid")}: {allUsersHook.totalPaid}
+            </div>
           </div>
         </div>
       </div>

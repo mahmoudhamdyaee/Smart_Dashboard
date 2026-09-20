@@ -32,10 +32,13 @@ const BackendSearchSelect = React.forwardRef(
       value: propValue,
       isMulti = false,
       maxDisplay = 4,
+      disabled = false,
+      isDisabled = false,
       ...props
     },
     ref,
   ) => {
+    const isComponentDisabled = disabled || isDisabled;
     const [open, setOpen] = React.useState(false);
     const [internalValue, setInternalValue] = React.useState(isMulti ? [] : "");
     const [search, setSearch] = React.useState("");
@@ -127,13 +130,19 @@ const BackendSearchSelect = React.forwardRef(
     };
 
     return (
-      <DropdownMenu modal={false} open={open} onOpenChange={setOpen}>
-        <DropdownMenuTrigger asChild>
+      <DropdownMenu
+        modal={false}
+        open={isComponentDisabled ? false : open}
+        onOpenChange={(v) => !isComponentDisabled && setOpen(v)}
+      >
+        <DropdownMenuTrigger asChild disabled={isComponentDisabled}>
           <Button
             variant="outline"
             role="combobox"
+            disabled={isComponentDisabled}
             className={cn(
               "w-full min-w-[115px] justify-between font-normal text-start",
+              isComponentDisabled && "opacity-50 cursor-not-allowed",
               labelClass,
               className,
             )}

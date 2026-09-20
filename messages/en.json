@@ -3296,6 +3296,7 @@
       "bookingUsersTitle": "All Booking Students"
     },
     "total": "Total",
+    "totalPaid": "Total Paid",
     "table": {
       "onlinePackage": "Online Package",
       "onlineLesson": "Online Lesson",
