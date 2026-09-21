@@ -89,6 +89,10 @@ export default function AllusersTypeTable({ type }) {
       ...(type === "recorded"
         ? [{ key: "subscriptions", label: t("Users.table.recordedCourse") }]
         : []),
+      ...(type === "recorded" || type === "online"
+        ? [{ key: "total_paid", label: t("Users.table.totalPaid") }]
+        : []),
+
       { key: "actions", label: t("Students.table.action") },
     ],
     [type],
@@ -249,6 +253,9 @@ export default function AllusersTypeTable({ type }) {
                         deleteSubscriptionId={deleteSubscriptionId}
                       />
                     </TableCell>
+                  )}
+                  {(type === "recorded" || type === "online") && (
+                    <TableCell>{item.total_paid}</TableCell>
                   )}
                   <TableCell className="ltr:pr-5 rtl:pl-5">
                     {deletingId === item.id ? (

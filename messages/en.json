@@ -3298,6 +3298,7 @@
     "total": "Total",
     "totalPaid": "Total Paid",
     "table": {
+      "totalPaid": "Total Paid",
       "onlinePackage": "Online Package",
       "onlineLesson": "Online Lesson",
       "selectDate": "Select Date",
