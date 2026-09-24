@@ -747,6 +747,9 @@
         "address": "العنوان",
         "phone": "رقم الهاتف",
         "total_price": "السعر الإجمالي",
+        "payment_status": "حالة الدفع",
+        "paid": "مدفوع",
+        "unpaid": "غير مدفوع",
         "action": "الإجراء",
         "no-data-available": "لا توجد طلبات متاحة.",
         "ActionCenter": {
