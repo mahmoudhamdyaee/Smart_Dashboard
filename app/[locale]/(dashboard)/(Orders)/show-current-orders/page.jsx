@@ -203,6 +203,7 @@ export default function CurrentOrdersTable() {
     { key: "City", label: t("Orders.current.table.city") },
     { key: "Phone", label: t("Orders.current.table.phone") },
     { key: "TotalPrice", label: t("Orders.current.table.total_price") },
+    { key: "PaymentStatus", label: t("Orders.current.table.payment_status") },
     // { key: "date", label: t("Orders.current.table.date") },
     // { key: "Time", label: t("Orders.current.table.time") },
     { key: "Source", label: t("Orders.details.source") },
@@ -219,6 +220,21 @@ export default function CurrentOrdersTable() {
   const closeDetailsModal = () => {
     setIsDetailsModalOpen(false);
     setSelectedOrderDetails(null);
+  };
+
+  const isPaidOrder = (item) => {
+    return (
+      item?.is_paid === true ||
+      item?.is_paid === 1 ||
+      item?.is_paid === "1" ||
+      item?.is_paid === "true"
+    );
+  };
+
+  const getPaymentStatusBgColor = (isPaid) => {
+    return isPaid
+      ? "bg-green-200 text-green-800 dark:bg-green-900/40 dark:text-green-300"
+      : "bg-red-200 text-red-800 dark:bg-red-900/40 dark:text-red-300";
   };
 
   // temporary solution
@@ -339,6 +355,15 @@ export default function CurrentOrdersTable() {
                   <TableCell>{req.city || "-"}</TableCell>
                   <TableCell>{req.phone || "-"}</TableCell>
                   <TableCell>{req.total_price || "-"}</TableCell>
+                  <TableCell
+                    className={`font-medium text-center ${getPaymentStatusBgColor(
+                      isPaidOrder(req),
+                    )}`}
+                  >
+                    {isPaidOrder(req)
+                      ? t("Orders.current.table.paid")
+                      : t("Orders.current.table.unpaid")}
+                  </TableCell>
                   <TableCell>
                     {req.details?.[0]?.book_data?.[0]?.source
                       ? t(
@@ -470,6 +495,18 @@ export default function CurrentOrdersTable() {
                   {t("Orders.details.time")}:{" "}
                   <span className="font-normal">
                     {selectedOrderDetails?.time || "-"}
+                  </span>
+                </p>
+                <p className="text-md font-semibold">
+                  {t("Orders.current.table.payment_status")}:{" "}
+                  <span
+                    className={`font-semibold px-2 py-0.5 rounded text-xs ${getPaymentStatusBgColor(
+                      isPaidOrder(selectedOrderDetails),
+                    )}`}
+                  >
+                    {isPaidOrder(selectedOrderDetails)
+                      ? t("Orders.current.table.paid")
+                      : t("Orders.current.table.unpaid")}
                   </span>
                 </p>
               </div>
