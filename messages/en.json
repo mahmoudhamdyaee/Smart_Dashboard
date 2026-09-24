@@ -936,6 +936,9 @@
         "address": "Address",
         "phone": "Phone",
         "total_price": "Total Price",
+        "payment_status": "Payment Status",
+        "paid": "Paid",
+        "unpaid": "Unpaid",
         "action": "Action",
         "no-data-available": "No orders available.",
         "ActionCenter": {
