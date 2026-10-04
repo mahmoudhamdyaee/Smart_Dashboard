@@ -86,6 +86,10 @@ export default function ShowOnlinePackagesBookings() {
       key: "number_of_sessions",
       label: t("OnlinePackageBookings.table.numberOfSessions"),
     },
+    {
+      key: "next_session_date",
+      label: t("OnlinePackageBookings.table.nextSessionDate"),
+    },
     { key: "type", label: t("OnlinePackageBookings.table.type") },
     { key: "action", label: t("OnlinePackageBookings.table.action") },
   ];
@@ -216,6 +220,9 @@ export default function ShowOnlinePackagesBookings() {
                   </TableCell>
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.number_of_sessions}
+                  </TableCell>
+                    <TableCell className="font-medium text-card-foreground/80">
+                    {item.next_session_date}
                   </TableCell>
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.type}
