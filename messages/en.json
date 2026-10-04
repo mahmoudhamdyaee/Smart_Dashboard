@@ -144,7 +144,7 @@
     "Sections": "Sections",
     "Services": "Services",
     "Dashboard": "Dashboard",
-    "Roles": "Roles",
+    "Roles": "Roles & Permissions",
     "ShowRoles": "Show Roles",
     "CreateRole": "Create Role",
     "Admins": "Admins",
@@ -201,7 +201,13 @@
     "CollectedOrders": "Collected Orders",
     "ShowTotalCopies": "Statistics",
     "settlements": "Settlements",
-    "archived_settlements": "Archived Settlements"
+    "archived_settlements": "Archived Settlements",
+    "Governance": "Governance & Roles",
+    "AddRole": "Add Role",
+    "PlatformSettings": "Platform Settings",
+    "Settings": "Settings",
+    "StudentsHome": "Home Tutoring Students",
+    "menu": "Menu"
   },
   "OnlinePackage": {
     "EditOnlinePackage": {
@@ -312,6 +318,7 @@
       "studentName": "Student Name",
       "endAt": "End At",
       "numberOfSessions": "Number of Sessions",
+      "nextSessionDate": "Next Session Date",
       "type": "Type",
       "action": "Actions"
     },
@@ -657,103 +664,185 @@
     }
   },
   "Roles": {
-    "title": "Roles",
+    "title": "Roles & Permissions",
     "table": {
-      "title": "Name",
+      "title": "Role Name",
       "d_name": "Display Name",
       "Desc": "Description",
       "permissions": "Permissions",
       "show_permissions": "Show Permissions",
-      "action": "Action",
+      "action": "Actions",
       "roles": "Roles",
       "ActionCenter": {
-        "title": "Action Center",
+        "title": "Actions",
         "edit": "Edit",
         "delete": "Delete"
-      }
+      },
+      "noData": "No roles registered currently",
+      "system_badge": "System",
+      "super_override": "Full Override (Super Admin)",
+      "permissions_count": "Permissions",
+      "super_desc": "Has all current and future platform permissions without restrictions.",
+      "no_permissions": "No permissions assigned to this role"
     },
     "toast": {
       "create": "Role Created Successfully!",
       "update": "Role Updated Successfully!",
       "delete": "Role Deleted Successfully!",
-      "error": "Something Went Wrong!"
+      "error": "Something Went Wrong!",
+      "success": "Role Created Successfully!",
+      "super_role_delete_error": "The Super Admin role cannot be deleted"
     },
     "StoreRoles": {
-      "title": "Add Role",
-      "titleEn": "Name",
+      "title": "Add New Role",
+      "titleEn": "Role Identifier (Slug)",
       "d_name": "Display Name (English)",
       "d_name_ar": "Display Name (Arabic)",
       "descEn": "Description",
-      "permissions": "Permissions",
+      "permissions": "Role Permissions",
       "placeholders": {
-        "titleEn": "Role Name",
-        "d_name": "Role Display Name (English)",
-        "d_name_ar": "Role Display Name (Arabic)",
-        "descEn": "Role Description",
-        "permissions": "Role Permissions"
+        "titleEn": "e.g. assistant_teacher",
+        "d_name": "e.g. Assistant Teacher",
+        "d_name_ar": "e.g. مساعد معلم",
+        "descEn": "Role description and responsibilities...",
+        "permissions": "Select role permissions..."
       },
       "formErrors": {
-        "titleMinL": "Name Must Be At Least 3 Characters",
-        "dNameMinL": "DisplayName Must Be At Least 3 Characters",
-        "descMinL": "Description Must Be At Least 3 Characters"
-      }
+        "titleMinL": "Identifier must be at least 3 characters",
+        "dNameMinL": "English display name must be at least 3 characters",
+        "dNameArMinL": "Arabic display name must be at least 3 characters",
+        "permissions_required": "At least one permission must be selected for this role",
+        "descMinL": "Description must be at least 3 characters",
+        "d_name": "English display name must be at least 3 characters",
+        "d_name_ar": "Arabic display name must be at least 3 characters"
+      },
+      "permissions_hint": "Select permissions granted to this role organized by sections and educational modules.",
+      "saving": "Saving..."
     },
     "EditRoles": {
-      "title": "Edit Role"
+      "title": "Edit Role",
+      "super_notice_title": "Important Note:",
+      "super_notice_desc": "This is the primary Super Admin role. It possesses all permissions automatically and cannot be restricted or modified.",
+      "saving": "Saving..."
+    },
+    "Permissions": {
+      "title": "Permissions",
+      "search_placeholder": "Search permission or group (e.g., student.view, View)...",
+      "clear": "Clear",
+      "selected_count": "Selected:",
+      "select_all": "Select All Permissions",
+      "deselect_all": "Deselect All",
+      "collapse_groups": "Collapse Groups",
+      "expand_groups": "Expand Groups",
+      "select_group": "Select Group",
+      "deselect_group": "Deselect Group",
+      "groups": {
+        "Student Management": "Student Management",
+        "Subscription Management": "Subscription Management",
+        "Recorded Teachers": "Recorded Teachers",
+        "Online Teachers": "Online Teachers",
+        "Book Authors & Teachers": "Book Authors & Teachers",
+        "Featured Teachers (Hero)": "Featured Teachers (Hero)",
+        "Teacher Settlements": "Teacher Settlements",
+        "Teacher Analytics": "Teacher Analytics",
+        "Course Packages": "Course Packages",
+        "Book Packages": "Book Packages",
+        "Diamond Packages": "Diamond Packages",
+        "Daheh Packages": "Daheh Packages",
+        "VIP Packages": "VIP Packages",
+        "Online Bundle Packages": "Online Bundle Packages",
+        "Package Reservations": "Package Reservations",
+        "Interactive Online Packages": "Interactive Online Packages",
+        "Online Package Bookings": "Online Package Bookings",
+        "Standard Courses": "Standard Courses",
+        "Interactive Online Courses": "Interactive Online Courses",
+        "private_classes": "Private Classes",
+        "Private Classes": "Private Classes",
+        "Books & Textbooks": "Books & Textbooks",
+        "Exams & Quizzes": "Exams & Quizzes",
+        "Question Banks": "Question Banks",
+        "Previous Exams Archive": "Previous Exams Archive",
+        "Book Solutions": "Book Solutions",
+        "Live Bookings & Reservations": "Live Bookings & Reservations",
+        "Admin Meetings & Conferences": "Admin Meetings & Conferences (LiveKit)",
+        "Class Recordings Archive": "Class Recordings Archive",
+        "mandubs": "Agents & Representatives",
+        "Agents & Mandubs": "Agents & Representatives",
+        "Branch Offices": "Branch Offices",
+        "Store & Book Orders": "Store & Book Orders",
+        "System Notifications": "System Notifications & Comments",
+        "feedback": "Contact Messages & Reviews",
+        "Feedback & Reviews": "Contact Messages & Reviews",
+        "Cities & Regions": "Cities & Regions",
+        "SEO Meta Management": "SEO Meta Management",
+        "Platform Settings": "Platform Settings",
+        "Administrative Users": "Administrative Users (Admins)",
+        "Roles & RBAC Governance": "Roles & RBAC Governance"
+      }
     }
   },
   "Admins": {
-    "title": "Admins",
+    "title": "Administrators",
     "table": {
-      "image": "Image",
-      "avatar": "Name",
-      "name": "Display Name",
+      "image": "Avatar",
+      "avatar": "Avatar",
+      "name": "Name",
       "email": "Email",
       "phone": "Phone",
       "roles": "Roles",
       "show_roles": "Show Roles",
-      "action": "Action",
+      "action": "Actions",
+      "noData": "No administrators registered currently",
       "ActionCenter": {
-        "title": "Action Center",
+        "title": "Actions",
         "edit": "Edit",
         "personalData": "Change Personal Data",
         "changePassword": "Change Password",
         "changeAvatar": "Change Avatar",
         "delete": "Delete"
-      }
+      },
+      "super_badge": "Super Admin",
+      "roles_count": "Roles",
+      "no_roles": "No roles assigned"
     },
     "toast": {
       "update": "Admin Updated Successfully!",
       "delete": "Admin Deleted Successfully!",
-      "avatar": "Admin's Avatar Changed Successfully!",
-      "password": "Admin's Passowrd Changed Successfully!",
-      "error": "Somthing Went Wrong!"
+      "avatar": "Admin Avatar Changed Successfully!",
+      "password": "Admin Password Changed Successfully!",
+      "error": "Something Went Wrong!",
+      "create": "Admin Created Successfully!",
+      "success": "Admin Created Successfully!",
+      "super_admin_delete_error": "The Super Admin account cannot be deleted"
     },
     "StoreAdmins": {
-      "title": "Add Admin",
-      "avatar": "Image",
+      "title": "Add New Admin",
+      "avatar": "Avatar",
       "name": "Name",
       "email": "Email",
       "phone": "Phone",
       "password": "Password",
-      "password_confirmation": "Passowrd Confirmation",
-      "roles": "Roles",
+      "password_confirmation": "Password Confirmation",
+      "roles": "Assigned Roles",
       "placeholders": {
-        "name": "Enter Name...",
-        "email": "Enter Email...",
-        "phone": "Enter Phone...",
-        "password": "Enter Password...",
-        "password_confirmation": "Enter Passowrd Confirmation...",
-        "roles": "Admin Roles"
+        "name": "Enter admin name...",
+        "email": "admin@example.com",
+        "phone": "01xxxxxxxxx",
+        "password": "••••••••",
+        "password_confirmation": "••••••••",
+        "roles": "Select assigned roles..."
       },
       "formErrors": {
-        "nameMinL": "Name Must Be Atleast 3 Characters!",
-        "phoneMinL": "Phone Must Be Atleast 10 Digits!",
-        "password": "Passwrod Must Contain Uppercase Character, Lowercase Character, Numbers And Symbols!"
-      }
+        "nameMinL": "Name must be at least 3 characters",
+        "phoneMinL": "Phone must be at least 10 digits",
+        "password": "Password must contain uppercase, lowercase, numbers, and symbols (min 8 characters)!",
+        "email": "Please enter a valid email address!"
+      },
+      "saving": "Saving..."
     },
     "EditAdmins": {
-      "title": "Edit Admin"
+      "title": "Edit Administrator",
+      "saving": "Saving..."
     }
   },
   "Categories": {
@@ -3573,7 +3662,6 @@
         "limitedUsers": "Enter limited users",
         "selectGrade": "Select grade"
       },
-
       "formErrors": {
         "nameRequired": "Name is required",
         "titleMinL": "Package name must be at least 3 characters",
@@ -3825,7 +3913,6 @@
       "location_en": "Location (English)",
       "location_ar": "Location (Arabic)",
       "link": "Google Maps Link",
-
       "title": "Add Branch",
       "title_en": "Title (English)",
       "title_ar": "Title (Arabic)",
@@ -4498,5 +4585,66 @@
       "teacher": "Teacher",
       "students": "Students"
     }
+  },
+  "Permissions": {
+    "title": "Permissions",
+    "search_placeholder": "Search permission or group (e.g., student.view, View)...",
+    "clear": "Clear",
+    "selected_count": "Selected:",
+    "select_all": "Select All Permissions",
+    "deselect_all": "Deselect All",
+    "collapse_groups": "Collapse Groups",
+    "expand_groups": "Expand Groups",
+    "select_group": "Select Group",
+    "deselect_group": "Deselect Group",
+    "groups": {
+      "Student Management": "Student Management",
+      "Subscription Management": "Subscription Management",
+      "Recorded Teachers": "Recorded Teachers",
+      "Online Teachers": "Online Teachers",
+      "Book Authors & Teachers": "Book Authors & Teachers",
+      "Featured Teachers (Hero)": "Featured Teachers (Hero)",
+      "Teacher Settlements": "Teacher Settlements",
+      "Teacher Analytics": "Teacher Analytics",
+      "Course Packages": "Course Packages",
+      "Book Packages": "Book Packages",
+      "Diamond Packages": "Diamond Packages",
+      "Daheh Packages": "Daheh Packages",
+      "VIP Packages": "VIP Packages",
+      "Online Bundle Packages": "Online Bundle Packages",
+      "Package Reservations": "Package Reservations",
+      "Interactive Online Packages": "Interactive Online Packages",
+      "Online Package Bookings": "Online Package Bookings",
+      "Standard Courses": "Standard Courses",
+      "Interactive Online Courses": "Interactive Online Courses",
+      "private_classes": "Private Classes",
+      "Private Classes": "Private Classes",
+      "Books & Textbooks": "Books & Textbooks",
+      "Exams & Quizzes": "Exams & Quizzes",
+      "Question Banks": "Question Banks",
+      "Previous Exams Archive": "Previous Exams Archive",
+      "Book Solutions": "Book Solutions",
+      "Live Bookings & Reservations": "Live Bookings & Reservations",
+      "Admin Meetings & Conferences": "Admin Meetings & Conferences (LiveKit)",
+      "Class Recordings Archive": "Class Recordings Archive",
+      "mandubs": "Agents & Representatives",
+      "Agents & Mandubs": "Agents & Representatives",
+      "Branch Offices": "Branch Offices",
+      "Store & Book Orders": "Store & Book Orders",
+      "System Notifications": "System Notifications & Comments",
+      "feedback": "Contact Messages & Reviews",
+      "Feedback & Reviews": "Contact Messages & Reviews",
+      "Cities & Regions": "Cities & Regions",
+      "SEO Meta Management": "SEO Meta Management",
+      "Platform Settings": "Platform Settings",
+      "Administrative Users": "Administrative Users (Admins)",
+      "Roles & RBAC Governance": "Roles & RBAC Governance"
+    }
+  },
+  "toast": {
+    "create": "Service provider created successfully!",
+    "update": "Service provider updated successfully!",
+    "delete": "Service provider deleted successfully!",
+    "error": "Something went wrong!"
   }
 }
