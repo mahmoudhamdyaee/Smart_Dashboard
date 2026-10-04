@@ -140,7 +140,7 @@
     "Sections": "الأقسام",
     "Services": "الخدمات",
     "Dashboard": "لوحة التحكم",
-    "Roles": "الأدوار",
+    "Roles": "الأدوار والصلاحيات",
     "ShowRoles": "عرض الأدوار",
     "CreateRole": "إضافة دور",
     "Admins": "المديرين",
@@ -196,7 +196,12 @@
     "CollectedOrders": "الطلبات المحصلة",
     "ShowTotalCopies": "الإحصائيات",
     "settlements": "تصفية حساب المعلمين",
-    "archived_settlements": "أرشيف التصفيات"
+    "archived_settlements": "أرشيف التصفيات",
+    "Governance": "الحوكمة والصلاحيات",
+    "AddRole": "إضافة دور",
+    "PlatformSettings": "إعدادات المنصة",
+    "Settings": "الإعدادات",
+    "menu": "القائمة"
   },
   "OnlinePackage": {
     "weekDay": "يوم الاسبوع",
@@ -306,6 +311,7 @@
       "teacherName": "اسم المدرس",
       "studentName": "اسم الطالب",
       "endAt": "تاريخ الانتهاء",
+      "nextSessionDate": "ميعاد الحصة القادمة",
       "type": "النوع",
       "numberOfSessions": "عدد الحصص",
       "action": "العمليات"
@@ -411,10 +417,10 @@
     }
   },
   "Roles": {
-    "title": "الأدوار",
+    "title": "الأدوار والصلاحيات",
     "table": {
-      "title": "الإسم",
-      "d_name": "إسم العرض",
+      "title": "اسم الدور",
+      "d_name": "الاسم المعروض",
       "Desc": "الوصف",
       "permissions": "الصلاحيات",
       "show_permissions": "عرض الصلاحيات",
@@ -424,50 +430,123 @@
         "title": "العمليات",
         "edit": "تعديل",
         "delete": "حذف"
-      }
+      },
+      "noData": "لا توجد أدوار مسجلة حالياً",
+      "system_badge": "نظام",
+      "super_override": "تجاوز كامل (Super Admin)",
+      "permissions_count": "صلاحيات",
+      "super_desc": "يمتلك كافة الصلاحيات الحالية والمستقبلية عبر المنصة بدون قيود.",
+      "no_permissions": "لا توجد صلاحيات مخصصة لهذا الدور"
     },
     "toast": {
-      "create": "تم اضافة الدور بنجاح!",
+      "create": "تم إضافة الدور بنجاح!",
       "update": "تم تعديل الدور بنجاح!",
       "delete": "تم حذف الدور بنجاح!",
-      "error": "حدث خطأ ما!"
+      "error": "حدث خطأ ما!",
+      "success": "تم إضافة الدور بنجاح!",
+      "super_role_delete_error": "لا يمكن حذف دور المشرف العام (super_admin)"
     },
     "StoreRoles": {
-      "title": "إضافة دور",
-      "titleEn": "الإسم",
-      "d_name": "الاسم المعروض (الإنجليزية)",
-      "d_name_ar": "الاسم المعروض (العربية)",
+      "title": "إضافة دور جديد",
+      "titleEn": "معرف الدور البرمجي (Slug)",
+      "d_name": "اسم الدور المعروض (الإنجليزية)",
+      "d_name_ar": "اسم الدور المعروض (العربية)",
       "descEn": "الوصف",
-      "permissions": "الصلاحيات",
+      "permissions": "صلاحيات الدور",
       "placeholders": {
-        "titleEn": "إسم الدور",
-        "d_name": "الاسم المعروض (الإنجليزية)",
-        "d_name_ar": "الاسم المعروض (العربية)",
-        "descEn": "وصف الدور",
-        "permissions": "صلاحيات الدور"
+        "titleEn": "مثال: assistant_teacher",
+        "d_name": "e.g. Assistant Teacher",
+        "d_name_ar": "مثال: مساعد معلم",
+        "descEn": "وصف الدور ومسؤولياته...",
+        "permissions": "اختر صلاحيات الدور..."
       },
       "formErrors": {
-        "titleMinL": "الإسم يجب ان يكون 3 احرف علي الأقل",
-        "dNameMinL": "إسم العرض يجب ان يكون 3 احرف علي الأقل",
-        "descMinL": "الوصف يجب ان يكون 3 احرف علي الأقل"
-      }
+        "titleMinL": "المعرف البرمجي يجب أن يتكون من 3 أحرف على الأقل",
+        "dNameMinL": "الاسم المعروض بالإنجليزية يجب أن يتكون من 3 أحرف على الأقل",
+        "dNameArMinL": "الاسم المعروض بالعربية يجب أن يتكون من 3 أحرف على الأقل",
+        "permissions_required": "يجب اختيار صلاحية واحدة على الأقل لهذا الدور",
+        "descMinL": "الوصف يجب أن يكون 3 أحرف على الأقل",
+        "d_name": "الاسم المعروض بالإنجليزية يجب أن يتكون من 3 أحرف على الأقل",
+        "d_name_ar": "الاسم المعروض بالعربية يجب أن يتكون من 3 أحرف على الأقل"
+      },
+      "permissions_hint": "حدد الصلاحيات الممنوحة لهذا الدور مقسمة حسب الأقسام والكيانات التعليمية.",
+      "saving": "جاري الحفظ..."
     },
     "EditRoles": {
-      "title": "تعديل الدور"
+      "title": "تعديل الدور",
+      "super_notice_title": "ملاحظة هامة:",
+      "super_notice_desc": "هذا هو دور المشرف العام الأساسي (Super Admin). يتمتع بكافة الصلاحيات تلقائياً ولا يمكن تقييد صلاحياته أو تعديل معرّفه البرمجي.",
+      "saving": "جاري الحفظ..."
+    },
+    "Permissions": {
+      "title": "الصلاحيات",
+      "search_placeholder": "بحث بالصلاحية أو المجموعة (مثال: عرض، student.view)...",
+      "clear": "مسح",
+      "selected_count": "تم تحديد:",
+      "select_all": "تحديد كافة الصلاحيات",
+      "deselect_all": "إلغاء تحديد الكل",
+      "collapse_groups": "طي المجموعات",
+      "expand_groups": "فتح المجموعات",
+      "select_group": "تحديد المجموعة",
+      "deselect_group": "إلغاء تحديد المجموعة",
+      "groups": {
+        "Student Management": "إدارة الطلاب",
+        "Subscription Management": "إدارة الاشتراكات",
+        "Recorded Teachers": "معلمو الكورسات المسجلة",
+        "Online Teachers": "معلمو الأونلاين",
+        "Book Authors & Teachers": "مؤلفو ومعلمو المذكرات",
+        "Featured Teachers (Hero)": "المعلمون المميزون (Hero)",
+        "Teacher Settlements": "تسويات ومستحقات المعلمين",
+        "Teacher Analytics": "إحصائيات المعلمين",
+        "Course Packages": "باقات المواد والكورسات",
+        "Book Packages": "باقات المذكرات",
+        "Diamond Packages": "الباقات الماسية",
+        "Daheh Packages": "باقات الدحيح",
+        "VIP Packages": "باقات VIP",
+        "Online Bundle Packages": "باقات الأونلاين المجمعة",
+        "Package Reservations": "حجوزات الباقات",
+        "Interactive Online Packages": "باقات الأونلاين التفاعلية",
+        "Online Package Bookings": "حجوزات باقات الأونلاين",
+        "Standard Courses": "الكورسات المسجلة",
+        "Interactive Online Courses": "الكورسات الأونلاين",
+        "private_classes": "دروس التدريس المنزلي (الخصوصي)",
+        "Private Classes": "دروس التدريس المنزلي (الخصوصي)",
+        "Books & Textbooks": "المذكرات والكتب الدراسية",
+        "Exams & Quizzes": "الاختبارات القصيرة",
+        "Question Banks": "بنوك الأسئلة والاختبارات",
+        "Previous Exams Archive": "أرشيف الاختبارات السابقة",
+        "Book Solutions": "حلول الكتب المدرسية",
+        "Live Bookings & Reservations": "الحجوزات والحصص المباشرة",
+        "Admin Meetings & Conferences": "الاجتماعات والمؤتمرات (LiveKit)",
+        "Class Recordings Archive": "أرشيف تسجيلات الحصص",
+        "mandubs": "المناديب والوكلاء",
+        "Agents & Mandubs": "المناديب والوكلاء",
+        "Branch Offices": "الفروع والمقرات",
+        "Store & Book Orders": "طلبات المتجر والمذكرات",
+        "System Notifications": "إشعارات النظام والتعليقات",
+        "feedback": "رسائل التواصل والتقييمات",
+        "Feedback & Reviews": "رسائل التواصل والتقييمات",
+        "Cities & Regions": "المحافظات والمناطق",
+        "SEO Meta Management": "إدارة تحسين محركات البحث (SEO)",
+        "Platform Settings": "إعدادات المنصة",
+        "Administrative Users": "المستخدمون الإداريون (المديرين)",
+        "Roles & RBAC Governance": "الأدوار والصلاحيات (الحوكمة)"
+      }
     }
   },
   "Admins": {
     "image": "الصورة",
-    "title": "المديرين",
+    "title": "المستخدمون الإداريون (المديرين)",
     "table": {
       "image": "الصورة",
       "avatar": "الصورة",
-      "name": "الإسم",
+      "name": "الاسم",
       "email": "البريد الإلكتروني",
       "phone": "رقم الهاتف",
       "roles": "الأدوار",
       "show_roles": "عرض الأدوار",
-      "action": "العملية",
+      "action": "العمليات",
+      "noData": "لا يوجد مستخدمون إداريون حالياً",
       "ActionCenter": {
         "title": "العمليات",
         "edit": "تعديل",
@@ -475,40 +554,49 @@
         "changePassword": "تغيير كلمة المرور",
         "changeAvatar": "تغيير الصورة",
         "delete": "حذف"
-      }
+      },
+      "super_badge": "مشرف عام",
+      "roles_count": "أدوار",
+      "no_roles": "لا توجد أدوار مسندة"
     },
     "toast": {
-      "update": "تم تعديل الدور بنجاح!",
-      "delete": "تم حذف الدور بنجاح!",
+      "update": "تم تعديل بيانات المدير بنجاح!",
+      "delete": "تم حذف المدير بنجاح!",
       "avatar": "تم تغيير الصورة بنجاح!",
       "password": "تم تغيير كلمة المرور بنجاح!",
-      "error": "حدث خطأ ما!"
+      "error": "حدث خطأ ما!",
+      "create": "تم إضافة المستخدم الإداري بنجاح!",
+      "success": "تم إضافة المستخدم الإداري بنجاح!",
+      "super_admin_delete_error": "لا يمكن حذف حساب المشرف العام (super_admin)"
     },
     "StoreAdmins": {
-      "title": "إضافة مدير",
-      "avatar": "الصورة",
-      "name": "الإسم",
+      "title": "إضافة مدير جديد",
+      "avatar": "الصورة الشخصية",
+      "name": "الاسم",
       "email": "البريد الإلكتروني",
       "phone": "رقم الهاتف",
       "password": "كلمة المرور",
       "password_confirmation": "تأكيد كلمة المرور",
-      "roles": "الأدوار",
+      "roles": "الأدوار المسندة",
       "placeholders": {
-        "name": "أدخل الإسم...",
-        "email": "أدخل البريد الإلكتروني...",
-        "phone": "أدخل رقم الهاتف...",
-        "password": "أدخل كلمة المرور...",
-        "password_confirmation": "أدخل تأكيد كلمة المرور...",
-        "roles": "الأدوار"
+        "name": "أدخل اسم المدير...",
+        "email": "admin@example.com",
+        "phone": "01xxxxxxxxx",
+        "password": "••••••••",
+        "password_confirmation": "••••••••",
+        "roles": "اختر الأدوار المسندة..."
       },
       "formErrors": {
-        "nameMinL": "الإسم يجب ان يكون 3 احرف علي الأقل",
-        "phoneMinL": "رقم الهاتف يجب ان يكون 10 أرقام علي الأقل",
-        "password": "يجب أن تحتوي كلمة المرور على أحرف كبيرة وصغيرة وأرقام ورموز!"
-      }
+        "nameMinL": "الاسم يجب أن يتكون من 3 أحرف على الأقل",
+        "phoneMinL": "رقم الهاتف يجب أن يتكون من 10 أرقام على الأقل",
+        "password": "يجب أن تحتوي كلمة المرور على أحرف كبيرة وصغيرة وأرقام ورموز خاصة (8 خانات على الأقل)!",
+        "email": "يرجى إدخال بريد إلكتروني صالح!"
+      },
+      "saving": "جاري الحفظ..."
     },
     "EditAdmins": {
-      "title": "تعديل المدير"
+      "title": "تعديل بيانات المدير",
+      "saving": "جاري الحفظ..."
     }
   },
   "Categories": {
@@ -2260,7 +2348,6 @@
     "reschedule": "تعديل الميعاد",
     "cannotReschedulePassed": "لا يمكن تعديل ميعاد حجز انتهى",
     "total": "إجمالي الحجوزات",
-
     "propertyMap": "لينك العقار",
     "title": "طلبات الحجز",
     "history": "تاريخ الحجز",
@@ -4504,6 +4591,61 @@
       "actions": "العمليات",
       "teacher": "المدرس",
       "students": "الطلاب"
+    }
+  },
+  "Permissions": {
+    "title": "الصلاحيات",
+    "search_placeholder": "بحث بالصلاحية أو المجموعة (مثال: عرض، student.view)...",
+    "clear": "مسح",
+    "selected_count": "تم تحديد:",
+    "select_all": "تحديد كافة الصلاحيات",
+    "deselect_all": "إلغاء تحديد الكل",
+    "collapse_groups": "طي المجموعات",
+    "expand_groups": "فتح المجموعات",
+    "select_group": "تحديد المجموعة",
+    "deselect_group": "إلغاء تحديد المجموعة",
+    "groups": {
+      "Student Management": "إدارة الطلاب",
+      "Subscription Management": "إدارة الاشتراكات",
+      "Recorded Teachers": "معلمو الكورسات المسجلة",
+      "Online Teachers": "معلمو الأونلاين",
+      "Book Authors & Teachers": "مؤلفو ومعلمو المذكرات",
+      "Featured Teachers (Hero)": "المعلمون المميزون (Hero)",
+      "Teacher Settlements": "تسويات ومستحقات المعلمين",
+      "Teacher Analytics": "إحصائيات المعلمين",
+      "Course Packages": "باقات المواد والكورسات",
+      "Book Packages": "باقات المذكرات",
+      "Diamond Packages": "الباقات الماسية",
+      "Daheh Packages": "باقات الدحيح",
+      "VIP Packages": "باقات VIP",
+      "Online Bundle Packages": "باقات الأونلاين المجمعة",
+      "Package Reservations": "حجوزات الباقات",
+      "Interactive Online Packages": "باقات الأونلاين التفاعلية",
+      "Online Package Bookings": "حجوزات باقات الأونلاين",
+      "Standard Courses": "الكورسات المسجلة",
+      "Interactive Online Courses": "الكورسات الأونلاين",
+      "private_classes": "دروس التدريس المنزلي (الخصوصي)",
+      "Private Classes": "دروس التدريس المنزلي (الخصوصي)",
+      "Books & Textbooks": "المذكرات والكتب الدراسية",
+      "Exams & Quizzes": "الاختبارات القصيرة",
+      "Question Banks": "بنوك الأسئلة والاختبارات",
+      "Previous Exams Archive": "أرشيف الاختبارات السابقة",
+      "Book Solutions": "حلول الكتب المدرسية",
+      "Live Bookings & Reservations": "الحجوزات والحصص المباشرة",
+      "Admin Meetings & Conferences": "الاجتماعات والمؤتمرات (LiveKit)",
+      "Class Recordings Archive": "أرشيف تسجيلات الحصص",
+      "mandubs": "المناديب والوكلاء",
+      "Agents & Mandubs": "المناديب والوكلاء",
+      "Branch Offices": "الفروع والمقرات",
+      "Store & Book Orders": "طلبات المتجر والمذكرات",
+      "System Notifications": "إشعارات النظام والتعليقات",
+      "feedback": "رسائل التواصل والتقييمات",
+      "Feedback & Reviews": "رسائل التواصل والتقييمات",
+      "Cities & Regions": "المحافظات والمناطق",
+      "SEO Meta Management": "إدارة تحسين محركات البحث (SEO)",
+      "Platform Settings": "إعدادات المنصة",
+      "Administrative Users": "المستخدمون الإداريون (المديرين)",
+      "Roles & RBAC Governance": "الأدوار والصلاحيات (الحوكمة)"
     }
   }
 }
