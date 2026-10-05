@@ -87,6 +87,8 @@ export default function AllUsersTable({ allUsersHook }) {
     { key: "OnlinePackage", label: t("Users.table.onlinePackage") },
     { key: "BranchSubscription", label: "كورسات الحضوري" },
     { key: "homePackage", label: "كورسات المنزلية" },
+    { key: "BookSubscription", label: t("Users.table.notes") },
+    { key: "totalPaid", label: t("Users.table.totalPaid") },
     { key: "actions", label: "الاجراءات" },
   ];
 
@@ -115,6 +117,7 @@ export default function AllUsersTable({ allUsersHook }) {
     { value: "online", label: t("Users.table.onlinePackage") },
     { value: "branch", label: t("Users.table.branchPackage") },
     { value: "home", label: t("Users.table.homePackage") },
+    { value: "book", label: t("Users.table.notes") },
   ];
 
   return (
@@ -352,6 +355,31 @@ export default function AllUsersTable({ allUsersHook }) {
                           : t("Users.status.inactive")}
                       </span>
                     </div>
+                  </TableCell>
+                  <TableCell className="text-card-foreground/80">
+                    <div className="flex items-center gap-2">
+                      <div
+                        className={`w-3 h-3 rounded-full ${
+                          item.has_paid_book
+                            ? "bg-green-500"
+                            : "bg-red-500"
+                        }`}
+                      ></div>
+                      <span
+                        className={`text-sm ${
+                          item.has_paid_book
+                            ? "text-green-600"
+                            : "text-red-600"
+                        }`}
+                      >
+                        {item.has_paid_book
+                          ? t("Users.status.active")
+                          : t("Users.status.inactive")}
+                      </span>
+                    </div>
+                  </TableCell>
+                    <TableCell className="font-medium text-card-foreground/80">
+                    {item.total_paid}
                   </TableCell>
                   <TableCell className="ltr:pr-5 rtl:pl-5">
                     {deletingId === item.id ? (

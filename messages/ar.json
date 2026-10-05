@@ -197,7 +197,7 @@
     "ShowTotalCopies": "الإحصائيات",
     "settlements": "تصفية حساب المعلمين",
     "archived_settlements": "أرشيف التصفيات",
-    "Governance": "الحوكمة والصلاحيات",
+    "Governance": "ادارة الحسابات والصلاحيات",
     "AddRole": "إضافة دور",
     "PlatformSettings": "إعدادات المنصة",
     "Settings": "الإعدادات",
@@ -530,8 +530,15 @@
         "SEO Meta Management": "إدارة تحسين محركات البحث (SEO)",
         "Platform Settings": "إعدادات المنصة",
         "Administrative Users": "المستخدمون الإداريون (المديرين)",
-        "Roles & RBAC Governance": "الأدوار والصلاحيات (الحوكمة)"
+        "Roles & RBAC Governance": "الأدوار والصلاحيات"
       }
+    },
+    "DeleteConfirmationDialog": {
+      "title": "حذف الدور",
+      "description": "هل أنت متأكد أنك تريد حذف الدور {name}؟ لا يمكن التراجع عن هذا الإجراء.",
+      "cancelButtonText": "إلغاء",
+      "confirmButtonText": "حذف",
+      "loadingText": "جاري الحذف..."
     }
   },
   "Admins": {
@@ -597,6 +604,13 @@
     "EditAdmins": {
       "title": "تعديل بيانات المدير",
       "saving": "جاري الحفظ..."
+    },
+    "DeleteConfirmationDialog": {
+      "title": "حذف مستخدم إداري",
+      "description": "هل أنت متأكد أنك تريد حذف المستخدم الإداري {name}؟ لا يمكن التراجع عن هذا الإجراء.",
+      "cancelButtonText": "إلغاء",
+      "confirmButtonText": "حذف",
+      "loadingText": "جاري الحذف..."
     }
   },
   "Categories": {
@@ -3390,6 +3404,7 @@
       "totalPaid": "إجمالي المدفوع",
       "onlinePackage": "الباقات الاونلاين",
       "onlineLesson": "الحصص الاونلاين",
+      "notes": "المذكرات",
       "selectDate": "اختر التاريخ",
       "recordedCourse": "الكورسات المسجلة",
       "homePackage": "الكورسات المنزلية",
@@ -4645,7 +4660,7 @@
       "SEO Meta Management": "إدارة تحسين محركات البحث (SEO)",
       "Platform Settings": "إعدادات المنصة",
       "Administrative Users": "المستخدمون الإداريون (المديرين)",
-      "Roles & RBAC Governance": "الأدوار والصلاحيات (الحوكمة)"
+      "Roles & RBAC Governance": "الأدوار والصلاحيات"
     }
   }
 }

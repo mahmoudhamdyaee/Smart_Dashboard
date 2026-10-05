@@ -779,6 +779,13 @@
         "Administrative Users": "Administrative Users (Admins)",
         "Roles & RBAC Governance": "Roles & RBAC Governance"
       }
+    },
+    "DeleteConfirmationDialog": {
+      "title": "Delete Role",
+      "description": "Are you sure you want to delete role {name}? This action cannot be undone.",
+      "cancelButtonText": "Cancel",
+      "confirmButtonText": "Delete",
+      "loadingText": "Deleting..."
     }
   },
   "Admins": {
@@ -843,6 +850,13 @@
     "EditAdmins": {
       "title": "Edit Administrator",
       "saving": "Saving..."
+    },
+    "DeleteConfirmationDialog": {
+      "title": "Delete Administrator",
+      "description": "Are you sure you want to delete administrator {name}? This action cannot be undone.",
+      "cancelButtonText": "Cancel",
+      "confirmButtonText": "Delete",
+      "loadingText": "Deleting..."
     }
   },
   "Categories": {
@@ -3393,6 +3407,7 @@
       "totalPaid": "Total Paid",
       "onlinePackage": "Online Package",
       "onlineLesson": "Online Lesson",
+      "notes": "Notes",
       "selectDate": "Select Date",
       "course": "Course",
       "package": "Package",
