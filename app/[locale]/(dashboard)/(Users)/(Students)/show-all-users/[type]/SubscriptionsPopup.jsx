@@ -17,6 +17,8 @@ import { useRouter } from "next/navigation";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 import { Loader2 } from "lucide-react";
 import { useState } from "react";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 const SubscriptionsPopup = ({
   item,
@@ -61,16 +63,18 @@ const SubscriptionsPopup = ({
           <DialogTitle className="text-xl font-bold ps-5">
             {t("Users.table.subscriptionsTitle")} {item.name}
           </DialogTitle>
-          <Button
-            size="sm"
-            className="bg-primary hover:bg-primary/90 text-primary-foreground flex items-center gap-1"
-            onClick={() =>
-              router.push(`/${locale}/subscribe-student/${item.id}`)
-            }
-          >
-            <Icon icon="heroicons:plus" className="w-4 h-4" />
-            {t("Students.table.ActionCenter.subscribe")}
-          </Button>
+          <Can permission={permissions.students.subscribe}>
+            <Button
+              size="sm"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground flex items-center gap-1"
+              onClick={() =>
+                router.push(`/${locale}/subscribe-student/${item.id}`)
+              }
+            >
+              <Icon icon="heroicons:plus" className="w-4 h-4" />
+              {t("Students.table.ActionCenter.subscribe")}
+            </Button>
+          </Can>
         </DialogHeader>
 
         <div className="space-y-4 pt-4">
@@ -149,6 +153,7 @@ const SubscriptionCard = ({ sub, t, onDelete, isDeleting }) => {
               <Loader2 className="h-5 w-5 animate-spin text-primary" />
             </div>
           ) : (
+          <Can permission={permissions.subscriptions.delete}>
             <Button
               variant="ghost"
               size="icon"
@@ -157,6 +162,7 @@ const SubscriptionCard = ({ sub, t, onDelete, isDeleting }) => {
             >
               <Icon icon="heroicons:trash" className="w-5 h-5" />
             </Button>
+          </Can>
           )}
         </div>
       </div>

@@ -32,6 +32,8 @@ import {
 } from "@/components/ui/popover";
 import Select from "react-select";
 import { useForm, Controller } from "react-hook-form";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function CompleteOrdersTable() {
   const [data, setData] = useState([]);
@@ -42,11 +44,12 @@ export default function CompleteOrdersTable() {
   const [loadingAgents, setLoadingAgents] = useState(false);
   const [agentsOptions, setAgentsOptions] = useState([]);
   const [totalBooksPrice, setTotalBooksPrice] = useState(null);
-
+  
   // Search States
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
-
+  const token = localStorage.getItem("token");
+  
   // React Hook Form
   const {
     formState: { errors },
@@ -88,7 +91,6 @@ export default function CompleteOrdersTable() {
 
   // fetch data
   const fetchData = async (mandubId = null, page = 1) => {
-    const token = localStorage.getItem("token");
     setLoading(true);
 
     try {
@@ -129,6 +131,7 @@ export default function CompleteOrdersTable() {
           headers: {
             "Accept-Language": locale,
             Accept: "application/json",
+            Authorization: `Bearer ${token}`,
           },
         }
       );
@@ -147,8 +150,6 @@ export default function CompleteOrdersTable() {
   // reset endpoint
   const resetAgentData = async (agentId) => {
     if (!agentId) return;
-
-    const token = localStorage.getItem("token");
 
     try {
       const res = await fetch(
@@ -265,12 +266,14 @@ export default function CompleteOrdersTable() {
           </p>
 
           {selectedAgent && (
-            <Button
-              onClick={() => resetAgentData(selectedAgent.value)}
-              className="bg-red-500 text-white px-4 py-2 rounded"
-            >
-              {t("Orders.resetData")}
-            </Button>
+            <Can any={[permissions.mandubs.update, permissions.mandubs.resetPassword]}>
+              <Button
+                onClick={() => resetAgentData(selectedAgent.value)}
+                className="bg-red-500 text-white px-4 py-2 rounded"
+              >
+                {t("Orders.resetData")}
+              </Button>
+            </Can>
           )}
         </div>
         {/*  Search Input */}

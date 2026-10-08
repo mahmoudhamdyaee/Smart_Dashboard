@@ -1,0 +1,749 @@
+{
+  "Student Management": [
+    {
+      "id": "student.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "student.create",
+      "name_en": "Add",
+      "name_ar": "إضافة"
+    },
+    {
+      "id": "student.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    },
+    {
+      "id": "student.delete",
+      "name_en": "Delete",
+      "name_ar": "حذف"
+    },
+    {
+      "id": "student.export",
+      "name_en": "Export to Excel",
+      "name_ar": "تصدير إلى Excel"
+    },
+    {
+      "id": "student.subscribe",
+      "name_en": "Manual Subscription",
+      "name_ar": "اشتراك يدوي"
+    }
+  ],
+  "Subscription Management": [
+    {
+      "id": "subscription.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "subscription.delete",
+      "name_en": "Delete",
+      "name_ar": "حذف"
+    }
+  ],
+  "Recorded Teachers": [
+    {
+      "id": "teacher_recorded.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "teacher_recorded.create",
+      "name_en": "Add",
+      "name_ar": "إضافة"
+    },
+    {
+      "id": "teacher_recorded.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    },
+    {
+      "id": "teacher_recorded.delete",
+      "name_en": "Delete",
+      "name_ar": "حذف"
+    }
+  ],
+  "Online Teachers": [
+    {
+      "id": "teacher_online.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "teacher_online.create",
+      "name_en": "Add",
+      "name_ar": "إضافة"
+    },
+    {
+      "id": "teacher_online.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    },
+    {
+      "id": "teacher_online.delete",
+      "name_en": "Delete",
+      "name_ar": "حذف"
+    },
+    {
+      "id": "teacher_online.impersonate",
+      "name_en": "Impersonate",
+      "name_ar": "دخول بحساب المعلم"
+    }
+  ],
+  "Book Authors & Teachers": [
+    {
+      "id": "teacher_book.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "teacher_book.create",
+      "name_en": "Add",
+      "name_ar": "إضافة"
+    },
+    {
+      "id": "teacher_book.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    },
+    {
+      "id": "teacher_book.delete",
+      "name_en": "Delete",
+      "name_ar": "حذف"
+    }
+  ],
+  "Teacher Settlements": [
+    {
+      "id": "teacher_settlement.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "teacher_settlement.settle_system",
+      "name_en": "System Settlement",
+      "name_ar": "تسوية نظام"
+    },
+    {
+      "id": "teacher_settlement.settle_payout",
+      "name_en": "Payout Settlement",
+      "name_ar": "صرف مستحقات"
+    },
+    {
+      "id": "teacher_settlement.advance",
+      "name_en": "Advance Payment",
+      "name_ar": "صرف سلفة"
+    },
+    {
+      "id": "teacher_settlement.clear_balance",
+      "name_en": "Clear Balance",
+      "name_ar": "تصفير الرصيد"
+    },
+    {
+      "id": "teacher_settlement.view_profit_archive",
+      "name_en": "View Profit Archive",
+      "name_ar": "أرشيف الأرباح"
+    }
+  ],
+  "Teacher Analytics": [
+    {
+      "id": "teacher_stat.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    }
+  ],
+  "Course Packages": [
+    {
+      "id": "package_course.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "package_course.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    }
+  ],
+  "Book Packages": [
+    {
+      "id": "package_book.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "package_book.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    }
+  ],
+  "Diamond Packages": [
+    {
+      "id": "package_diamond.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "package_diamond.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    }
+  ],
+  "Daheh Packages": [
+    {
+      "id": "package_daheh.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "package_daheh.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    }
+  ],
+  "VIP Packages": [
+    {
+      "id": "package_vip.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "package_vip.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    }
+  ],
+  "Online Bundle Packages": [
+    {
+      "id": "package_online_bundle.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "package_online_bundle.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    }
+  ],
+  "Package Reservations": [
+    {
+      "id": "package_reservation.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    }
+  ],
+  "Interactive Online Packages": [
+    {
+      "id": "online_package.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "online_package.create",
+      "name_en": "Add",
+      "name_ar": "إضافة"
+    },
+    {
+      "id": "online_package.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    },
+    {
+      "id": "online_package.delete",
+      "name_en": "Delete",
+      "name_ar": "حذف"
+    },
+    {
+      "id": "online_package.duplicate",
+      "name_en": "Duplicate",
+      "name_ar": "نسخ"
+    }
+  ],
+  "Online Package Bookings": [
+    {
+      "id": "online_package_booking.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "online_package_booking.assign_teacher",
+      "name_en": "Assign Teacher",
+      "name_ar": "تعيين معلم"
+    },
+    {
+      "id": "online_package_booking.update_item",
+      "name_en": "Edit Item Schedule",
+      "name_ar": "تعديل موعد الحصة"
+    },
+    {
+      "id": "online_package_booking.record_video",
+      "name_en": "Upload Recording",
+      "name_ar": "رفع تسجيل"
+    }
+  ],
+  "Standard Courses": [
+    {
+      "id": "course.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "course.create",
+      "name_en": "Add",
+      "name_ar": "إضافة"
+    },
+    {
+      "id": "course.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    },
+    {
+      "id": "course.delete",
+      "name_en": "Delete",
+      "name_ar": "حذف"
+    },
+    {
+      "id": "course.toggle",
+      "name_en": "Toggle Status",
+      "name_ar": "تغيير الحالة"
+    },
+    {
+      "id": "course.toggle_all",
+      "name_en": "Toggle All",
+      "name_ar": "تغيير حالة الصف كامل"
+    }
+  ],
+  "Interactive Online Courses": [
+    {
+      "id": "online_course.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "online_course.create",
+      "name_en": "Add",
+      "name_ar": "إضافة"
+    },
+    {
+      "id": "online_course.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    },
+    {
+      "id": "online_course.delete",
+      "name_en": "Delete",
+      "name_ar": "حذف"
+    },
+    {
+      "id": "online_course.toggle",
+      "name_en": "Toggle Status",
+      "name_ar": "تغيير الحالة"
+    },
+    {
+      "id": "online_course.toggle_all",
+      "name_en": "Toggle All",
+      "name_ar": "تغيير حالة الصف كامل"
+    }
+  ],
+  "private_classes": [
+    {
+      "id": "private_course.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "private_course.create",
+      "name_en": "Add",
+      "name_ar": "إضافة"
+    },
+    {
+      "id": "private_course.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    },
+    {
+      "id": "private_course.delete",
+      "name_en": "Delete",
+      "name_ar": "حذف"
+    }
+  ],
+  "Books & Textbooks": [
+    {
+      "id": "book.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "book.create",
+      "name_en": "Add",
+      "name_ar": "إضافة"
+    },
+    {
+      "id": "book.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    },
+    {
+      "id": "book.toggle",
+      "name_en": "Toggle Status",
+      "name_ar": "تغيير الحالة"
+    },
+    {
+      "id": "book.toggle_all",
+      "name_en": "Toggle All",
+      "name_ar": "تغيير حالة الصف كامل"
+    }
+  ],
+  "Exams & Quizzes": [
+    {
+      "id": "exam.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "exam.create",
+      "name_en": "Add",
+      "name_ar": "إضافة"
+    },
+    {
+      "id": "exam.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    },
+    {
+      "id": "exam.delete",
+      "name_en": "Delete",
+      "name_ar": "حذف"
+    }
+  ],
+  "Question Banks": [
+    {
+      "id": "exam_bank.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "exam_bank.create",
+      "name_en": "Add",
+      "name_ar": "إضافة"
+    },
+    {
+      "id": "exam_bank.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    },
+    {
+      "id": "exam_bank.delete",
+      "name_en": "Delete",
+      "name_ar": "حذف"
+    }
+  ],
+  "Previous Exams Archive": [
+    {
+      "id": "previous_exam.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "previous_exam.create",
+      "name_en": "Add",
+      "name_ar": "إضافة"
+    },
+    {
+      "id": "previous_exam.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    },
+    {
+      "id": "previous_exam.delete",
+      "name_en": "Delete",
+      "name_ar": "حذف"
+    }
+  ],
+  "Book Solutions": [
+    {
+      "id": "book_solution.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "book_solution.create",
+      "name_en": "Add",
+      "name_ar": "إضافة"
+    },
+    {
+      "id": "book_solution.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    },
+    {
+      "id": "book_solution.delete",
+      "name_en": "Delete",
+      "name_ar": "حذف"
+    }
+  ],
+  "Live Bookings & Reservations": [
+    {
+      "id": "booking.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "booking.update_time",
+      "name_en": "Update Time",
+      "name_ar": "تعديل الوقت"
+    },
+    {
+      "id": "booking.update_urls",
+      "name_en": "Update Links",
+      "name_ar": "تغيير المعلم"
+    },
+    {
+      "id": "booking.record_video",
+      "name_en": "Upload Recording",
+      "name_ar": "رفع تسجيل"
+    }
+  ],
+  "Admin Meetings & Conferences": [
+    {
+      "id": "meeting.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "meeting.create",
+      "name_en": "Add",
+      "name_ar": "إضافة"
+    },
+    {
+      "id": "meeting.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    },
+    {
+      "id": "meeting.delete",
+      "name_en": "Delete",
+      "name_ar": "حذف"
+    },
+    {
+      "id": "meeting.generate_token",
+      "name_en": "Generate Token",
+      "name_ar": "دخول الاجتماع"
+    },
+    {
+      "id": "meeting.record_video",
+      "name_en": "Upload Recording",
+      "name_ar": "رفع تسجيل"
+    }
+  ],
+  "Class Recordings Archive": [
+    {
+      "id": "recording.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "recording.download",
+      "name_en": "Download",
+      "name_ar": "تحميل"
+    },
+    {
+      "id": "recording.delete",
+      "name_en": "Delete",
+      "name_ar": "حذف"
+    }
+  ],
+  "mandubs": [
+    {
+      "id": "mandub.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "mandub.create",
+      "name_en": "Add",
+      "name_ar": "إضافة"
+    },
+    {
+      "id": "mandub.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    },
+    {
+      "id": "mandub.delete",
+      "name_en": "Delete",
+      "name_ar": "حذف"
+    },
+    {
+      "id": "mandub.reset_password",
+      "name_en": "Reset Password",
+      "name_ar": "إعادة تعيين كلمة المرور"
+    }
+  ],
+  "Branch Offices": [
+    {
+      "id": "branch.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "branch.create",
+      "name_en": "Add",
+      "name_ar": "إضافة"
+    },
+    {
+      "id": "branch.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    },
+    {
+      "id": "branch.delete",
+      "name_en": "Delete",
+      "name_ar": "حذف"
+    }
+  ],
+  "Store & Book Orders": [
+    {
+      "id": "order_book.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "order_book.export",
+      "name_en": "Export to Excel",
+      "name_ar": "تصدير إلى Excel"
+    },
+    {
+      "id": "order_book.cancel",
+      "name_en": "Cancel",
+      "name_ar": "إلغاء"
+    },
+    {
+      "id": "order_book.download_report",
+      "name_en": "Download Report",
+      "name_ar": "تحميل التقرير"
+    }
+  ],
+  "System Notifications": [
+    {
+      "id": "notification.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "notification.send",
+      "name_en": "Send",
+      "name_ar": "إرسال"
+    },
+    {
+      "id": "notification.delete",
+      "name_en": "Delete",
+      "name_ar": "حذف"
+    },
+    {
+      "id": "comment.view",
+      "name_en": "View",
+      "name_ar": "عرض الردود المتأخرة"
+    },
+    {
+      "id": "comment.read",
+      "name_en": "Mark as Read",
+      "name_ar": "تحديد كمقروء فى الردود المتأخرة"
+    },
+    {
+      "id": "comment.delete",
+      "name_en": "Delete",
+      "name_ar": "حذف الردود المتأخرة"
+    }
+  ],
+  "Cities & Regions": [
+    {
+      "id": "city.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "city.create",
+      "name_en": "Add",
+      "name_ar": "إضافة"
+    },
+    {
+      "id": "city.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    },
+    {
+      "id": "city.delete",
+      "name_en": "Delete",
+      "name_ar": "حذف"
+    }
+  ],
+  "SEO Meta Management": [
+    {
+      "id": "seo.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "seo.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    }
+  ],
+  "Platform Settings": [
+    {
+      "id": "setting.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "setting.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    }
+  ],
+  "Administrative Users": [
+    {
+      "id": "admin.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "admin.create",
+      "name_en": "Add",
+      "name_ar": "إضافة"
+    },
+    {
+      "id": "admin.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    },
+    {
+      "id": "admin.delete",
+      "name_en": "Delete",
+      "name_ar": "حذف"
+    }
+  ],
+  "Roles & RBAC Governance": [
+    {
+      "id": "role.view",
+      "name_en": "View",
+      "name_ar": "عرض"
+    },
+    {
+      "id": "role.create",
+      "name_en": "Add",
+      "name_ar": "إضافة"
+    },
+    {
+      "id": "role.update",
+      "name_en": "Edit",
+      "name_ar": "تعديل"
+    },
+    {
+      "id": "role.delete",
+      "name_en": "Delete",
+      "name_ar": "حذف"
+    }
+  ]
+}

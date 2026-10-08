@@ -6,6 +6,8 @@ import { useTranslations } from "next-intl";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Modal from "react-modal";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function Page() {
   const [contacts, setContacts] = useState([]);
@@ -132,15 +134,17 @@ export default function Page() {
                     </p>
                   }
                 </div>
-                <div className="p-4 flex justify-between gap-4">
-                  <Button
-                    className="w-full"
-                    color="destructive"
-                    onClick={() => openModal(req)}
-                  >
-                    {t("ContactUs.delete")}
-                  </Button>
-                </div>
+                <Can permission={permissions.contactUs.delete}>
+                  <div className="p-4 flex justify-between gap-4">
+                    <Button
+                      className="w-full"
+                      color="destructive"
+                      onClick={() => openModal(req)}
+                    >
+                      {t("ContactUs.delete")}
+                    </Button>
+                  </div>
+                </Can>
               </CardContent>
             </Card>
           ))}
@@ -182,12 +186,14 @@ export default function Page() {
           </h2>
           <p> {t("ContactUs.contactUsMsg.areYouSureDelete")}</p>
           <div className="flex justify-center mt-4">
-            <button
-              className="bg-red-500 text-white py-2 px-4 rounded mr-2"
-              onClick={handleDelete}
-            >
-              {t("ContactUs.contactUsMsg.yes")}
-            </button>
+            <Can permission={permissions.contactUs.delete}>
+              <button
+                className="bg-red-500 text-white py-2 px-4 rounded mr-2"
+                onClick={handleDelete}
+              >
+                {t("ContactUs.contactUsMsg.yes")}
+              </button>
+            </Can>
             <button
               className="bg-gray-300 text-gray-700 py-2 px-4 rounded"
               onClick={closeModal}

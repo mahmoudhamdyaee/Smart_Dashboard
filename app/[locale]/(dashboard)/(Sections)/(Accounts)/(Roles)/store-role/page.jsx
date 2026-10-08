@@ -9,7 +9,7 @@ export default function StoreRole() {
       <div className="text-2xl font-medium text-default-800 py-8">
         {t("Roles.StoreRoles.title")}
       </div>
-      <div className="form_container w-[90%] md:w-[50%] mx-auto min-h-[50vh]">
+      <div className="form_container w-[90%] mx-auto min-h-[50vh]">
         <StoreRoleForm />
       </div>
     </section>

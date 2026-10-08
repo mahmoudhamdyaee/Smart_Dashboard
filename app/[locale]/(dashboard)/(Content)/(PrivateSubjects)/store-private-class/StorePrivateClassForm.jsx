@@ -10,6 +10,8 @@ import { usePrivateSubjectsHook } from "../hooks/usePrivateSubjectsHook";
 import Select from "react-select";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function StorePrivateClassForm() {
   const {
@@ -203,21 +205,23 @@ export default function StorePrivateClassForm() {
         </div>
 
         {/* Submit */}
-        <div className="col-span-2">
-          <Button type="submit" className="min-w-[115px]">
-            {loading ? (
-              <CircularProgress
-                value="50"
-                color="dark"
-                loading
-                size="xs"
-                className="w-8 h-8"
-              />
-            ) : (
-              t("PrivateSubjects.store.submit")
-            )}
-          </Button>
-        </div>
+        <Can permission={permissions.privateCourses.create}>
+          <div className="col-span-2">
+            <Button type="submit" className="min-w-[115px]">
+              {loading ? (
+                <CircularProgress
+                  value="50"
+                  color="dark"
+                  loading
+                  size="xs"
+                  className="w-8 h-8"
+                />
+              ) : (
+                t("PrivateSubjects.store.submit")
+              )}
+            </Button>
+          </div>
+        </Can>
       </div>
       <ToastContainer />
     </form>

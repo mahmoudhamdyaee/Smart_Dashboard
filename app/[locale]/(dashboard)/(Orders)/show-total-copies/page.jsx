@@ -15,6 +15,8 @@ import {
 import { CircularProgress } from '@/components/ui/progress';
 import Select from 'react-select';
 import { useForm, Controller } from 'react-hook-form';
+import Can from '@/components/auth/Can';
+import { permissions } from '@/src/permissions/permissions';
 
 export default function CompleteOrdersTable() {
   const t = useTranslations();
@@ -239,12 +241,14 @@ export default function CompleteOrdersTable() {
         <Button onClick={handleReset} variant='outline'>
           {t('Orders.resetFilters')}
         </Button>
-        <button
-          className='bg-red-500 text-white py-2 px-4 rounded'
-          onClick={() => handleDownloadPdf()}
-        >
-          {t('Orders.downloadPdf')}
-        </button>
+        <Can permission={permissions.orderBooks.downloadReport}>
+          <button
+            className='bg-red-500 text-white py-2 px-4 rounded'
+            onClick={() => handleDownloadPdf()}
+          >
+            {t('Orders.downloadPdf')}
+          </button>
+        </Can>
         <div className='font-semibold'>
           {t('Orders.booksTotalPrice')} : {totalBooksPrice ?? '-'}
           {/* {t('Orders.booksTotalPrice')} : {totalAmount.toLocaleString()} */}

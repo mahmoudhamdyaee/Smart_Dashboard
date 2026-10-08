@@ -13,6 +13,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CircularProgress } from "@/components/ui/progress";
 import CommonLabel from "@/components/CommonLabel";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function AdvanceModal({
   isOpen,
@@ -149,22 +151,24 @@ export default function AdvanceModal({
             dir={locale === "ar" ? "rtl" : "ltr"}
             className="pt-4 flex gap-2"
           >
-            <Button type="submit" disabled={submitting}>
-              {submitting ? (
-                <>
-                  <CircularProgress
-                    value="50"
-                    color="primary"
-                    loading
-                    size="xs"
-                    className="w-4 h-4 mr-2 rtl:ml-2 rtl:mr-0"
-                  />
-                  {t("settlements.advances.submitting") || "جاري الحفظ..."}
-                </>
-              ) : (
-                t("settlements.advances.save") || "حفظ السلفة"
-              )}
-            </Button>
+            <Can permission={permissions.teachersSettlement.advance}>
+              <Button type="submit" disabled={submitting}>
+                {submitting ? (
+                  <>
+                    <CircularProgress
+                      value="50"
+                      color="primary"
+                      loading
+                      size="xs"
+                      className="w-4 h-4 mr-2 rtl:ml-2 rtl:mr-0"
+                    />
+                    {t("settlements.advances.submitting") || "جاري الحفظ..."}
+                  </>
+                ) : (
+                  t("settlements.advances.save") || "حفظ السلفة"
+                )}
+              </Button>
+            </Can>
             <Button
               type="button"
               variant="outline"

@@ -17,6 +17,8 @@ import BackendSearchSelect from "@/components/ui/backend-search-select";
 import { useDebounce } from "@/hooks/useDebounce";
 import PaymentModal from "./PaymentModal";
 import StudentPackageSubscription from "./components/StudentPackageSubscription";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function SubscribeStudentForm() {
   const {
@@ -1097,21 +1099,23 @@ export default function SubscribeStudentForm() {
           {/* Submit (only for course, non-interactive package, and online teacher bookings) */}
           {!isInteractivePackage && (
             <div className="col-span-2">
-              <Button type="submit" className="min-w-[115px] dark:text-white">
-                {loading ? (
-                  <div>
-                    <CircularProgress
-                      value="50"
-                      color="dark"
-                      loading
-                      size="xs"
-                      className="w-8 h-8"
-                    />
-                  </div>
-                ) : (
-                  t("Students.StoreStudents.subscribe")
-                )}
-              </Button>
+              <Can permission={permissions.students.subscribe}>
+                <Button type="submit" className="min-w-[115px] dark:text-white">
+                  {loading ? (
+                    <div>
+                      <CircularProgress
+                        value="50"
+                        color="dark"
+                        loading
+                        size="xs"
+                        className="w-8 h-8"
+                      />
+                    </div>
+                  ) : (
+                    t("Students.StoreStudents.subscribe")
+                  )}
+                </Button>
+              </Can>
             </div>
           )}
         </div>

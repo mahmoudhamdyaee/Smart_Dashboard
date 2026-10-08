@@ -6,6 +6,9 @@ import { Icon } from "@iconify/react";
 import { useRouter } from "next/navigation";
 import BooksTable from "./BooksTable";
 
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
+
 export default function ShowGrades({ params, searchParams }) {
   const t = useTranslations();
   const locale = useLocale();
@@ -18,19 +21,21 @@ export default function ShowGrades({ params, searchParams }) {
         <div className="text-2xl font-medium text-default-800">
           {searchParams?.title}
         </div>
-        <Button
-          onClick={() =>
-            router.push(
-              `/${locale}/add-book?grade_id=${id}&title=${encodeURIComponent(
-                searchParams?.title || ""
-              )}`
-            )
-          }
-          className="flex items-center gap-2"
-        >
-          <Icon icon="heroicons:plus" className="h-5 w-5" />
-          {t("Books.StoreBooks.title")}
-        </Button>
+        <Can permission={permissions.books.create}>
+          <Button
+            onClick={() =>
+              router.push(
+                `/${locale}/add-book?grade_id=${id}&title=${encodeURIComponent(
+                  searchParams?.title || ""
+                )}`
+              )
+            }
+            className="flex items-center gap-2"
+          >
+            <Icon icon="heroicons:plus" className="h-5 w-5" />
+            {t("Books.StoreBooks.title")}
+          </Button>
+        </Can>
       </div>
       <BooksTable locale={locale} />
     </section>

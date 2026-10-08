@@ -10,6 +10,8 @@ import { useEffect, useState } from "react";
 import { useBookSolutionHook } from "../hooks/useBookSolutionHook";
 import Select from "react-select";
 import { ToastContainer } from "react-toastify";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function StoreBookSolutionsForm() {
   const {
@@ -262,19 +264,21 @@ export default function StoreBookSolutionsForm() {
 
         {/* Submit */}
         <div>
-          <Button type="submit" className="min-w-[115px]">
-            {loading ? (
-              <CircularProgress
-                value="50"
-                color="dark"
-                loading
-                size="xs"
-                className="w-8 h-8"
-              />
-            ) : (
-              t("BookSolutions.StoreExams.update")
-            )}
-          </Button>
+          <Can permission={permissions.bookSolutions.create}>
+            <Button type="submit" className="min-w-[115px]">
+              {loading ? (
+                <CircularProgress
+                  value="50"
+                  color="dark"
+                  loading
+                  size="xs"
+                  className="w-8 h-8"
+                />
+              ) : (
+                t("BookSolutions.StoreExams.update")
+              )}
+            </Button>
+          </Can>
         </div>
       </div>
       <ToastContainer />

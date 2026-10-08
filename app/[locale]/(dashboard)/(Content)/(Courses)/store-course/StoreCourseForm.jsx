@@ -10,6 +10,8 @@ import { useStoreCourseHook } from "../hooks/useStoreCourseHook";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useSearchParams } from "next/navigation";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function StoreCourseForm() {
   const {
@@ -291,21 +293,23 @@ export default function StoreCourseForm() {
 
         {/* Submit Button */}
         <div className="col-span-2">
-          <Button type="submit" className="min-w-[115px]">
-            {loading ? (
-              <div>
-                <CircularProgress
-                  value="50"
-                  color="dark"
-                  loading
-                  size="xs"
-                  className="w-8 h-8"
-                />
-              </div>
-            ) : (
-              t("Courses.StoreCourses.submit")
-            )}
-          </Button>
+          <Can permission={permissions.courses.create}>
+            <Button type="submit" className="min-w-[115px]">
+              {loading ? (
+                <div>
+                  <CircularProgress
+                    value="50"
+                    color="dark"
+                    loading
+                    size="xs"
+                    className="w-8 h-8"
+                  />
+                </div>
+              ) : (
+                t("Courses.StoreCourses.submit")
+              )}
+            </Button>
+          </Can>
         </div>
       </div>
       <ToastContainer />

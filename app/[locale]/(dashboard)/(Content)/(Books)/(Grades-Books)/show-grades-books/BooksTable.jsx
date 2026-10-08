@@ -26,10 +26,13 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "react-toastify/dist/ReactToastify.css";
 import { useBooksHook } from "../hooks/useBooksHook";
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function BooksTable() {
   const { data, loading, toggleBookStatus } = useBooksHook();
   const t = useTranslations();
+  const { can } = useCan();
   const columns = [
     {
       key: "Title",
@@ -39,17 +42,15 @@ export default function BooksTable() {
       key: "Descriprion",
       label: t("Grades.table.Desc"),
     },
-
-    {
-      key: "action",
+    can(permissions.books.toggleAll) && {
+      key: "toggle",
       label: t("Grades.table.toggle"),
     },
-
-    {
+    can(permissions.books.view) && {
       key: "action",
       label: t("Grades.table.action"),
     },
-  ];
+  ].filter(Boolean);
 
   const router = useRouter();
   return (
@@ -97,58 +98,64 @@ export default function BooksTable() {
                   </div>
                 </TableCell>
 
-                <TableCell className="ltr:pr-5 rtl:pl-5">
-                  <div className="px-4 py-2">
-                    <Button
-                      onClick={() => {
-                        toggleBookStatus(item.id);
-                        // console.log("Button clicked for ID:", item.id);
-                      }}
-                      className={`px-4 py-2 text-white rounded-md hover:bg-opacity-80 ${
-                        item.books_active
-                          ? "bg-green-500 text-white"
-                          : "bg-gray-500 text-white"
-                      }`}
-                    >
-                      {item.books_active
-                        ? t("Grades.table.active")
-                        : t("Grades.table.inactive")}
-                    </Button>
-                  </div>
-                </TableCell>
-
-                <TableCell className="ltr:pr-5 rtl:pl-5">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
+                {can(permissions.books.toggleAll) && (
+                  <TableCell className="ltr:pr-5 rtl:pl-5">
+                    <div className="px-4 py-2">
                       <Button
-                        size="icon"
-                        color="secondary"
-                        className=" h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground  "
+                        onClick={() => {
+                          toggleBookStatus(item.id);
+                          // console.log("Button clicked for ID:", item.id);
+                        }}
+                        className={`px-4 py-2 text-white rounded-md hover:bg-opacity-80 ${
+                          item.books_active
+                            ? "bg-green-500 text-white"
+                            : "bg-gray-500 text-white"
+                        }`}
                       >
-                        <Icon
-                          icon="heroicons:ellipsis-horizontal"
-                          className=" h-6 w-6 "
-                        />
+                        {item.books_active
+                          ? t("Grades.table.active")
+                          : t("Grades.table.inactive")}
                       </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" avoidCollisions>
-                      <DropdownMenuLabel>
-                        {t("Grades.table.ActionCenter.title")}
-                      </DropdownMenuLabel>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem
-                        onClick={() =>
-                          router.push(
-                            `show-books/${item.id}?title=${item?.name}`
-                          )
-                        }
-                      >
-                        <Icon icon="heroicons:eye" className="h-4 w-4 mx-2" />
-                        {t("Grades.table.ActionCenter.books")}
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </TableCell>
+                    </div>
+                  </TableCell>
+                )}
+
+                {can(permissions.books.view) && (
+                  <TableCell className="ltr:pr-5 rtl:pl-5">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          size="icon"
+                          color="secondary"
+                          className=" h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground  "
+                        >
+                          <Icon
+                            icon="heroicons:ellipsis-horizontal"
+                            className=" h-6 w-6 "
+                          />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" avoidCollisions>
+                        <DropdownMenuLabel>
+                          {t("Grades.table.ActionCenter.title")}
+                        </DropdownMenuLabel>
+                        <DropdownMenuSeparator />
+                        <Can permission={permissions.books.view}>
+                          <DropdownMenuItem
+                            onClick={() =>
+                              router.push(
+                                `show-books/${item.id}?title=${item?.name}`
+                              )
+                            }
+                          >
+                            <Icon icon="heroicons:eye" className="h-4 w-4 mx-2" />
+                            {t("Grades.table.ActionCenter.books")}
+                          </DropdownMenuItem>
+                        </Can>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                )}
               </TableRow>
             ))
           )}

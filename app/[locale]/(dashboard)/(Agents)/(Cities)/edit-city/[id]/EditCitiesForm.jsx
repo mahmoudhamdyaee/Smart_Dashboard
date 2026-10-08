@@ -11,6 +11,8 @@ import { useParams } from "next/navigation";
 import { useCitiesHook } from "../../hooks/useCitiesHook";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function EditCitiesForm() {
   const {
@@ -121,21 +123,23 @@ export default function EditCitiesForm() {
 
         {/* Submit */}
         <div className="col-span-2">
-          <Button type="submit" className="min-w-[115px]">
-            {loading ? (
-              <div>
-                <CircularProgress
-                  value="50"
-                  color="dark"
-                  loading
-                  size="xs"
-                  className="w-8 h-8"
-                />
-              </div>
-            ) : (
-              t("Cities.EditCities.title")
-            )}
-          </Button>
+          <Can permission={permissions.cities.update}>
+            <Button type="submit" className="min-w-[115px]">
+              {loading ? (
+                <div>
+                  <CircularProgress
+                    value="50"
+                    color="dark"
+                    loading
+                    size="xs"
+                    className="w-8 h-8"
+                  />
+                </div>
+              ) : (
+                t("Cities.EditCities.title")
+              )}
+            </Button>
+          </Can>
         </div>
       </div>
       <ToastContainer />

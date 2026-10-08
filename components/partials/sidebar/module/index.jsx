@@ -17,9 +17,10 @@ import MenuOverlayPortal from "./MenuOverlayPortal";
 import { ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTranslations } from "next-intl";
-import { SessionProvider } from "next-auth/react";
+import { useCan } from "@/components/auth/Can";
+import { getRequiredRoutePermission } from "@/src/permissions/routes";
 
-const ModuleSidebar = ({ trans, session }) => {
+const ModuleSidebar = ({ trans }) => {
   const t = useTranslations();
   const rawMenus = menusConfig?.sidebarNav?.modern || [];
   const { subMenu, setSubmenu, collapsed, setCollapsed, sidebarBg } =
@@ -93,43 +94,56 @@ const ModuleSidebar = ({ trans, session }) => {
     setSubmenu(false);
     setCollapsed(false);
   }
-  const filterMenus = (menus, session) => {
-    const userPermissions =
-      session?.roles?.flatMap((role) =>
-        role.permissions.map((permission) => permission.name)
-      ) || [];
+  const { can, canAny, permissions } = useCan();
+  const checkPerm = can;
+  const checkAnyPerm = canAny;
 
-    const hasPermission = (menuPermissions) => {
-      return menuPermissions.some((permission) =>
-        userPermissions.includes(permission.name)
-      );
-    };
+  const isItemPermitted = (item) => {
+    if (item.permission) {
+      return checkPerm(item.permission);
+    }
+    if (item.permissions && Array.isArray(item.permissions) && item.permissions.length > 0) {
+      const permNames = item.permissions.map((p) => (typeof p === "string" ? p : p.name));
+      return checkAnyPerm(permNames);
+    }
+    if (item.href) {
+      const required = getRequiredRoutePermission(item.href);
+      if (!required) return true;
+      if (Array.isArray(required)) return checkAnyPerm(required);
+      return checkPerm(required);
+    }
+    return true;
+  };
 
-    const filterMenuItems = (items) => {
-      return items
-        .map((item) => {
-          if (item.child) {
-            item.child = filterMenuItems(item.child);
-          }
+  const filterMenuItems = (items) => {
+    if (!items || !Array.isArray(items)) return [];
+    return items
+      .map((item) => {
+        const itemCopy = { ...item };
 
-          // If permissions array is not present or is empty, allow the item
-          const permissionsExist =
-            item.permissions && item.permissions.length > 0;
+        if (itemCopy.child && itemCopy.child.length > 0) {
+          const visibleChildren = filterMenuItems(itemCopy.child);
+          if (visibleChildren.length === 0) return null;
+          itemCopy.child = visibleChildren;
+          return itemCopy;
+        }
 
-          return !permissionsExist || hasPermission(item.permissions)
-            ? item
-            : null;
-        })
-        .filter(Boolean); // Remove null entries
-    };
+        if (itemCopy.nested && itemCopy.nested.length > 0) {
+          const visibleNested = filterMenuItems(itemCopy.nested);
+          if (visibleNested.length === 0) return null;
+          itemCopy.nested = visibleNested;
+          return itemCopy;
+        }
 
-    const filteredMenus = filterMenuItems(menus);
-    setMenus(filteredMenus);
+        return isItemPermitted(itemCopy) ? itemCopy : null;
+      })
+      .filter(Boolean);
   };
 
   useEffect(() => {
-    filterMenus(rawMenus, session);
-  }, [session]);
+    const filteredMenus = filterMenuItems(rawMenus);
+    setMenus(filteredMenus);
+  }, [permissions, rawMenus]);
 
   useEffect(() => {
     let isMenuMatched = false;
@@ -214,15 +228,13 @@ const ModuleSidebar = ({ trans, session }) => {
                 </div>
               ))}
           </ScrollArea>
-          <SessionProvider>
-            <FooterMenu />
-          </SessionProvider>
+          <FooterMenu />
         </div>
         {/* end small menu */}
 
         <div
           className={cn(
-            "border-default-200 pointer-events-auto relative z-10 flex flex-col h-full w-[228px] border-r  bg-card   transition-all duration-300",
+            "border-default-200 pointer-events-auto relative z-10 flex flex-col h-full w-[328px] rtl:w-[228px] border-r  bg-card   transition-all duration-300",
             {
               "rtl:translate-x-[calc(100%_+_72px)] translate-x-[calc(-100%_-_72px)]":
                 collapsed || subMenu,

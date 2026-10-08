@@ -29,6 +29,8 @@ import { useCoursesHook } from "../../hooks/useCoursesHook";
 import { Switch } from "@/components/ui/switch";
 import { useParams } from "next/navigation";
 import { useEffect } from "react";
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function CoursesTable({ locale }) {
   const { id } = useParams();
@@ -36,18 +38,19 @@ export default function CoursesTable({ locale }) {
 
   const { data, loading, handleToggle, getData } = useCoursesHook();
   const t = useTranslations();
+  const { can } = useCan();
   const columns = [
     {
       key: "Title",
       label: t("Courses.table.title"),
     },
 
-    {
+    can(permissions.onlineCourses.toggle) && {
       key: "action",
       label: t("Courses.table.toggle"),
     },
    
-  ];
+  ].filter(Boolean);
 
   const router = useRouter();
 
@@ -87,22 +90,24 @@ export default function CoursesTable({ locale }) {
                   {item.name}
                 </TableCell>
 
-                <TableCell className="ltr:pr-5 rtl:pl-5">
-                  <div className="px-4 py-2">
-                    <Button
-                      onClick={() => handleToggle(item.id)}
-                      className={
-                        item.is_active
-                          ? "bg-green-500 text-white"
-                          : "bg-gray-500 text-white"
-                      }
-                    >
-                      {item.is_active
-                        ? t("Courses.status.active")
-                        : t("Courses.status.inactive")}
-                    </Button>
-                  </div>
-                </TableCell>
+                {can(permissions.onlineCourses.toggle) && (
+                  <TableCell className="ltr:pr-5 rtl:pl-5">
+                    <div className="px-4 py-2">
+                      <Button
+                        onClick={() => handleToggle(item.id)}
+                        className={
+                          item.is_active
+                            ? "bg-green-500 text-white"
+                            : "bg-gray-500 text-white"
+                        }
+                      >
+                        {item.is_active
+                          ? t("Courses.status.active")
+                          : t("Courses.status.inactive")}
+                      </Button>
+                    </div>
+                  </TableCell>
+                )}
 
               </TableRow>
             ))

@@ -10,6 +10,8 @@ import { useParams } from "next/navigation";
 import { usePrivateSubjectsHook } from "../../hooks/usePrivateSubjectsHook";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function EditPrivateClassForm({ currentData }) {
   const {
@@ -130,21 +132,23 @@ export default function EditPrivateClassForm({ currentData }) {
         </div>
 
         {/* Submit */}
-        <div className="col-span-2">
-          <Button type="submit" className="min-w-[115px]">
-            {loading ? (
-              <CircularProgress
-                value="50"
-                color="dark"
-                loading
-                size="xs"
-                className="w-8 h-8"
-              />
-            ) : (
-              t("PrivateSubjects.edit.submit")
-            )}
-          </Button>
-        </div>
+        <Can permission={permissions.privateCourses.update}>
+          <div className="col-span-2">
+            <Button type="submit" className="min-w-[115px]">
+              {loading ? (
+                <CircularProgress
+                  value="50"
+                  color="dark"
+                  loading
+                  size="xs"
+                  className="w-8 h-8"
+                />
+              ) : (
+                t("PrivateSubjects.edit.submit")
+              )}
+            </Button>
+          </div>
+        </Can>
       </div>
       <ToastContainer />
     </form>

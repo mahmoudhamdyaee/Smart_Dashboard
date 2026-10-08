@@ -38,8 +38,11 @@ import UpdateBookingDialog from "./UpdateBookingDialog";
 import ChangeScheduleDialog from "./ChangeScheduleDialog";
 import { useLiveClassToken } from "@/app/[locale]/(dashboard)/(Content)/(OnlinePackage)/hooks/useLiveClassToken";
 import { Switch } from "@/components/ui/switch";
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function ReservationsTable({ reservationsHook }) {
+  const { can, canAny } = useCan();
   const {
     data,
     loading,
@@ -122,19 +125,24 @@ export default function ReservationsTable({ reservationsHook }) {
     //   key: "platform_profit",
     //   label: t("Reservations.table.platformProfit"),
     // },
-    {
+    can(permissions.meetings.generateToken) && {
       key: "url",
       label: t("OnlinePackageBookings.view.url"),
     },
-    {
+
+    can(permissions.bookings.recordVideo) && {
       key: "record_video",
       label: t("Reservations.table.recordVideo"),
     },
-    {
+    canAny([
+      permissions.recordings.view,
+      permissions.bookings.updateTime,
+      permissions.bookings.updateUrls,
+    ]) && {
       key: "actions",
       label: t("Reservations.table.actions"),
     },
-  ];
+  ].filter(Boolean);
 
   // Reset page to 1 on search
   useEffect(() => {
@@ -312,101 +320,126 @@ export default function ReservationsTable({ reservationsHook }) {
                 {/* <TableCell className="font-medium text-card-foreground/80">
                   {item.platform_profit ?? 0}
                 </TableCell> */}
-                <TableCell className="font-medium text-card-foreground/80">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => handleMeetingClick(item.id, "individual")}
-                    disabled={loadingItemId === item.id}
-                    className="flex items-center gap-2"
-                  >
-                    {loadingItemId === item.id ? (
-                      <CircularProgress
-                        value="50"
-                        color="primary"
-                        loading
-                        size="xs"
-                        className="w-4 h-4"
-                      />
-                    ) : (
-                      <ExternalLink className="w-4 h-4" />
-                    )}
-                    {t("OnlinePackageBookings.view.url")}
-                  </Button>
-                </TableCell>
-
-                <TableCell className="font-medium text-card-foreground/80">
-                  <div className="flex items-center gap-2">
-                    <Switch
+                <Can permission={permissions.meetings.generateToken}>
+                  <TableCell className="font-medium text-card-foreground/80">
+                    <Button
+                      variant="outline"
                       size="sm"
-                      disabled={togglingRecordVideoId === item.id}
-                      checked={Boolean(item.record_video)}
-                      onCheckedChange={(checked) =>
-                        handleToggleRecordVideo(item.id, checked)
-                      }
-                      title={t("Reservations.table.recordVideoNote")}
-                    />
-                    <span className="text-xs text-muted-foreground whitespace-nowrap">
-                      {item.record_video
-                        ? t("Reservations.table.videoAndAudio")
-                        : t("Reservations.table.audioOnly")}
-                    </span>
-                  </div>
-                </TableCell>
+                      onClick={() => handleMeetingClick(item.id, "individual")}
+                      disabled={loadingItemId === item.id}
+                      className="flex items-center gap-2"
+                    >
+                      {loadingItemId === item.id ? (
+                        <CircularProgress
+                          value="50"
+                          color="primary"
+                          loading
+                          size="xs"
+                          className="w-4 h-4"
+                        />
+                      ) : (
+                        <ExternalLink className="w-4 h-4" />
+                      )}
+                      {t("OnlinePackageBookings.view.url")}
+                    </Button>
+                  </TableCell>
+                </Can>
 
-                <TableCell className="text-card-foreground/80">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button
-                        size="icon"
-                        color="secondary"
-                        className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
-                      >
-                        <Icon
-                          icon="heroicons:ellipsis-horizontal"
-                          className="h-6 w-6"
-                        />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" avoidCollisions>
-                      <DropdownMenuLabel>
-                        {t("Reservations.table.ActionCenter.title")}
-                      </DropdownMenuLabel>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem
-                        className="cursor-pointer"
-                        onClick={() =>
-                          router.push(
-                            `/${locale}/show-online-reservations/${item.id}/recordings`,
-                          )
+                <Can permission={permissions.bookings.recordVideo}>
+                  <TableCell className="font-medium text-card-foreground/80">
+                    <div className="flex items-center gap-2">
+                      <Switch
+                        size="sm"
+                        disabled={togglingRecordVideoId === item.id}
+                        checked={Boolean(item.record_video)}
+                        onCheckedChange={(checked) =>
+                          handleToggleRecordVideo(item.id, checked)
                         }
-                      >
-                        <Icon
-                          icon="heroicons:video-camera"
-                          className="h-4 w-4 mx-2"
-                        />
-                        {t("OnlinePackageBookings.view.recordingsTitle")}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        className="cursor-pointer"
-                        onClick={() => handleOpenScheduleDialog(item)}
-                      >
-                        <Icon icon="heroicons:clock" className="h-4 w-4 mx-2" />
-                        {t("Reservations.table.ActionCenter.changeSchedule")}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        className="cursor-pointer"
-                        onClick={() => handleOpenDialog(item)}
-                      >
-                        <Icon
-                          icon="heroicons:pencil"
-                          className="h-4 w-4 mx-2"
-                        />
-                        {t("Reservations.table.ActionCenter.updateUrlTeacher")}
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </TableCell>
+                        title={t("Reservations.table.recordVideoNote")}
+                      />
+                      <span className="text-xs text-muted-foreground whitespace-nowrap">
+                        {item.record_video
+                          ? t("Reservations.table.videoAndAudio")
+                          : t("Reservations.table.audioOnly")}
+                      </span>
+                    </div>
+                  </TableCell>
+                </Can>
+
+                <Can
+                  any={[
+                    permissions.recordings.view,
+                    permissions.bookings.updateTime,
+                    permissions.bookings.updateUrls,
+                  ]}
+                >
+                  <TableCell className="text-card-foreground/80">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          size="icon"
+                          color="secondary"
+                          className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
+                        >
+                          <Icon
+                            icon="heroicons:ellipsis-horizontal"
+                            className="h-6 w-6"
+                          />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" avoidCollisions>
+                        <DropdownMenuLabel>
+                          {t("Reservations.table.ActionCenter.title")}
+                        </DropdownMenuLabel>
+                        <DropdownMenuSeparator />
+                        <Can permission={permissions.recordings.view}>
+                          <DropdownMenuItem
+                            className="cursor-pointer"
+                            onClick={() =>
+                              router.push(
+                                `/${locale}/show-online-reservations/${item.id}/recordings`,
+                              )
+                            }
+                          >
+                            <Icon
+                              icon="heroicons:video-camera"
+                              className="h-4 w-4 mx-2"
+                            />
+                            {t("OnlinePackageBookings.view.recordingsTitle")}
+                          </DropdownMenuItem>
+                        </Can>
+                        <Can permission={permissions.bookings.updateTime}>
+                          <DropdownMenuItem
+                            className="cursor-pointer"
+                            onClick={() => handleOpenScheduleDialog(item)}
+                          >
+                            <Icon
+                              icon="heroicons:clock"
+                              className="h-4 w-4 mx-2"
+                            />
+                            {t(
+                              "Reservations.table.ActionCenter.changeSchedule",
+                            )}
+                          </DropdownMenuItem>
+                        </Can>
+                        <Can permission={permissions.bookings.updateUrls}>
+                          <DropdownMenuItem
+                            className="cursor-pointer"
+                            onClick={() => handleOpenDialog(item)}
+                          >
+                            <Icon
+                              icon="heroicons:pencil"
+                              className="h-4 w-4 mx-2"
+                            />
+                            {t(
+                              "Reservations.table.ActionCenter.updateUrlTeacher",
+                            )}
+                          </DropdownMenuItem>
+                        </Can>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                </Can>
               </TableRow>
             ))
           )}

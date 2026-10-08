@@ -29,6 +29,8 @@ import { useBooksHook } from "../../hooks/useBooksHook";
 import { Switch } from "@/components/ui/switch";
 import { useParams } from "next/navigation";
 import { useEffect } from "react";
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function BooksTable({ locale }) {
   const { id } = useParams();
@@ -37,13 +39,14 @@ export default function BooksTable({ locale }) {
   // console.log("This is data", data);
 
   const t = useTranslations();
+  const { can } = useCan();
   const columns = [
     {
       key: "Title",
       label: t("Books.table.title"),
     },
 
-    {
+    can(permissions.books.toggle) && {
       key: "action",
       label: t("Courses.table.toggle"),
     },
@@ -63,11 +66,11 @@ export default function BooksTable({ locale }) {
       key: "TeacherProfit",
       label: t("Books.table.teacher_profit"),
     },
-    {
+    can(permissions.books.update) && {
       key: "action",
       label: t("Books.table.action"),
     },
-  ];
+  ].filter(Boolean);
 
   const router = useRouter();
 
@@ -107,22 +110,24 @@ export default function BooksTable({ locale }) {
                   {item.title}
                 </TableCell>
 
-                <TableCell className="ltr:pr-5 rtl:pl-5">
-                  <div className="px-4 py-2">
-                    <Button
-                      onClick={() => handleToggle(item.id)}
-                      className={
-                        item.is_active
-                          ? "bg-green-500 text-white"
-                          : "bg-gray-500 text-white"
-                      }
-                    >
-                      {item.is_active
-                        ? t("Courses.status.active")
-                        : t("Courses.status.inactive")}
-                    </Button>
-                  </div>
-                </TableCell>
+                {can(permissions.books.toggle) && (
+                  <TableCell className="ltr:pr-5 rtl:pl-5">
+                    <div className="px-4 py-2">
+                      <Button
+                        onClick={() => handleToggle(item.id)}
+                        className={
+                          item.is_active
+                            ? "bg-green-500 text-white"
+                            : "bg-gray-500 text-white"
+                        }
+                      >
+                        {item.is_active
+                          ? t("Courses.status.active")
+                          : t("Courses.status.inactive")}
+                      </Button>
+                    </div>
+                  </TableCell>
+                )}
                 <TableCell className="font-medium  text-card-foreground/80">
                   {item.teacher_name || t("Books.table.nullTeacher")}
                 </TableCell>
@@ -135,41 +140,45 @@ export default function BooksTable({ locale }) {
                 <TableCell className="font-medium  text-card-foreground/80">
                   {item.teacher_profit || t("Books.table.nullTeacher")}
                 </TableCell>
-                <TableCell className="ltr:pr-5 rtl:pl-5">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button
-                        size="icon"
-                        color="secondary"
-                        className=" h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground  "
-                      >
-                        <Icon
-                          icon="heroicons:ellipsis-horizontal"
-                          className=" h-6 w-6 "
-                        />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" avoidCollisions>
-                      <DropdownMenuLabel>
-                        {t("Books.table.ActionCenter.title")}
-                      </DropdownMenuLabel>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem
-                        onClick={() =>
-                          router.push(
-                            `/${locale}/edit-book/${item.id}?book=${item.title}&grade_id=${id}`
-                          )
-                        }
-                      >
-                        <Icon
-                          icon="heroicons:pencil"
-                          className=" h-4 w-4 mx-2 "
-                        />
-                        {t("Books.table.ActionCenter.edit")}
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </TableCell>
+                {can(permissions.books.update) && (
+                  <TableCell className="ltr:pr-5 rtl:pl-5">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          size="icon"
+                          color="secondary"
+                          className=" h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground  "
+                        >
+                          <Icon
+                            icon="heroicons:ellipsis-horizontal"
+                            className=" h-6 w-6 "
+                          />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" avoidCollisions>
+                        <DropdownMenuLabel>
+                          {t("Books.table.ActionCenter.title")}
+                        </DropdownMenuLabel>
+                        <DropdownMenuSeparator />
+                        <Can permission={permissions.books.update}>
+                          <DropdownMenuItem
+                            onClick={() =>
+                              router.push(
+                                `/${locale}/edit-book/${item.id}?book=${item.title}&grade_id=${id}`
+                              )
+                            }
+                          >
+                            <Icon
+                              icon="heroicons:pencil"
+                              className=" h-4 w-4 mx-2 "
+                            />
+                            {t("Books.table.ActionCenter.edit")}
+                          </DropdownMenuItem>
+                        </Can>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                )}
               </TableRow>
             ))
           )}

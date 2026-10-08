@@ -11,6 +11,8 @@ import { useSuperTeachersHook } from "../hooks/useSuperTeachersHook";
 import Select from "react-select";
 import { Icon } from "@iconify/react";
 import { ToastContainer } from "react-toastify";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function StoreSuperTeacherForm() {
   const {
@@ -538,19 +540,21 @@ export default function StoreSuperTeacherForm() {
 
         {/* Submit */}
         <div className="col-span-2">
-          <Button type="submit" className="min-w-[115px]" disabled={loading}>
-            {loading ? (
-              <CircularProgress
-                value="50"
-                color="dark"
-                loading
-                size="xs"
-                className="w-8 h-8"
-              />
-            ) : (
-              t("SuperTeachers.form.submitSave")
-            )}
-          </Button>
+          <Can permission={permissions.teachersRecorded.create}>
+            <Button type="submit" className="min-w-[115px]" disabled={loading}>
+              {loading ? (
+                <CircularProgress
+                  value="50"
+                  color="dark"
+                  loading
+                  size="xs"
+                  className="w-8 h-8"
+                />
+              ) : (
+                t("SuperTeachers.form.submitSave")
+              )}
+            </Button>
+          </Can>
         </div>
       </div>
       <ToastContainer />

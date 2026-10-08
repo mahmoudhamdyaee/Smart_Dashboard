@@ -1,9 +1,8 @@
 import React from "react";
-import { cn, isLocationMatch, translate } from "@/lib/utils";
+import { cn, isLocationMatch } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
-import { ChevronRight, ChevronLeft } from "lucide-react";
-import { useThemeStore } from "@/store";
+import { ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 function NavLink({ childItem, locationName, trans }) {
@@ -14,14 +13,14 @@ function NavLink({ childItem, locationName, trans }) {
     <Link
       href={`/${t("locale")}/${href}`}
       className={cn(
-        "flex  font-medium  text-sm capitalize px-[10px] py-3 gap-3 rounded-md cursor-pointer",
+        "flex rtl:flex-row-reverse font-medium  text-sm capitalize px-[10px] py-3 gap-3 rounded-md cursor-pointer",
         {
           "bg-primary text-primary-foreground": isLocationMatch(
             href,
-            locationName
+            locationName,
           ),
           " text-default-600": !isLocationMatch(href, locationName),
-        }
+        },
       )}
     >
       {icon && (
@@ -29,7 +28,7 @@ function NavLink({ childItem, locationName, trans }) {
           <childItem.icon className=" h-5 w-5" />
         </span>
       )}
-      <div className="flex-grow truncate">{t(`sideLinks.${title}`)}</div>
+      <div className="truncate">{t(`sideLinks.${title}`)}</div>
       {badge && <Badge className="rounded h-min ">{badge}</Badge>}
     </Link>
   );
@@ -44,7 +43,6 @@ const MenuItem = ({
   trans,
 }) => {
   const { icon, title } = childItem;
-  const { isRtl } = useThemeStore();
 
   const t = useTranslations();
 
@@ -52,21 +50,21 @@ const MenuItem = ({
     <div>
       {childItem?.nested ? (
         <div
-          className={cn("flex items-center gap-3 px-[10px] py-3 rounded-md ", {
+          className={cn("flex rtl:flex-row-reverse items-center gap-3 px-[10px] py-3 rounded-md ", {
             "bg-primary  text-primary-foreground": nestedIndex === index,
             "  text-default-600": nestedIndex !== index,
           })}
         >
           <div
             className={cn(
-              "flex  font-medium  text-sm capitalize  gap-3 cursor-pointer flex-1 "
+              "flex rtl:flex-row-reverse font-medium  text-sm capitalize  gap-3 cursor-pointer flex-1 ",
             )}
             onClick={() => toggleNested(index)}
           >
             <span className="inline-flex items-center  flex-grow-0">
               <childItem.icon className=" h-5 w-5" />
             </span>
-            <span className="flex-grow truncate">
+            <span className="truncate">
               {t(`sideLinks.${title}`)}
             </span>
           </div>
@@ -75,16 +73,12 @@ const MenuItem = ({
               className={cn(
                 "flex-none transition-all duration-200 text-default-500 ",
                 {
-                  " transform rotate-90   text-primary-foreground":
+                  " transform rotate-90 rtl:-rotate-90  text-primary-foreground":
                     nestedIndex === index,
-                }
+                },
               )}
             >
-              {isRtl ? (
-                <ChevronLeft className="w-3.5 h-3.5 " />
-              ) : (
-                <ChevronRight className="w-3.5 h-3.5 " />
-              )}
+                <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
             </div>
           )}
         </div>

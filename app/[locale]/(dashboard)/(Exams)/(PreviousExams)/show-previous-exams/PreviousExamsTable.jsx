@@ -30,8 +30,11 @@ import { Label } from "@/components/ui/label";
 import { Controller, useForm } from "react-hook-form";
 import Select from "react-select";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function PreviousExamsTable() {
+  const { canAny } = useCan();
   const {
     data,
     deleteData,
@@ -85,11 +88,14 @@ export default function PreviousExamsTable() {
       key: "ExamLink",
       label: t("PreviousExams.table.previous_unsolved"),
     },
-    {
+    canAny([
+      permissions.previousExams.update,
+      permissions.previousExams.delete,
+    ]) && {
       key: "Action",
       label: t("PreviousExams.table.action"),
     },
-  ];
+  ].filter(Boolean);
 
   return (
     <div>
@@ -137,17 +143,19 @@ export default function PreviousExamsTable() {
           )}
         </div>
 
-        <div className="flex justify-end w-[30%]">
-          {" "}
-          {/* MATCHED width */}
-          <Button
-            color="destructive"
-            className="font-semibold w-full"
-            onClick={deleteAllPreviousExams}
-          >
-            {t("card.delete")}
-          </Button>
-        </div>
+        <Can permission={permissions.previousExams.delete}>
+          <div className="flex justify-end w-[30%]">
+            {" "}
+            {/* MATCHED width */}
+            <Button
+              color="destructive"
+              className="font-semibold w-full"
+              onClick={deleteAllPreviousExams}
+            >
+              {t("card.delete")}
+            </Button>
+          </div>
+        </Can>
       </div>
       <Card>
         <Table>
@@ -212,61 +220,72 @@ export default function PreviousExamsTable() {
                     )}
                   </TableCell>
 
-                  <TableCell className="ltr:pr-5 rtl:pl-5">
-                    {deletingId === item.id ? (
-                      <div>
-                        <CircularProgress
-                          value="50"
-                          color="primary"
-                          loading
-                          size="xs"
-                          className="w-8 h-8"
-                        />
-                      </div>
-                    ) : (
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button
-                            size="icon"
-                            color="secondary"
-                            className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
-                          >
-                            <Icon
-                              icon="heroicons:ellipsis-horizontal"
-                              className="h-6 w-6"
-                            />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" avoidCollisions>
-                          <DropdownMenuLabel>
-                            {t("PreviousExams.table.ActionCenter.title")}
-                          </DropdownMenuLabel>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem
-                            onClick={() =>
-                              router.push(`edit-previous-exam/${item.id}`)
-                            }
-                          >
-                            <Icon
-                              icon="heroicons:pencil"
-                              className="h-4 w-4 mx-2"
-                            />
-                            {t("PreviousExams.table.ActionCenter.edit")}
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => {
-                            setDeletedData(item);
-                            setIsDeleteDialogOpen(true);
-                          }}>
-                            <Icon
-                              icon="heroicons:trash"
-                              className="h-4 w-4 mx-2"
-                            />
-                            {t("PreviousExams.table.ActionCenter.delete")}
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    )}
-                  </TableCell>
+                  <Can
+                    any={[
+                      permissions.previousExams.update,
+                      permissions.previousExams.delete,
+                    ]}
+                  >
+                    <TableCell className="ltr:pr-5 rtl:pl-5">
+                      {deletingId === item.id ? (
+                        <div>
+                          <CircularProgress
+                            value="50"
+                            color="primary"
+                            loading
+                            size="xs"
+                            className="w-8 h-8"
+                          />
+                        </div>
+                      ) : (
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button
+                              size="icon"
+                              color="secondary"
+                              className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
+                            >
+                              <Icon
+                                icon="heroicons:ellipsis-horizontal"
+                                className="h-6 w-6"
+                              />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" avoidCollisions>
+                            <DropdownMenuLabel>
+                              {t("PreviousExams.table.ActionCenter.title")}
+                            </DropdownMenuLabel>
+                            <DropdownMenuSeparator />
+                            <Can permission={permissions.previousExams.update}>
+                              <DropdownMenuItem
+                                onClick={() =>
+                                  router.push(`edit-previous-exam/${item.id}`)
+                                }
+                              >
+                                <Icon
+                                  icon="heroicons:pencil"
+                                  className="h-4 w-4 mx-2"
+                                />
+                                {t("PreviousExams.table.ActionCenter.edit")}
+                              </DropdownMenuItem>
+                            </Can>
+                            <Can permission={permissions.previousExams.delete}>
+                              <DropdownMenuItem onClick={() => {
+                                setDeletedData(item);
+                                setIsDeleteDialogOpen(true);
+                              }}>
+                                <Icon
+                                  icon="heroicons:trash"
+                                  className="h-4 w-4 mx-2"
+                                />
+                                {t("PreviousExams.table.ActionCenter.delete")}
+                              </DropdownMenuItem>
+                            </Can>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      )}
+                    </TableCell>
+                  </Can>
                 </TableRow>
               ))
             )}

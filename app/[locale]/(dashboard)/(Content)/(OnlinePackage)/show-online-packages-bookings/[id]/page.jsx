@@ -30,11 +30,14 @@ import { CircularProgress } from "@/components/ui/progress";
 import UpdatingTeacher from "./UpdatingTeacher";
 import { useLiveClassToken } from "../../hooks/useLiveClassToken";
 import { Switch } from "@/components/ui/switch";
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function ShowOnlinePackageBooking({ params }) {
   const { id } = params;
   const t = useTranslations();
   const router = useRouter();
+  const { can, canAny } = useCan();
   const [page, setPage] = useState(1);
   const [isEditTeacher, setIsEditTeacher] = useState(false);
   const [loadingItemId, setLoadingItemId] = useState(null);
@@ -90,10 +93,23 @@ export default function ShowOnlinePackageBooking({ params }) {
     { key: "teacher", label: t("OnlinePackageBookings.view.TeacherName") },
     { key: "from_time", label: t("OnlinePackageBookings.view.fromTime") },
     { key: "to_time", label: t("OnlinePackageBookings.view.toTime") },
-    { key: "url", label: t("OnlinePackageBookings.view.url") },
-    { key: "record_video", label: t("OnlinePackageBookings.view.recordVideo") },
-    { key: "action", label: t("OnlinePackageBookings.view.action") },
-  ];
+    can(permissions.meetings.generateToken) && {
+      key: "url",
+      label: t("OnlinePackageBookings.view.url"),
+    },
+
+    can(permissions.onlinePackageBookings.recordVideo) && {
+      key: "record_video",
+      label: t("OnlinePackageBookings.view.recordVideo"),
+    },
+    canAny([
+      permissions.recordings.view,
+      permissions.onlinePackageBookings.updateItem,
+    ]) && {
+      key: "action",
+      label: t("OnlinePackageBookings.view.action"),
+    },
+  ].filter(Boolean);
 
   return (
     <section className="py-6">
@@ -188,105 +204,127 @@ export default function ShowOnlinePackageBooking({ params }) {
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.to_time}
                   </TableCell>
-                  <TableCell className="font-medium text-card-foreground/80">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() =>
-                        handleMeetingClick(item.id, "package_item")
-                      }
-                      disabled={loadingItemId === item.id}
-                      className="flex items-center gap-2"
-                    >
-                      {loadingItemId === item.id ? (
-                        <CircularProgress
-                          value="50"
-                          color="primary"
-                          loading
-                          size="xs"
-                          className="w-4 h-4"
-                        />
-                      ) : (
-                        <ExternalLink className="w-4 h-4" />
-                      )}
-                      {t("OnlinePackageBookings.view.url")}
-                    </Button>
-                  </TableCell>
-                  <TableCell className="font-medium text-card-foreground/80">
-                    <div className="flex items-center gap-2">
-                      <Switch
+                  <Can
+                    permission={permissions.meetings.generateToken}
+                  >
+                    <TableCell className="font-medium text-card-foreground/80">
+                      <Button
+                        variant="outline"
                         size="sm"
-                        disabled={togglingVideoItemId === item.id}
-                        checked={Boolean(item.record_video)}
-                        onCheckedChange={(checked) =>
-                          handleToggleItemRecordVideo(item.id, checked)
+                        onClick={() =>
+                          handleMeetingClick(item.id, "package_item")
                         }
-                        title={t("OnlinePackageBookings.view.recordVideoNote")}
-                      />
-                      <span className="text-xs text-muted-foreground whitespace-nowrap">
-                        {item.record_video
-                          ? t("OnlinePackageBookings.view.videoAndAudio")
-                          : t("OnlinePackageBookings.view.audioOnly")}
-                      </span>
-                    </div>
-                  </TableCell>
-                  <TableCell className="ltr:pr-5 rtl:pl-5">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button
-                          size="icon"
-                          color="secondary"
-                          className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
-                        >
-                          <Icon
-                            icon="heroicons:ellipsis-horizontal"
-                            className="h-6 w-6"
+                        disabled={loadingItemId === item.id}
+                        className="flex items-center gap-2"
+                      >
+                        {loadingItemId === item.id ? (
+                          <CircularProgress
+                            value="50"
+                            color="primary"
+                            loading
+                            size="xs"
+                            className="w-4 h-4"
                           />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end" avoidCollisions>
-                        <DropdownMenuLabel>
-                          {t("OnlinePackage.table.ActionCenter.title")}
-                        </DropdownMenuLabel>
-                        <DropdownMenuSeparator />
-
-                        <DropdownMenuItem
-                          onClick={() =>
-                            router.push(
-                              `/${t(
-                                "locale",
-                              )}/show-online-packages-bookings/${id}/recordings/${item.id}`,
-                            )
+                        ) : (
+                          <ExternalLink className="w-4 h-4" />
+                        )}
+                        {t("OnlinePackageBookings.view.url")}
+                      </Button>
+                    </TableCell>
+                  </Can>
+                  {can(permissions.onlinePackageBookings.recordVideo) && (
+                    <TableCell className="font-medium text-card-foreground/80">
+                      <div className="flex items-center gap-2">
+                        <Switch
+                          size="sm"
+                          disabled={togglingVideoItemId === item.id}
+                          checked={Boolean(item.record_video)}
+                          onCheckedChange={(checked) =>
+                            handleToggleItemRecordVideo(item.id, checked)
                           }
-                        >
-                          <Icon
-                            icon="heroicons:video-camera"
-                            className="h-4 w-4 mx-2"
-                          />
-                          {t("OnlinePackageBookings.view.recordingsTitle") ||
-                            "Recordings"}
-                        </DropdownMenuItem>
+                          title={t(
+                            "OnlinePackageBookings.view.recordVideoNote",
+                          )}
+                        />
+                        <span className="text-xs text-muted-foreground whitespace-nowrap">
+                          {item.record_video
+                            ? t("OnlinePackageBookings.view.videoAndAudio")
+                            : t("OnlinePackageBookings.view.audioOnly")}
+                        </span>
+                      </div>
+                    </TableCell>
+                  )}
+                  {canAny([
+                    permissions.recordings.view,
+                    permissions.onlinePackageBookings.updateItem,
+                  ]) && (
+                    <TableCell className="ltr:pr-5 rtl:pl-5">
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            size="icon"
+                            color="secondary"
+                            className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
+                          >
+                            <Icon
+                              icon="heroicons:ellipsis-horizontal"
+                              className="h-6 w-6"
+                            />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end" avoidCollisions>
+                          <DropdownMenuLabel>
+                            {t("OnlinePackage.table.ActionCenter.title")}
+                          </DropdownMenuLabel>
+                          <DropdownMenuSeparator />
 
-                        <DropdownMenuItem
-                          onClick={() =>
-                            router.push(
-                              `/${t(
-                                "locale",
-                              )}/show-online-packages-bookings/${id}/edit-schedule/${
-                                item.id
-                              }`,
-                            )
-                          }
-                        >
-                          <Icon
-                            icon="heroicons:calendar"
-                            className="h-4 w-4 mx-2"
-                          />
-                          {t("OnlinePackageBookings.view.editSchedule")}
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </TableCell>
+                          <Can permission={permissions.recordings.view}>
+                            <DropdownMenuItem
+                              onClick={() =>
+                                router.push(
+                                  `/${t(
+                                    "locale",
+                                  )}/show-online-packages-bookings/${id}/recordings/${item.id}`,
+                                )
+                              }
+                            >
+                              <Icon
+                                icon="heroicons:video-camera"
+                                className="h-4 w-4 mx-2"
+                              />
+                              {t(
+                                "OnlinePackageBookings.view.recordingsTitle",
+                              ) || "Recordings"}
+                            </DropdownMenuItem>
+                          </Can>
+
+                          <Can
+                            permission={
+                              permissions.onlinePackageBookings.updateItem
+                            }
+                          >
+                            <DropdownMenuItem
+                              onClick={() =>
+                                router.push(
+                                  `/${t(
+                                    "locale",
+                                  )}/show-online-packages-bookings/${id}/edit-schedule/${
+                                    item.id
+                                  }`,
+                                )
+                              }
+                            >
+                              <Icon
+                                icon="heroicons:calendar"
+                                className="h-4 w-4 mx-2"
+                              />
+                              {t("OnlinePackageBookings.view.editSchedule")}
+                            </DropdownMenuItem>
+                          </Can>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </TableCell>
+                  )}
                 </TableRow>
               ))
             )}

@@ -26,8 +26,11 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "react-toastify/dist/ReactToastify.css";
 import { useAgentsHook } from "../hooks/useAgentsHook";
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function AgentsStorageTable() {
+  const { canAny } = useCan();
   const { data, loading } = useAgentsHook();
   const t = useTranslations();
   const columns = [
@@ -51,11 +54,11 @@ export default function AgentsStorageTable() {
       key: "Cities",
       label: t("Agents.table.cities"),
     },
-    {
+    canAny([permissions.mandubs.update]) && {
       key: "action",
       label: t("Agents.table.action"),
     },
-  ];
+  ].filter(Boolean);
 
   const router = useRouter();
   return (
@@ -150,37 +153,39 @@ export default function AgentsStorageTable() {
                 </TableCell>
 
                 {/* Actions */}
-                <TableCell className="ltr:pr-5 rtl:pl-5">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button
-                        size="icon"
-                        color="secondary"
-                        className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
-                      >
-                        <Icon
-                          icon="heroicons:ellipsis-horizontal"
-                          className="h-6 w-6"
-                        />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" avoidCollisions>
-                      <DropdownMenuLabel>
-                        {t("Agents.table.ActionCenter.title")}
-                      </DropdownMenuLabel>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem
-                        onClick={() => router.push(`show-storage/${item.id}`)}
-                      >
-                        <Icon
-                          icon="heroicons:pencil"
-                          className="h-4 w-4 mx-2"
-                        />
-                        {t("Agents.table.ActionCenter.showStorage")}
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </TableCell>
+                <Can permission={permissions.mandubs.update}>
+                  <TableCell className="ltr:pr-5 rtl:pl-5">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          size="icon"
+                          color="secondary"
+                          className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
+                        >
+                          <Icon
+                            icon="heroicons:ellipsis-horizontal"
+                            className="h-6 w-6"
+                          />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" avoidCollisions>
+                        <DropdownMenuLabel>
+                          {t("Agents.table.ActionCenter.title")}
+                        </DropdownMenuLabel>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem
+                          onClick={() => router.push(`show-storage/${item.id}`)}
+                        >
+                          <Icon
+                            icon="heroicons:pencil"
+                            className="h-4 w-4 mx-2"
+                          />
+                          {t("Agents.table.ActionCenter.showStorage")}
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                </Can>
               </TableRow>
             ))
           )}

@@ -14,6 +14,8 @@ import { Input } from "@/components/ui/input";
 import { CircularProgress } from "@/components/ui/progress";
 import CommonLabel from "@/components/CommonLabel";
 import { convertTo24Hour } from "@/app/[locale]/(dashboard)/(Users)/(Students)/(Students)/subscribe-student/[id]/lib/subscribeStudentHelpers";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 // Calculate end_time by adding hours to start_time (HH:mm)
 function calculateEndTime(startStr, hoursNum) {
@@ -152,22 +154,24 @@ export default function ChangeScheduleDialog({
           </div>
 
           <DialogFooter dir={locale === "ar" ? "rtl" : "ltr"} className="pt-4">
-            <Button type="submit" disabled={updating}>
-              {updating ? (
-                <>
-                  <CircularProgress
-                    value="50"
-                    color="primary"
-                    loading
-                    size="xs"
-                    className="w-4 h-4 mr-2 rtl:ml-2 rtl:mr-0"
-                  />
-                  {t("Reservations.scheduleDialog.updating")}
-                </>
-              ) : (
-                t("Reservations.scheduleDialog.save")
-              )}
-            </Button>
+            <Can permission={permissions.bookings.updateTime}>
+              <Button type="submit" disabled={updating}>
+                {updating ? (
+                  <>
+                    <CircularProgress
+                      value="50"
+                      color="primary"
+                      loading
+                      size="xs"
+                      className="w-4 h-4 mr-2 rtl:ml-2 rtl:mr-0"
+                    />
+                    {t("Reservations.scheduleDialog.updating")}
+                  </>
+                ) : (
+                  t("Reservations.scheduleDialog.save")
+                )}
+              </Button>
+            </Can>
             <Button
               type="button"
               variant="outline"

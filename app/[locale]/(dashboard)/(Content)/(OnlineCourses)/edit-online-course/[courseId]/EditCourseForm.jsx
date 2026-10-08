@@ -16,6 +16,8 @@ import "react-toastify/dist/ReactToastify.css";
 
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function EditCourseForm({ grade }) {
   const {
@@ -109,19 +111,21 @@ export default function EditCourseForm({ grade }) {
 
         {/* Submit */}
         <div className="col-span-2">
-          <Button type="submit" className="min-w-[115px]">
-            {loading ? (
-              <CircularProgress
-                value="50"
-                color="dark"
-                loading
-                size="xs"
-                className="w-8 h-8"
-              />
-            ) : (
-              t("Courses.EditCourses.submit")
-            )}
-          </Button>
+          <Can permission={permissions.onlineCourses.update}>
+            <Button type="submit" className="min-w-[115px]">
+              {loading ? (
+                <CircularProgress
+                  value="50"
+                  color="dark"
+                  loading
+                  size="xs"
+                  className="w-8 h-8"
+                />
+              ) : (
+                t("Courses.EditCourses.submit")
+              )}
+            </Button>
+          </Can>
         </div>
       </div>
       <ToastContainer />

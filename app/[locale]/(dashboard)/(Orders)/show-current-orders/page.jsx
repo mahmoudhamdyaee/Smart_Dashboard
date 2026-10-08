@@ -32,8 +32,11 @@ import {
 } from "@/components/ui/popover";
 import Select from "react-select";
 import { useForm, Controller } from "react-hook-form";
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function CurrentOrdersTable() {
+  const { canAny } = useCan();
   const [data, setData] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -51,6 +54,7 @@ export default function CurrentOrdersTable() {
   // Search States
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
+  const token = localStorage.getItem("token");
 
   // React Hook Form
   const {
@@ -72,7 +76,6 @@ export default function CurrentOrdersTable() {
 
   // fetch data
   const fetchData = async (mandubId = null, page = 1) => {
-    const token = localStorage.getItem("token");
     setLoading(true);
 
     try {
@@ -104,7 +107,6 @@ export default function CurrentOrdersTable() {
   };
 
   const handleDelete = async () => {
-    const token = localStorage.getItem("token");
 
     try {
       const res = await fetch(
@@ -136,6 +138,7 @@ export default function CurrentOrdersTable() {
           headers: {
             "Accept-Language": locale,
             Accept: "application/json",
+            Authorization: `Bearer ${token}`,
           },
         },
       );
@@ -208,8 +211,11 @@ export default function CurrentOrdersTable() {
     // { key: "Time", label: t("Orders.current.table.time") },
     { key: "Source", label: t("Orders.details.source") },
     { key: "Details", label: t("Orders.new.details") },
-    { key: "Action", label: t("Orders.current.table.action") },
-  ];
+    canAny([permissions.orderBooks.cancel]) && {
+      key: "Action",
+      label: t("Orders.current.table.action"),
+    },
+  ].filter(Boolean);
 
   // Pass the entire order object to the modal
   const openDetailsModal = (order) => {
@@ -381,35 +387,39 @@ export default function CurrentOrdersTable() {
                       {t("Orders.new.details")}
                     </Button>
                   </TableCell>
-                  <TableCell className="ltr:pr-5 rtl:pl-5">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button
-                          size="icon"
-                          color="secondary"
-                          className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
-                        >
-                          <Icon
-                            icon="heroicons:ellipsis-horizontal"
-                            className="h-6 w-6"
-                          />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end" avoidCollisions>
-                        <DropdownMenuLabel>
-                          {t("Orders.current.table.ActionCenter.title")}
-                        </DropdownMenuLabel>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem onClick={() => openModal(req.id)}>
-                          <Icon
-                            icon="heroicons:trash"
-                            className="h-4 w-4 mx-2"
-                          />
-                          {t("Orders.table.cancel")}
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </TableCell>
+                  <Can permission={permissions.orderBooks.cancel}>
+                    <TableCell className="ltr:pr-5 rtl:pl-5">
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            size="icon"
+                            color="secondary"
+                            className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
+                          >
+                            <Icon
+                              icon="heroicons:ellipsis-horizontal"
+                              className="h-6 w-6"
+                            />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end" avoidCollisions>
+                          <DropdownMenuLabel>
+                            {t("Orders.current.table.ActionCenter.title")}
+                          </DropdownMenuLabel>
+                          <DropdownMenuSeparator />
+                          <Can permission={permissions.orderBooks.cancel}>
+                            <DropdownMenuItem onClick={() => openModal(req.id)}>
+                              <Icon
+                                icon="heroicons:trash"
+                                className="h-4 w-4 mx-2"
+                              />
+                              {t("Orders.table.cancel")}
+                            </DropdownMenuItem>
+                          </Can>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </TableCell>
+                  </Can>
                 </TableRow>
               ))
             ) : (
@@ -629,9 +639,11 @@ export default function CurrentOrdersTable() {
             </h2>
             <p>{t("Orders.current.table.modal.message")}</p>
             <div className="flex justify-center mt-4">
-              <Button color="destructive" onClick={handleDelete}>
-                {t("Orders.current.table.modal.yes")}
-              </Button>
+              <Can permission={permissions.orderBooks.cancel}>
+                <Button color="destructive" onClick={handleDelete}>
+                  {t("Orders.current.table.modal.yes")}
+                </Button>
+              </Can>
               <Button color="secondary" onClick={closeModal}>
                 {t("Orders.current.table.modal.no")}
               </Button>

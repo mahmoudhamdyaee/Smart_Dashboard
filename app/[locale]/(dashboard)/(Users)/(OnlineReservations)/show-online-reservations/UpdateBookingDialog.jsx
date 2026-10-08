@@ -12,6 +12,8 @@ import BackendSearchSelect from "@/components/ui/backend-search-select";
 import { useTranslations } from "next-intl";
 import { useState, useEffect } from "react";
 import { useDebounce } from "@/hooks/useDebounce";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function UpdateBookingDialog({
   isOpen,
@@ -78,15 +80,17 @@ export default function UpdateBookingDialog({
             </label>
             <div className="flex items-center gap-2">
               {selectedTeacherId && (
-                <Button
-                  variant="destructive"
-                  onClick={() => {
-                    setSelectedTeacherId(null);
-                  }}
-                  disabled={updating}
-                >
-                  {t("Reservations.dialog.removeTeacher")}
-                </Button>
+                <Can permission={permissions.bookings.updateUrls}>
+                  <Button
+                    variant="destructive"
+                    onClick={() => {
+                      setSelectedTeacherId(null);
+                    }}
+                    disabled={updating}
+                  >
+                    {t("Reservations.dialog.removeTeacher")}
+                  </Button>
+                </Can>
               )}
               <BackendSearchSelect
                 label="Teacher"
@@ -105,22 +109,24 @@ export default function UpdateBookingDialog({
         </div>
 
         <DialogFooter dir="rtl" className="flex gap-2">
-          <Button onClick={handleUpdate} disabled={updating}>
-            {updating ? (
-              <>
-                <CircularProgress
-                  value="50"
-                  color="primary"
-                  loading
-                  size="xs"
-                  className="w-4 h-4 mr-2"
-                />
-                {t("Reservations.dialog.updating")}
-              </>
-            ) : (
-              t("Reservations.dialog.update")
-            )}
-          </Button>
+          <Can permission={permissions.bookings.updateUrls}>
+            <Button onClick={handleUpdate} disabled={updating}>
+              {updating ? (
+                <>
+                  <CircularProgress
+                    value="50"
+                    color="primary"
+                    loading
+                    size="xs"
+                    className="w-4 h-4 mr-2"
+                  />
+                  {t("Reservations.dialog.updating")}
+                </>
+              ) : (
+                t("Reservations.dialog.update")
+              )}
+            </Button>
+          </Can>
           <Button variant="outline" onClick={onClose} disabled={updating}>
             {t("Reservations.dialog.cancel")}
           </Button>

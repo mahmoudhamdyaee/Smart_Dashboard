@@ -11,7 +11,8 @@ import { useSettingsHook } from "./hooks/useSettingsHook";
 import { formatDateForInput } from "@/lib/utils";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import "react-toastify/dist/ReactToastify.css";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function Settings() {
   const {
@@ -23,13 +24,17 @@ export default function Settings() {
   } = useForm();
   const t = useTranslations();
 
-  const { data, EditData, loading } = useSettingsHook();
+  const { data, EditData, loading,getData } = useSettingsHook();
 
   const [lightLogoPreview, setLightLogoPreview] = useState(null);
   const [darkLogoPreview, setDarkLogopreview] = useState(null);
 
   const light_logo = watch("light_logo");
   const dark_logo = watch("dark_logo");
+  
+  useEffect(() => {
+    getData();
+  }, []);
 
   useEffect(() => {
     if (light_logo && light_logo.length > 0) {
@@ -403,21 +408,23 @@ export default function Settings() {
             }
 
             <div className="col-span-2">
-              <Button type="submit" className="min-w-[115px]">
-                {loading ? (
-                  <div>
-                    <CircularProgress
-                      value="50"
-                      color="dark"
-                      loading
-                      size="xs"
-                      className="w-8 h-8"
-                    />
-                  </div>
-                ) : (
-                  t("Settings.update.title")
-                )}
-              </Button>
+              <Can permission={permissions.settings.update}>
+                <Button type="submit" className="min-w-[115px]">
+                  {loading ? (
+                    <div>
+                      <CircularProgress
+                        value="50"
+                        color="dark"
+                        loading
+                        size="xs"
+                        className="w-8 h-8"
+                      />
+                    </div>
+                  ) : (
+                    t("Settings.update.title")
+                  )}
+                </Button>
+              </Can>
             </div>
           </div>
         </form>

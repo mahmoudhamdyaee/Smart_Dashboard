@@ -16,6 +16,8 @@ import BackendSearchSelect from "@/components/ui/backend-search-select";
 import { useDebounce } from "@/hooks/useDebounce";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function EditOnlineTeacher() {
   const {
@@ -696,19 +698,21 @@ export default function EditOnlineTeacher() {
 
         {/* Submit */}
         <div className="col-span-2">
-          <Button type="submit" className="min-w-[115px]" disabled={loading}>
-            {loading ? (
-              <CircularProgress
-                value="50"
-                color="dark"
-                loading
-                size="xs"
-                className="w-8 h-8"
-              />
-            ) : (
-              t("onlineTeacher.EditSuperTeachers.title")
-            )}
-          </Button>
+          <Can permission={permissions.teachersOnline.update}>
+            <Button type="submit" className="min-w-[115px]" disabled={loading}>
+              {loading ? (
+                <CircularProgress
+                  value="50"
+                  color="dark"
+                  loading
+                  size="xs"
+                  className="w-8 h-8"
+                />
+              ) : (
+                t("onlineTeacher.EditSuperTeachers.title")
+              )}
+            </Button>
+          </Can>
         </div>
       </div>
       <ToastContainer />

@@ -15,6 +15,8 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function EditPackageForm() {
   const {
@@ -438,20 +440,41 @@ export default function EditPackageForm() {
         </div>
 
         {/* Submit */}
-        <div className="col-span-2">
-          <Button type="submit" className="min-w-[115px]">
-            {loading ? (
-              <CircularProgress
-                value="50"
-                loading
-                size="xs"
-                className="w-8 h-8"
-              />
-            ) : (
-              t("Packages.EditPackages.title")
-            )}
-          </Button>
-        </div>
+        <Can
+          permission={
+            currentData?.type === "Course"
+              ? permissions.packagesCourse.update
+              : currentData?.type === "Book"
+              ? permissions.packagesBook.update
+              : currentData?.type === "Diamond"
+              ? permissions.packagesDiamond.update
+              : undefined
+          }
+          any={
+            !currentData?.type
+              ? [
+                  permissions.packagesCourse.update,
+                  permissions.packagesBook.update,
+                  permissions.packagesDiamond.update,
+                ]
+              : undefined
+          }
+        >
+          <div className="col-span-2">
+            <Button type="submit" className="min-w-[115px]">
+              {loading ? (
+                <CircularProgress
+                  value="50"
+                  loading
+                  size="xs"
+                  className="w-8 h-8"
+                />
+              ) : (
+                t("Packages.EditPackages.title")
+              )}
+            </Button>
+          </div>
+        </Can>
       </div>
       <ToastContainer />
     </form>

@@ -23,6 +23,8 @@ import { useTranslations } from "next-intl";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useEffect } from "react";
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function NotificationTable({
   notifications,
@@ -31,6 +33,7 @@ export default function NotificationTable({
   getNotifications,
   deleteNotification,
 }) {
+  const { canAny } = useCan();
   const t = useTranslations();
 
   useEffect(() => {
@@ -42,8 +45,11 @@ export default function NotificationTable({
     { key: "body", label: t("Notifications.table.message") },
     { key: "type", label: t("Notifications.table.type") },
     { key: "date", label: t("Notifications.table.date") },
-    { key: "action", label: t("Notifications.table.action") },
-  ];
+    canAny([permissions.notifications.delete]) && {
+      key: "action",
+      label: t("Notifications.table.action"),
+    },
+  ].filter(Boolean);
 
   return (
     <>
@@ -95,47 +101,51 @@ export default function NotificationTable({
                     {item.date}
                   </TableCell>
 
-                  <TableCell className="ltr:pr-5 rtl:pl-5">
-                        {deletingNotificationId === item.id ? (
-                      <div>
-                        <CircularProgress
-                          value="50"
-                          color="primary"
-                          loading
-                          size="xs"
-                          className="w-8 h-8"
-                        />
-                      </div>
-                    ) : (
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button
-                            size="icon"
-                            color="secondary"
-                            className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
-                          >
-                            <Icon
-                              icon="heroicons:ellipsis-horizontal"
-                              className="h-6 w-6"
-                            />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" avoidCollisions>
-                          <DropdownMenuLabel>
-                            {t("Notifications.table.ActionCenter.title")}
-                          </DropdownMenuLabel>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem onClick={() => deleteNotification(item.id)}>
-                            <Icon
-                              icon="heroicons:trash"
-                              className="h-4 w-4 mx-2"
-                            />
-                            {t("Notifications.table.ActionCenter.delete")}
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    )}
-                  </TableCell>
+                  <Can permission={permissions.notifications.delete}>
+                    <TableCell className="ltr:pr-5 rtl:pl-5">
+                      {deletingNotificationId === item.id ? (
+                        <div>
+                          <CircularProgress
+                            value="50"
+                            color="primary"
+                            loading
+                            size="xs"
+                            className="w-8 h-8"
+                          />
+                        </div>
+                      ) : (
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button
+                              size="icon"
+                              color="secondary"
+                              className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
+                            >
+                              <Icon
+                                icon="heroicons:ellipsis-horizontal"
+                                className="h-6 w-6"
+                              />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" avoidCollisions>
+                            <DropdownMenuLabel>
+                              {t("Notifications.table.ActionCenter.title")}
+                            </DropdownMenuLabel>
+                            <DropdownMenuSeparator />
+                            <Can permission={permissions.notifications.delete}>
+                              <DropdownMenuItem onClick={() => deleteNotification(item.id)}>
+                                <Icon
+                                  icon="heroicons:trash"
+                                  className="h-4 w-4 mx-2"
+                                />
+                                {t("Notifications.table.ActionCenter.delete")}
+                              </DropdownMenuItem>
+                            </Can>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      )}
+                    </TableCell>
+                  </Can>
                 </TableRow>
               ))
             )}

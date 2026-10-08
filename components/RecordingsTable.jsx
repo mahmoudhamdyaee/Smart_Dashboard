@@ -15,6 +15,8 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Play, Video, Music, FileText, Trash2 } from "lucide-react";
 import TranscriptModal from "@/components/TranscriptModal";
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function RecordingsTable({
   recordings = [],
@@ -29,9 +31,16 @@ export default function RecordingsTable({
   downloadRecordingTranscript,
 }) {
   const t = useTranslations();
+  const { canAny } = useCan();
   const [transcriptModalOpen, setTranscriptModalOpen] = useState(false);
   const [transcriptText, setTranscriptText] = useState("");
   const [transcriptLoading, setTranscriptLoading] = useState(false);
+
+  const hasActions = canAny([
+    permissions.recordings.view,
+    permissions.recordings.download,
+    permissions.recordings.delete,
+  ]);
 
   const handleFetchTranscript = async (recordingId) => {
     setTranscriptModalOpen(true);
@@ -44,7 +53,12 @@ export default function RecordingsTable({
     setTranscriptLoading(false);
   };
 
-  const totalCols = (showType ? 1 : 0) + 1 + (haveParticipants ? 2 : 0) + 3;
+  const totalCols =
+    (showType ? 1 : 0) +
+    1 +
+    (haveParticipants ? 2 : 0) +
+    2 +
+    (hasActions ? 1 : 0);
 
   return (
     <>
@@ -61,7 +75,9 @@ export default function RecordingsTable({
             )}
             <TableHead>{t("AllRecordings.table.date")}</TableHead>
             <TableHead>{t("AllRecordings.table.duration")}</TableHead>
-            <TableHead>{t("AllRecordings.table.actions")}</TableHead>
+            {hasActions && (
+              <TableHead>{t("AllRecordings.table.actions")}</TableHead>
+            )}
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -137,68 +153,80 @@ export default function RecordingsTable({
                 <TableCell className="font-medium text-card-foreground/80">
                   {item.duration_human || "---"}
                 </TableCell>
-                <TableCell>
-                  <div className="flex items-center justify-end gap-2">
-                    <Button
-                      variant={
-                        item.status === "completed" ? "default" : "outline"
-                      }
-                      size="sm"
-                      disabled={item.status !== "completed"}
-                      onClick={() => onPlay && onPlay(item)}
-                      className="flex items-center gap-1 text-xs"
-                      title={t("OnlinePackageBookings.view.play")}
-                    >
-                      <Play className="w-4 h-4" />
-                      {t("OnlinePackageBookings.view.play")}
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      disabled={item.status !== "completed"}
-                      onClick={() =>
-                        downloadRecordingVideo &&
-                        downloadRecordingVideo(item.id)
-                      }
-                      className="flex items-center text-xs p-2"
-                      title={t("AllRecordings.downloadVideo")}
-                    >
-                      <Video className="w-4 h-4" />
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      disabled={item.status !== "completed"}
-                      onClick={() =>
-                        downloadRecordingAudio &&
-                        downloadRecordingAudio(item.id)
-                      }
-                      className="flex items-center text-xs p-2"
-                      title={t("AllRecordings.downloadAudio")}
-                    >
-                      <Music className="w-4 h-4" />
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      disabled={item.status !== "completed"}
-                      onClick={() => handleFetchTranscript(item.id)}
-                      className="flex items-center text-xs p-2"
-                      title={t("AllRecordings.downloadTranscript")}
-                    >
-                      <FileText className="w-4 h-4" />
-                    </Button>
-                    <Button
-                      color="destructive"
-                      size="sm"
-                      onClick={() => onDelete && onDelete(item)}
-                      className="flex items-center text-xs p-2"
-                      title={t("AdminMeetings.deleteDialog.confirm")}
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </Button>
-                  </div>
-                </TableCell>
+                {hasActions && (
+                  <TableCell>
+                    <div className="flex items-center justify-end gap-2">
+                      <Can permission={permissions.recordings.view}>
+                        <Button
+                          variant={
+                            item.status === "completed" ? "default" : "outline"
+                          }
+                          size="sm"
+                          disabled={item.status !== "completed"}
+                          onClick={() => onPlay && onPlay(item)}
+                          className="flex items-center gap-1 text-xs"
+                          title={t("OnlinePackageBookings.view.play")}
+                        >
+                          <Play className="w-4 h-4" />
+                          {t("OnlinePackageBookings.view.play")}
+                        </Button>
+                      </Can>
+                      <Can permission={permissions.recordings.download}>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          disabled={item.status !== "completed"}
+                          onClick={() =>
+                            downloadRecordingVideo &&
+                            downloadRecordingVideo(item.id)
+                          }
+                          className="flex items-center text-xs p-2"
+                          title={t("AllRecordings.downloadVideo")}
+                        >
+                          <Video className="w-4 h-4" />
+                        </Button>
+                      </Can>
+                      <Can permission={permissions.recordings.download}>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          disabled={item.status !== "completed"}
+                          onClick={() =>
+                            downloadRecordingAudio &&
+                            downloadRecordingAudio(item.id)
+                          }
+                          className="flex items-center text-xs p-2"
+                          title={t("AllRecordings.downloadAudio")}
+                        >
+                          <Music className="w-4 h-4" />
+                        </Button>
+                      </Can>
+                      <Can permission={permissions.recordings.download}>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          disabled={item.status !== "completed"}
+                          onClick={() => handleFetchTranscript(item.id)}
+                          className="flex items-center text-xs p-2"
+                          title={t("AllRecordings.downloadTranscript")}
+                        >
+                          <FileText className="w-4 h-4" />
+                        </Button>
+                      </Can>
+                      <Can permission={permissions.recordings.delete}>
+                        <Button
+                          color="destructive"
+                          size="sm"
+                          onClick={() => onDelete && onDelete(item)}
+                          className="flex items-center text-xs p-2"
+                          title={t("AdminMeetings.deleteDialog.confirm")}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </Can>
+                    </div>
+                  </TableCell>
+                )}
               </TableRow>
             ))
           )}

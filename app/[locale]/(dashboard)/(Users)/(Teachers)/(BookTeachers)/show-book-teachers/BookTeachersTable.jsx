@@ -27,8 +27,11 @@ import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { useBookTeachersHook } from '../hooks/useBookTeachersHook';
 import DeleteConfirmationDialog from '@/components/delete-confirmation-dialog';
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function BookTeachersTable() {
+  const { canAny } = useCan();
   const { data, deleteData, loading, deletingId } = useBookTeachersHook();
   const t = useTranslations();
   const locale = useLocale();
@@ -46,8 +49,11 @@ export default function BookTeachersTable() {
     { key: 'Courses', label: t('Teachers.table.courses') },
     { key: 'phone', label: t('BookTeachers.table.phone') },
     { key: 'Password', label: t('Teachers.table.password') },
-    { key: 'Action', label: t('Teachers.table.action') },
-  ];
+    canAny([
+      permissions.teachersBook.update,
+      permissions.teachersBook.delete,
+    ]) && { key: 'Action', label: t('Teachers.table.action') },
+  ].filter(Boolean);
 
   const router = useRouter();
   return (
@@ -98,63 +104,74 @@ export default function BookTeachersTable() {
                 <TableCell className='font-medium'>{item.phone}</TableCell>
                 <TableCell className='font-medium'>{item.password}</TableCell>
 
-                <TableCell className='ltr:pr-5 rtl:pl-5'>
-                  {deletingId === item.id ? (
-                    <div>
-                      <CircularProgress
-                        value='50'
-                        color='primary'
-                        loading
-                        size='xs'
-                        className='w-8 h-8'
-                      />
-                    </div>
-                  ) : (
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button
-                          size='icon'
-                          color='secondary'
-                          className='h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground'
-                        >
-                          <Icon
-                            icon='heroicons:ellipsis-horizontal'
-                            className='h-6 w-6'
-                          />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align='end' avoidCollisions>
-                        <DropdownMenuLabel>
-                          {t('BookTeachers.table.ActionCenter.title')}
-                        </DropdownMenuLabel>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem
-                          onClick={() =>
-                            router.push(`edit-book-teacher/${item.id}`)
-                          }
-                        >
-                          <Icon
-                            icon='heroicons:pencil'
-                            className='h-4 w-4 mx-2'
-                          />
-                          {t('BookTeachers.table.ActionCenter.edit')}
-                        </DropdownMenuItem>
-                        <DropdownMenuItem
-                          onClick={() => {
-                            setDeletedData(item);
-                            setIsDeleteDialogOpen(true);
-                          }}
-                        >
-                          <Icon
-                            icon='heroicons:trash'
-                            className='h-4 w-4 mx-2'
-                          />
-                          {t('BookTeachers.table.ActionCenter.delete')}
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  )}
-                </TableCell>
+                <Can
+                  any={[
+                    permissions.teachersBook.update,
+                    permissions.teachersBook.delete,
+                  ]}
+                >
+                  <TableCell className='ltr:pr-5 rtl:pl-5'>
+                    {deletingId === item.id ? (
+                      <div>
+                        <CircularProgress
+                          value='50'
+                          color='primary'
+                          loading
+                          size='xs'
+                          className='w-8 h-8'
+                        />
+                      </div>
+                    ) : (
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            size='icon'
+                            color='secondary'
+                            className='h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground'
+                          >
+                            <Icon
+                              icon='heroicons:ellipsis-horizontal'
+                              className='h-6 w-6'
+                            />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align='end' avoidCollisions>
+                          <DropdownMenuLabel>
+                            {t('BookTeachers.table.ActionCenter.title')}
+                          </DropdownMenuLabel>
+                          <DropdownMenuSeparator />
+                          <Can permission={permissions.teachersBook.update}>
+                            <DropdownMenuItem
+                              onClick={() =>
+                                router.push(`edit-book-teacher/${item.id}`)
+                              }
+                            >
+                              <Icon
+                                icon='heroicons:pencil'
+                                className='h-4 w-4 mx-2'
+                              />
+                              {t('BookTeachers.table.ActionCenter.edit')}
+                            </DropdownMenuItem>
+                          </Can>
+                          <Can permission={permissions.teachersBook.delete}>
+                            <DropdownMenuItem
+                              onClick={() => {
+                                setDeletedData(item);
+                                setIsDeleteDialogOpen(true);
+                              }}
+                            >
+                              <Icon
+                                icon='heroicons:trash'
+                                className='h-4 w-4 mx-2'
+                              />
+                              {t('BookTeachers.table.ActionCenter.delete')}
+                            </DropdownMenuItem>
+                          </Can>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    )}
+                  </TableCell>
+                </Can>
               </TableRow>
             ))
           )}

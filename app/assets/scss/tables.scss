@@ -1,0 +1,147 @@
+/* ==========================================================================
+   Centralized Data Tables Design System
+   Compatible with Next.js, Tailwind CSS v3, and next-intl (LTR & RTL)
+   ========================================================================== */
+
+:root {
+  --table-border: hsl(220 13% 86%);
+  --table-group-border: hsl(215.3 25% 60%);
+  --table-header-bg: hsl(220 14% 96%);
+  --table-header-text: hsl(222.2 47% 12%);
+  --table-stripe-bg: hsl(220 14% 98.5%);
+  --table-hover-bg: hsla(216, 16%, 94%, 0.705);
+  --table-cell-padding-y: 1rem;
+  --table-cell-padding-x: 1rem;
+}
+
+.dark {
+  --table-border: hsl(215.3 25% 24%);
+  --table-group-border: hsl(215.3 25% 45%);
+  --table-header-bg: hsl(217 28% 15.5%);
+  --table-header-text: hsl(210 40% 98%);
+  --table-stripe-bg: hsl(217 28% 13%);
+  --table-hover-bg: hsl(217 28% 18.5%);
+}
+
+/* --------------------------------------------------------------------------
+   Wrapper: outer border, rounded corners, responsive horizontal scrolling
+   -------------------------------------------------------------------------- */
+.data-table-wrapper {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--table-border) !important;
+  border-radius: var(--radius, 0.5rem);
+  background-color: hsl(var(--card, 0 0% 100%));
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.03);
+}
+
+/* --------------------------------------------------------------------------
+   Data Table Base
+   -------------------------------------------------------------------------- */
+.data-table {
+  width: 100%;
+  border-collapse: collapse !important;
+  border-spacing: 0;
+  caption-side: top;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-indent: 0;
+  color: hsl(var(--card-foreground, 222.2 84% 4.9%));
+  background-color: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   Cells: visible borders on all 4 sides for full column & row grid separation
+   -------------------------------------------------------------------------- */
+.data-table th,
+.data-table td {
+  border: 1px solid var(--table-border) !important;
+  padding: var(--table-cell-padding-y) var(--table-cell-padding-x);
+  vertical-align: middle;
+  text-align: start;
+}
+
+/* Remove outer double border against the wrapper */
+.data-table thead tr:first-child > th,
+.data-table thead tr:first-child > td {
+  border-top: none !important;
+}
+
+.data-table tbody tr:last-child > th,
+.data-table tbody tr:last-child > td {
+  border-bottom: none !important;
+}
+
+.data-table tr > th:first-child,
+.data-table tr > td:first-child {
+  border-inline-start: none !important;
+}
+
+.data-table tr > th:last-child,
+.data-table tr > td:last-child {
+  border-inline-end: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Headers: distinct background, bold typography, clear contrast
+   -------------------------------------------------------------------------- */
+.data-table thead th {
+  background-color: var(--table-header-bg) !important;
+  color: var(--table-header-text) !important;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Zebra Striping (Even rows) & Subtle Row Hover
+   -------------------------------------------------------------------------- */
+.data-table tbody tr {
+  transition: background-color 0.15s ease-in-out;
+  background-color: hsl(var(--card, 0 0% 100%));
+}
+
+.data-table tbody tr:nth-child(even) {
+  background-color: var(--table-stripe-bg);
+}
+
+.data-table tbody tr:hover {
+  background-color: var(--table-hover-bg) !important;
+}
+
+/* Selected row state */
+.data-table tbody tr[data-state="selected"] {
+  background-color: hsl(var(--muted, 220 14.3% 95.9%));
+}
+
+/* --------------------------------------------------------------------------
+   Utility: Column Group Divider (Thicker vertical separator)
+   RTL safe via border-inline-end logical property
+   -------------------------------------------------------------------------- */
+.table-group-divider,
+.data-table th.table-group-divider,
+.data-table td.table-group-divider {
+  border-inline-end: 2px solid var(--table-group-border) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Utility: Numeric Column Alignment (Tabular numbers)
+   -------------------------------------------------------------------------- */
+.data-table .num,
+.data-table th.num,
+.data-table td.num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   Utility: Center Alignment
+   -------------------------------------------------------------------------- */
+.data-table .text-center,
+.data-table th.text-center,
+.data-table td.text-center {
+  text-align: center;
+}

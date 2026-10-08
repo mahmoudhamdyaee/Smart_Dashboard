@@ -29,10 +29,13 @@ import { CircularProgress } from "@/components/ui/progress";
 import { useDebounce } from "@/hooks/useDebounce";
 import Select from "react-select";
 import { useOnlinePackageHook } from "../hooks/useOnlinePackage";
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function ShowOnlinePackagesBookings() {
   const t = useTranslations();
   const router = useRouter();
+  const { can } = useCan();
   const [page, setPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
   const [typeValue, setTypeValue] = useState(null);
@@ -91,8 +94,11 @@ export default function ShowOnlinePackagesBookings() {
       label: t("OnlinePackageBookings.table.nextSessionDate"),
     },
     { key: "type", label: t("OnlinePackageBookings.table.type") },
-    { key: "action", label: t("OnlinePackageBookings.table.action") },
-  ];
+    can(permissions.onlinePackageBookings.view) && {
+      key: "action",
+      label: t("OnlinePackageBookings.table.action"),
+    },
+  ].filter(Boolean);
 
   return (
     <section className="py-6">
@@ -227,39 +233,43 @@ export default function ShowOnlinePackagesBookings() {
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.type}
                   </TableCell>
-                  <TableCell className="ltr:pr-5 rtl:pl-5">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button
-                          size="icon"
-                          color="secondary"
-                          className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
-                        >
-                          <Icon
-                            icon="heroicons:ellipsis-horizontal"
-                            className="h-6 w-6"
-                          />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end" avoidCollisions>
-                        <DropdownMenuLabel>
-                          {t("OnlinePackage.table.ActionCenter.title")}
-                        </DropdownMenuLabel>
-                        <DropdownMenuSeparator />
+                  {can(permissions.onlinePackageBookings.view) && (
+                    <TableCell className="ltr:pr-5 rtl:pl-5">
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            size="icon"
+                            color="secondary"
+                            className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
+                          >
+                            <Icon
+                              icon="heroicons:ellipsis-horizontal"
+                              className="h-6 w-6"
+                            />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end" avoidCollisions>
+                          <DropdownMenuLabel>
+                            {t("OnlinePackage.table.ActionCenter.title")}
+                          </DropdownMenuLabel>
+                          <DropdownMenuSeparator />
 
-                        <DropdownMenuItem
-                          onClick={() =>
-                            router.push(
-                              `show-online-packages-bookings/${item.id}`
-                            )
-                          }
-                        >
-                          <Icon icon="heroicons:eye" className="h-4 w-4 mx-2" />
-                          {t("OnlinePackage.table.ActionCenter.view")}
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </TableCell>
+                          <Can permission={permissions.onlinePackageBookings.view}>
+                            <DropdownMenuItem
+                              onClick={() =>
+                                router.push(
+                                  `show-online-packages-bookings/${item.id}`
+                                )
+                              }
+                            >
+                              <Icon icon="heroicons:eye" className="h-4 w-4 mx-2" />
+                              {t("OnlinePackage.table.ActionCenter.view")}
+                            </DropdownMenuItem>
+                          </Can>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </TableCell>
+                  )}
                 </TableRow>
               ))
             )}

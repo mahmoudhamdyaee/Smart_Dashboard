@@ -28,8 +28,11 @@ import { usePrivateSubjectsHook } from "../hooks/usePrivateSubjectsHook";
 import { useDebounce } from "@/hooks/useDebounce";
 import CommonPagination from "@/components/CommonPagination";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function PrivateSubjectsTable() {
+  const { canAny } = useCan();
   const { data, loading, getData, deleteData, deletingId, pagination } =
     usePrivateSubjectsHook();
   const [searchQuery, setSearchQuery] = useState("");
@@ -56,8 +59,11 @@ export default function PrivateSubjectsTable() {
       label: t("PrivateSubjects.table.price_one_and_half"),
     },
     { key: "price_two", label: t("PrivateSubjects.table.price_two") },
-    { key: "action", label: t("PrivateSubjects.table.action") },
-  ];
+    canAny([
+      permissions.privateCourses.update,
+      permissions.privateCourses.delete,
+    ]) && { key: "action", label: t("PrivateSubjects.table.action") },
+  ].filter(Boolean);
 
   useEffect(() => {
     getData(denounceSearch, page);
@@ -138,50 +144,61 @@ export default function PrivateSubjectsTable() {
                 </TableCell>
 
                 {/* Actions */}
-                <TableCell className="ltr:pr-5 rtl:pl-5">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button
-                        size="icon"
-                        color="secondary"
-                        className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
-                      >
-                        <Icon
-                          icon="heroicons:ellipsis-horizontal"
-                          className="h-6 w-6"
-                        />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" avoidCollisions>
-                      <DropdownMenuLabel>
-                        {t("PrivateSubjects.table.actionCenter.title")}
-                      </DropdownMenuLabel>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem
-                        onClick={() => {
-                          router.push(
-                            `/${locale}/edit-private-class/${item.id}`,
-                          );
-                        }}
-                      >
-                        <Icon
-                          icon="heroicons:pencil"
-                          className="h-4 w-4 mx-2"
-                        />
-                        {t("PrivateSubjects.table.actionCenter.edit")}
-                      </DropdownMenuItem>
-                       <DropdownMenuItem
-                        onClick={() => {
-                          setDeletedData(item);
-                          setIsDeleteDialogOpen(true);
-                        }}
-                      >
-                        <Icon icon="heroicons:trash" className="h-4 w-4 mx-2" />
-                        {t("PrivateSubjects.table.actionCenter.delete")}
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </TableCell>
+                <Can
+                  any={[
+                    permissions.privateCourses.update,
+                    permissions.privateCourses.delete,
+                  ]}
+                >
+                  <TableCell className="ltr:pr-5 rtl:pl-5">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          size="icon"
+                          color="secondary"
+                          className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
+                        >
+                          <Icon
+                            icon="heroicons:ellipsis-horizontal"
+                            className="h-6 w-6"
+                          />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" avoidCollisions>
+                        <DropdownMenuLabel>
+                          {t("PrivateSubjects.table.actionCenter.title")}
+                        </DropdownMenuLabel>
+                        <DropdownMenuSeparator />
+                        <Can permission={permissions.privateCourses.update}>
+                          <DropdownMenuItem
+                            onClick={() => {
+                              router.push(
+                                `/${locale}/edit-private-class/${item.id}`,
+                              );
+                            }}
+                          >
+                            <Icon
+                              icon="heroicons:pencil"
+                              className="h-4 w-4 mx-2"
+                            />
+                            {t("PrivateSubjects.table.actionCenter.edit")}
+                          </DropdownMenuItem>
+                        </Can>
+                        <Can permission={permissions.privateCourses.delete}>
+                          <DropdownMenuItem
+                            onClick={() => {
+                              setDeletedData(item);
+                              setIsDeleteDialogOpen(true);
+                            }}
+                          >
+                            <Icon icon="heroicons:trash" className="h-4 w-4 mx-2" />
+                            {t("PrivateSubjects.table.actionCenter.delete")}
+                          </DropdownMenuItem>
+                        </Can>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                </Can>
               </TableRow>
             ))
           )}

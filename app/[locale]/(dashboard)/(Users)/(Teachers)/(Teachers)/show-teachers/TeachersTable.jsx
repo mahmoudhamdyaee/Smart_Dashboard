@@ -24,10 +24,12 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import "react-toastify/dist/ReactToastify.css";
 import { useTeachersHook } from "../hooks/useTeachersHook";
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function TeachersTable() {
+  const { canAny } = useCan();
   const { data, deleteData, loading, deletingId } = useTeachersHook();
   const t = useTranslations();
   const columns = [
@@ -44,11 +46,14 @@ export default function TeachersTable() {
       label: t("Teachers.table.Desc"),
     },
 
-    {
+    canAny([
+      permissions.teachersHero.update,
+      permissions.teachersHero.delete,
+    ]) && {
       key: "action",
       label: t("Teachers.table.action"),
     },
-  ];
+  ].filter(Boolean);
 
   const router = useRouter();
   return (
@@ -104,56 +109,67 @@ export default function TeachersTable() {
                   </div>
                 </TableCell>
 
-                <TableCell className="ltr:pr-5 rtl:pl-5">
-                  {deletingId === item.id ? (
-                    <div>
-                      <CircularProgress
-                        value="50"
-                        color="primary"
-                        loading
-                        size="xs"
-                        className="w-8 h-8"
-                      />
-                    </div>
-                  ) : (
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button
-                          size="icon"
-                          color="secondary"
-                          className=" h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground  "
-                        >
-                          <Icon
-                            icon="heroicons:ellipsis-horizontal"
-                            className=" h-6 w-6 "
-                          />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end" avoidCollisions>
-                        <DropdownMenuLabel>
-                          {t("Teachers.table.ActionCenter.title")}
-                        </DropdownMenuLabel>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem
-                          onClick={() => router.push(`edit-teacher/${item.id}`)}
-                        >
-                          <Icon
-                            icon="heroicons:pencil"
-                            className=" h-4 w-4 mx-2 "
-                          />
-                          {t("Teachers.table.ActionCenter.edit")}
-                        </DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => deleteData(item.id)}>
-                          <Icon
-                            icon="heroicons:trash"
-                            className=" h-4 w-4 mx-2 "
-                          />
-                          {t("Teachers.table.ActionCenter.delete")}
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  )}
-                </TableCell>
+                <Can
+                  any={[
+                    permissions.teachersHero.update,
+                    permissions.teachersHero.delete,
+                  ]}
+                >
+                  <TableCell className="ltr:pr-5 rtl:pl-5">
+                    {deletingId === item.id ? (
+                      <div>
+                        <CircularProgress
+                          value="50"
+                          color="primary"
+                          loading
+                          size="xs"
+                          className="w-8 h-8"
+                        />
+                      </div>
+                    ) : (
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            size="icon"
+                            color="secondary"
+                            className=" h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground  "
+                          >
+                            <Icon
+                              icon="heroicons:ellipsis-horizontal"
+                              className=" h-6 w-6 "
+                            />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end" avoidCollisions>
+                          <DropdownMenuLabel>
+                            {t("Teachers.table.ActionCenter.title")}
+                          </DropdownMenuLabel>
+                          <DropdownMenuSeparator />
+                          <Can permission={permissions.teachersHero.update}>
+                            <DropdownMenuItem
+                              onClick={() => router.push(`edit-teacher/${item.id}`)}
+                            >
+                              <Icon
+                                icon="heroicons:pencil"
+                                className=" h-4 w-4 mx-2 "
+                              />
+                              {t("Teachers.table.ActionCenter.edit")}
+                            </DropdownMenuItem>
+                          </Can>
+                          <Can permission={permissions.teachersHero.delete}>
+                            <DropdownMenuItem onClick={() => deleteData(item.id)}>
+                              <Icon
+                                icon="heroicons:trash"
+                                className=" h-4 w-4 mx-2 "
+                              />
+                              {t("Teachers.table.ActionCenter.delete")}
+                            </DropdownMenuItem>
+                          </Can>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    )}
+                  </TableCell>
+                </Can>
               </TableRow>
             ))
           )}

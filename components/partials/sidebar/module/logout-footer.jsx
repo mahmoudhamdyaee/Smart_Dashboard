@@ -8,7 +8,7 @@ import { useProfileStore } from "@/store";
 
 const LogoutFooter = ({ locale }) => {
   const t = useTranslations();
-  const { profile: storeProfile } = useProfileStore();
+  const { profile: storeProfile, setProfile } = useProfileStore();
   
   const profile = {
     name: storeProfile?.name || "ACE",
@@ -27,11 +27,12 @@ const LogoutFooter = ({ locale }) => {
       </div>
       <div className="flex-none">
         <button
-          onClick={() =>
+          onClick={() => {
+            setProfile(null);
             signOut({
               callbackUrl: `/${locale}/auth/login`,
-            })
-          }
+            });
+          }}
           type="button"
           className="text-default-500 inline-flex h-9 w-9 rounded items-center dark:bg-default-300 justify-center dark:text-default-900"
         >

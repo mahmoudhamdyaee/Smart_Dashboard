@@ -9,6 +9,8 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useAdminsHook } from "../hooks/useAdminsHook";
 import Select from "react-select";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 const styles = {
   multiValue: (base, state) => {
@@ -53,7 +55,9 @@ export default function StoreAdminForm() {
     watch,
   } = useForm();
   const t = useTranslations();
-  const { storeData, loading, roles } = useAdminsHook();
+  const { storeData, loading, roles, getRoles } = useAdminsHook();
+
+  const availableRoles = roles || [];
 
   // State to store image preview
   const [imagePreview, setImagePreview] = useState(null);
@@ -78,6 +82,10 @@ export default function StoreAdminForm() {
     storeData(values);
     // console.log(values);
   };
+
+  useEffect(() => {
+    getRoles();
+  }, []);
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
@@ -138,13 +146,8 @@ export default function StoreAdminForm() {
             type="text"
             placeholder={t("Admins.StoreAdmins.placeholders.phone")}
             id="phone"
-            {...register("phone", { required: true, minLength: 10 })}
+            {...register("phone", { required: true })}
           />
-          {errors["phone"]?.type === "minLength" && (
-            <Label htmlFor="phone" className="text-red-600 mt-2">
-              {t("Admins.StoreAdmins.formErrors.phoneMinL")}
-            </Label>
-          )}
         </div>
         {/* Passwords */}
         <div className="col-span-2  flex flex-col gap-2">
@@ -163,16 +166,12 @@ export default function StoreAdminForm() {
             id="password"
             {...register("password", {
               required: true,
-              pattern: {
-                value:
-                  /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_\-+=[\]{}|;:,.<>/?\\]).{8,}$/,
-                message: "Password is Not Valid!",
-              },
             })}
           />
-          {errors["password"]?.type === "pattern" && (
+          {errors["password"] && (
             <Label htmlFor="password" className="text-red-600 mt-2">
-              {t("Admins.StoreAdmins.formErrors.password")}
+              {errors["password"].message ||
+                t("Admins.StoreAdmins.formErrors.password")}
             </Label>
           )}
         </div>
@@ -200,8 +199,10 @@ export default function StoreAdminForm() {
                 isClearable={true}
                 styles={styles}
                 isMulti
-                name="colors"
-                options={roles}
+                name="roles"
+                options={availableRoles}
+                placeholder={t("Admins.StoreAdmins.placeholders.roles")}
+                noOptionsMessage={() => t("NoItemFound")}
                 className="react-select"
                 classNamePrefix="select"
                 onChange={(val) => onChange(val)}
@@ -212,19 +213,8 @@ export default function StoreAdminForm() {
 
         {/* Main Image */}
         <div className="col-span-2  flex flex-col gap-2">
-          <Label
-            className={`${
-              errors["avatar"]?.type === "required" && "text-red-600"
-            }`}
-          >
-            {t("Admins.StoreAdmins.avatar")}{" "}
-            {errors["avatar"]?.type === "required" && "*"}
-          </Label>
-          <Input
-            type="file"
-            variant="flat"
-            {...register("image", { required: true })}
-          />
+          <Label>{t("Admins.StoreAdmins.avatar")}</Label>
+          <Input type="file" variant="flat" {...register("image")} />
         </div>
         {imagePreview && (
           <div className="col-span-2  flex flex-col gap-2">
@@ -240,21 +230,24 @@ export default function StoreAdminForm() {
 
         {/* Submit */}
         <div className="col-span-2">
-          <Button type="submit" className="min-w-[115px]">
-            {loading ? (
-              <div>
-                <CircularProgress
-                  value="50"
-                  color="dark"
-                  loading
-                  size="xs"
-                  className="w-8 h-8"
-                />
-              </div>
-            ) : (
-              t("Admins.StoreAdmins.title")
-            )}
-          </Button>
+          <Can permission={permissions.admins.create}>
+            <Button type="submit" disabled={loading} className="min-w-[115px]">
+              {loading ? (
+                <div className="flex items-center gap-2">
+                  <CircularProgress
+                    value="50"
+                    color="dark"
+                    loading
+                    size="xs"
+                    className="w-5 h-5"
+                  />
+                  <span>{t("Admins.StoreAdmins.saving")}</span>
+                </div>
+              ) : (
+                t("Admins.StoreAdmins.title")
+              )}
+            </Button>
+          </Can>
         </div>
       </div>
     </form>

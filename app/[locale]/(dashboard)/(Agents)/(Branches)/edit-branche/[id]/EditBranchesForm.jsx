@@ -12,6 +12,8 @@ import { useBranchesHook } from "../../hooks/useBranchesHook";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Eye, EyeOff } from "lucide-react"; // Import icons
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function EditBranchesForm() {
   const {
@@ -234,21 +236,23 @@ export default function EditBranchesForm() {
 
         {/* Submit */}
         <div className="col-span-2">
-          <Button type="submit" className="min-w-[115px]">
-            {loading ? (
-              <div>
-                <CircularProgress
-                  value="50"
-                  color="dark"
-                  loading
-                  size="xs"
-                  className="w-8 h-8"
-                />
-              </div>
-            ) : (
-              t("Branches.EditBranches.title")
-            )}
-          </Button>
+          <Can permission={permissions.branches.update}>
+            <Button type="submit" className="min-w-[115px]">
+              {loading ? (
+                <div>
+                  <CircularProgress
+                    value="50"
+                    color="dark"
+                    loading
+                    size="xs"
+                    className="w-8 h-8"
+                  />
+                </div>
+              ) : (
+                t("Branches.EditBranches.title")
+              )}
+            </Button>
+          </Can>
         </div>
       </div>
       <ToastContainer />

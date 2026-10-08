@@ -197,7 +197,7 @@
     "ShowTotalCopies": "الإحصائيات",
     "settlements": "تصفية حساب المعلمين",
     "archived_settlements": "أرشيف التصفيات",
-    "Governance": "الحوكمة والصلاحيات",
+    "Governance": "ادارة الحسابات والصلاحيات",
     "AddRole": "إضافة دور",
     "PlatformSettings": "إعدادات المنصة",
     "Settings": "الإعدادات",
@@ -449,8 +449,8 @@
     "StoreRoles": {
       "title": "إضافة دور جديد",
       "titleEn": "معرف الدور البرمجي (Slug)",
-      "d_name": "اسم الدور المعروض (الإنجليزية)",
-      "d_name_ar": "اسم الدور المعروض (العربية)",
+      "d_name": "اسم الدور (الإنجليزية)",
+      "d_name_ar": "اسم الدور (العربية)",
       "descEn": "الوصف",
       "permissions": "صلاحيات الدور",
       "placeholders": {
@@ -494,7 +494,7 @@
         "Subscription Management": "إدارة الاشتراكات",
         "Recorded Teachers": "معلمو الكورسات المسجلة",
         "Online Teachers": "معلمو الأونلاين",
-        "Book Authors & Teachers": "مؤلفو ومعلمو المذكرات",
+        "Book Authors & Teachers": "معلمو المذكرات",
         "Featured Teachers (Hero)": "المعلمون المميزون (Hero)",
         "Teacher Settlements": "تسويات ومستحقات المعلمين",
         "Teacher Analytics": "إحصائيات المعلمين",
@@ -503,12 +503,12 @@
         "Diamond Packages": "الباقات الماسية",
         "Daheh Packages": "باقات الدحيح",
         "VIP Packages": "باقات VIP",
-        "Online Bundle Packages": "باقات الأونلاين المجمعة",
+        "Online Bundle Packages": "باقات الأونلاين",
         "Package Reservations": "حجوزات الباقات",
         "Interactive Online Packages": "باقات الأونلاين التفاعلية",
         "Online Package Bookings": "حجوزات باقات الأونلاين",
-        "Standard Courses": "الكورسات المسجلة",
-        "Interactive Online Courses": "الكورسات الأونلاين",
+        "Standard Courses": "المواد",
+        "Interactive Online Courses": "المواد الأونلاين",
         "private_classes": "دروس التدريس المنزلي (الخصوصي)",
         "Private Classes": "دروس التدريس المنزلي (الخصوصي)",
         "Books & Textbooks": "المذكرات والكتب الدراسية",
@@ -517,12 +517,12 @@
         "Previous Exams Archive": "أرشيف الاختبارات السابقة",
         "Book Solutions": "حلول الكتب المدرسية",
         "Live Bookings & Reservations": "الحجوزات والحصص المباشرة",
-        "Admin Meetings & Conferences": "الاجتماعات والمؤتمرات (LiveKit)",
+        "Admin Meetings & Conferences": "الاجتماعات الخارجية",
         "Class Recordings Archive": "أرشيف تسجيلات الحصص",
-        "mandubs": "المناديب والوكلاء",
-        "Agents & Mandubs": "المناديب والوكلاء",
-        "Branch Offices": "الفروع والمقرات",
-        "Store & Book Orders": "طلبات المتجر والمذكرات",
+        "mandubs": "المناديب",
+        "Agents & Mandubs": "المناديب",
+        "Branch Offices": "الفروع",
+        "Store & Book Orders": "الطلبات",
         "System Notifications": "إشعارات النظام والتعليقات",
         "feedback": "رسائل التواصل والتقييمات",
         "Feedback & Reviews": "رسائل التواصل والتقييمات",
@@ -530,8 +530,15 @@
         "SEO Meta Management": "إدارة تحسين محركات البحث (SEO)",
         "Platform Settings": "إعدادات المنصة",
         "Administrative Users": "المستخدمون الإداريون (المديرين)",
-        "Roles & RBAC Governance": "الأدوار والصلاحيات (الحوكمة)"
+        "Roles & RBAC Governance": "الأدوار والصلاحيات"
       }
+    },
+    "DeleteConfirmationDialog": {
+      "title": "حذف الدور",
+      "description": "هل أنت متأكد أنك تريد حذف الدور {name}؟ لا يمكن التراجع عن هذا الإجراء.",
+      "cancelButtonText": "إلغاء",
+      "confirmButtonText": "حذف",
+      "loadingText": "جاري الحذف..."
     }
   },
   "Admins": {
@@ -597,6 +604,13 @@
     "EditAdmins": {
       "title": "تعديل بيانات المدير",
       "saving": "جاري الحفظ..."
+    },
+    "DeleteConfirmationDialog": {
+      "title": "حذف مستخدم إداري",
+      "description": "هل أنت متأكد أنك تريد حذف المستخدم الإداري {name}؟ لا يمكن التراجع عن هذا الإجراء.",
+      "cancelButtonText": "إلغاء",
+      "confirmButtonText": "حذف",
+      "loadingText": "جاري الحذف..."
     }
   },
   "Categories": {
@@ -3390,6 +3404,7 @@
       "totalPaid": "إجمالي المدفوع",
       "onlinePackage": "الباقات الاونلاين",
       "onlineLesson": "الحصص الاونلاين",
+      "notes": "المذكرات",
       "selectDate": "اختر التاريخ",
       "recordedCourse": "الكورسات المسجلة",
       "homePackage": "الكورسات المنزلية",
@@ -4271,7 +4286,7 @@
     "confirmSingleItem": "هل أنت متأكد من تسوية هذا العنصر ({details})؟",
     "platformAccount": "حساب المنصة ",
     "academyAccount": "حساب معهد اسكندرية ",
-    "totalPrice": "حساب المدرسين",
+    "totalPrice": "الاجمالى",
     "title": "تسويات المعلمين ",
     "settleAll": "تسوية جميع الحسابات",
     "confirmTitle": "تأكيد التسوية",
@@ -4609,7 +4624,7 @@
       "Subscription Management": "إدارة الاشتراكات",
       "Recorded Teachers": "معلمو الكورسات المسجلة",
       "Online Teachers": "معلمو الأونلاين",
-      "Book Authors & Teachers": "مؤلفو ومعلمو المذكرات",
+      "Book Authors & Teachers": "معلمو المذكرات",
       "Featured Teachers (Hero)": "المعلمون المميزون (Hero)",
       "Teacher Settlements": "تسويات ومستحقات المعلمين",
       "Teacher Analytics": "إحصائيات المعلمين",
@@ -4618,12 +4633,12 @@
       "Diamond Packages": "الباقات الماسية",
       "Daheh Packages": "باقات الدحيح",
       "VIP Packages": "باقات VIP",
-      "Online Bundle Packages": "باقات الأونلاين المجمعة",
+      "Online Bundle Packages": "باقات الأونلاين",
       "Package Reservations": "حجوزات الباقات",
       "Interactive Online Packages": "باقات الأونلاين التفاعلية",
       "Online Package Bookings": "حجوزات باقات الأونلاين",
-      "Standard Courses": "الكورسات المسجلة",
-      "Interactive Online Courses": "الكورسات الأونلاين",
+      "Standard Courses": "المواد",
+      "Interactive Online Courses": "المواد الأونلاين",
       "private_classes": "دروس التدريس المنزلي (الخصوصي)",
       "Private Classes": "دروس التدريس المنزلي (الخصوصي)",
       "Books & Textbooks": "المذكرات والكتب الدراسية",
@@ -4632,12 +4647,12 @@
       "Previous Exams Archive": "أرشيف الاختبارات السابقة",
       "Book Solutions": "حلول الكتب المدرسية",
       "Live Bookings & Reservations": "الحجوزات والحصص المباشرة",
-      "Admin Meetings & Conferences": "الاجتماعات والمؤتمرات (LiveKit)",
+      "Admin Meetings & Conferences": "الاجتماعات الخارجية",
       "Class Recordings Archive": "أرشيف تسجيلات الحصص",
-      "mandubs": "المناديب والوكلاء",
-      "Agents & Mandubs": "المناديب والوكلاء",
-      "Branch Offices": "الفروع والمقرات",
-      "Store & Book Orders": "طلبات المتجر والمذكرات",
+      "mandubs": "المناديب",
+      "Agents & Mandubs": "المناديب",
+      "Branch Offices": "الفروع",
+      "Store & Book Orders": "الطلبات",
       "System Notifications": "إشعارات النظام والتعليقات",
       "feedback": "رسائل التواصل والتقييمات",
       "Feedback & Reviews": "رسائل التواصل والتقييمات",
@@ -4645,7 +4660,7 @@
       "SEO Meta Management": "إدارة تحسين محركات البحث (SEO)",
       "Platform Settings": "إعدادات المنصة",
       "Administrative Users": "المستخدمون الإداريون (المديرين)",
-      "Roles & RBAC Governance": "الأدوار والصلاحيات (الحوكمة)"
+      "Roles & RBAC Governance": "الأدوار والصلاحيات"
     }
   }
 }

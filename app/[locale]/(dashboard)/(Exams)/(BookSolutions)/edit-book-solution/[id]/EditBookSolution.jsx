@@ -11,6 +11,8 @@ import { useParams } from "next/navigation";
 import { useBookSolutionHook } from "../../hooks/useBookSolutionHook";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function EditBookSolution() {
   const {
@@ -183,19 +185,21 @@ export default function EditBookSolution() {
 
         {/* Submit */}
         <div>
-          <Button type="submit" className="min-w-[115px]">
-            {loading ? (
-              <CircularProgress
-                value="50"
-                color="dark"
-                loading
-                size="xs"
-                className="w-8 h-8"
-              />
-            ) : (
-              t("BookSolutions.EditBookSolutions.update")
-            )}
-          </Button>
+          <Can permission={permissions.bookSolutions.update}>
+            <Button type="submit" className="min-w-[115px]">
+              {loading ? (
+                <CircularProgress
+                  value="50"
+                  color="dark"
+                  loading
+                  size="xs"
+                  className="w-8 h-8"
+                />
+              ) : (
+                t("BookSolutions.EditBookSolutions.update")
+              )}
+            </Button>
+          </Can>
         </div>
       </div>
       <ToastContainer />

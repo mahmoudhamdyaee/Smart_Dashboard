@@ -1,6 +1,5 @@
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 import { useState } from "react";
 import { toast } from "react-toastify";
 
@@ -10,14 +9,15 @@ export const useAdminsHook = () => {
   const [roles, setRoles] = useState(null);
   const [loading, setLoading] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
-  const token = localStorage.getItem("token");
+  const token =
+    typeof window !== "undefined" ? localStorage.getItem("token") : null;
 
   const t = useTranslations();
   const locale = t("locale");
   const router = useRouter();
 
-  //   Get Data
-  async function getData(locale) {
+  // Get Data
+  async function getData() {
     setLoading(true);
     try {
       const res = await fetch(
@@ -25,12 +25,12 @@ export const useAdminsHook = () => {
         {
           next: { revalidate: 0 },
           headers: {
-            "Accept-Language": t("locale"),
+            "Accept-Language": locale,
             Authorization: `Bearer ${token}`,
             "ngrok-skip-browser-warning": "skip-browser-warning",
             Accept: "application/json",
           },
-        }
+        },
       );
 
       if (!res.ok) {
@@ -41,10 +41,9 @@ export const useAdminsHook = () => {
       }
 
       const data = await res.json();
-
       setData(data.data);
     } catch (error) {
-      toast.error(error, {
+      toast.error(error.message || "Failed to load admins", {
         position: "top-right",
         autoClose: 3000,
       });
@@ -53,7 +52,7 @@ export const useAdminsHook = () => {
     }
   }
 
-  //   Get Current Data For Edit
+  // Get Current Data For Edit
   async function getCurrentData(id) {
     setLoading(true);
     try {
@@ -65,7 +64,7 @@ export const useAdminsHook = () => {
             Authorization: `Bearer ${token}`,
             Accept: "application/json",
           },
-        }
+        },
       );
 
       if (!res.ok) {
@@ -76,10 +75,9 @@ export const useAdminsHook = () => {
       }
 
       const data = await res.json();
-
       setCurrentData(data.data);
     } catch (error) {
-      toast.error(error, {
+      toast.error(error.message || "Failed to load admin", {
         position: "top-right",
         autoClose: 3000,
       });
@@ -88,7 +86,7 @@ export const useAdminsHook = () => {
     }
   }
 
-  // Get Roles
+  // Get Roles for Assignment (Roles-only, no direct permissions)
   async function getRoles() {
     setLoading(true);
     try {
@@ -100,7 +98,7 @@ export const useAdminsHook = () => {
             Accept: "application/json",
             "Accept-Language": t("locale"),
           },
-        }
+        },
       );
 
       if (!res.ok) {
@@ -111,13 +109,28 @@ export const useAdminsHook = () => {
       }
 
       const data = await res.json();
+      const rolesArray = Array.isArray(data) ? data : data?.data || [];
+      const isAr = locale === "ar";
+      const formatedRoles = rolesArray.map((role) => {
+        const roleLabel = isAr
+          ? role.translate_display_name_ar ||
+            role.display_name_ar ||
+            role.display_name ||
+            role.name
+          : role.translate_display_name_en ||
+            role.display_name_en ||
+            role.display_name ||
+            role.name;
 
-      const formatedRoles = data.map((role) => {
-        return { value: role.id, label: role.translate_display_name_ar };
+        return {
+          value: role.id,
+          name: role.name,
+          label: roleLabel,
+        };
       });
       setRoles(formatedRoles);
     } catch (error) {
-      toast.error(error, {
+      toast.error(error.message || "Failed to load roles", {
         position: "top-right",
         autoClose: 3000,
       });
@@ -126,7 +139,7 @@ export const useAdminsHook = () => {
     }
   }
 
-  //   Store Data
+  // Store Admin
   const storeData = async (values) => {
     const formData = new FormData();
     formData.append("name", values["name"] ?? "");
@@ -134,10 +147,13 @@ export const useAdminsHook = () => {
     formData.append("phone", values["phone"] ?? "");
     formData.append("password", values["password"] ?? "");
 
-    values.roles?.map((role) => {
-      formData.append("roles[]", role.value ?? "");
+    values.roles?.forEach((role) => {
+      const val = typeof role === "object" ? role.value : role;
+      formData.append("roles[]", val ?? "");
     });
-    formData.append("image", values["image"][0] ?? "");
+    if (values["image"] && values["image"][0]) {
+      formData.append("image", values["image"][0]);
+    }
 
     try {
       setLoading(true);
@@ -150,7 +166,7 @@ export const useAdminsHook = () => {
             Authorization: `Bearer ${token}`,
             "ngrok-skip-browser-warning": "skip-browser-warning",
           },
-        }
+        },
       );
       if (!res.ok) {
         toast.error(t("Admins.toast.error"), {
@@ -159,30 +175,41 @@ export const useAdminsHook = () => {
         });
       }
       const data = await res.json();
-      router.push(`show-admins`);
+      toast.success(t("Admins.toast.create"), {
+        position: "top-right",
+        autoClose: 3000,
+      });
+      router.push("show-admins");
       return data;
     } catch (error) {
-      toast.error(error, {
+      toast.error(error.message || t("Admins.toast.error"), {
         position: "top-right",
         autoClose: 3000,
       });
     } finally {
-      getData(locale);
+      getData();
       setLoading(false);
     }
   };
 
-  // Edit Data
+  // Edit Admin
   const EditData = async (id, values) => {
     const formData = new FormData();
     formData.append("name", values["name"] ?? "");
     formData.append("email", values["email"] ?? "");
     formData.append("phone", values["phone"] ?? "");
 
-    values.roles?.map((role) => {
-      formData.append("roles[]", role.value ?? "");
+    if (values["password"]) {
+      formData.append("password", values["password"]);
+    }
+
+    values.roles?.forEach((role) => {
+      const val = typeof role === "object" ? role.value : role;
+      formData.append("roles[]", val ?? "");
     });
-    formData.append("image", values["image"][0] ?? "");
+    if (values["image"] && values["image"][0]) {
+      formData.append("image", values["image"][0]);
+    }
 
     try {
       setLoading(true);
@@ -197,7 +224,7 @@ export const useAdminsHook = () => {
             Accept: "application/json",
           },
           next: { revalidate: 0 },
-        }
+        },
       );
       if (!res.ok) {
         toast.error(t("Admins.toast.error"), {
@@ -209,24 +236,33 @@ export const useAdminsHook = () => {
           position: "top-right",
           autoClose: 3000,
         });
+        router.push("../show-admins");
       }
 
       const data = await res.json();
-
       return data;
     } catch (error) {
-      toast.error(error, {
+      toast.error(error.message || t("Admins.toast.error"), {
         position: "top-right",
         autoClose: 3000,
       });
     } finally {
-      getData(locale);
+      getData();
       setLoading(false);
     }
   };
 
-  // Delete Data
+  // Delete Admin
   async function deleteData(id) {
+    const adminToDelete = data?.find((item) => item.id === id);
+    if (adminToDelete?.roles?.some((r) => r.name === "super_admin")) {
+      toast.error(t("Admins.toast.super_admin_delete_error"), {
+        position: "top-right",
+        autoClose: 3000,
+      });
+      return;
+    }
+
     setDeletingId(id);
     try {
       const res = await fetch(
@@ -237,7 +273,7 @@ export const useAdminsHook = () => {
             Authorization: `Bearer ${token}`,
             "ngrok-skip-browser-warning": "skip-browser-warning",
           },
-        }
+        },
       );
 
       if (res.ok) {
@@ -249,7 +285,7 @@ export const useAdminsHook = () => {
       }
     } catch (error) {
       console.error("Deletion failed:", error);
-      toast.error(error, {
+      toast.error(error.message || t("Admins.toast.error"), {
         position: "top-right",
         autoClose: 3000,
       });
@@ -257,11 +293,6 @@ export const useAdminsHook = () => {
       setDeletingId(null);
     }
   }
-
-  useEffect(() => {
-    getData(locale);
-    getRoles();
-  }, [locale]);
 
   return {
     data,
@@ -273,5 +304,7 @@ export const useAdminsHook = () => {
     currentData,
     getCurrentData,
     roles,
+    getData,
+    getRoles,
   };
 };

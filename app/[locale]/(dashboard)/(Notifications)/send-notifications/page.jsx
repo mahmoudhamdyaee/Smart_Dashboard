@@ -14,6 +14,8 @@ import { useNotificationHook } from "../hooks/useNotificationHook";
 import { useDebounce } from "@/hooks/useDebounce";
 import { Card } from "@/components/ui/card";
 import NotificationTable from "./NotificationTable";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function SendNotificationsPage() {
   const t = useTranslations();
@@ -321,23 +323,25 @@ export default function SendNotificationsPage() {
 
             {/* Submit Button */}
             <div className="col-span-4">
-              <Button
-                type="submit"
-                className="min-w-[150px] mt-4"
-                disabled={isPending}
-              >
-                {isPending ? (
-                  <CircularProgress
-                    value="50"
-                    color="dark"
-                    loading
-                    size="xs"
-                    className="w-8 h-8"
-                  />
-                ) : (
-                  t("Notifications.form.submit")
-                )}
-              </Button>
+              <Can permission={permissions.notifications.send}>
+                <Button
+                  type="submit"
+                  className="min-w-[150px] mt-4"
+                  disabled={isPending}
+                >
+                  {isPending ? (
+                    <CircularProgress
+                      value="50"
+                      color="dark"
+                      loading
+                      size="xs"
+                      className="w-8 h-8"
+                    />
+                  ) : (
+                    t("Notifications.form.submit")
+                  )}
+                </Button>
+              </Can>
             </div>
           </div>
         </form>

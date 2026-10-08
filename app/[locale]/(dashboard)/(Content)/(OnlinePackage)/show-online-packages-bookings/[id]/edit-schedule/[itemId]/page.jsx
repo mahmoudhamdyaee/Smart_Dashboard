@@ -15,6 +15,8 @@ import { CircularProgress } from "@/components/ui/progress";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { toast } from "react-toastify";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function EditBookingSchedule({ params }) {
   const { id, itemId } = params;
@@ -194,40 +196,44 @@ export default function EditBookingSchedule({ params }) {
                   onValueChange={(val) => setSelectedTeacherId(val)}
                 />
                 {selectedTeacherId && (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setSelectedTeacherId(null)}
-                  >
-                    {t("OnlinePackageBookings.view.removeTeacher")}
-                  </Button>
+                  <Can permission={permissions.onlinePackageBookings.assignTeacher}>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setSelectedTeacherId(null)}
+                    >
+                      {t("OnlinePackageBookings.view.removeTeacher")}
+                    </Button>
+                  </Can>
                 )}
               </div>
             </CommonLabel>
           </div>
 
           <div className="md:col-span-2 pt-6">
-            <Button
-              type="submit"
-              className="min-w-[115px]"
-              disabled={isPending}
-            >
-              {isPending ? (
-                <span className="flex items-center gap-2">
-                  <CircularProgress
-                    value="50"
-                    color="primary"
-                    loading
-                    size="xs"
-                    className="w-4 h-4"
-                  />
-                  {t("OnlinePackageBookings.form.updating")}
-                </span>
-              ) : (
-                t("OnlinePackageBookings.form.save")
-              )}
-            </Button>
+            <Can permission={permissions.onlinePackageBookings.updateItem}>
+              <Button
+                type="submit"
+                className="min-w-[115px]"
+                disabled={isPending}
+              >
+                {isPending ? (
+                  <span className="flex items-center gap-2">
+                    <CircularProgress
+                      value="50"
+                      color="primary"
+                      loading
+                      size="xs"
+                      className="w-4 h-4"
+                    />
+                    {t("OnlinePackageBookings.form.updating")}
+                  </span>
+                ) : (
+                  t("OnlinePackageBookings.form.save")
+                )}
+              </Button>
+            </Can>
           </div>
         </form>
       </Card>

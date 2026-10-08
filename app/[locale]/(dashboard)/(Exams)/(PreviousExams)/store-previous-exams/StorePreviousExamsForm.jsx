@@ -10,6 +10,8 @@ import { useEffect, useState } from "react";
 import { usePreviousExamsHook } from "../hooks/usePreviousExamsHook";
 import Select from "react-select";
 import { ToastContainer } from "react-toastify";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function StoreExamForm() {
   const {
@@ -243,21 +245,23 @@ export default function StoreExamForm() {
         </div>
 
         {/* Submit */}
-        <div>
-          <Button type="submit" className="min-w-[115px]">
-            {loading ? (
-              <CircularProgress
-                value="50"
-                color="dark"
-                loading
-                size="xs"
-                className="w-8 h-8"
-              />
-            ) : (
-              t("PreviousExams.StorePreviousExams.update")
-            )}
-          </Button>
-        </div>
+        <Can permission={permissions.previousExams.create}>
+          <div>
+            <Button type="submit" className="min-w-[115px]">
+              {loading ? (
+                <CircularProgress
+                  value="50"
+                  color="dark"
+                  loading
+                  size="xs"
+                  className="w-8 h-8"
+                />
+              ) : (
+                t("PreviousExams.StorePreviousExams.update")
+              )}
+            </Button>
+          </div>
+        </Can>
       </div>
       <ToastContainer />
     </form>

@@ -21,8 +21,12 @@ import { format } from "date-fns";
 import PaginationSection from "./PaginationSection";
 import { ToastContainer } from "react-toastify";
 import { getDateRangeForMonth } from "@/lib/utils";
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function OnlineSettlementsPage({ hook, session }) {
+  const { can } = useCan();
+  const hasSettleAction = can(permissions.teachersSettlement.settleSystem);
   const t = useTranslations();
   const locale = useLocale();
 
@@ -75,11 +79,6 @@ export default function OnlineSettlementsPage({ hook, session }) {
     settlementOptions,
     // settleOneAccount,
   } = hook;
-
-  const allowedRoles = ["super_admin"];
-  const userHasAccess = session?.roles?.some((role) =>
-    allowedRoles.includes(role.name),
-  );
 
   // Debounced search for name - Commented out as requested
   // useEffect(() => {
@@ -246,7 +245,7 @@ export default function OnlineSettlementsPage({ hook, session }) {
         </div>
 
         {/* Settle Button & Dialog - Restricted */}
-        {userHasAccess && (
+        <Can permission={permissions.teachersSettlement.settleSystem}>
           <div className="flex flex-col items-end gap-1">
             <Button
               color="primary"
@@ -261,7 +260,7 @@ export default function OnlineSettlementsPage({ hook, session }) {
               {periodWarning}
             </span>
           </div>
-        )}
+        </Can>
       </div>
 
       {/* Table - Always visible */}
@@ -404,15 +403,20 @@ export default function OnlineSettlementsPage({ hook, session }) {
               <TableHead>{t("settlements.table.teacherName")}</TableHead>
               <TableHead>{t("settlements.table.userName")}</TableHead>
               <TableHead>{t("settlements.table.salary")}</TableHead>
-              <TableHead className="text-center">
-                {t("settlements.table.actions")}
-              </TableHead>
+              {hasSettleAction && (
+                <TableHead className="text-center">
+                  {t("settlements.table.actions")}
+                </TableHead>
+              )}
             </TableRow>
           </TableHeader>
           <TableBody>
             {loading ? (
               <TableRow>
-                <TableCell colSpan={10} className="text-center h-[200px]">
+                <TableCell
+                  colSpan={hasSettleAction ? 10 : 9}
+                  className="text-center h-[200px]"
+                >
                   <CircularProgress
                     loading
                     size="xs"
@@ -422,7 +426,10 @@ export default function OnlineSettlementsPage({ hook, session }) {
               </TableRow>
             ) : settlements?.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={10} className="text-center">
+                <TableCell
+                  colSpan={hasSettleAction ? 10 : 9}
+                  className="text-center"
+                >
                   <div className="flex justify-center items-center h-[200px] text-muted-foreground">
                     {t("settlements.noData")}
                   </div>
@@ -468,19 +475,21 @@ export default function OnlineSettlementsPage({ hook, session }) {
                     <TableCell>{item.teacher}</TableCell>
                     <TableCell>{item.user}</TableCell>
                     <TableCell>{item.salary}</TableCell>
-                    <TableCell className="text-center">
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        className="h-8 px-3 text-xs"
-                        onClick={() => {
-                          setItemToSettle(item);
-                          setSingleItemOpen(true);
-                        }}
-                      >
-                        {t("settlements.table.settle")}
-                      </Button>
-                    </TableCell>
+                    {hasSettleAction && (
+                      <TableCell className="text-center">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="h-8 px-3 text-xs"
+                          onClick={() => {
+                            setItemToSettle(item);
+                            setSingleItemOpen(true);
+                          }}
+                        >
+                          {t("settlements.table.settle")}
+                        </Button>
+                      </TableCell>
+                    )}
                   </TableRow>
                 );
               })
