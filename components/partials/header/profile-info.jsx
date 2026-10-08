@@ -20,13 +20,13 @@ import { useEffect } from "react";
 import { useProfileStore } from "@/store";
 
 const ProfileInfo = ({ locale }) => {
+  const { profile: storeProfile, setProfile } = useProfileStore();
   function Logout() {
+    setProfile(null);
     signOut({
       callbackUrl: `/${locale}/auth/login`,
     });
   }
-
-  const { profile: storeProfile } = useProfileStore();
   const img = storeProfile?.image || "/images/avatar/avatar-77.jpg";
   const profile = {
     name: storeProfile?.name || "ACE",

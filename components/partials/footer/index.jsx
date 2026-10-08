@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+// import React, { useEffect, useState } from "react";
 import { useSidebar, useThemeStore } from "@/store";
 import { cn } from "@/lib/utils";
 import { useMediaQuery } from "@/hooks/use-media-query";
@@ -80,41 +80,41 @@ const Footer = ({ handleOpenSearch }) => {
 export default Footer;
 
 const FooterContent = () => {
-  const [siteName, setSiteName] = useState(null);
+  // const [siteName, setSiteName] = useState(null);
 
-  useEffect(() => {
-    const fetchSiteName = async () => {
-      try {
-        const token = localStorage.getItem("token");
-        const response = await fetch(
-          `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/setting`,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
-        if (response.ok) {
-          const data = await response.json();
-          setSiteName(data.data.site_name_en);
-        } else {
-          console.error("Failed to fetch profile data");
-        }
-      } catch (error) {
-        console.error("Error fetching profile data", error);
-      }
-    };
+  // useEffect(() => {
+  //   const fetchSiteName = async () => {
+  //     try {
+  //       const token = localStorage.getItem("token");
+  //       const response = await fetch(
+  //         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/setting`,
+  //         {
+  //           headers: {
+  //             Authorization: `Bearer ${token}`,
+  //           },
+  //         }
+  //       );
+  //       if (response.ok) {
+  //         const data = await response.json();
+  //         setSiteName(data.data.site_name_en);
+  //       } else {
+  //         console.error("Failed to fetch profile data");
+  //       }
+  //     } catch (error) {
+  //       console.error("Error fetching profile data", error);
+  //     }
+  //   };
 
-    fetchSiteName();
-  }, []);
+  //   fetchSiteName();
+  // }, []);
   return (
     <div className="block md:flex md:justify-between text-muted-foreground">
-      {siteName && (
+      {/* {siteName && (
         <p className="sm:mb-0 text-xs md:text-sm">
           COPYRIGHT © {new Date().getFullYear()}{" "}
           <span className="text-primary">{siteName}</span> All rights Reserved
         </p>
-      )}
+      )} */}
       <p className="mb-0 text-xs md:text-sm">
         Hand-crafted & Made by{" "}
         <a className="text-primary" target="__blank" href="https://da3em.co">

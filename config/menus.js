@@ -50,6 +50,8 @@ import {
   Web,
   Bell,
 } from "@/components/svg";
+import { permissions } from "@/src/permissions/permissions";
+
 export const menusConfig = {
   mainNav: [
     {
@@ -64,350 +66,275 @@ export const menusConfig = {
         title: "Students",
         href: "/show-all-users",
         icon: User,
-        permissions: [
-          {
-            id: 8,
-            name: "super_admin",
-          },
-        ],
+        permission: permissions.students.view,
       },
       {
         title: "Content",
         icon: Note,
-        permissions: [
-          {
-            id: 8,
-            name: "super_admin",
-          },
-          {
-            id: 9,
-            name: "assistant",
-          },
-        ],
         child: [
           {
             title: "StudentsCourse",
             href: "/show-all-users/recorded",
             icon: User,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-            ],
+            permission: permissions.students.view,
           },
           {
             title: "SuperTeachers",
             icon: BarTop,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-            ],
             nested: [
-              { title: "ShowSuperTeachers", href: "/show-super-teachers" },
-              { title: "AddSuperTeacher", href: "/store-super-teacher" },
-              { title: "ProfitArchive", href: "/profit-archive" },
+              {
+                title: "ShowSuperTeachers",
+                href: "/show-super-teachers",
+                permission: permissions.teachersRecorded.view,
+              },
+              {
+                title: "AddSuperTeacher",
+                href: "/store-super-teacher",
+                permission: permissions.teachersRecorded.create,
+              },
+              {
+                title: "ProfitArchive",
+                href: "/profit-archive",
+                permission: permissions.teachersSettlement.viewProfitArchive,
+              },
             ],
           },
           {
             title: "Students",
             icon: BarTop,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-            ],
             nested: [
-              // { title: "ShowStudents", href: "/show-students" },
-              { title: "AddStudent", href: "/store-student" },
+              {
+                title: "AddStudent",
+                href: "/store-student",
+                permission: permissions.students.create,
+              },
             ],
           },
           {
             title: "goldenPackages",
             icon: Book,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-            ],
             nested: [
-              { title: "ShowCoursesPackages", href: "/show-courses-packages" },
-              // { title: "AddCoursesPackage", href: "/store-package" },
+              {
+                title: "ShowCoursesPackages",
+                href: "/show-courses-packages",
+                permission: permissions.packagesCourse.view,
+              },
             ],
           },
           {
             title: "Packages",
             icon: Diamond,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-            ],
             nested: [
-              { title: "ShowPackages", href: "/show-packages" },
-              // { title: "AddPackage", href: "/store-package" },
+              {
+                title: "ShowPackages",
+                href: "/show-packages",
+                permission: permissions.packagesDiamond.view,
+              },
             ],
           },
           {
             title: "OnlinePackages",
             icon: Diamond,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-            ],
             nested: [
-              { title: "ShowOnlinePackages", href: "/show-online" },
-              // { title: "AddDahehPackage", href: "/store-daheh-package" },
+              {
+                title: "ShowOnlinePackages",
+                href: "/show-online",
+                permission: permissions.packagesOnlineBundle.view,
+              },
             ],
           },
           {
             title: "DahehPackages",
             icon: Diamond,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-            ],
             nested: [
-              { title: "ShowDahehPackages", href: "/show-daheh-packages" },
-              // { title: "AddDahehPackage", href: "/store-daheh-package" },
+              {
+                title: "ShowDahehPackages",
+                href: "/show-daheh-packages",
+                permission: permissions.packagesDaheh.view,
+              },
             ],
           },
           {
             title: "VipPackages",
             icon: Diamond,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-            ],
             nested: [
-              { title: "ShowVipPackages", href: "/show-vip-packages" },
-              // { title: "AddVipPackage", href: "/store-vip-package" },
+              {
+                title: "ShowVipPackages",
+                href: "/show-vip-packages",
+                permission: permissions.packagesVip.view,
+              },
             ],
           },
           {
             title: "PackagesReservations",
             icon: Diamond,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-            ],
             nested: [
               {
                 title: "ShowPackagesReservations",
                 href: "/show-packages-reservations",
+                permission: permissions.packagesReservation.view,
               },
             ],
           },
           {
             title: "grades",
             icon: Book,
-            permissions: [
+            nested: [
               {
-                id: 8,
-                name: "super_admin",
+                title: "grades",
+                href: "/show-grades",
+                permission: permissions.courses.view,
               },
             ],
-            nested: [{ title: "grades", href: "/show-grades" }],
           },
           {
             title: "Exams",
             icon: Book,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-              {
-                id: 9,
-                name: "assistant",
-              },
-            ],
             nested: [
-              { title: "ShowExams", href: "/show-exams" },
-              { title: "AddExam", href: "/store-exam" },
+              {
+                title: "ShowExams",
+                href: "/show-exams",
+                permission: permissions.exams.view,
+              },
+              {
+                title: "AddExam",
+                href: "/store-exam",
+                permission: permissions.exams.create,
+              },
             ],
           },
-
           {
             title: "ExamBanks",
             icon: Book,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-              {
-                id: 9,
-                name: "assistant",
-              },
-            ],
             nested: [
-              { title: "ShowExamBanks", href: "/show-exambanks" },
-              { title: "AddExamBank", href: "/store-exambanks" },
+              {
+                title: "ShowExamBanks",
+                href: "/show-exambanks",
+                permission: permissions.examBanks.view,
+              },
+              {
+                title: "AddExamBank",
+                href: "/store-exambanks",
+                permission: permissions.examBanks.create,
+              },
             ],
           },
-
           {
             title: "PreviousExams",
             icon: Book,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-              {
-                id: 9,
-                name: "assistant",
-              },
-            ],
             nested: [
-              { title: "PreviousExams", href: "/show-previous-exams" },
-              { title: "AddPreviousExam", href: "/store-previous-exams" },
+              {
+                title: "PreviousExams",
+                href: "/show-previous-exams",
+                permission: permissions.previousExams.view,
+              },
+              {
+                title: "AddPreviousExam",
+                href: "/store-previous-exams",
+                permission: permissions.previousExams.create,
+              },
             ],
           },
-
           {
             title: "BookSolutions",
             icon: Book,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-              {
-                id: 9,
-                name: "assistant",
-              },
-            ],
             nested: [
-              { title: "BookSolutions", href: "/show-book-solutions" },
-              { title: "AddBookSolution", href: "/store-book-solutions" },
+              {
+                title: "BookSolutions",
+                href: "/show-book-solutions",
+                permission: permissions.bookSolutions.view,
+              },
+              {
+                title: "AddBookSolution",
+                href: "/store-book-solutions",
+                permission: permissions.bookSolutions.create,
+              },
             ],
           },
         ],
       },
-
       {
         title: "OnlineCourses",
         icon: Note,
-        permissions: [
-          {
-            id: 8,
-            name: "super_admin",
-          },
-          {
-            id: 10,
-            name: "online_teacher",
-          },
-        ],
         child: [
           {
             title: "OnlineTeacherSettlement",
             href: "/online-settlement-teacher",
             icon: BarTop,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-            ],
+            permission: permissions.teachersSettlement.settleSystem,
           },
           {
             title: "StudentsPackage",
             href: "/show-all-users/online",
             icon: User,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-            ],
+            permission: permissions.students.view,
           },
           {
             title: "OnlineSubjects",
             icon: BarTop,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-            ],
             nested: [
-              { title: "ShowOnlineSubjects", href: "/show-online-grades" },
+              {
+                title: "ShowOnlineSubjects",
+                href: "/show-online-grades",
+                permission: permissions.onlineCourses.view,
+              },
             ],
           },
           {
             title: "OnlineTeachers",
             icon: BarTop,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-              {
-                id: 10,
-                name: "online_teacher",
-              },
-            ],
             nested: [
-              { title: "ShowTeachers", href: "/show-online-teachers" },
+              {
+                title: "ShowTeachers",
+                href: "/show-online-teachers",
+                permission: permissions.teachersOnline.view,
+              },
               {
                 title: "TeacherAvailabilities",
                 href: "/all-online-teacher-availabilities",
+                permission: permissions.teachersOnline.view,
               },
-              { title: "AddTeacher", href: "/store-online-teacher" },
-              { title: "settlements", href: "/online-settlements" },
-              { title: "archived_settlements", href: "/archived-settlements" },
+              {
+                title: "AddTeacher",
+                href: "/store-online-teacher",
+                permission: permissions.teachersOnline.create,
+              },
+              {
+                title: "settlements",
+                href: "/online-settlements",
+                permission: permissions.teachersSettlement.view,
+              },
+              {
+                title: "archived_settlements",
+                href: "/archived-settlements",
+                permission: permissions.teachersSettlement.view,
+              },
             ],
           },
-          // PRIVATE TEACHERS
           {
             title: "ShowOnlineReservations",
             href: "/show-online-reservations",
             icon: BarTop,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-              {
-                id: 10,
-                name: "online_teacher",
-              },
-            ],
+            permission: permissions.bookings.view,
           },
           {
             title: "OnlinePackages",
             icon: BarTop,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-              {
-                id: 10,
-                name: "online_teacher",
-              },
-            ],
             nested: [
-              { title: "ShowOnlinePackages", href: "/show-online-packages" },
-              { title: "AddOnlinePackage", href: "/store-online-package" },
+              {
+                title: "ShowOnlinePackages",
+                href: "/show-online-packages",
+                permission: permissions.onlinePackages.view,
+              },
+              {
+                title: "AddOnlinePackage",
+                href: "/store-online-package",
+                permission: permissions.onlinePackages.create,
+              },
               {
                 title: "ShowOnlinePackagesBookings",
                 href: "/show-online-packages-bookings",
+                permission: permissions.onlinePackageBookings.view,
               },
             ],
           },
@@ -415,238 +342,185 @@ export const menusConfig = {
             title: "AdminMeetings",
             href: "/show-admin-meetings",
             icon: BarTop,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-              {
-                id: 10,
-                name: "online_teacher",
-              },
-            ],
+            permission: permissions.meetings.view,
           },
           {
             title: "AllRecordings",
             href: "/show-all-recordings",
             icon: BarTop,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-              {
-                id: 10,
-                name: "online_teacher",
-              },
-            ],
+            permission: permissions.recordings.view,
           },
           {
             title: "TeacherStatistics",
             href: "/show-teacher-statistics",
             icon: ChartBar,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-              {
-                id: 10,
-                name: "online_teacher",
-              },
-            ],
+            permission: permissions.teachersStat.view,
           },
-
-          // {
-          //   title: 'PrivateTeachers',
-          //   icon: BarTop,
-          //   // permissions: [
-          //   //   {
-          //   //     id: 10,
-          //   //     name: "home",
-          //   //     display_name_ar: "الرئيسية",
-          //   //     display_name_en: "Home",
-          //   //   },
-          //   // ],
-          //   nested: [
-          //     { title: 'ShowPrivateTeachers', href: '/show-private-teachers' },
-          //     { title: 'AddPrivateTeacher', href: '/store-private-teacher' },
-          //   ],
-          // },
         ],
       },
-
       {
         title: "ClassroomCourses",
         icon: BarTop,
-        permissions: [
-          {
-            id: 8,
-            name: "super_admin",
-          },
-        ],
         child: [
           {
             title: "StudentsBooking",
             href: "/show-all-users/branch",
             icon: User,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-            ],
+            permission: permissions.students.view,
           },
           {
             title: "ShowBranches",
             href: "/show-branches",
             icon: BarTop,
+            permission: permissions.branches.view,
           },
           {
             title: "AddBranches",
             href: "/store-branche",
             icon: BarTop,
+            permission: permissions.branches.create,
           },
         ],
       },
-
       {
         title: "PrivateClasses",
         icon: BarTop,
-        permissions: [
-          {
-            id: 8,
-            name: "super_admin",
-          },
-        ],
         child: [
           {
             title: "StudentsHome",
             href: "/show-all-users/home",
             icon: User,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-            ],
+            permission: permissions.students.view,
           },
           {
             title: "ShowPrivateClasses",
             href: "/show-private-classes",
             icon: BarTop,
+            permission: permissions.privateCourses.view,
           },
           {
             title: "ShowPrivateClassesBookings",
             href: "/show-private-classes-bookings",
             icon: BarTop,
+            permission: permissions.privateCourses.view,
           },
           {
             title: "ShowApprovedPrivateClassesBookings",
             href: "/show-approved-private-classes-bookings",
             icon: BarTop,
+            permission: permissions.privateCourses.view,
           },
           {
             title: "AddPrivateClass",
             href: "/store-private-class",
             icon: BarTop,
+            permission: permissions.privateCourses.create,
           },
         ],
       },
-
       {
         title: "Agents",
         icon: UserPlus,
-        permissions: [
-          {
-            id: 8,
-            name: "super_admin",
-          },
-        ],
         child: [
           {
             title: "Cities",
             icon: BarTop,
             nested: [
-              { title: "ShowCities", href: "/show-cities" },
-              { title: "AddCity", href: "/store-city" },
+              {
+                title: "ShowCities",
+                href: "/show-cities",
+                permission: permissions.cities.view,
+              },
+              {
+                title: "AddCity",
+                href: "/store-city",
+                permission: permissions.cities.create,
+              },
             ],
           },
           {
             title: "Agents",
             icon: BarTop,
             nested: [
-              { title: "ShowAgents", href: "/show-agents" },
-              { title: "AddAgent", href: "/store-agent" },
+              {
+                title: "ShowAgents",
+                href: "/show-agents",
+                permission: permissions.mandubs.view,
+              },
+              {
+                title: "AddAgent",
+                href: "/store-agent",
+                permission: permissions.mandubs.create,
+              },
             ],
           },
         ],
       },
-
       {
-        //This is orders for agents
         title: "Books",
         icon: Cart,
-        permissions: [
-          {
-            id: 8,
-            name: "super_admin",
-          },
-        ],
         child: [
           {
             title: "Books",
             icon: Book,
-
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-            ],
             nested: [
-              { title: "Books", href: "show-grades-books" },
-              { title: "ShowBooksPackages", href: "/show-books-packages" },
+              {
+                title: "Books",
+                href: "/show-grades-books",
+                permission: permissions.books.view,
+              },
+              {
+                title: "ShowBooksPackages",
+                href: "/show-books-packages",
+                permission: permissions.packagesBook.view,
+              },
             ],
           },
           {
             title: "BookTeachers",
             icon: BarTop,
-            permissions: [
-              {
-                id: 8,
-                name: "super_admin",
-              },
-            ],
             nested: [
-              { title: "ShowBookTeachers", href: "/show-book-teachers" },
-              { title: "AddBookTeacher", href: "/store-book-teacher" },
+              {
+                title: "ShowBookTeachers",
+                href: "/show-book-teachers",
+                permission: permissions.teachersBook.view,
+              },
+              {
+                title: "AddBookTeacher",
+                href: "/store-book-teacher",
+                permission: permissions.teachersBook.create,
+              },
             ],
           },
           {
             title: "NewOrders",
             href: "/show-new-orders",
             icon: BarTop,
+            permission: permissions.orderBooks.view,
           },
           {
             title: "CurrnetOrders",
             href: "/show-current-orders",
             icon: BarTop,
+            permission: permissions.orderBooks.view,
           },
           {
             title: "CompletedOrders",
             href: "/show-completed-orders",
             icon: BarTop,
+            permission: permissions.orderBooks.view,
           },
           {
             title: "CollectedOrders",
             href: "/show-collected-orders",
             icon: BarTop,
+            permission: permissions.orderBooks.view,
           },
           {
             title: "ShowTotalCopies",
             href: "/show-total-copies",
             icon: BarTop,
+            permission: permissions.orderBooks.view,
           },
         ],
       },
@@ -654,76 +528,110 @@ export const menusConfig = {
         title: "Notifications",
         icon: Bell,
         href: "/send-notifications",
+        permission: permissions.notifications.view,
       },
-
+      {
+        title: "Governance",
+        icon: Sheild,
+        child: [
+          {
+            title: "Admins",
+            icon: User,
+            nested: [
+              {
+                title: "ShowAdmins",
+                href: "/show-admins",
+                permission: permissions.admins.view,
+              },
+              {
+                title: "AddAdmin",
+                href: "/store-admin",
+                permission: permissions.admins.create,
+              },
+            ],
+          },
+          {
+            title: "Roles",
+            icon: Sheild,
+            nested: [
+              {
+                title: "ShowRoles",
+                href: "/show-roles",
+                permission: permissions.roles.view,
+              },
+              {
+                title: "AddRole",
+                href: "/store-role",
+                permission: permissions.roles.create,
+              },
+            ],
+          },
+        ],
+      },
       {
         title: "PlatFormControl",
         icon: MenuBar,
-        permissions: [
-          {
-            id: 8,
-            name: "super_admin",
-          },
-        ],
         child: [
           {
-            title: "PlatformForm",
-            href: "/platform-form",
+            title: "PlatformSettings",
+            href: "/settings",
             icon: ClipBoard2,
+            permission: permissions.settings.view,
           },
         ],
       },
       {
         title: "SEOManagement",
         icon: Flag,
-        permissions: [
-          {
-            id: 8,
-            name: "super_admin",
-          },
-        ],
         hideInSidebar: true,
         child: [
           {
             title: "Home",
             href: "/seo-home",
             icon: Pointer,
+            permission: permissions.seo.view,
           },
           {
             title: "Material",
             href: "/seo-material",
             icon: Pointer,
+            permission: permissions.seo.view,
           },
           {
             title: "Banks",
             href: "/seo-banks",
             icon: Pointer,
+            permission: permissions.seo.view,
           },
-
           {
             title: "Note",
             href: "/seo-note",
             icon: Pointer,
+            permission: permissions.seo.view,
           },
           {
             title: "Package",
             href: "/seo-package",
             icon: Pointer,
+            permission: permissions.seo.view,
           },
           {
             title: "Teacher",
             href: "/seo-teacher",
             icon: Pointer,
+            permission: permissions.seo.view,
           },
           {
             title: "About",
             href: "/seo-about",
             icon: Pointer,
+            permission: permissions.seo.view,
           },
           {
             title: "Contact",
             href: "/seo-contact",
             icon: Pointer,
+            permission: permissions.seo.view,
           },
         ],
       },

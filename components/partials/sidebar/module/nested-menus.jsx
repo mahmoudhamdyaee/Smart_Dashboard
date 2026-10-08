@@ -24,11 +24,11 @@ const NestedMenus = ({
   return (
     <Collapsible open={nestedIndex === index}>
       <CollapsibleContent className="CollapsibleContent">
-        <ul className="sub-menu space-y-3 relative before:absolute before:left-4 before:top-0  before:h-[calc(100%-5px)]  before:w-[2px] before:bg-primary/10 dark:before:bg-primary/20 before:rounded">
+        <ul className="sub-menu space-y-3 relative before:absolute before:end-4 before:top-0  before:h-[calc(100%-5px)]  before:w-[2px] before:bg-primary/10 dark:before:bg-primary/20 before:rounded">
           {nestedMenus?.map((item, j) => (
             <li
               className={cn(
-                "block ml-[30px]  relative first:pt-4  before:absolute first:before:top-4 before: top-0 before:-left-[14px]  before:w-[2px]  before:h-0 before:transition-all before:duration-200 ",
+                "block ml-[30px] rtl:ml-0 rtl:mr-[30px]  relative first:pt-4  before:absolute first:before:top-4 before: top-0 before:-end-[14px] before:w-[2px]  before:h-0 before:transition-all before:duration-200 ",
                 {
                   "before:bg-primary first:before:h-[calc(100%-16px)]  before:h-full":
                     isLocationMatch(item.href, locationName),
@@ -45,7 +45,7 @@ const NestedMenus = ({
                 locationName={locationName}
                 trans={trans}
               >
-                <div className={cn("pl-3  text-sm capitalize  font-normal ")}>
+                <div className={cn("rtl:text-right text-sm capitalize  font-normal ")}>
                   {t(`sideLinks.${item?.title}`)}
                 </div>
               </LinkButton>

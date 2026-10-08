@@ -11,6 +11,8 @@ import { useAgentsHook } from "../hooks/useAgentsHook";
 import Select from "react-select";
 import { Icon } from "@iconify/react";
 import { ToastContainer } from "react-toastify";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function StoreAgentForm() {
   const {
@@ -231,21 +233,23 @@ export default function StoreAgentForm() {
 
         {/* Submit */}
         <div className="col-span-2">
-          <Button type="submit" className="min-w-[115px]">
-            {loading ? (
-              <div>
-                <CircularProgress
-                  value="50"
-                  color="dark"
-                  loading
-                  size="xs"
-                  className="w-8 h-8"
-                />
-              </div>
-            ) : (
-              t("Agents.StoreAgents.title")
-            )}
-          </Button>
+          <Can permission={permissions.mandubs.create}>
+            <Button type="submit" className="min-w-[115px]">
+              {loading ? (
+                <div>
+                  <CircularProgress
+                    value="50"
+                    color="dark"
+                    loading
+                    size="xs"
+                    className="w-8 h-8"
+                  />
+                </div>
+              ) : (
+                t("Agents.StoreAgents.title")
+              )}
+            </Button>
+          </Can>
         </div>
       </div>
       <ToastContainer />

@@ -38,6 +38,8 @@ import { useRouter } from "next/navigation";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function AdminMeetingsTable({ adminMeetingsHook }) {
   const {
@@ -63,6 +65,7 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
   const locale = useLocale();
   const router = useRouter();
   const t = useTranslations();
+  const { can, canAny } = useCan();
 
   const columns = [
     { key: "title", label: t("AdminMeetings.table.title") },
@@ -70,9 +73,20 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
     { key: "start_time", label: t("AdminMeetings.table.startTime") },
     { key: "end_time", label: t("AdminMeetings.table.endTime") },
     { key: "status", label: t("AdminMeetings.table.status") },
-    { key: "record_video", label: t("AdminMeetings.table.recordVideo") },
-    { key: "actions", label: t("AdminMeetings.table.actions") },
-  ];
+    can(permissions.meetings.recordVideo) && {
+      key: "record_video",
+      label: t("AdminMeetings.table.recordVideo"),
+    },
+    canAny([
+      permissions.meetings.generateToken,
+      permissions.recordings.view,
+      permissions.meetings.update,
+      permissions.meetings.delete,
+    ]) && {
+      key: "actions",
+      label: t("AdminMeetings.table.actions"),
+    },
+  ].filter(Boolean);
 
   const debouncedSearch = useDebounce(searchQuery, 500);
 
@@ -235,133 +249,150 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
                     {item.end_time || item.to_time}
                   </TableCell>
                   <TableCell>{renderStatusBadge(item.status)}</TableCell>
-                  <TableCell className="font-medium text-card-foreground/80">
-                    <div className="flex items-center gap-2">
-                      <Switch
-                        size="sm"
-                        disabled={togglingVideoMeetingId === item.id}
-                        checked={Boolean(item.record_video)}
-                        onCheckedChange={(checked) =>
-                          handleToggleRecordVideo(item.id, checked)
-                        }
-                        title={t("AdminMeetings.table.recordVideoNote")}
-                      />
-                      <span className="text-xs text-muted-foreground whitespace-nowrap">
-                        {item.record_video
-                          ? t("AdminMeetings.table.videoAndAudio")
-                          : t("AdminMeetings.table.audioOnly")}
-                      </span>
-                    </div>
-                  </TableCell>
-                  <TableCell className="ltr:pr-5 rtl:pl-5">
-                    {deletingId === item.id || joiningId === item.id ? (
-                      <div>
-                        <CircularProgress
-                          value="50"
-                          color="primary"
-                          loading
-                          size="xs"
-                          className="w-6 h-6"
+                  {can(permissions.meetings.recordVideo) && (
+                    <TableCell className="font-medium text-card-foreground/80">
+                      <div className="flex items-center gap-2">
+                        <Switch
+                          size="sm"
+                          disabled={togglingVideoMeetingId === item.id}
+                          checked={Boolean(item.record_video)}
+                          onCheckedChange={(checked) =>
+                            handleToggleRecordVideo(item.id, checked)
+                          }
+                          title={t("AdminMeetings.table.recordVideoNote")}
                         />
+                        <span className="text-xs text-muted-foreground whitespace-nowrap">
+                          {item.record_video
+                            ? t("AdminMeetings.table.videoAndAudio")
+                            : t("AdminMeetings.table.audioOnly")}
+                        </span>
                       </div>
-                    ) : (
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button
-                            size="icon"
-                            color="secondary"
-                            className="h-7 rounded-full bg-transparent dark:bg-secondary w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
-                          >
-                            <Icon
-                              icon="heroicons:ellipsis-horizontal"
-                              className="h-6 w-6"
-                            />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" avoidCollisions>
-                          <DropdownMenuLabel>
-                            {t("AdminMeetings.table.ActionCenter.title")}
-                          </DropdownMenuLabel>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem onClick={() => handleJoin(item.id)}>
-                            <Icon
-                              icon="heroicons:video-camera"
-                              className="h-4 w-4 mx-2"
-                            />
-                            {t("AdminMeetings.table.ActionCenter.joinAsAdmin")}
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onClick={() =>
-                              router.push(
-                                `/${locale}/show-admin-meetings/${item.id}/recordings?title=${encodeURIComponent(item.title || "")}`,
-                              )
-                            }
-                          >
-                            <Icon
-                              icon="heroicons:video-camera-solid"
-                              className="h-4 w-4 mx-2"
-                            />
-                            {t("OnlinePackageBookings.view.recordingsTitle")}
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onClick={() =>
-                              copyToClipboard(
-                                item.teacher_join_url || item.teacher_url,
-                              )
-                            }
-                          >
-                            <Icon
-                              icon="heroicons:clipboard-document"
-                              className="h-4 w-4 mx-2"
-                            />
-                            {t(
-                              "AdminMeetings.table.ActionCenter.copyTeacherLink",
-                            )}
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onClick={() =>
-                              copyToClipboard(
-                                item.student_join_url || item.student_url,
-                              )
-                            }
-                          >
-                            <Icon
-                              icon="heroicons:clipboard-document"
-                              className="h-4 w-4 mx-2"
-                            />
-                            {t(
-                              "AdminMeetings.table.ActionCenter.copyStudentLink",
-                            )}
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onClick={() =>
-                              router.push(
-                                `/${locale}/edit-admin-meeting/${item.id}`,
-                              )
-                            }
-                          >
-                            <Icon
-                              icon="heroicons:pencil"
-                              className="h-4 w-4 mx-2"
-                            />
-                            {t("AdminMeetings.table.ActionCenter.edit")}
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onClick={() => {
-                              setDeletedData(item);
-                              setIsDeleteDialogOpen(true);
-                            }}
-                          >
-                            <Icon
-                              icon="heroicons:trash"
-                              className="h-4 w-4 mx-2"
-                            />
-                            {t("AdminMeetings.table.ActionCenter.delete")}
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    )}
-                  </TableCell>
+                    </TableCell>
+                  )}
+                  {canAny([
+                    permissions.meetings.generateToken,
+                    permissions.recordings.view,
+                    permissions.meetings.update,
+                    permissions.meetings.delete,
+                  ]) && (
+                    <TableCell className="ltr:pr-5 rtl:pl-5">
+                      {deletingId === item.id || joiningId === item.id ? (
+                        <div>
+                          <CircularProgress
+                            value="50"
+                            color="primary"
+                            loading
+                            size="xs"
+                            className="w-6 h-6"
+                          />
+                        </div>
+                      ) : (
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button
+                              size="icon"
+                              color="secondary"
+                              className="h-7 rounded-full bg-transparent dark:bg-secondary w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
+                            >
+                              <Icon
+                                icon="heroicons:ellipsis-horizontal"
+                                className="h-6 w-6"
+                              />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" avoidCollisions>
+                            <DropdownMenuLabel>
+                              {t("AdminMeetings.table.ActionCenter.title")}
+                            </DropdownMenuLabel>
+                            <DropdownMenuSeparator />
+                            <Can permission={permissions.meetings.generateToken}>
+                              <DropdownMenuItem onClick={() => handleJoin(item.id)}>
+                                <Icon
+                                  icon="heroicons:video-camera"
+                                  className="h-4 w-4 mx-2"
+                                />
+                                {t("AdminMeetings.table.ActionCenter.joinAsAdmin")}
+                              </DropdownMenuItem>
+                            </Can>
+                            <Can permission={permissions.recordings.view}>
+                              <DropdownMenuItem
+                                onClick={() =>
+                                  router.push(
+                                    `/${locale}/show-admin-meetings/${item.id}/recordings?title=${encodeURIComponent(item.title || "")}`,
+                                  )
+                                }
+                              >
+                                <Icon
+                                  icon="heroicons:video-camera-solid"
+                                  className="h-4 w-4 mx-2"
+                                />
+                                {t("OnlinePackageBookings.view.recordingsTitle")}
+                              </DropdownMenuItem>
+                            </Can>
+                            <DropdownMenuItem
+                              onClick={() =>
+                                copyToClipboard(
+                                  item.teacher_join_url || item.teacher_url,
+                                )
+                              }
+                            >
+                              <Icon
+                                icon="heroicons:clipboard-document"
+                                className="h-4 w-4 mx-2"
+                              />
+                              {t(
+                                "AdminMeetings.table.ActionCenter.copyTeacherLink",
+                              )}
+                            </DropdownMenuItem>
+                            <DropdownMenuItem
+                              onClick={() =>
+                                copyToClipboard(
+                                  item.student_join_url || item.student_url,
+                                )
+                              }
+                            >
+                              <Icon
+                                icon="heroicons:clipboard-document"
+                                className="h-4 w-4 mx-2"
+                              />
+                              {t(
+                                "AdminMeetings.table.ActionCenter.copyStudentLink",
+                              )}
+                            </DropdownMenuItem>
+                            <Can permission={permissions.meetings.update}>
+                              <DropdownMenuItem
+                                onClick={() =>
+                                  router.push(
+                                    `/${locale}/edit-admin-meeting/${item.id}`,
+                                  )
+                                }
+                              >
+                                <Icon
+                                  icon="heroicons:pencil"
+                                  className="h-4 w-4 mx-2"
+                                />
+                                {t("AdminMeetings.table.ActionCenter.edit")}
+                              </DropdownMenuItem>
+                            </Can>
+                            <Can permission={permissions.meetings.delete}>
+                              <DropdownMenuItem
+                                onClick={() => {
+                                  setDeletedData(item);
+                                  setIsDeleteDialogOpen(true);
+                                }}
+                              >
+                                <Icon
+                                  icon="heroicons:trash"
+                                  className="h-4 w-4 mx-2"
+                                />
+                                {t("AdminMeetings.table.ActionCenter.delete")}
+                              </DropdownMenuItem>
+                            </Can>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      )}
+                    </TableCell>
+                  )}
                 </TableRow>
               ))
             )}

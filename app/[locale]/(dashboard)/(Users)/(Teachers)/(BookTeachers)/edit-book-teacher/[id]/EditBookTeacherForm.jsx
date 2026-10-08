@@ -9,10 +9,11 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { useBookTeachersHook } from "../../hooks/useBookTeachersHook";
-import Select from "react-select";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Icon } from "@iconify/react";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function EditBookTeacherForm() {
   const {
@@ -175,13 +176,15 @@ export default function EditBookTeacherForm() {
 
         {/* Submit */}
         <div className="col-span-2">
-          <Button type="submit" className="min-w-[115px]">
-            {loading ? (
-              <CircularProgress value={50} loading size="xs" />
-            ) : (
-              t("BookTeachers.EditBookTeachers.title")
-            )}
-          </Button>
+          <Can permission={permissions.teachersBook.update}>
+            <Button type="submit" className="min-w-[115px]">
+              {loading ? (
+                <CircularProgress value={50} loading size="xs" />
+              ) : (
+                t("BookTeachers.EditBookTeachers.title")
+              )}
+            </Button>
+          </Can>
         </div>
       </div>
       <ToastContainer />

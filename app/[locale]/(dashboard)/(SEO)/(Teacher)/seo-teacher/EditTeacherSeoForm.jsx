@@ -10,7 +10,8 @@ import { useEffect, useState } from "react";
 import { useTeacherSeoHook } from "./hooks/useTeacherSeoHook";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import "react-toastify/dist/ReactToastify.css";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function EditTeacherSeoForm() {
   const {
@@ -222,21 +223,23 @@ export default function EditTeacherSeoForm() {
 
         {/* Submit */}
         <div className="col-span-2">
-          <Button type="submit" className="min-w-[115px]">
-            {loading ? (
-              <div>
-                <CircularProgress
-                  value="50"
-                  color="dark"
-                  loading
-                  size="xs"
-                  className="w-8 h-8"
-                />
-              </div>
-            ) : (
-              t("SEO.Home.form.SEOEdit")
-            )}
-          </Button>
+          <Can permission={permissions.seo.update}>
+            <Button type="submit" className="min-w-[115px]">
+              {loading ? (
+                <div>
+                  <CircularProgress
+                    value="50"
+                    color="dark"
+                    loading
+                    size="xs"
+                    className="w-8 h-8"
+                  />
+                </div>
+              ) : (
+                t("SEO.Home.form.SEOEdit")
+              )}
+            </Button>
+          </Can>
         </div>
       </div>
       <ToastContainer />

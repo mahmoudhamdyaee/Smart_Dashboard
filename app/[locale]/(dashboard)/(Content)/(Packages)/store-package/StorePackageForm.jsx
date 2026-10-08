@@ -14,6 +14,8 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { CircularProgress } from "@/components/ui/progress";
 import { ToastContainer } from "react-toastify";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function StorePackageForm() {
   const t = useTranslations();
@@ -547,21 +549,42 @@ export default function StorePackageForm() {
         </div>
 
         {/* Submit */}
-        <div className="col-span-2">
-          <Button type="submit" className="min-w-[115px]">
-            {loading ? (
-              <CircularProgress
-                value="50"
-                color="dark"
-                loading
-                size="xs"
-                className="w-8 h-8"
-              />
-            ) : (
-              t("Packages.StorePackages.title")
-            )}
-          </Button>
-        </div>
+        <Can
+          permission={
+            watchedType === "Course"
+              ? permissions.packagesCourse.create
+              : watchedType === "Book"
+              ? permissions.packagesBook.create
+              : watchedType === "Diamond"
+              ? permissions.packagesDiamond.create
+              : undefined
+          }
+          any={
+            !watchedType
+              ? [
+                  permissions.packagesCourse.create,
+                  permissions.packagesBook.create,
+                  permissions.packagesDiamond.create,
+                ]
+              : undefined
+          }
+        >
+          <div className="col-span-2">
+            <Button type="submit" className="min-w-[115px]">
+              {loading ? (
+                <CircularProgress
+                  value="50"
+                  color="dark"
+                  loading
+                  size="xs"
+                  className="w-8 h-8"
+                />
+              ) : (
+                t("Packages.StorePackages.title")
+              )}
+            </Button>
+          </div>
+        </Can>
       </div>
       <ToastContainer />
     </form>

@@ -12,6 +12,8 @@ import Select from "react-select";
 import { Icon } from "@iconify/react";
 import { ToastContainer } from "react-toastify";
 import { useParams } from "next/navigation";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function EditSuperTeacherForm() {
   const { id } = useParams();
@@ -574,19 +576,21 @@ export default function EditSuperTeacherForm() {
 
         {/* Submit */}
         <div className="col-span-2">
-          <Button type="submit" className="min-w-[115px]" disabled={loading}>
-            {loading ? (
-              <CircularProgress
-                value="50"
-                color="dark"
-                loading
-                size="xs"
-                className="w-8 h-8"
-              />
-            ) : (
-              t("SuperTeachers.form.submitUpdate")
-            )}
-          </Button>
+          <Can permission={permissions.teachersRecorded.update}>
+            <Button type="submit" className="min-w-[115px]" disabled={loading}>
+              {loading ? (
+                <CircularProgress
+                  value="50"
+                  color="dark"
+                  loading
+                  size="xs"
+                  className="w-8 h-8"
+                />
+              ) : (
+                t("SuperTeachers.form.submitUpdate")
+              )}
+            </Button>
+          </Can>
         </div>
       </div>
       <ToastContainer />

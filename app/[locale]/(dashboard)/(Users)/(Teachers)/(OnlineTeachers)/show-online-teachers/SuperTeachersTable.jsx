@@ -28,8 +28,11 @@ import { useState, useEffect } from "react";
 import Select from "react-select";
 
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function TeachersTable({ superTeacherHook }) {
+  const { canAny } = useCan();
   const {
     data,
     deleteData,
@@ -68,8 +71,12 @@ export default function TeachersTable({ superTeacherHook }) {
     { key: "phone", label: t("Teachers.table.phone") },
     { key: "Courses", label: t("Teachers.table.courses") },
     { key: "Password", label: t("Teachers.table.password") },
-    { key: "Action", label: t("Teachers.table.action") },
-  ];
+    canAny([
+      permissions.teachersOnline.update,
+      permissions.teachersOnline.delete,
+      permissions.teachersOnline.impersonate,
+    ]) && { key: "Action", label: t("Teachers.table.action") },
+  ].filter(Boolean);
 
   const handleDeleteConfirmed = async (id) => {
     await deleteData(id);
@@ -159,8 +166,9 @@ export default function TeachersTable({ superTeacherHook }) {
                 }
               }}
               value={
-                gradesOptions?.find((option) => option.value === selectedGrade) ||
-                null
+                gradesOptions?.find(
+                  (option) => option.value === selectedGrade,
+                ) || null
               }
               isDisabled={loadingGrades}
             />
@@ -178,14 +186,15 @@ export default function TeachersTable({ superTeacherHook }) {
                 setSelectedCourse(selectedOption ? selectedOption.value : null);
               }}
               value={
-                coursesOptions?.find((option) => option.value === selectedCourse) ||
-                null
+                coursesOptions?.find(
+                  (option) => option.value === selectedCourse,
+                ) || null
               }
               isDisabled={loadingCourses || !selectedGrade}
               placeholder={
                 t("TeacherAvailabilities.filterCourse") ||
                 t(
-                  "Packages.StoreOnlinePackages.placeholders.selectCoursesPlaceholder"
+                  "Packages.StoreOnlinePackages.placeholders.selectCoursesPlaceholder",
                 )
               }
             />
@@ -251,49 +260,57 @@ export default function TeachersTable({ superTeacherHook }) {
                     )}
                   </TableCell>
                   <TableCell className="font-medium">{item.password}</TableCell>
-                  <TableCell className="ltr:pr-5 rtl:pl-5">
-                    {deletingId === item.id ? (
-                      <div>
-                        <CircularProgress
-                          value="50"
-                          color="primary"
-                          loading
-                          size="xs"
-                          className="w-8 h-8"
-                        />
-                      </div>
-                    ) : (
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button
-                            size="icon"
-                            color="secondary"
-                            className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
-                          >
-                            <Icon
-                              icon="heroicons:ellipsis-horizontal"
-                              className="h-6 w-6"
-                            />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" avoidCollisions>
-                          <DropdownMenuLabel>
-                            {t("Teachers.table.ActionCenter.title")}
-                          </DropdownMenuLabel>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem
-                            className="cursor-pointer"
-                            onClick={() =>
-                              router.push(`edit-online-teacher/${item.id}`)
-                            }
-                          >
-                            <Icon
-                              icon="heroicons:pencil"
-                              className="h-4 w-4 mx-2"
-                            />
-                            {t("Teachers.table.ActionCenter.edit")}
-                          </DropdownMenuItem>
-                          {/* <DropdownMenuItem
+                  <Can
+                    any={[
+                      permissions.teachersOnline.update,
+                      permissions.teachersOnline.delete,
+                      permissions.teachersOnline.impersonate,
+                    ]}
+                  >
+                    <TableCell className="ltr:pr-5 rtl:pl-5">
+                      {deletingId === item.id ? (
+                        <div>
+                          <CircularProgress
+                            value="50"
+                            color="primary"
+                            loading
+                            size="xs"
+                            className="w-8 h-8"
+                          />
+                        </div>
+                      ) : (
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button
+                              size="icon"
+                              color="secondary"
+                              className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
+                            >
+                              <Icon
+                                icon="heroicons:ellipsis-horizontal"
+                                className="h-6 w-6"
+                              />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" avoidCollisions>
+                            <DropdownMenuLabel>
+                              {t("Teachers.table.ActionCenter.title")}
+                            </DropdownMenuLabel>
+                            <DropdownMenuSeparator />
+                            <Can permission={permissions.teachersOnline.update}>
+                              <DropdownMenuItem
+                                className="cursor-pointer"
+                                onClick={() =>
+                                  router.push(`edit-online-teacher/${item.id}`)
+                                }
+                              >
+                                <Icon
+                                  icon="heroicons:pencil"
+                                  className="h-4 w-4 mx-2"
+                                />
+                                {t("Teachers.table.ActionCenter.edit")}
+                              </DropdownMenuItem>
+                              {/* <DropdownMenuItem
                             className='cursor-pointer'
                             onClick={() => {
                               setClearSingleData(item);
@@ -306,35 +323,45 @@ export default function TeachersTable({ superTeacherHook }) {
                             />
                             {t('Teachers.table.ActionCenter.clearBalance')}
                           </DropdownMenuItem> */}
-                          <DropdownMenuItem
-                            className="cursor-pointer"
-                            onClick={() => {
-                              setDeletedData(item);
-                              setIsDeleteDialogOpen(true);
-                            }}
-                          >
-                            <Icon
-                              icon="heroicons:trash"
-                              className="h-4 w-4 mx-2"
-                            />
-                            {t("Teachers.table.ActionCenter.delete")}
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            className="cursor-pointer"
-                            onClick={() =>
-                              loginAsTeacher(item.phone, item.password)
-                            }
-                          >
-                            <Icon
-                              icon="streamline-freehand:login-logout-key"
-                              className="h-4 w-4 mx-2"
-                            />
-                            {t("Teachers.loginAsTeacher")}
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    )}
-                  </TableCell>
+                            </Can>
+                            <Can permission={permissions.teachersOnline.delete}>
+                              <DropdownMenuItem
+                                className="cursor-pointer"
+                                onClick={() => {
+                                  setDeletedData(item);
+                                  setIsDeleteDialogOpen(true);
+                                }}
+                              >
+                                <Icon
+                                  icon="heroicons:trash"
+                                  className="h-4 w-4 mx-2"
+                                />
+                                {t("Teachers.table.ActionCenter.delete")}
+                              </DropdownMenuItem>
+                            </Can>
+                            <Can
+                              permission={
+                                permissions.teachersOnline.impersonate
+                              }
+                            >
+                              <DropdownMenuItem
+                                className="cursor-pointer"
+                                onClick={() =>
+                                  loginAsTeacher(item.phone, item.password)
+                                }
+                              >
+                                <Icon
+                                  icon="streamline-freehand:login-logout-key"
+                                  className="h-4 w-4 mx-2"
+                                />
+                                {t("Teachers.loginAsTeacher")}
+                              </DropdownMenuItem>
+                            </Can>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      )}
+                    </TableCell>
+                  </Can>
                 </TableRow>
               ))
             )}

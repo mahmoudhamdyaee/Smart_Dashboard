@@ -8,6 +8,8 @@ import { CircularProgress } from "@/components/ui/progress";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { useTeachersHook } from "../hooks/useTeachersHook";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function StoreTeacherForm() {
   const {
@@ -167,21 +169,23 @@ export default function StoreTeacherForm() {
 
         {/* Submit */}
         <div className="col-span-2">
-          <Button type="submit" className="min-w-[115px]">
-            {loading ? (
-              <div>
-                <CircularProgress
-                  value="50"
-                  color="dark"
-                  loading
-                  size="xs"
-                  className="w-8 h-8"
-                />
-              </div>
-            ) : (
-              t("Teachers.StoreTeachers.title")
-            )}
-          </Button>
+          <Can permission={permissions.teachersHero.create}>
+            <Button type="submit" className="min-w-[115px]">
+              {loading ? (
+                <div>
+                  <CircularProgress
+                    value="50"
+                    color="dark"
+                    loading
+                    size="xs"
+                    className="w-8 h-8"
+                  />
+                </div>
+              ) : (
+                t("Teachers.StoreTeachers.title")
+              )}
+            </Button>
+          </Can>
         </div>
       </div>
     </form>

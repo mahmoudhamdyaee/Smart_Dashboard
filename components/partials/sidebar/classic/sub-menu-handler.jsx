@@ -22,7 +22,7 @@ const SubMenuHandler = ({
             "flex  text-default-700 group font-medium text-sm capitalize px-[10px] py-3 rounded cursor-pointer transition-all duration-100 hover:bg-primary hover:text-primary-foreground group",
             {
               "bg-primary  text-primary-foreground": activeSubmenu === index,
-            }
+            },
           )}
         >
           <div className="flex-1  gap-3 flex items-start">
@@ -38,7 +38,7 @@ const SubMenuHandler = ({
                 {
                   "rotate-90  ": activeSubmenu === index,
                   " text-default-500  ": activeSubmenu !== index,
-                }
+                },
               )}
             >
               <Icon

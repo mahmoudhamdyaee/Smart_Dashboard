@@ -6,6 +6,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Rating } from "@/components/ui/rating";
 import { useReviewsHook } from "../hooks/useReviewsHook";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function ShowReviews() {
   const [selectedReview, setSelectedReview] = useState(null);
@@ -75,30 +77,36 @@ export default function ShowReviews() {
                   />
                 </div>
 
-                <div className="p-4 flex justify-between gap-2">
-                  {/* DELETE BUTTON */}
-                  <Button
-                    className="w-[50%]"
-                    color="destructive"
-                    onClick={() => openModal(req)}
-                    disabled={loading}
-                  >
-                    {t("Reviews.delete")}
-                  </Button>
+                <Can any={[permissions.reviews.delete, permissions.reviews.update]}>
+                  <div className="p-4 flex justify-between gap-2">
+                    {/* DELETE BUTTON */}
+                    <Can permission={permissions.reviews.delete}>
+                      <Button
+                        className="w-[50%]"
+                        color="destructive"
+                        onClick={() => openModal(req)}
+                        disabled={loading}
+                      >
+                        {t("Reviews.delete")}
+                      </Button>
+                    </Can>
 
-                  {/* STATUS TOGGLE BUTTON */}
-                  <Button
-                    className={`w-[50%] ${
-                      req.status === "active" ? "bg-gray-500" : "bg-green-500"
-                    }`}
-                    onClick={() => toggleApproval(req.id)}
-                    disabled={loading}
-                  >
-                    {req.status === "active"
-                      ? t("Reviews.disapprove")
-                      : t("Reviews.approve")}
-                  </Button>
-                </div>
+                    {/* STATUS TOGGLE BUTTON */}
+                    <Can permission={permissions.reviews.update}>
+                      <Button
+                        className={`w-[50%] ${
+                          req.status === "active" ? "bg-gray-500" : "bg-green-500"
+                        }`}
+                        onClick={() => toggleApproval(req.id)}
+                        disabled={loading}
+                      >
+                        {req.status === "active"
+                          ? t("Reviews.disapprove")
+                          : t("Reviews.approve")}
+                      </Button>
+                    </Can>
+                  </div>
+                </Can>
               </CardContent>
             </Card>
           ))}
@@ -125,16 +133,18 @@ export default function ShowReviews() {
             >
               {t("Reviews.modal.no")}
             </Button>
-            <Button
-              onClick={() => {
-                deleteData(selectedReview.id);
-                closeModal();
-              }}
-              variant="destructive"
-              className="w-[50%]"
-            >
-              {t("Reviews.modal.yes")}
-            </Button>
+            <Can permission={permissions.reviews.delete}>
+              <Button
+                onClick={() => {
+                  deleteData(selectedReview.id);
+                  closeModal();
+                }}
+                variant="destructive"
+                className="w-[50%]"
+              >
+                {t("Reviews.modal.yes")}
+              </Button>
+            </Can>
           </div>
         </div>
       </Modal>

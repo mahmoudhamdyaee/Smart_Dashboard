@@ -3,10 +3,10 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const Table = React.forwardRef(({ className, wrapperClass, ...props }, ref) => (
-  <div className={cn("overflow-x-auto", wrapperClass)}>
+  <div className={cn("data-table-wrapper overflow-x-auto", wrapperClass)}>
     <table
       ref={ref}
-      className={cn("w-full caption-top text-sm ", className)}
+      className={cn("data-table w-full caption-top text-sm ", className)}
       {...props}
     />
   </div>

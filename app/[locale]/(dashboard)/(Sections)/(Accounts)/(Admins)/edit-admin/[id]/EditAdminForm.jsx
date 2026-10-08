@@ -12,6 +12,8 @@ import { useAdminsHook } from "../../hooks/useAdminsHook";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Select from "react-select";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 const styles = {
   multiValue: (base, state) => {
@@ -59,7 +61,7 @@ export default function EditAdminForm() {
   const t = useTranslations();
   const { id } = useParams();
 
-  const { EditData, loading, currentData, getCurrentData, roles } =
+  const { EditData, loading, currentData, getCurrentData, roles , getRoles } =
     useAdminsHook();
 
   const [imagePreview, setImagePreview] = useState(null);
@@ -84,23 +86,30 @@ export default function EditAdminForm() {
 
   // Getting Current admin Data
   useEffect(() => {
+    getRoles()
     getCurrentData(id);
+    
   }, []);
 
   // Setting Current Data to the inputs
   useEffect(() => {
+    const isAr = t("locale") === "ar";
     reset({
       name: currentData?.name,
       email: currentData?.email,
       phone: currentData?.phone,
-      roles: currentData?.roles?.map((role) => ({
-        value: role.id,
-        label: role.display_name,
-      })),
+      roles: currentData?.roles?.map((role) => {
+        const roleLabel = isAr
+          ? role.translate_display_name_ar || role.display_name_ar || role.display_name || role.name
+          : role.translate_display_name_en || role.display_name_en || role.display_name || role.name;
+        return {
+          value: role.id,
+          label: roleLabel,
+        };
+      }),
     });
-    // console.log(currentData);
     setImagePreview(currentData?.image);
-  }, [currentData]);
+  }, [currentData, t]);
 
   const onSubmit = (values) => {
     EditData(id, values);
@@ -205,13 +214,21 @@ export default function EditAdminForm() {
                 value={
                   value && value.length > 0
                     ? value
-                    : currentData?.roles?.map((permission) => ({
-                        value: permission.id,
-                        label: permission.name,
-                      })) || []
+                    : currentData?.roles?.map((role) => {
+                        const isAr = t("locale") === "ar";
+                        const roleLabel = isAr
+                          ? role.translate_display_name_ar || role.display_name_ar || role.display_name || role.name
+                          : role.translate_display_name_en || role.display_name_en || role.display_name || role.name;
+                        return {
+                          value: role.id,
+                          label: roleLabel,
+                        };
+                      }) || []
                 }
-                name="colors"
+                name="roles"
                 options={roles}
+                placeholder={t("Admins.StoreAdmins.placeholders.roles")}
+                noOptionsMessage={() => t("NoItemFound")}
                 className="react-select"
                 classNamePrefix="select"
                 onChange={(val) => onChange(val)}
@@ -238,21 +255,24 @@ export default function EditAdminForm() {
         )}
         {/* Submit */}
         <div className="col-span-2">
-          <Button type="submit" className="min-w-[115px]">
-            {loading ? (
-              <div>
-                <CircularProgress
-                  value="50"
-                  color="dark"
-                  loading
-                  size="xs"
-                  className="w-8 h-8"
-                />
-              </div>
-            ) : (
-              t("Admins.EditAdmins.title")
-            )}
-          </Button>
+          <Can permission={permissions.admins.update}>
+            <Button type="submit" disabled={loading} className="min-w-[115px]">
+              {loading ? (
+                <div className="flex items-center gap-2">
+                  <CircularProgress
+                    value="50"
+                    color="dark"
+                    loading
+                    size="xs"
+                    className="w-5 h-5"
+                  />
+                  <span>{t("Admins.EditAdmins.saving")}</span>
+                </div>
+              ) : (
+                t("Admins.EditAdmins.title")
+              )}
+            </Button>
+          </Can>
         </div>
       </div>
       <ToastContainer />

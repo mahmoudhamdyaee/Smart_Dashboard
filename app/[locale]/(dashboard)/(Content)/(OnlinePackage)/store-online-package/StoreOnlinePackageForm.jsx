@@ -12,6 +12,8 @@ import { Button } from "@/components/ui/button";
 import { CircularProgress } from "@/components/ui/progress";
 import { ToastContainer } from "react-toastify";
 import { Switch } from "@/components/ui/switch";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function StoreOnlinePackageForm({
   isEdit = false,
@@ -672,23 +674,31 @@ export default function StoreOnlinePackageForm({
         </div>
 
         {/* Submit */}
-        <div className="col-span-4">
-          <Button type="submit" className="min-w-[115px]">
-            {isPending ? (
-              <CircularProgress
-                value="50"
-                color="dark"
-                loading
-                size="xs"
-                className="w-8 h-8"
-              />
-            ) : isEdit ? (
-              t("card.eidt")
-            ) : (
-              t("Packages.StoreOnlinePackages.title")
-            )}
-          </Button>
-        </div>
+        <Can
+          permission={
+            isEdit
+              ? permissions.onlinePackages.update
+              : permissions.onlinePackages.create
+          }
+        >
+          <div className="col-span-4">
+            <Button type="submit" className="min-w-[115px]">
+              {isPending ? (
+                <CircularProgress
+                  value="50"
+                  color="dark"
+                  loading
+                  size="xs"
+                  className="w-8 h-8"
+                />
+              ) : isEdit ? (
+                t("card.eidt")
+              ) : (
+                t("Packages.StoreOnlinePackages.title")
+              )}
+            </Button>
+          </div>
+        </Can>
       </div>
       <ToastContainer />
     </form>

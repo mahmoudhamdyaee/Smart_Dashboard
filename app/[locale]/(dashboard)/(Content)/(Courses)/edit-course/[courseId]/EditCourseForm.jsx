@@ -10,6 +10,8 @@ import { useParams, useSearchParams } from "next/navigation";
 import { useEditCourseHook } from "../../hooks/useEditCourseHook";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function EditCourseForm() {
   const {
@@ -311,21 +313,23 @@ export default function EditCourseForm() {
 
         {/* Submit Button */}
         <div className="col-span-2">
-          <Button type="submit" className="min-w-[115px]">
-            {loading ? (
-              <div>
-                <CircularProgress
-                  value="50"
-                  color="dark"
-                  loading
-                  size="xs"
-                  className="w-8 h-8"
-                />
-              </div>
-            ) : (
-              t("Courses.EditCourses.submit")
-            )}
-          </Button>
+          <Can permission={permissions.courses.update}>
+            <Button type="submit" className="min-w-[115px]">
+              {loading ? (
+                <div>
+                  <CircularProgress
+                    value="50"
+                    color="dark"
+                    loading
+                    size="xs"
+                    className="w-8 h-8"
+                  />
+                </div>
+              ) : (
+                t("Courses.EditCourses.submit")
+              )}
+            </Button>
+          </Can>
         </div>
       </div>
       <ToastContainer />

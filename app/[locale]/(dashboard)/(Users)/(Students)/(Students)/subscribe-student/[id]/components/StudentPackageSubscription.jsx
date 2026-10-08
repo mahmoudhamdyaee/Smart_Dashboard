@@ -8,6 +8,8 @@ import SubjectAndTypeSelector from "./SubjectAndTypeSelector";
 import PackageDayFilter from "./PackageDayFilter";
 import AvailablePackagesList from "./AvailablePackagesList";
 import SelectedPackagesBadges from "./SelectedPackagesBadges";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function StudentPackageSubscription({
   studentId,
@@ -178,27 +180,29 @@ export default function StudentPackageSubscription({
 
       {/* 4. Action Button (Submit) */}
       <div className="pt-2">
-        <Button
-          type="button"
-          onClick={handleSubscribe}
-          disabled={subscribingPackage || selectedPackages.length === 0}
-          className="min-w-[130px] dark:text-white"
-        >
-          {subscribingPackage ? (
-            <div className="flex items-center gap-2">
-              <CircularProgress
-                value="50"
-                color="dark"
-                loading
-                size="xs"
-                className="w-5 h-5"
-              />
-              <span>{t("Students.subscribe.subscribing")}</span>
-            </div>
-          ) : (
-            t("Students.StoreStudents.subscribe")
-          )}
-        </Button>
+        <Can permission={permissions.students.subscribe}>
+          <Button
+            type="button"
+            onClick={handleSubscribe}
+            disabled={subscribingPackage || selectedPackages.length === 0}
+            className="min-w-[130px] dark:text-white"
+          >
+            {subscribingPackage ? (
+              <div className="flex items-center gap-2">
+                <CircularProgress
+                  value="50"
+                  color="dark"
+                  loading
+                  size="xs"
+                  className="w-5 h-5"
+                />
+                <span>{t("Students.subscribe.subscribing")}</span>
+              </div>
+            ) : (
+              t("Students.StoreStudents.subscribe")
+            )}
+          </Button>
+        </Can>
       </div>
     </div>
   );

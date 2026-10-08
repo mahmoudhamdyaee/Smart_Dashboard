@@ -27,10 +27,13 @@ import "react-toastify/dist/ReactToastify.css";
 import "react-toastify/dist/ReactToastify.css";
 import { useGradesHook } from "../hooks/useGradesHook";
 import { Switch } from "@/components/ui/switch";
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function GradesTable() {
   const { data, loading, toggleCourseStatus } = useGradesHook();
   const t = useTranslations();
+  const { can } = useCan();
   const columns = [
     {
       key: "Title",
@@ -40,17 +43,15 @@ export default function GradesTable() {
       key: "Descriprion",
       label: t("Grades.table.Desc"),
     },
-
-    {
-      key: "action",
+    can(permissions.courses.toggleAll) && {
+      key: "toggle",
       label: t("Grades.table.toggle"),
     },
-
-    {
+    can(permissions.courses.view) && {
       key: "action",
       label: t("Grades.table.action"),
     },
-  ];
+  ].filter(Boolean);
 
   const router = useRouter();
   return (
@@ -98,93 +99,103 @@ export default function GradesTable() {
                   </div>
                 </TableCell>
 
-                <TableCell className="ltr:pr-5 rtl:pl-5">
-                  <div className="px-4 py-2">
-                    <Button
-                      onClick={() => {
-                        toggleCourseStatus(item.id);
-                        // console.log("Button clicked for ID:", item.id);
-                      }}
-                      className={`px-4 py-2 text-white rounded-md hover:bg-opacity-80 ${
-                        item.courses_active
-                          ? "bg-green-500 text-white"
-                          : "bg-gray-500 text-white"
-                      }`}
-                    >
-                      {item.courses_active
-                        ? t("Grades.table.active")
-                        : t("Grades.table.inactive")}
-                    </Button>
-                  </div>
-                </TableCell>
-
-                <TableCell className="ltr:pr-5 rtl:pl-5">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
+                {can(permissions.courses.toggleAll) && (
+                  <TableCell className="ltr:pr-5 rtl:pl-5">
+                    <div className="px-4 py-2">
                       <Button
-                        size="icon"
-                        color="secondary"
-                        className=" h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground  "
+                        onClick={() => {
+                          toggleCourseStatus(item.id);
+                          // console.log("Button clicked for ID:", item.id);
+                        }}
+                        className={`px-4 py-2 text-white rounded-md hover:bg-opacity-80 ${
+                          item.courses_active
+                            ? "bg-green-500 text-white"
+                            : "bg-gray-500 text-white"
+                        }`}
                       >
-                        <Icon
-                          icon="heroicons:ellipsis-horizontal"
-                          className=" h-6 w-6 "
-                        />
+                        {item.courses_active
+                          ? t("Grades.table.active")
+                          : t("Grades.table.inactive")}
                       </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" avoidCollisions>
-                      <DropdownMenuLabel>
-                        {t("Grades.table.ActionCenter.title")}
-                      </DropdownMenuLabel>
-                      <DropdownMenuSeparator />
+                    </div>
+                  </TableCell>
+                )}
 
-                      {/* Show Scientific & Literary Only for IDs 11 and 12 */}
-                      {item.id === 11 || item.id === 12 ? (
-                        <>
-                          <DropdownMenuItem
-                            onClick={() =>
-                              router.push(
-                                `show-courses/${item.id}?type=Scientific&title=${item?.name}`
-                              )
-                            }
-                          >
-                            <Icon
-                              icon="heroicons:book-open"
-                              className="h-4 w-4 mx-2"
-                            />
-                            {t("Grades.table.ActionCenter.showScientific")}
-                          </DropdownMenuItem>
-
-                          <DropdownMenuItem
-                            onClick={() =>
-                              router.push(
-                                `show-courses/${item.id}?type=Literary&title=${item?.name}`
-                              )
-                            }
-                          >
-                            <Icon
-                              icon="heroicons:document-text"
-                              className="h-4 w-4 mx-2"
-                            />
-                            {t("Grades.table.ActionCenter.showLiterary")}
-                          </DropdownMenuItem>
-                        </>
-                      ) : (
-                        /* Default "Show Courses" for all other IDs */
-                        <DropdownMenuItem
-                          onClick={() =>
-                            router.push(
-                              `show-courses/${item.id}?title=${item?.name}`
-                            )
-                          }
+                {can(permissions.courses.view) && (
+                  <TableCell className="ltr:pr-5 rtl:pl-5">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          size="icon"
+                          color="secondary"
+                          className=" h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground  "
                         >
-                          <Icon icon="heroicons:eye" className="h-4 w-4 mx-2" />
-                          {t("Grades.table.ActionCenter.show")}
-                        </DropdownMenuItem>
-                      )}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </TableCell>
+                          <Icon
+                            icon="heroicons:ellipsis-horizontal"
+                            className=" h-6 w-6 "
+                          />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" avoidCollisions>
+                        <DropdownMenuLabel>
+                          {t("Grades.table.ActionCenter.title")}
+                        </DropdownMenuLabel>
+                        <DropdownMenuSeparator />
+
+                        {/* Show Scientific & Literary Only for IDs 11 and 12 */}
+                        {item.id === 11 || item.id === 12 ? (
+                          <>
+                            <Can permission={permissions.courses.view}>
+                              <DropdownMenuItem
+                                onClick={() =>
+                                  router.push(
+                                    `show-courses/${item.id}?type=Scientific&title=${item?.name}`
+                                  )
+                                }
+                              >
+                                <Icon
+                                  icon="heroicons:book-open"
+                                  className="h-4 w-4 mx-2"
+                                />
+                                {t("Grades.table.ActionCenter.showScientific")}
+                              </DropdownMenuItem>
+                            </Can>
+
+                            <Can permission={permissions.courses.view}>
+                              <DropdownMenuItem
+                                onClick={() =>
+                                  router.push(
+                                    `show-courses/${item.id}?type=Literary&title=${item?.name}`
+                                  )
+                                }
+                              >
+                                <Icon
+                                  icon="heroicons:document-text"
+                                  className="h-4 w-4 mx-2"
+                                />
+                                {t("Grades.table.ActionCenter.showLiterary")}
+                              </DropdownMenuItem>
+                            </Can>
+                          </>
+                        ) : (
+                          /* Default "Show Courses" for all other IDs */
+                          <Can permission={permissions.courses.view}>
+                            <DropdownMenuItem
+                              onClick={() =>
+                                router.push(
+                                  `show-courses/${item.id}?title=${item?.name}`
+                                )
+                              }
+                            >
+                              <Icon icon="heroicons:eye" className="h-4 w-4 mx-2" />
+                              {t("Grades.table.ActionCenter.show")}
+                            </DropdownMenuItem>
+                          </Can>
+                        )}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                )}
               </TableRow>
             ))
           )}

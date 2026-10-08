@@ -8,6 +8,8 @@ import { CircularProgress } from "@/components/ui/progress";
 import { useTranslations } from "next-intl";
 import { useCitiesHook } from "../hooks/useCitiesHook";
 import { ToastContainer } from "react-toastify";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function StoreCities() {
   const {
@@ -101,21 +103,23 @@ export default function StoreCities() {
 
         {/* Submit */}
         <div className="col-span-2">
-          <Button type="submit" className="min-w-[115px]">
-            {loading ? (
-              <div>
-                <CircularProgress
-                  value="50"
-                  color="dark"
-                  loading
-                  size="xs"
-                  className="w-8 h-8"
-                />
-              </div>
-            ) : (
-              t("Cities.StoreCities.title")
-            )}
-          </Button>
+          <Can permission={permissions.cities.create}>
+            <Button type="submit" className="min-w-[115px]">
+              {loading ? (
+                <div>
+                  <CircularProgress
+                    value="50"
+                    color="dark"
+                    loading
+                    size="xs"
+                    className="w-8 h-8"
+                  />
+                </div>
+              ) : (
+                t("Cities.StoreCities.title")
+              )}
+            </Button>
+          </Can>
         </div>
       </div>
       <ToastContainer />

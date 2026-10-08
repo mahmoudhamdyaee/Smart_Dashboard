@@ -36,8 +36,11 @@ import { cn } from "@/lib/utils";
 import { Icon } from "@iconify/react";
 import { Button } from "@/components/ui/button";
 import { useDebounce } from "@/hooks/useDebounce";
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function PrivateClassesTable() {
+  const { canAny } = useCan();
   const { data, loading, getData, pagination, deletingId, deleteData, toggleStatus } =
     usePrivateClassesHook();
   const [searchQuery, setSearchQuery] = useState("");
@@ -56,8 +59,11 @@ export default function PrivateClassesTable() {
     { key: "grade", label: t("PrivateClasses.table.grade") },
     { key: "address", label: t("PrivateClasses.table.address") },
     { key: "governorate", label: t("PrivateClasses.table.governorate") },
-    { key: "actions", label: t("PrivateClasses.table.actions") },
-  ];
+    canAny([
+      permissions.privateCourses.update,
+      permissions.privateCourses.delete,
+    ]) && { key: "actions", label: t("PrivateClasses.table.actions") },
+  ].filter(Boolean);
 
   const debouncedSearch = useDebounce(searchQuery, 500);
 
@@ -202,56 +208,67 @@ export default function PrivateClassesTable() {
                   {item.governorate}
                 </TableCell>
                 {/* Actions */}
-                <TableCell className="ltr:pr-5 rtl:pl-5">
-                  {deletingId === item.id ? (
-                    <div>
-                      <CircularProgress
-                        value="50"
-                        color="primary"
-                        loading
-                        size="xs"
-                        className="w-8 h-8"
-                      />
-                    </div>
-                  ) : (
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button
-                          size="icon"
-                          color="secondary"
-                          className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
-                        >
-                          <Icon
-                            icon="heroicons:ellipsis-horizontal"
-                            className="h-6 w-6"
-                          />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end" avoidCollisions>
-                        <DropdownMenuLabel>
-                          {t("PrivateClasses.table.actionCenter.title")}
-                        </DropdownMenuLabel>
-                        <DropdownMenuSeparator />
+                <Can
+                  any={[
+                    permissions.privateCourses.update,
+                    permissions.privateCourses.delete,
+                  ]}
+                >
+                  <TableCell className="ltr:pr-5 rtl:pl-5">
+                    {deletingId === item.id ? (
+                      <div>
+                        <CircularProgress
+                          value="50"
+                          color="primary"
+                          loading
+                          size="xs"
+                          className="w-8 h-8"
+                        />
+                      </div>
+                    ) : (
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            size="icon"
+                            color="secondary"
+                            className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
+                          >
+                            <Icon
+                              icon="heroicons:ellipsis-horizontal"
+                              className="h-6 w-6"
+                            />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end" avoidCollisions>
+                          <DropdownMenuLabel>
+                            {t("PrivateClasses.table.actionCenter.title")}
+                          </DropdownMenuLabel>
+                          <DropdownMenuSeparator />
+                            
+                          <Can permission={permissions.privateCourses.update}>
+                            <DropdownMenuItem onClick={() => toggleStatus(item.id, "approved")}>
+                              <Icon
+                                icon="heroicons:check"
+                                className="h-4 w-4 mx-2"
+                              />
+                              {t("PrivateClasses.table.actionCenter.approve")}
+                            </DropdownMenuItem>
+                          </Can>
                           
-                        <DropdownMenuItem onClick={() => toggleStatus(item.id, "approved")}>
-                          <Icon
-                            icon="heroicons:check"
-                            className="h-4 w-4 mx-2"
-                          />
-                          {t("PrivateClasses.table.actionCenter.approve")}
-                        </DropdownMenuItem>
-                        
-                        <DropdownMenuItem onClick={() => deleteData(item.id)}>
-                          <Icon
-                            icon="heroicons:trash"
-                            className="h-4 w-4 mx-2"
-                          />
-                          {t("PrivateClasses.table.actionCenter.delete")}
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  )}
-                </TableCell>
+                          <Can permission={permissions.privateCourses.delete}>
+                            <DropdownMenuItem onClick={() => deleteData(item.id)}>
+                              <Icon
+                                icon="heroicons:trash"
+                                className="h-4 w-4 mx-2"
+                              />
+                              {t("PrivateClasses.table.actionCenter.delete")}
+                            </DropdownMenuItem>
+                          </Can>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    )}
+                  </TableCell>
+                </Can>
               </TableRow>
             ))
           )}

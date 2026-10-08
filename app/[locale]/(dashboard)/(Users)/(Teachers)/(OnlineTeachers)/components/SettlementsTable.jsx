@@ -28,6 +28,8 @@ import { cn } from "@/lib/utils";
 import PaginationSection from "../online-settlement-teacher/PaginationSection";
 import { ToastContainer } from "react-toastify";
 import AdvanceModal from "./AdvanceModal";
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function SettlementsTable({
   title,
@@ -40,6 +42,13 @@ export default function SettlementsTable({
   settleAllAccounts,
   settleOneAccount,
 }) {
+  const { canAny } = useCan();
+  const hasActions =
+    !isArchive &&
+    canAny([
+      permissions.teachersSettlement.advance,
+      permissions.teachersSettlement.settlePayout,
+    ]);
   const t = useTranslations();
   const locale = useLocale();
   const router = useRouter();
@@ -179,23 +188,25 @@ export default function SettlementsTable({
             </div>
           </div>
 
-          {/* Settle Button - Hidden in archive */}
+          {/* Settle Button - Hidden in archive & guarded with settle_payout */}
           {!isArchive && (
-            <div className="flex flex-col items-end gap-1">
-              <Button
-                color="primary"
-                onClick={() => {
-                  setSettlementId("all");
-                  setoneopen(true);
-                }}
-              >
-                {t("settlements.settleAll")}
-              </Button>
-              <span className="text-xs text-muted-foreground">
-                {t("settlements.monthWarning", { month: selectedMonth }) ||
-                  `سيتم تسوية بيانات شهر [${selectedMonth}] فقط`}
-              </span>
-            </div>
+            <Can permission={permissions.teachersSettlement.settlePayout}>
+              <div className="flex flex-col items-end gap-1">
+                <Button
+                  color="primary"
+                  onClick={() => {
+                    setSettlementId("all");
+                    setoneopen(true);
+                  }}
+                >
+                  {t("settlements.settleAll")}
+                </Button>
+                <span className="text-xs text-muted-foreground">
+                  {t("settlements.monthWarning", { month: selectedMonth }) ||
+                    `سيتم تسوية بيانات شهر [${selectedMonth}] فقط`}
+                </span>
+              </div>
+            </Can>
           )}
         </div>
       )}
@@ -306,25 +317,25 @@ export default function SettlementsTable({
             <TableRow>
               <TableHead
                 rowSpan={2}
-                className="border font-semibold align-middle border-e-2 border-e-slate-300 dark:border-e-slate-700"
+                className="font-semibold align-middle table-group-divider"
               >
                 {t("settlements.table.teacherName")}
               </TableHead>
               <TableHead
                 colSpan={2}
-                className="rtl:text-center border font-semibold border-e-2 border-e-slate-300 dark:border-e-slate-700"
+                className="text-center font-semibold table-group-divider"
               >
                 {t("settlements.table.elementary")}
               </TableHead>
               <TableHead
                 colSpan={2}
-                className="rtl:text-center border font-semibold border-e-2 border-e-slate-300 dark:border-e-slate-700"
+                className="text-center font-semibold table-group-divider"
               >
                 {t("settlements.table.middle")}
               </TableHead>
               <TableHead
                 colSpan={2}
-                className="rtl:text-center border font-semibold border-e-2 border-e-slate-300 dark:border-e-slate-700"
+                className="text-center font-semibold table-group-divider"
               >
                 {t("settlements.table.high")}
               </TableHead>
@@ -332,14 +343,14 @@ export default function SettlementsTable({
               {/* Teaching & Supervision Profit */}
               <TableHead
                 rowSpan={2}
-                className="rtl:text-center border font-semibold align-middle border-e-2 border-e-slate-300 dark:border-e-slate-700"
+                className="text-center font-semibold align-middle table-group-divider"
               >
                 {t("settlements.table.teachingProfit") || "ربح التدريس"}
               </TableHead>
 
               <TableHead
                 rowSpan={2}
-                className="rtl:text-center border font-semibold align-middle border-e-2 border-e-slate-300 dark:border-e-slate-700"
+                className="text-center font-semibold align-middle table-group-divider"
               >
                 {t("settlements.table.supervisorProfit") || "الإشراف"}
               </TableHead>
@@ -347,29 +358,29 @@ export default function SettlementsTable({
               {/* Financial Totals */}
               <TableHead
                 rowSpan={2}
-                className="rtl:text-center border font-semibold align-middle border-e-2 border-e-slate-300 dark:border-e-slate-700"
+                className="text-center font-semibold align-middle table-group-divider"
               >
                 {t("settlements.table.totalDue") || "المستحق الكلي"}
               </TableHead>
 
               <TableHead
                 rowSpan={2}
-                className="rtl:text-center border font-semibold align-middle border-e-2 border-e-slate-300 dark:border-e-slate-700"
+                className="text-center font-semibold align-middle table-group-divider"
               >
                 {t("settlements.table.advancePaid") || "السلفة"}
               </TableHead>
 
               <TableHead
                 rowSpan={2}
-                className="rtl:text-center border font-semibold align-middle border-e-2 border-e-slate-300 dark:border-e-slate-700"
+                className="text-center font-semibold align-middle table-group-divider"
               >
                 {t("settlements.table.netDue") || "الصافي"}
               </TableHead>
 
-              {!isArchive && (
+              {hasActions && (
                 <TableHead
                   rowSpan={2}
-                  className="rtl:text-center border font-semibold align-middle"
+                  className="text-center font-semibold align-middle"
                 >
                   <span className="block text-center">
                     {t("settlements.table.actions")}
@@ -378,22 +389,22 @@ export default function SettlementsTable({
               )}
             </TableRow>
             <TableRow>
-              <TableHead className="rtl:text-center border">
+              <TableHead className="text-center">
                 {t("settlements.table.hours")}
               </TableHead>
-              <TableHead className="rtl:text-center border border-e-2 border-e-slate-300 dark:border-e-slate-700">
+              <TableHead className="text-center table-group-divider">
                 {t("settlements.table.price")}
               </TableHead>
-              <TableHead className="rtl:text-center border">
+              <TableHead className="text-center">
                 {t("settlements.table.hours")}
               </TableHead>
-              <TableHead className="rtl:text-center border border-e-2 border-e-slate-300 dark:border-e-slate-700">
+              <TableHead className="text-center table-group-divider">
                 {t("settlements.table.price")}
               </TableHead>
-              <TableHead className="rtl:text-center border">
+              <TableHead className="text-center">
                 {t("settlements.table.hours")}
               </TableHead>
-              <TableHead className="rtl:text-center border border-e-2 border-e-slate-300 dark:border-e-slate-700">
+              <TableHead className="text-center table-group-divider">
                 <span className="block text-center">
                   {t("settlements.table.price")}
                 </span>
@@ -404,7 +415,7 @@ export default function SettlementsTable({
             {loading ? (
               <TableRow>
                 <TableCell
-                  colSpan={isArchive ? 12 : 13}
+                  colSpan={hasActions ? 13 : 12}
                   className="text-center h-[200px]"
                 >
                   <CircularProgress
@@ -417,7 +428,7 @@ export default function SettlementsTable({
             ) : settlements?.length === 0 ? (
               <TableRow>
                 <TableCell
-                  colSpan={isArchive ? 12 : 13}
+                  colSpan={hasActions ? 13 : 12}
                   className="text-center"
                 >
                   <div className="flex justify-center items-center h-[200px] text-muted-foreground">
@@ -464,7 +475,7 @@ export default function SettlementsTable({
                     className="cursor-pointer"
                   >
                     {/* Teacher Name & Badge */}
-                    <TableCell className="rtl:text-center border border-e-2 border-e-slate-300 dark:border-e-slate-700">
+                    <TableCell className="text-center table-group-divider">
                       <div className="flex items-center justify-center gap-2">
                         <span>{item.teacher_name}</span>
                         {isSupervisor && (
@@ -478,16 +489,16 @@ export default function SettlementsTable({
                     {/* Elementary */}
                     <TableCell
                       className={cn(
-                        "rtl:text-center border",
-                        !item.elementary && "bg-gray-100",
+                        "text-center",
+                        !item.elementary && "bg-muted/40 text-muted-foreground",
                       )}
                     >
                       {item.elementary?.hours ?? "-"}
                     </TableCell>
                     <TableCell
                       className={cn(
-                        "rtl:text-center border border-e-2 border-e-slate-300 dark:border-e-slate-700",
-                        !item.elementary && "bg-gray-100",
+                        "text-center table-group-divider",
+                        !item.elementary && "bg-muted/40 text-muted-foreground",
                       )}
                     >
                       {item.elementary?.price ?? "-"}
@@ -496,16 +507,16 @@ export default function SettlementsTable({
                     {/* Middle */}
                     <TableCell
                       className={cn(
-                        "rtl:text-center border",
-                        !item.middle && "bg-gray-100",
+                        "text-center",
+                        !item.middle && "bg-muted/40 text-muted-foreground",
                       )}
                     >
                       {item.middle?.hours ?? "-"}
                     </TableCell>
                     <TableCell
                       className={cn(
-                        "rtl:text-center border border-e-2 border-e-slate-300 dark:border-e-slate-700",
-                        !item.middle && "bg-gray-100",
+                        "text-center table-group-divider",
+                        !item.middle && "bg-muted/40 text-muted-foreground",
                       )}
                     >
                       {item.middle?.price ?? "-"}
@@ -514,29 +525,29 @@ export default function SettlementsTable({
                     {/* High */}
                     <TableCell
                       className={cn(
-                        "rtl:text-center border",
-                        !item.high && "bg-gray-100",
+                        "text-center",
+                        !item.high && "bg-muted/40 text-muted-foreground",
                       )}
                     >
                       {item.high?.hours ?? "-"}
                     </TableCell>
                     <TableCell
                       className={cn(
-                        "rtl:text-center border border-e-2 border-e-slate-300 dark:border-e-slate-700",
-                        !item.high && "bg-gray-100",
+                        "text-center table-group-divider",
+                        !item.high && "bg-muted/40 text-muted-foreground",
                       )}
                     >
                       {item.high?.price ?? "-"}
                     </TableCell>
 
                     {/* Teaching Profit */}
-                    <TableCell className="rtl:text-center border border-e-2 border-e-slate-300 dark:border-e-slate-700">
+                    <TableCell className="text-center table-group-divider">
                       {teachingProfit}
                     </TableCell>
 
                     {/* Supervision Column (Clickable for supervisors) */}
                     <TableCell
-                      className="rtl:text-center border border-e-2 border-e-slate-300 dark:border-e-slate-700"
+                      className="text-center table-group-divider"
                       onClick={(e) => {
                         if (isSupervisor) {
                           e.stopPropagation();
@@ -556,49 +567,54 @@ export default function SettlementsTable({
                     </TableCell>
 
                     {/* Total Due */}
-                    <TableCell className="rtl:text-center border border-e-2 border-e-slate-300 dark:border-e-slate-700 font-semibold">
+                    <TableCell className="text-center table-group-divider font-semibold">
                       {totalDue}
                     </TableCell>
 
                     {/* Advance Paid */}
-                    <TableCell className="rtl:text-center border border-e-2 border-e-slate-300 dark:border-e-slate-700">
+                    <TableCell className="text-center table-group-divider">
                       {advancePaid}
                     </TableCell>
 
                     {/* Net Due */}
-                    <TableCell className="rtl:text-center border border-e-2 border-e-slate-300 dark:border-e-slate-700 font-semibold">
+                    <TableCell className="text-center table-group-divider font-semibold">
                       {netDue}
                     </TableCell>
 
                     {/* Actions */}
-                    {!isArchive && (
+                    {hasActions && (
                       <TableCell
-                        className="rtl:text-center border"
+                        className="text-center"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <div className="flex items-center justify-center gap-2">
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setAdvanceTeacher(item);
-                              setIsAdvanceOpen(true);
-                            }}
-                          >
-                            {t("settlements.table.addAdvance") || "سلفة"}
-                          </Button>
-                          <Button
-                            size="sm"
-                            color="primary"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setSettlementId(item.teacher_id);
-                              setoneopen(true);
-                            }}
-                          >
-                            {t("settlements.table.settle")}
-                          </Button>
+                          <Can permission={permissions.teachersSettlement.advance}>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setAdvanceTeacher(item);
+                                setIsAdvanceOpen(true);
+                              }}
+                            >
+                              {t("settlements.table.addAdvance") || "سلفة"}
+                            </Button>
+                          </Can>
+
+                          <Can permission={permissions.teachersSettlement.settlePayout}>
+                            <Button
+                              size="sm"
+                              color="primary"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSettlementId(item.teacher_id);
+                                setoneopen(true);
+                              }}
+                            >
+                              {t("settlements.table.settle")}
+                            </Button>
+                          </Can>
                         </div>
                       </TableCell>
                     )}

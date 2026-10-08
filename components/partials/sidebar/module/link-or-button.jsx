@@ -19,11 +19,11 @@ const LinkButton = ({
           type="button"
           onClick={() => toggleMulti(index)}
           className={cn(
-            "flex items-center justify-between w-full relative before:absolute  before: top-0 before:-left-[14px]  before:w-[2px] before:h-0 before:transition-all before:duration-200 ",
+            "flex  items-center w-full relative before:absolute  before: top-0 before:-left-[14px]  before:w-[2px] before:h-0 before:transition-all before:duration-200 ",
             {
               "text-primary  rounded before:bg-primary   before:h-full":
                 multiIndex === index,
-            }
+            },
           )}
         >
           <span>{children}</span>
@@ -32,7 +32,7 @@ const LinkButton = ({
               "flex-none transition-all duration-200 text-default-500 ",
               {
                 " transform rotate-90  text-primary": multiIndex === index,
-              }
+              },
             )}
           >
             <ChevronRight className="w-3.5 h-3.5 " />
@@ -44,11 +44,11 @@ const LinkButton = ({
           className={cn("", {
             " text-primary    rounded": isLocationMatch(
               item.href,
-              locationName
+              locationName,
             ),
             " text-default-700 hover:text-primary ": !isLocationMatch(
               item.href,
-              locationName
+              locationName,
             ),
           })}
         >

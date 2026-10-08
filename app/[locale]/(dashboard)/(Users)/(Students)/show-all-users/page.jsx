@@ -6,6 +6,8 @@ import { useAllUsersHook } from "../hooks/useAllUsersHook";
 import AllUsersPaginationSection from "./AllUsersPaginationSection";
 import ExportStudentsExcelButton from "./ExportStudentsExcelButton";
 import DeleteAllStudentsButton from "./DeleteAllStudentsButton";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function ShowAllUsers() {
   const t = useTranslations();
@@ -20,10 +22,14 @@ export default function ShowAllUsers() {
 
         <div className="flex items-center gap-4 flex-wrap">
           {/* Export Excel Button */}
-          <ExportStudentsExcelButton allUsersHook={allUsersHook} />
+          <Can permission={permissions.students.export}>
+            <ExportStudentsExcelButton allUsersHook={allUsersHook} />
+          </Can>
 
           {/* Delete All Students Button */}
-          <DeleteAllStudentsButton allUsersHook={allUsersHook} />
+          <Can permission={permissions.students.delete}>
+            <DeleteAllStudentsButton allUsersHook={allUsersHook} />
+          </Can>
           <div className="flex items-center gap-4 flex-wrap">
             {/* Show total users */}
             <div className="text-xl font-medium text-default-800 border-s ps-4 border-default-300">

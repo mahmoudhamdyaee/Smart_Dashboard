@@ -27,11 +27,14 @@ import "react-toastify/dist/ReactToastify.css";
 import "react-toastify/dist/ReactToastify.css";
 import { usePackagesHook } from "../../(Packages)/hooks/usePackagesHook";
 import { useEffect } from "react";
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function PackagesTable() {
   const { data, deleteData, loading, deletingId, getData, EditData } =
     usePackagesHook();
   const t = useTranslations();
+  const { can } = useCan();
 
   const columns = [
     { key: "Grade", label: t("Packages.table.grade") },
@@ -43,8 +46,11 @@ export default function PackagesTable() {
     { key: "OfferPrice", label: t("Packages.table.offerPrice") },
     // { key: "Stage", label: t("Packages.table.stage") },
     { key: "CoursesBooks", label: t("Packages.table.coursesBooks") },
-    { key: "Action", label: t("Packages.table.action") },
-  ];
+    can(permissions.packagesCourse.update) && {
+      key: "Action",
+      label: t("Packages.table.action"),
+    },
+  ].filter(Boolean);
 
   const router = useRouter();
 
@@ -148,93 +154,80 @@ export default function PackagesTable() {
                 </TableCell>
 
                 {/* Actions */}
-                <TableCell className="ltr:pr-5 rtl:pl-5">
-                  {/* {deletingId === item.id ? (
-                    <div>
-                      <CircularProgress
-                        value="50"
-                        color="primary"
-                        loading
-                        size="xs"
-                        className="w-8 h-8"
-                      />
-                    </div>
-                  ) : (
-                   
-                  )} */}
+                {can(permissions.packagesCourse.update) && (
+                  <TableCell className="ltr:pr-5 rtl:pl-5">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          size="icon"
+                          color="secondary"
+                          className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
+                        >
+                          <Icon
+                            icon="heroicons:ellipsis-horizontal"
+                            className="h-6 w-6"
+                          />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" avoidCollisions>
+                        <DropdownMenuLabel>
+                          {t("Packages.table.ActionCenter.title")}
+                        </DropdownMenuLabel>
+                        <DropdownMenuSeparator />
+                        <Can permission={permissions.packagesCourse.update}>
+                          <DropdownMenuItem
+                            onClick={() => {
+                              const localizedGradeType =
+                                (item.grade_id === 11 || item.grade_id === 12) &&
+                                !item.grade_type
+                                  ? t("Packages.table.scientific")
+                                  : item.grade_type?.toLowerCase() === "literary"
+                                    ? t("Packages.table.literary")
+                                    : "";
 
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button
-                        size="icon"
-                        color="secondary"
-                        className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
-                      >
-                        <Icon
-                          icon="heroicons:ellipsis-horizontal"
-                          className="h-6 w-6"
-                        />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" avoidCollisions>
-                      <DropdownMenuLabel>
-                        {t("Packages.table.ActionCenter.title")}
-                      </DropdownMenuLabel>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem
-                        onClick={() => {
-                          const localizedGradeType =
-                            (item.grade_id === 11 || item.grade_id === 12) &&
-                            !item.grade_type
-                              ? t("Packages.table.scientific")
-                              : item.grade_type?.toLowerCase() === "literary"
-                                ? t("Packages.table.literary")
-                                : "";
+                              router.push(
+                                `edit-package/${item.id}?grade=${item?.grade}&package=${item?.name_ar}&gradeType=${localizedGradeType}`,
+                              );
+                            }}
+                          >
+                            <Icon
+                              icon="heroicons:pencil"
+                              className="h-4 w-4 mx-2"
+                            />
+                            {t("Packages.table.ActionCenter.edit")}
+                          </DropdownMenuItem>
+                        </Can>
 
-                          router.push(
-                            `edit-package/${item.id}?grade=${item?.grade}&package=${item?.name_ar}&gradeType=${localizedGradeType}`,
-                          );
-                        }}
-                      >
-                        <Icon
-                          icon="heroicons:pencil"
-                          className="h-4 w-4 mx-2"
-                        />
-                        {t("Packages.table.ActionCenter.edit")}
-                      </DropdownMenuItem>
-
-                      <DropdownMenuItem
-                        onClick={async () => {
-                          await EditData(item.id, {
-                            name_ar: item.name_ar,
-                            name_en: item.name_en,
-                            description_ar: item.description_ar,
-                            description_en: item.description_en,
-                            price: item.price,
-                            offer_price: item.offer_price,
-                            courses: item.courses.map((course) => course.id),
-                            books: item.books.map((book) => book.id),
-                            is_active: item.is_active ? 0 : 1,
-                          });
-                          await getData(t("locale"), "Course");
-                        }}
-                      >
-                        <Icon
-                          icon="heroicons:power"
-                          className="size-3.5 mx-2"
-                        />
-                        {item.is_active
-                          ? t("Packages.table.ActionCenter.deactivate")
-                          : t("Packages.table.ActionCenter.activate")}
-                      </DropdownMenuItem>
-
-                      {/* <DropdownMenuItem onClick={() => deleteData(item.id)}>
-                        <Icon icon="heroicons:trash" className="h-4 w-4 mx-2" />
-                        {t("Packages.table.ActionCenter.delete")}
-                      </DropdownMenuItem> */}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </TableCell>
+                        <Can permission={permissions.packagesCourse.update}>
+                          <DropdownMenuItem
+                            onClick={async () => {
+                              await EditData(item.id, {
+                                name_ar: item.name_ar,
+                                name_en: item.name_en,
+                                description_ar: item.description_ar,
+                                description_en: item.description_en,
+                                price: item.price,
+                                offer_price: item.offer_price,
+                                courses: item.courses.map((course) => course.id),
+                                books: item.books.map((book) => book.id),
+                                is_active: item.is_active ? 0 : 1,
+                              });
+                              await getData(t("locale"), "Course");
+                            }}
+                          >
+                            <Icon
+                              icon="heroicons:power"
+                              className="size-3.5 mx-2"
+                            />
+                            {item.is_active
+                              ? t("Packages.table.ActionCenter.deactivate")
+                              : t("Packages.table.ActionCenter.activate")}
+                          </DropdownMenuItem>
+                        </Can>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                )}
               </TableRow>
             ))
           )}

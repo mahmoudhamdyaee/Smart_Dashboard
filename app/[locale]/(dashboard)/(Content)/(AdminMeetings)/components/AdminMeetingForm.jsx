@@ -12,6 +12,8 @@ import "react-toastify/dist/ReactToastify.css";
 import { useAdminMeetingsHook } from "../hooks/useAdminMeetingsHook";
 import { Card } from "@/components/ui/card";
 import { CircularProgress } from "@/components/ui/progress";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function AdminMeetingForm({ meetingId }) {
   const isEdit = Boolean(meetingId);
@@ -211,16 +213,18 @@ export default function AdminMeetingForm({ meetingId }) {
 
           {/* Submit */}
           <div className="col-span-2 pt-4">
-            <Button type="submit" disabled={isPending} className="min-w-[120px]">
-              {isPending ? (
-                <span className="flex items-center gap-2">
-                  <CircularProgress value="50" color="primary" loading size="xs" className="w-4 h-4" />
-                  {isEdit ? t("AdminMeetings.form.updating") : t("AdminMeetings.form.creating")}
-                </span>
-              ) : (
-                t("AdminMeetings.form.submit")
-              )}
-            </Button>
+            <Can permission={isEdit ? permissions.meetings.update : permissions.meetings.create}>
+              <Button type="submit" disabled={isPending} className="min-w-[120px]">
+                {isPending ? (
+                  <span className="flex items-center gap-2">
+                    <CircularProgress value="50" color="primary" loading size="xs" className="w-4 h-4" />
+                    {isEdit ? t("AdminMeetings.form.updating") : t("AdminMeetings.form.creating")}
+                  </span>
+                ) : (
+                  t("AdminMeetings.form.submit")
+                )}
+              </Button>
+            </Can>
           </div>
         </form>
       </Card>

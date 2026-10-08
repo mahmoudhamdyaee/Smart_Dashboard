@@ -34,10 +34,13 @@ import DuplicateGradePackagesModal from "./DuplicateGradePackagesModal";
 import DeleteCoursePackagesModal from "./DeleteCoursePackagesModal";
 import DuplicateCoursePackagesModal from "./DuplicateCoursePackagesModal";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function OnlinePackageTable({
   searchParams: currentSearchParams,
 }) {
+  const { canAny } = useCan();
   const {
     data,
     loading,
@@ -166,8 +169,12 @@ export default function OnlinePackageTable({
     },
     { key: "remaining_users", label: t("OnlinePackage.table.remainingUsers") },
     { key: "limited_users", label: t("OnlinePackage.table.limitedUsers") },
-    { key: "action", label: t("OnlinePackage.table.action") },
-  ];
+    canAny([
+      permissions.onlinePackages.duplicate,
+      permissions.onlinePackages.update,
+      permissions.onlinePackages.delete,
+    ]) && { key: "action", label: t("OnlinePackage.table.action") },
+  ].filter(Boolean);
 
   const typeOptions = [
     { value: "single", label: t("Packages.options.single") },
@@ -187,36 +194,44 @@ export default function OnlinePackageTable({
   return (
     <>
       <div className="flex gap-3 -mt-3 mb-4">
-        <Button
-          onClick={() => {
-            setShowDuplicateGradeModal(true);
-          }}
-        >
-          {t("OnlinePackage.table.ActionCenter.duplicateGrade")}
-        </Button>
-        <Button
-          variant="destructive"
-          onClick={() => {
-            setShowDeleteGradeModal(true);
-          }}
-        >
-          {t("OnlinePackage.table.ActionCenter.deleteGrade")}
-        </Button>
-        <Button
-          onClick={() => {
-            setShowDuplicateCourseModal(true);
-          }}
-        >
-          {t("OnlinePackage.table.ActionCenter.duplicateCourse")}
-        </Button>
-        <Button
-          variant="destructive"
-          onClick={() => {
-            setShowDeleteCourseModal(true);
-          }}
-        >
-          {t("OnlinePackage.table.ActionCenter.deleteCourse")}
-        </Button>
+        <Can permission={permissions.onlinePackages.duplicate}>
+          <Button
+            onClick={() => {
+              setShowDuplicateGradeModal(true);
+            }}
+          >
+            {t("OnlinePackage.table.ActionCenter.duplicateGrade")}
+          </Button>
+        </Can>
+        <Can permission={permissions.onlinePackages.delete}>
+          <Button
+            variant="destructive"
+            onClick={() => {
+              setShowDeleteGradeModal(true);
+            }}
+          >
+            {t("OnlinePackage.table.ActionCenter.deleteGrade")}
+          </Button>
+        </Can>
+        <Can permission={permissions.onlinePackages.duplicate}>
+          <Button
+            onClick={() => {
+              setShowDuplicateCourseModal(true);
+            }}
+          >
+            {t("OnlinePackage.table.ActionCenter.duplicateCourse")}
+          </Button>
+        </Can>
+        <Can permission={permissions.onlinePackages.delete}>
+          <Button
+            variant="destructive"
+            onClick={() => {
+              setShowDeleteCourseModal(true);
+            }}
+          >
+            {t("OnlinePackage.table.ActionCenter.deleteCourse")}
+          </Button>
+        </Can>
       </div>
 
       <div className="mb-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-4">
@@ -400,88 +415,102 @@ export default function OnlinePackageTable({
                     {item.type === "multiple" ? item.limited_users : "1"}
                   </TableCell>
 
-                  <TableCell className="ltr:pr-5 rtl:pl-5">
-                    {deletingId === item.id ? (
-                      <div>
-                        <CircularProgress
-                          value="50"
-                          color="primary"
-                          loading
-                          size="xs"
-                          className="w-8 h-8"
-                        />
-                      </div>
-                    ) : (
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button
-                            size="icon"
-                            color="secondary"
-                            className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
-                          >
-                            <Icon
-                              icon="heroicons:ellipsis-horizontal"
-                              className="h-6 w-6"
-                            />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" avoidCollisions>
-                          <DropdownMenuLabel>
-                            {t("OnlinePackage.table.ActionCenter.title")}
-                          </DropdownMenuLabel>
-                          <DropdownMenuSeparator />
+                  <Can
+                    any={[
+                      permissions.onlinePackages.duplicate,
+                      permissions.onlinePackages.update,
+                      permissions.onlinePackages.delete,
+                    ]}
+                  >
+                    <TableCell className="ltr:pr-5 rtl:pl-5">
+                      {deletingId === item.id ? (
+                        <div>
+                          <CircularProgress
+                            value="50"
+                            color="primary"
+                            loading
+                            size="xs"
+                            className="w-8 h-8"
+                          />
+                        </div>
+                      ) : (
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button
+                              size="icon"
+                              color="secondary"
+                              className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
+                            >
+                              <Icon
+                                icon="heroicons:ellipsis-horizontal"
+                                className="h-6 w-6"
+                              />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" avoidCollisions>
+                            <DropdownMenuLabel>
+                              {t("OnlinePackage.table.ActionCenter.title")}
+                            </DropdownMenuLabel>
+                            <DropdownMenuSeparator />
 
-                          <DropdownMenuItem
-                            onClick={() => {
-                              setDuplicateId(item.id);
-                              setDuplicateCount(1);
-                            }}
-                          >
-                            <Icon
-                              icon="heroicons:document-duplicate"
-                              className="h-4 w-4 mx-2"
-                            />
-                            {t("OnlinePackage.table.ActionCenter.duplicate")}
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onClick={() =>
-                              router.push(
-                                `edit-online-package/${item.id}?${new URLSearchParams(
-                                  {
-                                    page,
-                                    searchQuery,
-                                    typeValue,
-                                    selectedGrade,
-                                    selectedCourse,
-                                    weekDayValue,
-                                  },
-                                ).toString()}`,
-                              )
-                            }
-                          >
-                            <Icon
-                              icon="heroicons:pencil"
-                              className="h-4 w-4 mx-2"
-                            />
-                            {t("OnlinePackage.table.ActionCenter.edit")}
-                          </DropdownMenuItem>
+                            <Can permission={permissions.onlinePackages.duplicate}>
+                              <DropdownMenuItem
+                                onClick={() => {
+                                  setDuplicateId(item.id);
+                                  setDuplicateCount(1);
+                                }}
+                              >
+                                <Icon
+                                  icon="heroicons:document-duplicate"
+                                  className="h-4 w-4 mx-2"
+                                />
+                                {t("OnlinePackage.table.ActionCenter.duplicate")}
+                              </DropdownMenuItem>
+                            </Can>
+                            <Can permission={permissions.onlinePackages.update}>
+                              <DropdownMenuItem
+                                onClick={() =>
+                                  router.push(
+                                    `edit-online-package/${item.id}?${new URLSearchParams(
+                                      {
+                                        page,
+                                        searchQuery,
+                                        typeValue,
+                                        selectedGrade,
+                                        selectedCourse,
+                                        weekDayValue,
+                                      },
+                                    ).toString()}`,
+                                  )
+                                }
+                              >
+                                <Icon
+                                  icon="heroicons:pencil"
+                                  className="h-4 w-4 mx-2"
+                                />
+                                {t("OnlinePackage.table.ActionCenter.edit")}
+                              </DropdownMenuItem>
+                            </Can>
 
-                          <DropdownMenuItem
-                            onClick={() => {
-                              setDeletedData(item);
-                              setIsDeleteDialogOpen(true);
-                            }}
-                          >
-                            <Icon
-                              icon="heroicons:trash"
-                              className="h-4 w-4 mx-2"
-                            />
-                            {t("OnlinePackage.table.ActionCenter.delete")}
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    )}
-                  </TableCell>
+                            <Can permission={permissions.onlinePackages.delete}>
+                              <DropdownMenuItem
+                                onClick={() => {
+                                  setDeletedData(item);
+                                  setIsDeleteDialogOpen(true);
+                                }}
+                              >
+                                <Icon
+                                  icon="heroicons:trash"
+                                  className="h-4 w-4 mx-2"
+                                />
+                                {t("OnlinePackage.table.ActionCenter.delete")}
+                              </DropdownMenuItem>
+                            </Can>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      )}
+                    </TableCell>
+                  </Can>
                 </TableRow>
               ))
             )}

@@ -10,6 +10,8 @@ import { useStoreBookHook } from "../hooks/useStoreBookHook";
 import Select from "react-select";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function StoreBookForm({ grade }) {
   const {
@@ -296,19 +298,21 @@ export default function StoreBookForm({ grade }) {
 
         {/* Submit */}
         <div className="col-span-2">
-          <Button type="submit" className="min-w-[115px]">
-            {loading ? (
-              <CircularProgress
-                value="50"
-                color="dark"
-                loading
-                size="xs"
-                className="w-8 h-8"
-              />
-            ) : (
-              t("Books.StoreBooks.title")
-            )}
-          </Button>
+          <Can permission={permissions.books.create}>
+            <Button type="submit" className="min-w-[115px]">
+              {loading ? (
+                <CircularProgress
+                  value="50"
+                  color="dark"
+                  loading
+                  size="xs"
+                  className="w-8 h-8"
+                />
+              ) : (
+                t("Books.StoreBooks.title")
+              )}
+            </Button>
+          </Can>
         </div>
       </div>
       <ToastContainer />

@@ -8,7 +8,7 @@ import PopoverSidebar from "./popover";
 import ClassicSidebar from "./classic";
 import MobileSidebar from "./mobile-sidebar";
 
-const Sidebar = ({ trans, session }) => {
+const Sidebar = ({ trans }) => {
   const { sidebarType, collapsed } = useSidebar();
   const { layout } = useThemeStore();
 
@@ -21,7 +21,7 @@ const Sidebar = ({ trans, session }) => {
   } else {
     const sidebarComponents = {
       module: (
-        <ModuleSidebar collapsed={collapsed} trans={trans} session={session} />
+        <ModuleSidebar collapsed={collapsed} trans={trans} />
       ),
       popover: <PopoverSidebar collapsed={collapsed} trans={trans} />,
       classic: <ClassicSidebar trans={trans} />,

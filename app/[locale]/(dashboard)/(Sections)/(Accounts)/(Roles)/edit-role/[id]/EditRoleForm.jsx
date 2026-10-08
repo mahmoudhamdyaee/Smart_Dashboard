@@ -1,52 +1,17 @@
 "use client";
+
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Controller, useForm } from "react-hook-form";
 import { CircularProgress } from "@/components/ui/progress";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useParams } from "next/navigation";
 import { useRolesHook } from "../../hooks/useRolesHook";
-import { ToastContainer } from "react-toastify";
-import Select from "react-select";
-
-import "react-toastify/dist/ReactToastify.css";
-
-const styles = {
-  multiValue: (base, state) => {
-    return {
-      ...base,
-      opacity: state.data.isFixed ? "0.5" : "1",
-      backgroundColor: "#f1f1f1", // Adjust the background if needed
-      maxWidth: "100px", // Limit the width of each selected item
-      overflow: "hidden",
-      textOverflow: "ellipsis",
-      whiteSpace: "nowrap",
-    };
-  },
-  multiValueLabel: (base, state) => {
-    return {
-      ...base,
-      color: state.data.isFixed ? "#626262" : base.color,
-      paddingRight: state.data.isFixed ? 6 : base.paddingRight,
-    };
-  },
-  multiValueRemove: (base, state) => {
-    return state.data.isFixed ? { ...base, display: "none" } : base;
-  },
-  option: (provided, state) => ({
-    ...provided,
-    fontSize: "14px",
-  }),
-  control: (base) => ({
-    ...base,
-    minHeight: "40px", // Adjust the height of the select input
-    maxHeight: "120px", // Limit the height when multiple items are selected
-    overflowY: "auto", // Add scroll when there are too many selected options
-  }),
-};
+import PermissionsSectionPicker from "../../components/PermissionsSectionPicker";
+import Can from "@/components/auth/Can";
+import { permissions as permCatalog } from "@/src/permissions/permissions";
 
 export default function EditRoleForm() {
   const {
@@ -55,90 +20,62 @@ export default function EditRoleForm() {
     handleSubmit,
     reset,
     control,
-  } = useForm();
+  } = useForm({
+    defaultValues: {
+      permissions: [],
+    },
+  });
   const t = useTranslations();
   const { id } = useParams();
 
-  const { EditData, loading, currentData, permissions, getCurrentData } =
-    useRolesHook();
+  const { EditData, loading, currentData, getCurrentData } = useRolesHook();
 
   useEffect(() => {
-    getCurrentData(id);
-  }, []);
-  // Setting Current Data to the inputs
+    if (id) {
+      getCurrentData(id);
+    }
+  }, [id]);
+
+  // Setting Current Data to the form
   useEffect(() => {
-    reset({
-      name: currentData?.name,
-      translate_display_name_en: currentData?.translate_display_name_en,
-      translate_display_name_ar: currentData?.translate_display_name_ar,
-      permissions: currentData?.permissions?.map((permission) => ({
-        value: permission.id,
-        label: permission.display_name_en,
-      })),
-    });
-  }, [currentData]);
+    if (currentData) {
+      const roleData = currentData.data || currentData;
+      const activePermNames = (roleData.permissions || []).map((p) =>
+        typeof p === "string" ? p : p.name || p.id,
+      );
+
+      reset({
+        name: roleData.name || "",
+        translate_display_name_en:
+          roleData.translate_display_name_en || roleData.display_name_en || "",
+        translate_display_name_ar:
+          roleData.translate_display_name_ar || roleData.display_name_ar || "",
+        permissions: activePermNames,
+      });
+    }
+  }, [currentData, reset]);
+
+  const roleData = currentData?.data || currentData;
+  const isSystemSuperRole = roleData?.name === "super_admin";
+  const canEditThisRole = !isSystemSuperRole;
 
   const onSubmit = (values) => {
+    if (!canEditThisRole) return;
     EditData(id, values);
-    // console.log(values);
   };
+
   return (
-    <form onSubmit={handleSubmit(onSubmit)}>
-      <div className="grid grid-cols- gap-6">
-        {/* Titles */}
-        <div className="col-span-2  flex flex-col gap-2">
-          <Label
-            htmlFor="name"
-            className={`${
-              errors["name"]?.type === "required" && "text-red-600"
-            }`}
-          >
-            {t("Roles.StoreRoles.titleEn")}{" "}
-            {errors["name"]?.type === "required" && "*"}
-          </Label>
-          <Input
-            type="text"
-            placeholder={t("Roles.StoreRoles.placeholders.titleEn")}
-            id="name"
-            {...register("name", { required: true, minLength: 3 })}
-          />
-          {errors["name"]?.type === "minLength" && (
-            <Label htmlFor="name" className="text-red-600 mt-2">
-              {t("Roles.StoreRoles.formErrors.titleMinL")}
-            </Label>
-          )}
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+      {/* Super Admin Notice if applicable */}
+      {isSystemSuperRole && (
+        <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs sm:text-sm">
+          <strong>{t("Roles.EditRoles.super_notice_title")}</strong>{" "}
+          {t("Roles.EditRoles.super_notice_desc")}
         </div>
-        {/* Display Name */}
-        <div className="col-span-2  flex flex-col gap-2">
-          <Label
-            htmlFor="translate_display_name_en"
-            className={`${
-              errors["translate_display_name_en"]?.type === "required" &&
-              "text-red-600"
-            }`}
-          >
-            {t("Roles.StoreRoles.d_name")}{" "}
-            {errors["translate_display_name_en"]?.type === "required" && "*"}
-          </Label>
-          <Input
-            type="text"
-            placeholder={t("Roles.StoreRoles.placeholders.d_name")}
-            id="translate_display_name_en"
-            {...register("translate_display_name_en", {
-              required: true,
-              minLength: 3,
-            })}
-          />
-          {errors["translate_display_name_en"]?.type === "minLength" && (
-            <Label
-              htmlFor="translate_display_name_en"
-              className="text-red-600 mt-2"
-            >
-              {t("Roles.StoreRoles.formErrors.titleMinL")}
-            </Label>
-          )}
-        </div>
-        <div className="col-span-2  flex flex-col gap-2">
+      )}
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-card p-5 rounded-2xl border border-border shadow-xs">
+        <div className="flex flex-col gap-2">
           <Label
             htmlFor="translate_display_name_ar"
             className={`${
@@ -151,83 +88,90 @@ export default function EditRoleForm() {
           </Label>
           <Input
             type="text"
-            placeholder={t("Roles.StoreRoles.placeholders.d_name_ar")}
+            placeholder={t("Roles.StoreRoles.d_name_ar")}
             id="translate_display_name_ar"
-            {...register("translate_display_name_ar", {
-              required: true,
-              minLength: 3,
-            })}
+            {...register("translate_display_name_ar", { required: true })}
           />
-          {errors["translate_display_name_ar"]?.type === "minLength" && (
-            <Label
-              htmlFor="translate_display_name_ar"
-              className="text-red-600 mt-2"
-            >
-              {t("Roles.StoreRoles.formErrors.d_name_ar")}
-            </Label>
-          )}
         </div>
-
-        {/* Permissions */}
-        <div className="col-span-2  flex flex-col gap-2">
+        <div className="flex flex-col gap-2">
           <Label
-            htmlFor="permissions"
+            htmlFor="translate_display_name_en"
             className={`${
-              errors["permissions"]?.type === "required" && "text-red-600"
+              errors["translate_display_name_en"]?.type === "required" &&
+              "text-red-600"
             }`}
           >
-            {t("Roles.StoreRoles.permissions")}{" "}
-            {errors["permissions"]?.type === "required" && "*"}
+            {t("Roles.StoreRoles.d_name")}{" "}
+            {errors["translate_display_name_en"]?.type === "required" && "*"}
           </Label>
-
-          <Controller
-            control={control}
-            name="permissions"
-            id="permissions"
-            rules={{ required: true }}
-            render={({ field: { onChange, value, ref } }) => (
-              <Select
-                inputRef={ref}
-                isClearable={true}
-                styles={styles}
-                value={
-                  value && value.length > 0
-                    ? value
-                    : currentData?.permissions?.map((permission) => ({
-                        value: permission.id,
-                        label: permission.name,
-                      })) || []
-                }
-                isMulti
-                name="permissions"
-                options={permissions}
-                className="react-select"
-                classNamePrefix="select"
-                onChange={(val) => onChange(val)}
-              />
-            )}
+          <Input
+            type="text"
+            placeholder={t("Roles.StoreRoles.d_name")}
+            id="translate_display_name_en"
+            {...register("translate_display_name_en", { required: true })}
           />
         </div>
-        {/* Submit */}
-        <div className="col-span-2">
-          <Button type="submit" className="min-w-[115px]">
+      </div>
+
+      {/* Permissions Accordion Section Picker */}
+      <div className="flex flex-col gap-3">
+        <div>
+          <h2 className="text-base font-bold text-foreground">
+            {t("Roles.StoreRoles.permissions")}
+          </h2>
+          <p className="text-xs text-muted-foreground">
+            {t("Roles.StoreRoles.permissions_hint")}
+          </p>
+        </div>
+
+        <Controller
+          control={control}
+          name="permissions"
+          rules={{
+            validate: (val) =>
+              (val && val.length > 0) ||
+              t("Roles.StoreRoles.formErrors.permissions_required"),
+          }}
+          render={({ field: { onChange, value } }) => (
+            <PermissionsSectionPicker
+              selectedPermissions={value || []}
+              onChange={onChange}
+              disabled={loading || !canEditThisRole}
+            />
+          )}
+        />
+        {errors["permissions"] && (
+          <span className="text-xs font-semibold text-red-600">
+            {errors["permissions"].message}
+          </span>
+        )}
+      </div>
+
+      {/* Submit Button */}
+      <Can permission={permCatalog.roles.update}>
+        <div className="pt-2">
+          <Button
+            type="submit"
+            disabled={loading || !canEditThisRole}
+            className="min-w-[150px] h-10 gap-2"
+          >
             {loading ? (
-              <div>
+              <div className="flex items-center gap-2">
                 <CircularProgress
                   value="50"
                   color="dark"
                   loading
                   size="xs"
-                  className="w-8 h-8"
+                  className="w-5 h-5"
                 />
+                <span>{t("Roles.EditRoles.saving")}</span>
               </div>
             ) : (
               t("Roles.EditRoles.title")
             )}
           </Button>
         </div>
-      </div>
-      <ToastContainer />
+      </Can>
     </form>
   );
 }

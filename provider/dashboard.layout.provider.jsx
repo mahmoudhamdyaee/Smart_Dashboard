@@ -12,18 +12,24 @@ import MobileSidebar from "@/components/partials/sidebar/mobile-sidebar";
 import HeaderSearch from "@/components/header-search";
 import { useMounted } from "@/hooks/use-mounted";
 import LayoutLoader from "@/components/layout-loader";
+import RouteGuard from "@/components/auth/RouteGuard";
 
-const DashBoardLayoutProvider = ({ children, locale, token, session }) => {
+const DashBoardLayoutProvider = ({ children, locale, token }) => {
   const { collapsed, sidebarType, setCollapsed, subMenu } = useSidebar();
   const [open, setOpen] = React.useState(false);
   const { layout } = useThemeStore();
   const location = usePathname();
-  const { setProfile } = useProfileStore();
+  const { setProfile, setProfileLoading } = useProfileStore();
 
   useEffect(() => {
+    if (!token) {
+      localStorage.removeItem("token");
+      setProfile(null);
+      return;
+    }
     localStorage.setItem("token", token);
+    setProfileLoading(true);
 
-    if (!token) return;
     const fetchProfile = async () => {
       try {
         const response = await fetch(
@@ -35,13 +41,16 @@ const DashBoardLayoutProvider = ({ children, locale, token, session }) => {
         if (response.ok) {
           const data = await response.json();
           setProfile(data.data);
+        } else {
+          setProfile(null);
         }
       } catch (error) {
         console.error("Error fetching profile in layout provider:", error);
+        setProfile(null);
       }
     };
     fetchProfile();
-  }, [token, setProfile]);
+  }, [token, setProfile, setProfileLoading]);
 
 
   const isMobile = useMediaQuery("(min-width: 768px)");
@@ -53,7 +62,7 @@ const DashBoardLayoutProvider = ({ children, locale, token, session }) => {
     return (
       <>
         <Header handleOpenSearch={() => setOpen(true)} trans={locale} />
-        <Sidebar trans={locale} session={session} />
+        <Sidebar trans={locale} />
 
         <div
           className={cn("content-wrapper transition-all duration-150 ", {
@@ -116,7 +125,7 @@ const DashBoardLayoutProvider = ({ children, locale, token, session }) => {
     return (
       <>
         <Header handleOpenSearch={() => setOpen(true)} trans={locale} />
-        <Sidebar trans={locale} session={session} />
+        <Sidebar trans={locale} />
 
         <div
           className={cn("content-wrapper transition-all duration-150 ", {
@@ -148,7 +157,7 @@ const DashBoardLayoutProvider = ({ children, locale, token, session }) => {
   return (
     <>
       <Header handleOpenSearch={() => setOpen(true)} trans={locale} />
-      <Sidebar trans={locale} session={session} />
+      <Sidebar trans={locale} />
 
       <div
         className={cn("content-wrapper transition-all duration-150 ", {
@@ -179,6 +188,7 @@ const DashBoardLayoutProvider = ({ children, locale, token, session }) => {
 };
 
 export default DashBoardLayoutProvider;
+
 
 const LayoutWrapper = ({
   children,
@@ -215,7 +225,9 @@ const LayoutWrapper = ({
           duration: 0.5,
         }}
       >
-        <main>{children}</main>
+        <main>
+          <RouteGuard>{children}</RouteGuard>
+        </main>
       </motion.div>
 
       <MobileSidebar className="left-[300px]" />

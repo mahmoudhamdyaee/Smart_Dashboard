@@ -37,8 +37,11 @@ import { Icon } from "@iconify/react";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function AllUsersTable({ allUsersHook }) {
+  const { canAny } = useCan();
   const {
     data,
     loading,
@@ -72,7 +75,6 @@ export default function AllUsersTable({ allUsersHook }) {
     setDeletedData(null);
   };
 
-
   const locale = useLocale();
   const router = useRouter();
   const t = useTranslations();
@@ -89,9 +91,13 @@ export default function AllUsersTable({ allUsersHook }) {
     { key: "homePackage", label: "كورسات المنزلية" },
     { key: "BookSubscription", label: t("Users.table.notes") },
     { key: "totalPaid", label: t("Users.table.totalPaid") },
-    { key: "actions", label: "الاجراءات" },
-  ];
-
+    canAny([
+      permissions.students.update,
+      permissions.students.subscribe,
+      permissions.students.delete,
+    ]) && { key: "actions", label: "الاجراءات" },
+  ].filter(Boolean);
+  
   const debouncedSearch = useDebounce(searchQuery, 500);
 
   // Reset page to 1 on search
@@ -381,76 +387,90 @@ export default function AllUsersTable({ allUsersHook }) {
                     <TableCell className="font-medium text-card-foreground/80">
                     {item.total_paid}
                   </TableCell>
-                  <TableCell className="ltr:pr-5 rtl:pl-5">
-                    {deletingId === item.id ? (
-                      <div>
-                        <CircularProgress
-                          value="50"
-                          color="primary"
-                          loading
-                          size="xs"
-                          className="w-8 h-8"
-                        />
-                      </div>
-                    ) : (
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button
-                            size="icon"
-                            color="secondary"
-                            className="h-7 rounded-full bg-transparent dark:bg-secondary w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
-                          >
-                            <Icon
-                              icon="heroicons:ellipsis-horizontal"
-                              className="h-6 w-6"
-                            />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" avoidCollisions>
-                          <DropdownMenuLabel>
-                            {t("Students.table.ActionCenter.title")}
-                          </DropdownMenuLabel>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem
-                            onClick={() =>
-                              router.push(`/${locale}/edit-student/${item.id}`)
-                            }
-                          >
-                            <Icon
-                              icon="heroicons:pencil"
-                              className="h-4 w-4 mx-2"
-                            />
-                            {t("Students.table.ActionCenter.edit")}
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onClick={() =>
-                              router.push(
-                                `/${locale}/subscribe-student/${item.id}`,
-                              )
-                            }
-                          >
-                            <Icon
-                              icon="heroicons:pencil"
-                              className="h-4 w-4 mx-2"
-                            />
-                            {t("Students.table.ActionCenter.subscribe")}
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onClick={() => {
-                              setDeletedData(item);
-                              setIsDeleteDialogOpen(true);
-                            }}
-                          >
-                            <Icon
-                              icon="heroicons:trash"
-                              className="h-4 w-4 mx-2"
-                            />
-                            {t("Students.table.ActionCenter.delete")}
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    )}
-                  </TableCell>
+                  <Can
+                    any={[
+                      permissions.students.update,
+                      permissions.students.subscribe,
+                      permissions.students.delete,
+                    ]}
+                  >
+                    <TableCell className="ltr:pr-5 rtl:pl-5">
+                      {deletingId === item.id ? (
+                        <div>
+                          <CircularProgress
+                            value="50"
+                            color="primary"
+                            loading
+                            size="xs"
+                            className="w-8 h-8"
+                          />
+                        </div>
+                      ) : (
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button
+                              size="icon"
+                              color="secondary"
+                              className="h-7 rounded-full bg-transparent dark:bg-secondary w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
+                            >
+                              <Icon
+                                icon="heroicons:ellipsis-horizontal"
+                                className="h-6 w-6"
+                              />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" avoidCollisions>
+                            <DropdownMenuLabel>
+                              {t("Students.table.ActionCenter.title")}
+                            </DropdownMenuLabel>
+                            <DropdownMenuSeparator />
+                            <Can permission={permissions.students.update}>
+                              <DropdownMenuItem
+                                onClick={() =>
+                                  router.push(`/${locale}/edit-student/${item.id}`)
+                                }
+                              >
+                                <Icon
+                                  icon="heroicons:pencil"
+                                  className="h-4 w-4 mx-2"
+                                />
+                                {t("Students.table.ActionCenter.edit")}
+                              </DropdownMenuItem>
+                            </Can>
+                            <Can permission={permissions.students.subscribe}>
+                              <DropdownMenuItem
+                                onClick={() =>
+                                  router.push(
+                                    `/${locale}/subscribe-student/${item.id}`,
+                                  )
+                                }
+                              >
+                                <Icon
+                                  icon="heroicons:pencil"
+                                  className="h-4 w-4 mx-2"
+                                />
+                                {t("Students.table.ActionCenter.subscribe")}
+                              </DropdownMenuItem>
+                            </Can>
+                            <Can permission={permissions.students.delete}>
+                              <DropdownMenuItem
+                                onClick={() => {
+                                  setDeletedData(item);
+                                  setIsDeleteDialogOpen(true);
+                                }}
+                              >
+                                <Icon
+                                  icon="heroicons:trash"
+                                  className="h-4 w-4 mx-2"
+                                />
+                                {t("Students.table.ActionCenter.delete")}
+                              </DropdownMenuItem>
+                            </Can>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      )}
+                    </TableCell>
+                  </Can>
                 </TableRow>
               ))
             )}

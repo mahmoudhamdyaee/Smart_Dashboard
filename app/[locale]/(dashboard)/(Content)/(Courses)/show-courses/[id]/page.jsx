@@ -6,6 +6,9 @@ import { Icon } from "@iconify/react";
 import { useRouter } from "next/navigation";
 import CoursesTable from "./CoursesTable";
 
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
+
 export default function ShowGrades({ params, searchParams }) {
   const t = useTranslations();
   const router = useRouter();
@@ -20,21 +23,23 @@ export default function ShowGrades({ params, searchParams }) {
         <div className="text-2xl font-medium text-default-800">
           {title}
         </div>
-        <Button
-          onClick={() =>
-            router.push(
-              `/${locale}/store-course?grade_id=${gradeId}&title=${encodeURIComponent(
-                title
-              )}${type ? `&type=${encodeURIComponent(type)}` : ""}${
-                searchParams?.stage_id ? `&stage_id=${encodeURIComponent(searchParams.stage_id)}` : ""
-              }`
-            )
-          }
-          className="flex items-center gap-2"
-        >
-          <Icon icon="heroicons:plus" className="h-5 w-5" />
-          {t("Courses.table.addCourse")}
-        </Button>
+        <Can permission={permissions.courses.create}>
+          <Button
+            onClick={() =>
+              router.push(
+                `/${locale}/store-course?grade_id=${gradeId}&title=${encodeURIComponent(
+                  title
+                )}${type ? `&type=${encodeURIComponent(type)}` : ""}${
+                  searchParams?.stage_id ? `&stage_id=${encodeURIComponent(searchParams.stage_id)}` : ""
+                }`
+              )
+            }
+            className="flex items-center gap-2"
+          >
+            <Icon icon="heroicons:plus" className="h-5 w-5" />
+            {t("Courses.table.addCourse")}
+          </Button>
+        </Can>
       </div>
       <CoursesTable locale={locale} />
     </section>

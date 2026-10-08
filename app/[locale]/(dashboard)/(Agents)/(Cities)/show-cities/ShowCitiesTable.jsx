@@ -26,8 +26,11 @@ import { useState } from "react";
 import "react-toastify/dist/ReactToastify.css";
 import { useCitiesHook } from "../hooks/useCitiesHook";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function ShowCitiesTable() {
+  const { canAny } = useCan();
   const { data, deleteData, loading, deletingId } = useCitiesHook();
   const t = useTranslations();
   const locale = useLocale();
@@ -50,11 +53,11 @@ export default function ShowCitiesTable() {
       key: "DeliveryPrice",
       label: t("Cities.table.deliveryPrice"),
     },
-    {
+    canAny([permissions.cities.update, permissions.cities.delete]) && {
       key: "action",
       label: t("Cities.table.action"),
     },
-  ];
+  ].filter(Boolean);
 
   const router = useRouter();
 
@@ -95,62 +98,68 @@ export default function ShowCitiesTable() {
                   {item.deliver_price}
                 </TableCell>
 
-                <TableCell className="ltr:pr-5 rtl:pl-5">
-                  {deletingId === item.id ? (
-                    <div>
-                      <CircularProgress
-                        value="50"
-                        color="primary"
-                        loading
-                        size="xs"
-                        className="w-8 h-8"
-                      />
-                    </div>
-                  ) : (
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button
-                          size="icon"
-                          color="secondary"
-                          className=" h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground  "
-                        >
-                          <Icon
-                            icon="heroicons:ellipsis-horizontal"
-                            className=" h-6 w-6 "
-                          />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end" avoidCollisions>
-                        <DropdownMenuLabel>
-                          {t("Cities.table.ActionCenter.title")}
-                        </DropdownMenuLabel>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem
-                          onClick={() => router.push(`edit-city/${item.id}`)}
-                        >
-                          <Icon
-                            icon="heroicons:pencil"
-                            className="h-4 w-4 mx-2"
-                          />
-                          {t("Cities.table.ActionCenter.edit")}
-                        </DropdownMenuItem>
+                <Can any={[permissions.cities.update, permissions.cities.delete]}>
+                  <TableCell className="ltr:pr-5 rtl:pl-5">
+                    {deletingId === item.id ? (
+                      <div>
+                        <CircularProgress
+                          value="50"
+                          color="primary"
+                          loading
+                          size="xs"
+                          className="w-8 h-8"
+                        />
+                      </div>
+                    ) : (
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            size="icon"
+                            color="secondary"
+                            className=" h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground  "
+                          >
+                            <Icon
+                              icon="heroicons:ellipsis-horizontal"
+                              className=" h-6 w-6 "
+                            />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end" avoidCollisions>
+                          <DropdownMenuLabel>
+                            {t("Cities.table.ActionCenter.title")}
+                          </DropdownMenuLabel>
+                          <DropdownMenuSeparator />
+                          <Can permission={permissions.cities.update}>
+                            <DropdownMenuItem
+                              onClick={() => router.push(`edit-city/${item.id}`)}
+                            >
+                              <Icon
+                                icon="heroicons:pencil"
+                                className="h-4 w-4 mx-2"
+                              />
+                              {t("Cities.table.ActionCenter.edit")}
+                            </DropdownMenuItem>
+                          </Can>
 
-                        <DropdownMenuItem
-                          onClick={() => {
-                            setDeletedData(item);
-                            setIsDeleteDialogOpen(true);
-                          }}
-                        >
-                          <Icon
-                            icon="heroicons:trash"
-                            className=" h-4 w-4 mx-2 "
-                          />
-                          {t("Cities.table.ActionCenter.delete")}
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  )}
-                </TableCell>
+                          <Can permission={permissions.cities.delete}>
+                            <DropdownMenuItem
+                              onClick={() => {
+                                setDeletedData(item);
+                                setIsDeleteDialogOpen(true);
+                              }}
+                            >
+                              <Icon
+                                icon="heroicons:trash"
+                                className=" h-4 w-4 mx-2 "
+                              />
+                              {t("Cities.table.ActionCenter.delete")}
+                            </DropdownMenuItem>
+                          </Can>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    )}
+                  </TableCell>
+                </Can>
               </TableRow>
             ))
           )}

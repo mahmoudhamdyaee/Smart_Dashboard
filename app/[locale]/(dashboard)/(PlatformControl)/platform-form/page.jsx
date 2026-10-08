@@ -10,7 +10,8 @@ import { useEffect, useState } from "react";
 import { usePlatformControlHook } from "./hooks/usePlatformControlHook";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import "react-toastify/dist/ReactToastify.css";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 import Select from "react-select";
 import { useTheme } from "next-themes";
 import { useRouter, usePathname, useParams } from "next/navigation";
@@ -293,21 +294,23 @@ export default function Settings() {
               </div>
 
               <div className="col-span-2">
-                <Button type="submit" className="min-w-[115px]">
-                  {loading ? (
-                    <div>
-                      <CircularProgress
-                        value="50"
-                        color="dark"
-                        loading
-                        size="xs"
-                        className="w-8 h-8"
-                      />
-                    </div>
-                  ) : (
-                    t("PlatformControl.update.title")
-                  )}
-                </Button>
+                <Can permission={permissions.settings.update}>
+                  <Button type="submit" className="min-w-[115px]">
+                    {loading ? (
+                      <div>
+                        <CircularProgress
+                          value="50"
+                          color="dark"
+                          loading
+                          size="xs"
+                          className="w-8 h-8"
+                        />
+                      </div>
+                    ) : (
+                      t("PlatformControl.update.title")
+                    )}
+                  </Button>
+                </Can>
               </div>
             </div>
           </form>

@@ -7,6 +7,9 @@ import { useOnlineTeachersHook } from "@/app/[locale]/(dashboard)/(Users)/(Teach
 import { useDebounce } from "@/hooks/useDebounce";
 import { useEffect, useState } from "react";
 
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
+
 export default function UpdatingTeacher({
   teacherName,
   isEditTeacher,
@@ -51,25 +54,29 @@ export default function UpdatingTeacher({
             onValueChange={(val) => setSelectedTeacherId(val)}
           />
           <div className="flex gap-2">
-            <Button
-              size="sm"
-              onClick={() => handleSaveTeacher(selectedTeacherId)}
-              disabled={!selectedTeacherId || isPending}
-            >
-              {isPending ? (
-                <Icon icon="line-md:loading-twotone-loop" className="h-4 w-4" />
-              ) : (
-                t("OnlinePackageBookings.form.save")
-              )}
-            </Button>
-            <Button
-              size="sm"
-              variant="destructive"
-              disabled={isPending}
-              onClick={() => handleSaveTeacher(null)}
-            >
-              {t("OnlinePackageBookings.view.removeTeacher")}
-            </Button>
+            <Can permission={permissions.onlinePackageBookings.assignTeacher}>
+              <Button
+                size="sm"
+                onClick={() => handleSaveTeacher(selectedTeacherId)}
+                disabled={!selectedTeacherId || isPending}
+              >
+                {isPending ? (
+                  <Icon icon="line-md:loading-twotone-loop" className="h-4 w-4" />
+                ) : (
+                  t("OnlinePackageBookings.form.save")
+                )}
+              </Button>
+            </Can>
+            <Can permission={permissions.onlinePackageBookings.assignTeacher}>
+              <Button
+                size="sm"
+                variant="destructive"
+                disabled={isPending}
+                onClick={() => handleSaveTeacher(null)}
+              >
+                {t("OnlinePackageBookings.view.removeTeacher")}
+              </Button>
+            </Can>
             <Button
               size="sm"
               variant="outline"
@@ -84,14 +91,16 @@ export default function UpdatingTeacher({
           </div>
         </div>
       ) : (
-        <Button
-          className="ms-10"
-          variant="outline"
-          size="sm"
-          onClick={() => setIsEditTeacher(true)}
-        >
-          {t("OnlinePackageBookings.view.edit")}
-        </Button>
+        <Can permission={permissions.onlinePackageBookings.assignTeacher}>
+          <Button
+            className="ms-10"
+            variant="outline"
+            size="sm"
+            onClick={() => setIsEditTeacher(true)}
+          >
+            {t("OnlinePackageBookings.view.edit")}
+          </Button>
+        </Can>
       )}
     </div>
   );

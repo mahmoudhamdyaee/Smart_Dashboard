@@ -8,6 +8,9 @@ import { useAdminMeetingsHook } from "../hooks/useAdminMeetingsHook";
 import AdminMeetingsTable from "./AdminMeetingsTable";
 import CommonPagination from "@/components/CommonPagination";
 
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
+
 export default function ShowAdminMeetings() {
   const t = useTranslations();
   const locale = useLocale();
@@ -23,13 +26,15 @@ export default function ShowAdminMeetings() {
         </div>
 
         <div className="flex items-center gap-4 flex-wrap">
-          <Button
-            onClick={() => router.push(`/${locale}/store-admin-meeting`)}
-            className="flex items-center gap-2"
-          >
-            <Icon icon="heroicons:plus" className="h-5 w-5" />
-            {t("AdminMeetings.createMeeting")}
-          </Button>
+          <Can permission={permissions.meetings.create}>
+            <Button
+              onClick={() => router.push(`/${locale}/store-admin-meeting`)}
+              className="flex items-center gap-2"
+            >
+              <Icon icon="heroicons:plus" className="h-5 w-5" />
+              {t("AdminMeetings.createMeeting")}
+            </Button>
+          </Can>
         </div>
       </div>
 

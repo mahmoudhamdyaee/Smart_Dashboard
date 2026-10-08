@@ -12,6 +12,8 @@ import { Icon } from "@iconify/react";
 import Select from "react-select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ToastContainer } from "react-toastify";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function StoreStudentForm() {
   const {
@@ -357,21 +359,23 @@ export default function StoreStudentForm() {
         )} */}
         {/* Submit */}
         <div className="col-span-2">
-          <Button type="submit" className="min-w-[115px]">
-            {loading ? (
-              <div>
-                <CircularProgress
-                  value="50"
-                  color="dark"
-                  loading
-                  size="xs"
-                  className="w-8 h-8"
-                />
-              </div>
-            ) : (
-              t("Students.StoreStudents.title")
-            )}
-          </Button>
+          <Can permission={permissions.students.create}>
+            <Button type="submit" className="min-w-[115px]">
+              {loading ? (
+                <div>
+                  <CircularProgress
+                    value="50"
+                    color="dark"
+                    loading
+                    size="xs"
+                    className="w-8 h-8"
+                  />
+                </div>
+              ) : (
+                t("Students.StoreStudents.title")
+              )}
+            </Button>
+          </Can>
         </div>
       </div>
       <ToastContainer />

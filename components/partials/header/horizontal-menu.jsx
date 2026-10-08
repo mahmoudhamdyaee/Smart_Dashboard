@@ -42,8 +42,8 @@ export default function MainMenu({ trans }) {
                 asChild
                 className=" flex items-center"
               >
-                <div className=" flex items-center  py-4 cursor-pointer group data-[state=open]:text-primary">
-                  <item.icon className="h-5 w-5 mr-2" />
+                <div className=" flex items-center py-4 cursor-pointer group data-[state=open]:text-primary">
+                  <item.icon className="h-5 w-5 me-2" />
                   <span className="text-sm font-medium text-default-700">
                     {translate(item.title, trans)}
                   </span>
@@ -55,7 +55,7 @@ export default function MainMenu({ trans }) {
               </NavigationMenu.Trigger>
               <NavigationMenu.Content
                 className={cn(
-                  "w-full  rounded-md border bg-popover text-popover-foreground shadow-lg   "
+                  "w-full  rounded-md border bg-popover text-popover-foreground shadow-lg   ",
                 )}
               >
                 {item.child && (
@@ -87,7 +87,7 @@ export default function MainMenu({ trans }) {
                           <TabsTrigger
                             key={`tab-${index}`}
                             value={tab.title}
-                            className="capitalize  data-[state=active]:shadow-none  data-[state=active]:bg-transparent data-[state=active]:text-primary transition duration-150 before:transition-all before:duration-150 relative before:absolute
+                            className="capitalize rtl:flex-row-reverse data-[state=active]:shadow-none  data-[state=active]:bg-transparent data-[state=active]:text-primary transition duration-150 before:transition-all before:duration-150 relative before:absolute
                             before:left-1/2 before:-bottom-[30px] before:h-[2px] px-0
                             before:-translate-x-1/2 before:w-0 data-[state=active]:before:bg-primary data-[state=active]:before:w-full"
                           >
@@ -113,7 +113,7 @@ export default function MainMenu({ trans }) {
                               {
                                 "col-span-5 grid-cols-1  ":
                                   tab?.child?.length < 10,
-                              }
+                              },
                             )}
                           >
                             {tab?.child?.map((megaChild) => (
@@ -169,13 +169,13 @@ export default function MainMenu({ trans }) {
 const ListItem = React.forwardRef(
   (
     { className, children, title, childItem, trans, ...props },
-    forwardedRef
+    forwardedRef,
   ) => (
     <NavigationMenu.Link asChild>
       <Link
         className={cn(
           " select-none   text-sm  text-default-700 rounded-md flex  items-center gap-2 mb-4 last:mb-0  leading-none no-underline outline-none transition-colors  hover:text-primary  focus:text-primary",
-          className
+          className,
         )}
         {...props}
         ref={forwardedRef}
@@ -184,5 +184,5 @@ const ListItem = React.forwardRef(
         <div className=" capitalize">{translate(title, trans)}</div>
       </Link>
     </NavigationMenu.Link>
-  )
+  ),
 );

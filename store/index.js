@@ -56,7 +56,9 @@ export const useNotificationsStore = create((set) => ({
 
 export const useProfileStore = create((set) => ({
   profile: null,
-  setProfile: (profile) => set({ profile }),
+  isProfileLoading: true,
+  setProfile: (profile) => set({ profile, isProfileLoading: false }),
+  setProfileLoading: (v) => set({ isProfileLoading: v }),
 }));
 
 

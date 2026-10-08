@@ -26,8 +26,11 @@ import 'react-toastify/dist/ReactToastify.css';
 import { useEffect, useState } from 'react';
 import { useBranchesHook } from '../hooks/useBranchesHook';
 import DeleteConfirmationDialog from '@/components/delete-confirmation-dialog';
+import Can, { useCan } from '@/components/auth/Can';
+import { permissions } from '@/src/permissions/permissions';
 
 export default function BranchesTable() {
+    const { canAny } = useCan();
     const { data, deleteData, loading, getData } = useBranchesHook();
     const t = useTranslations();
     const router = useRouter();
@@ -46,8 +49,11 @@ export default function BranchesTable() {
         { key: 'title', label: t('Branches.ShowBranches.table.title') },
         { key: 'phone', label: t('Branches.ShowBranches.table.phone') },
         { key: 'password', label: t('Branches.ShowBranches.table.password') },
-        { key: 'Action', label: t('Branches.ShowBranches.table.action') },
-    ];
+        canAny([permissions.branches.update, permissions.branches.delete]) && {
+            key: 'Action',
+            label: t('Branches.ShowBranches.table.action'),
+        },
+    ].filter(Boolean);
 
     useEffect(() => {
         getData(locale);
@@ -98,48 +104,54 @@ export default function BranchesTable() {
                                 </TableCell>
 
                                 {/* Actions */}
-                                <TableCell className='ltr:pr-5 rtl:pl-5'>
-                                    <DropdownMenu>
-                                        <DropdownMenuTrigger asChild>
-                                            <Button
-                                                size='icon'
-                                                color='secondary'
-                                                className='h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground'
-                                            >
-                                                <Icon
-                                                    icon='heroicons:ellipsis-horizontal'
-                                                    className='h-6 w-6'
-                                                />
-                                            </Button>
-                                        </DropdownMenuTrigger>
-                                        <DropdownMenuContent align='end' avoidCollisions>
-                                            <DropdownMenuLabel>
-                                                {t('Branches.ShowBranches.table.ActionCenter.title')}
-                                            </DropdownMenuLabel>
-                                            <DropdownMenuSeparator />
-                                            <DropdownMenuItem
-                                                onClick={() => {
-                                                    router.push(`/${locale}/edit-branche/${item.id}`)
-                                                }}
-                                            >
-                                                <Icon
-                                                    icon='heroicons:pencil'
-                                                    className='h-4 w-4 mx-2'
-                                                />
-                                                {t('Branches.ShowBranches.table.ActionCenter.edit')}
-                                            </DropdownMenuItem>
-                                            <DropdownMenuItem
-                                                onClick={() => {
-                                                    setDeletedData(item);
-                                                    setIsDeleteDialogOpen(true);
-                                                }}
-                                            >
-                                                <Icon icon='heroicons:trash' className='h-4 w-4 mx-2' />
-                                                {t('Branches.ShowBranches.table.ActionCenter.delete')}
-                                            </DropdownMenuItem>
-                                        </DropdownMenuContent>
-                                    </DropdownMenu>
-                                </TableCell>
+                                <Can any={[permissions.branches.update, permissions.branches.delete]}>
+                                    <TableCell className='ltr:pr-5 rtl:pl-5'>
+                                        <DropdownMenu>
+                                            <DropdownMenuTrigger asChild>
+                                                <Button
+                                                    size='icon'
+                                                    color='secondary'
+                                                    className='h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground'
+                                                >
+                                                    <Icon
+                                                        icon='heroicons:ellipsis-horizontal'
+                                                        className='h-6 w-6'
+                                                    />
+                                                </Button>
+                                            </DropdownMenuTrigger>
+                                            <DropdownMenuContent align='end' avoidCollisions>
+                                                <DropdownMenuLabel>
+                                                    {t('Branches.ShowBranches.table.ActionCenter.title')}
+                                                </DropdownMenuLabel>
+                                                <DropdownMenuSeparator />
+                                                <Can permission={permissions.branches.update}>
+                                                    <DropdownMenuItem
+                                                        onClick={() => {
+                                                            router.push(`/${locale}/edit-branche/${item.id}`)
+                                                        }}
+                                                    >
+                                                        <Icon
+                                                            icon='heroicons:pencil'
+                                                            className='h-4 w-4 mx-2'
+                                                        />
+                                                        {t('Branches.ShowBranches.table.ActionCenter.edit')}
+                                                    </DropdownMenuItem>
+                                                </Can>
+                                                <Can permission={permissions.branches.delete}>
+                                                    <DropdownMenuItem
+                                                        onClick={() => {
+                                                            setDeletedData(item);
+                                                            setIsDeleteDialogOpen(true);
+                                                        }}
+                                                    >
+                                                        <Icon icon='heroicons:trash' className='h-4 w-4 mx-2' />
+                                                        {t('Branches.ShowBranches.table.ActionCenter.delete')}
+                                                    </DropdownMenuItem>
+                                                </Can>
+                                            </DropdownMenuContent>
+                                        </DropdownMenu>
+                                    </TableCell>
+                                </Can>
                             </TableRow>
                         ))
                     )}

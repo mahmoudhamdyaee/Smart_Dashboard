@@ -26,6 +26,8 @@ import "react-toastify/dist/ReactToastify.css";
 import { useCoursesHook } from "../../hooks/useCoursesHook";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 import { useEffect, useState } from "react";
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function CoursesTable({ locale }) {
   const params = useParams();
@@ -36,6 +38,7 @@ export default function CoursesTable({ locale }) {
   const { data, loading, handleToggle, getData, deleteData } = useCoursesHook();
   const t = useTranslations();
   const router = useRouter();
+  const { can, canAny } = useCan();
 
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [deletedData, setDeletedData] = useState(null);
@@ -45,7 +48,7 @@ export default function CoursesTable({ locale }) {
       key: "Title",
       label: t("Courses.table.title"),
     },
-    {
+    can(permissions.courses.toggle) && {
       key: "action",
       label: t("Courses.table.toggle"),
     },
@@ -65,11 +68,14 @@ export default function CoursesTable({ locale }) {
       key: "TeacherEarnings",
       label: t("Courses.table.teacherearnings"),
     },
-    {
+    canAny([
+      permissions.courses.update,
+      permissions.courses.delete,
+    ]) && {
       key: "action",
       label: t("Courses.table.action"),
     },
-  ];
+  ].filter(Boolean);
 
   useEffect(() => {
     getData(id, locale, type);
@@ -113,22 +119,24 @@ export default function CoursesTable({ locale }) {
                   {item.name}
                 </TableCell>
 
-                <TableCell className="ltr:pr-5 rtl:pl-5">
-                  <div className="px-4 py-2">
-                    <Button
-                      onClick={() => handleToggle(item.id)}
-                      className={
-                        item.is_active
-                          ? "bg-green-500 text-white"
-                          : "bg-gray-500 text-white"
-                      }
-                    >
-                      {item.is_active
-                        ? t("Courses.status.active")
-                        : t("Courses.status.inactive")}
-                    </Button>
-                  </div>
-                </TableCell>
+                {can(permissions.courses.toggle) && (
+                  <TableCell className="ltr:pr-5 rtl:pl-5">
+                    <div className="px-4 py-2">
+                      <Button
+                        onClick={() => handleToggle(item.id)}
+                        className={
+                          item.is_active
+                            ? "bg-green-500 text-white"
+                            : "bg-gray-500 text-white"
+                        }
+                      >
+                        {item.is_active
+                          ? t("Courses.status.active")
+                          : t("Courses.status.inactive")}
+                      </Button>
+                    </div>
+                  </TableCell>
+                )}
                 <TableCell className="font-medium text-card-foreground/80">
                   {item.term_price}
                 </TableCell>
@@ -160,63 +168,72 @@ export default function CoursesTable({ locale }) {
                         ))}
                         </div>
                 </TableCell>
-                <TableCell className="ltr:pr-5 rtl:pl-5">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button
-                        size="icon"
-                        color="secondary"
-                        className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
-                      >
-                        <Icon
-                          icon="heroicons:ellipsis-horizontal"
-                          className="h-6 w-6"
-                        />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" avoidCollisions>
-                      <DropdownMenuLabel>
-                        {t("Courses.ActionCenter.title")}
-                      </DropdownMenuLabel>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem
-                        onClick={() => {
-                          const itemType = item.type || type || "";
-                          const titleParam = searchParams.get("title") || "";
-                          router.push(
-                            `/${locale}/edit-course/${item.id}?course=${encodeURIComponent(
-                              item.name || ""
-                            )}&grade_id=${id}${
-                              itemType ? `&type=${encodeURIComponent(itemType)}` : ""
-                            }${
-                              titleParam ? `&title=${encodeURIComponent(titleParam)}` : ""
-                            }`
-                          );
-                        }}
-                        className="cursor-pointer"
-                      >
-                        <Icon
-                          icon="heroicons:pencil"
-                          className="h-4 w-4 mx-2"
-                        />
-                        {t("Courses.ActionCenter.edit")}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        onClick={() => {
-                          setDeletedData(item);
-                          setIsDeleteDialogOpen(true);
-                        }}
-                        className="text-red-600 focus:text-red-600 cursor-pointer"
-                      >
-                        <Icon
-                          icon="heroicons:trash"
-                          className="h-4 w-4 mx-2"
-                        />
-                        {t("Courses.ActionCenter.delete")}
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </TableCell>
+                {canAny([
+                  permissions.courses.update,
+                  permissions.courses.delete,
+                ]) && (
+                  <TableCell className="ltr:pr-5 rtl:pl-5">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          size="icon"
+                          color="secondary"
+                          className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
+                        >
+                          <Icon
+                            icon="heroicons:ellipsis-horizontal"
+                            className="h-6 w-6"
+                          />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" avoidCollisions>
+                        <DropdownMenuLabel>
+                          {t("Courses.ActionCenter.title")}
+                        </DropdownMenuLabel>
+                        <DropdownMenuSeparator />
+                        <Can permission={permissions.courses.update}>
+                          <DropdownMenuItem
+                            onClick={() => {
+                              const itemType = item.type || type || "";
+                              const titleParam = searchParams.get("title") || "";
+                              router.push(
+                                `/${locale}/edit-course/${item.id}?course=${encodeURIComponent(
+                                  item.name || ""
+                                )}&grade_id=${id}${
+                                  itemType ? `&type=${encodeURIComponent(itemType)}` : ""
+                                }${
+                                  titleParam ? `&title=${encodeURIComponent(titleParam)}` : ""
+                                }`
+                              );
+                            }}
+                            className="cursor-pointer"
+                          >
+                            <Icon
+                              icon="heroicons:pencil"
+                              className="h-4 w-4 mx-2"
+                            />
+                            {t("Courses.ActionCenter.edit")}
+                          </DropdownMenuItem>
+                        </Can>
+                        <Can permission={permissions.courses.delete}>
+                          <DropdownMenuItem
+                            onClick={() => {
+                              setDeletedData(item);
+                              setIsDeleteDialogOpen(true);
+                            }}
+                            className="text-red-600 focus:text-red-600 cursor-pointer"
+                          >
+                            <Icon
+                              icon="heroicons:trash"
+                              className="h-4 w-4 mx-2"
+                            />
+                            {t("Courses.ActionCenter.delete")}
+                          </DropdownMenuItem>
+                        </Can>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                )}
               </TableRow>
             ))
           )}

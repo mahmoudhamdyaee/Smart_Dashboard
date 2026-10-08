@@ -30,8 +30,11 @@ import { Label } from "@/components/ui/label";
 import { Controller, useForm } from "react-hook-form";
 import Select from "react-select";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
+import Can, { useCan } from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function ExamsTable() {
+  const { canAny } = useCan();
   const {
     data,
     deleteData,
@@ -93,11 +96,14 @@ export default function ExamsTable() {
       key: "ExamLink",
       label: t("ExamBanks.table.unsolved"),
     },
-    {
+    canAny([
+      permissions.examBanks.update,
+      permissions.examBanks.delete,
+    ]) && {
       key: "Action",
       label: t("ExamBanks.table.action"),
     },
-  ];
+  ].filter(Boolean);
 
   return (
     <div>
@@ -145,17 +151,19 @@ export default function ExamsTable() {
           )}
         </div>
 
-        <div className="flex justify-end w-[30%]">
-          {" "}
-          {/* MATCHED width */}
-          <Button
-            color="destructive"
-            className="font-semibold w-full"
-            onClick={deleteAllPreviousExams}
-          >
-            {t("card.delete")}
-          </Button>
-        </div>
+        <Can permission={permissions.examBanks.delete}>
+          <div className="flex justify-end w-[30%]">
+            {" "}
+            {/* MATCHED width */}
+            <Button
+              color="destructive"
+              className="font-semibold w-full"
+              onClick={deleteAllPreviousExams}
+            >
+              {t("card.delete")}
+            </Button>
+          </div>
+        </Can>
       </div>
       <Card>
         <Table>
@@ -229,61 +237,72 @@ export default function ExamsTable() {
                     )}
                   </TableCell>
 
-                  <TableCell className="ltr:pr-5 rtl:pl-5">
-                    {deletingId === item.id ? (
-                      <div>
-                        <CircularProgress
-                          value="50"
-                          color="primary"
-                          loading
-                          size="xs"
-                          className="w-8 h-8"
-                        />
-                      </div>
-                    ) : (
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button
-                            size="icon"
-                            color="secondary"
-                            className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
-                          >
-                            <Icon
-                              icon="heroicons:ellipsis-horizontal"
-                              className="h-6 w-6"
-                            />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" avoidCollisions>
-                          <DropdownMenuLabel>
-                            {t("ExamBanks.table.ActionCenter.title")}
-                          </DropdownMenuLabel>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem
-                            onClick={() =>
-                              router.push(`edit-exambank/${item.id}`)
-                            }
-                          >
-                            <Icon
-                              icon="heroicons:pencil"
-                              className="h-4 w-4 mx-2"
-                            />
-                            {t("ExamBanks.table.ActionCenter.edit")}
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => {
-                            setDeletedData(item);
-                            setIsDeleteDialogOpen(true);
-                          }}>
-                            <Icon
-                              icon="heroicons:trash"
-                              className="h-4 w-4 mx-2"
-                            />
-                            {t("ExamBanks.table.ActionCenter.delete")}
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    )}
-                  </TableCell>
+                  <Can
+                    any={[
+                      permissions.examBanks.update,
+                      permissions.examBanks.delete,
+                    ]}
+                  >
+                    <TableCell className="ltr:pr-5 rtl:pl-5">
+                      {deletingId === item.id ? (
+                        <div>
+                          <CircularProgress
+                            value="50"
+                            color="primary"
+                            loading
+                            size="xs"
+                            className="w-8 h-8"
+                          />
+                        </div>
+                      ) : (
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button
+                              size="icon"
+                              color="secondary"
+                              className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
+                            >
+                              <Icon
+                                icon="heroicons:ellipsis-horizontal"
+                                className="h-6 w-6"
+                              />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" avoidCollisions>
+                            <DropdownMenuLabel>
+                              {t("ExamBanks.table.ActionCenter.title")}
+                            </DropdownMenuLabel>
+                            <DropdownMenuSeparator />
+                            <Can permission={permissions.examBanks.update}>
+                              <DropdownMenuItem
+                                onClick={() =>
+                                  router.push(`edit-exambank/${item.id}`)
+                                }
+                              >
+                                <Icon
+                                  icon="heroicons:pencil"
+                                  className="h-4 w-4 mx-2"
+                                />
+                                {t("ExamBanks.table.ActionCenter.edit")}
+                              </DropdownMenuItem>
+                            </Can>
+                            <Can permission={permissions.examBanks.delete}>
+                              <DropdownMenuItem onClick={() => {
+                                setDeletedData(item);
+                                setIsDeleteDialogOpen(true);
+                              }}>
+                                <Icon
+                                  icon="heroicons:trash"
+                                  className="h-4 w-4 mx-2"
+                                />
+                                {t("ExamBanks.table.ActionCenter.delete")}
+                              </DropdownMenuItem>
+                            </Can>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      )}
+                    </TableCell>
+                  </Can>
                 </TableRow>
               ))
             )}

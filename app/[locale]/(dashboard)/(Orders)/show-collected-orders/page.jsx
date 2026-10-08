@@ -34,6 +34,7 @@ export default function CollectedOrdersTable() {
   // Search States
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
+  const token = localStorage.getItem("token");
 
   // React Hook Form
   const {
@@ -76,7 +77,6 @@ export default function CollectedOrdersTable() {
 
   // fetch data
   const fetchData = async (mandubId = null, page = 1) => {
-    const token = localStorage.getItem("token");
     setLoading(true);
 
     try {
@@ -117,6 +117,7 @@ export default function CollectedOrdersTable() {
           headers: {
             "Accept-Language": locale,
             Accept: "application/json",
+            Authorization: `Bearer ${token}`,
           },
         }
       );

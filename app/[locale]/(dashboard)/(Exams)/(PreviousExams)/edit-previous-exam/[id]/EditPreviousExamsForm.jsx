@@ -11,6 +11,8 @@ import { useParams } from "next/navigation";
 import { usePreviousExamsHook } from "../../hooks/usePreviousExamsHook";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function EditPreviousExamsForm() {
   const {
@@ -186,21 +188,23 @@ export default function EditPreviousExamsForm() {
         </div> */}
 
         {/* Submit */}
-        <div>
-          <Button type="submit" className="min-w-[115px]">
-            {loading ? (
-              <CircularProgress
-                value="50"
-                color="dark"
-                loading
-                size="xs"
-                className="w-8 h-8"
-              />
-            ) : (
-              t("PreviousExams.EditExams.update")
-            )}
-          </Button>
-        </div>
+        <Can permission={permissions.previousExams.update}>
+          <div>
+            <Button type="submit" className="min-w-[115px]">
+              {loading ? (
+                <CircularProgress
+                  value="50"
+                  color="dark"
+                  loading
+                  size="xs"
+                  className="w-8 h-8"
+                />
+              ) : (
+                t("PreviousExams.EditExams.update")
+              )}
+            </Button>
+          </div>
+        </Can>
       </div>
       <ToastContainer />
     </form>
