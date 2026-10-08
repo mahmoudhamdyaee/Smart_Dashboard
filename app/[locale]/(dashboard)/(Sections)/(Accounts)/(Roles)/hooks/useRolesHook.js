@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "react-toastify";
 import permissionsJson from "@/src/permissions/permissions.json";
 import { useSession } from "next-auth/react";
@@ -156,7 +156,7 @@ export const useRolesHook = () => {
   const storeData = async (values) => {
     const formData = new FormData();
     formData.append("name", values["translate_display_name_ar"] ?? "");
-    formData.append("display_name_en", values["translate_display_name_en"] ?? "");
+    formData.append("display_name_en", values["translate_display_name_ar"] ?? "");
     formData.append("display_name_ar", values["translate_display_name_ar"] ?? "");
 
     const perms = values.permissions || [];
@@ -215,7 +215,7 @@ export const useRolesHook = () => {
   const EditData = async (id, values) => {
     const formData = new FormData();
     formData.append("name", values["translate_display_name_ar"] ?? "");
-    formData.append("display_name_en", values["translate_display_name_en"] ?? "");
+    formData.append("display_name_en", values["translate_display_name_ar"] ?? "");
     formData.append("display_name_ar", values["translate_display_name_ar"] ?? "");
 
     const perms = values.permissions || [];

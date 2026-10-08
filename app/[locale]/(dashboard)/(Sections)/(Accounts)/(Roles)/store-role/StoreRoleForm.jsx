@@ -54,7 +54,7 @@ export default function StoreRoleForm() {
               {...register("translate_display_name_ar", { required: true })}
             />
           </div>
-          <div className="flex flex-col gap-2">
+          {/* <div className="flex flex-col gap-2">
             <Label
               htmlFor="translate_display_name_en"
               className={`${
@@ -71,7 +71,7 @@ export default function StoreRoleForm() {
               id="translate_display_name_en"
               {...register("translate_display_name_en", { required: true })}
             />
-          </div>
+          </div> */}
       </div>
 
       {/* Permissions Accordion Section Picker */}
