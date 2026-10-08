@@ -697,7 +697,7 @@
       "title": "Add New Role",
       "titleEn": "Role Identifier (Slug)",
       "d_name": "Display Name (English)",
-      "d_name_ar": "Display Name (Arabic)",
+      "d_name_ar": "Display Name",
       "descEn": "Description",
       "permissions": "Role Permissions",
       "placeholders": {
