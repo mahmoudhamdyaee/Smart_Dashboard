@@ -15,6 +15,15 @@ import {
 } from "@/components/ui/table";
 import Pagination from "@mui/material/Pagination";
 import { CircularProgress } from "@/components/ui/progress";
+import { Calendar } from "@/components/ui/calendar";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { CalendarIcon } from "lucide-react";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
 import Select from "react-select";
 import { useForm, Controller } from "react-hook-form";
 import ExportCollectedOrdersButton from "./ExportCollectedOrdersButton";
@@ -34,6 +43,8 @@ export default function CollectedOrdersTable() {
   // Search States
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [startDate, setStartDate] = useState(null);
+  const [endDate, setEndDate] = useState(null);
   const token = localStorage.getItem("token");
 
   // React Hook Form
@@ -76,13 +87,26 @@ export default function CollectedOrdersTable() {
   }, []);
 
   // fetch data
-  const fetchData = async (mandubId = null, page = 1) => {
+  const fetchData = async (
+    mandubId = null,
+    page = 1,
+    fromVal = startDate,
+    toVal = endDate
+  ) => {
     setLoading(true);
 
     try {
       let url = `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/getmandubOrders/collected?page=${page}&search=${debouncedSearch}`;
       if (mandubId) {
         url += `&mandub_id=${mandubId}`;
+      }
+      const formattedFrom = fromVal ? format(fromVal, "yyyy-MM-dd") : "";
+      const formattedTo = toVal ? format(toVal, "yyyy-MM-dd") : "";
+      if (formattedFrom) {
+        url += `&from=${formattedFrom}`;
+      }
+      if (formattedTo) {
+        url += `&to=${formattedTo}`;
       }
 
       const res = await fetch(url, {
@@ -119,7 +143,7 @@ export default function CollectedOrdersTable() {
             Accept: "application/json",
             Authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       if (!res.ok) throw new Error("Failed to fetch agents");
@@ -136,23 +160,23 @@ export default function CollectedOrdersTable() {
   // on mount render
   useEffect(() => {
     fetchAgents();
-    fetchData();
   }, []);
 
   useEffect(() => {
-    fetchData(selectedAgent?.value);
-  }, [selectedAgent, debouncedSearch]);
+    setCurrentPage(1);
+    fetchData(selectedAgent?.value, 1, startDate, endDate);
+  }, [selectedAgent, debouncedSearch, startDate, endDate]);
 
   // Handle agent change
   const handleAgentChange = (selected) => {
     setSelectedAgent(selected);
     setCurrentPage(1);
-    fetchData(selected?.value, 1);
+    fetchData(selected?.value, 1, startDate, endDate);
   };
 
   const handlePageChange = (event, value) => {
     setCurrentPage(value);
-    fetchData(selectedAgent?.value, value);
+    fetchData(selectedAgent?.value, value, startDate, endDate);
   };
 
   //  debouncedSearch
@@ -163,12 +187,6 @@ export default function CollectedOrdersTable() {
     return () => clearTimeout(timer);
   }, [searchQuery]);
 
-  // reset page to 1 on search
-  useEffect(() => {
-    setCurrentPage(1);
-    fetchData(selectedAgent?.value, 1);
-  }, [debouncedSearch]);
-
   const columns = [
     { key: "Name", label: t("Orders.current.table.name") },
     { key: "MandubName", label: t("Orders.current.table.mandubName") },
@@ -176,11 +194,27 @@ export default function CollectedOrdersTable() {
     { key: "City", label: t("Orders.current.table.city") },
     { key: "Phone", label: t("Orders.current.table.phone") },
     { key: "TotalPrice", label: t("Orders.current.table.total_price") },
+    { key: "PaymentStatus", label: t("Orders.current.table.payment_status") },
     // { key: "date", label: t("Orders.current.table.date") },
     // { key: "Time", label: t("Orders.current.table.time") },
     { key: "Source", label: t("Orders.details.source") },
     { key: "Details", label: t("Orders.new.details") },
   ];
+
+  const isPaidOrder = (item) => {
+    return (
+      item?.is_paid === true ||
+      item?.is_paid === 1 ||
+      item?.is_paid === "1" ||
+      item?.is_paid === "true"
+    );
+  };
+
+  const getPaymentStatusBgColor = (isPaid) => {
+    return isPaid
+      ? "bg-green-200 text-green-800 dark:bg-green-900/40 dark:text-green-300"
+      : "bg-red-200 text-red-800 dark:bg-red-900/40 dark:text-red-300";
+  };
 
   // Pass the entire order object to the modal
   const openDetailsModal = (order) => {
@@ -232,23 +266,91 @@ export default function CollectedOrdersTable() {
             {t("Orders.booksTotalPrice")} : {totalBooksPrice}
           </p>
         </div>
-        {/*  Search Input */}
-        <div className="p-4">
-          <label
-            htmlFor="search"
-            className="block text-sm font-medium text-gray-700"
-          >
-            {t("Orders.student.searchLabel")}{" "}
-          </label>
-          <input
-            id="search"
-            dir="rtl"
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={t("Orders.student.searchPlaceholder")}
-            className="w-full p-2 border rounded outline-none mt-1"
-          />
+        {/* Search Input and Date Range Filter */}
+        <div className="p-4 flex flex-col md:flex-row justify-between gap-4 md:items-center">
+          <div className="flex-1">
+            <label
+              htmlFor="search"
+              className="block text-sm font-medium text-gray-700 mb-1"
+            >
+              {t("Orders.student.searchLabel")}{" "}
+            </label>
+            <input
+              id="search"
+              dir="rtl"
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={t("Orders.student.searchPlaceholder")}
+              className="w-full p-2 border rounded outline-none"
+            />
+          </div>
+          <div className="flex gap-2 flex-wrap items-center mt-auto">
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  variant="outline"
+                  className={cn(
+                    "justify-start text-left font-normal min-w-[180px]",
+                    !startDate && "text-muted-foreground",
+                  )}
+                >
+                  <CalendarIcon className="mr-2 h-4 w-4" />
+                  {startDate ? (
+                    format(startDate, "PPP")
+                  ) : (
+                    <span>{t("Reservations.table.startDate")}</span>
+                  )}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="start">
+                <Calendar
+                  mode="single"
+                  selected={startDate}
+                  onSelect={setStartDate}
+                  initialFocus
+                />
+              </PopoverContent>
+            </Popover>
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  variant="outline"
+                  className={cn(
+                    "justify-start text-left font-normal min-w-[180px]",
+                    !endDate && "text-muted-foreground",
+                  )}
+                >
+                  <CalendarIcon className="mr-2 h-4 w-4" />
+                  {endDate ? (
+                    format(endDate, "PPP")
+                  ) : (
+                    <span>{t("Reservations.table.endDate")}</span>
+                  )}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="start">
+                <Calendar
+                  mode="single"
+                  selected={endDate}
+                  onSelect={setEndDate}
+                  initialFocus
+                />
+              </PopoverContent>
+            </Popover>
+            {(startDate || endDate) && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setStartDate(null);
+                  setEndDate(null);
+                }}
+              >
+                {t("Orders.collected.cancel") || "إلغاء"}
+              </Button>
+            )}
+          </div>
         </div>
         <Table>
           <TableHeader>
@@ -285,7 +387,7 @@ export default function CollectedOrdersTable() {
                       req.custom_from &&
                         req.custom_from.toLowerCase() !== "unknown"
                         ? req.custom_from
-                        : "student"
+                        : "student",
                     )}`}
                   >
                     {t(
@@ -294,18 +396,27 @@ export default function CollectedOrdersTable() {
                         req.custom_from.toLowerCase() !== "unknown"
                           ? req.custom_from.toLowerCase()
                           : "student"
-                      }`
+                      }`,
                     )}
                   </TableCell>
                   <TableCell>{req.city || "-"}</TableCell>
                   <TableCell>{req.phone || "-"}</TableCell>
                   <TableCell>{req.total_price || "-"}</TableCell>
+                  <TableCell
+                    className={`font-medium text-center ${getPaymentStatusBgColor(
+                      isPaidOrder(req),
+                    )}`}
+                  >
+                    {isPaidOrder(req)
+                      ? t("Orders.current.table.paid")
+                      : t("Orders.current.table.unpaid")}
+                  </TableCell>
                   <TableCell>
                     {req.details?.[0]?.book_data?.[0]?.source
                       ? t(
                           `Orders.source.${req.details[0].book_data[0].source
                             .toLowerCase()
-                            .replace(/\s+/g, "")}`
+                            .replace(/\s+/g, "")}`,
                         )
                       : "-"}
                   </TableCell>
@@ -434,7 +545,7 @@ export default function CollectedOrdersTable() {
                                         0,
                                         book.book_name
                                           .split(" ")
-                                          .indexOf("Book")
+                                          .indexOf("Book"),
                                       )
                                       .join(" ")
                                   : book.book_name
@@ -442,7 +553,7 @@ export default function CollectedOrdersTable() {
                                       .slice(
                                         book.book_name
                                           .split(" ")
-                                          .indexOf("مذكرة") + 1
+                                          .indexOf("مذكرة") + 1,
                                       )
                                       .join(" ")}
                               </span>
