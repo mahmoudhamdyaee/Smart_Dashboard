@@ -44,12 +44,12 @@ export default function CompleteOrdersTable() {
   const [loadingAgents, setLoadingAgents] = useState(false);
   const [agentsOptions, setAgentsOptions] = useState([]);
   const [totalBooksPrice, setTotalBooksPrice] = useState(null);
-  
+
   // Search States
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const token = localStorage.getItem("token");
-  
+
   // React Hook Form
   const {
     formState: { errors },
@@ -133,7 +133,7 @@ export default function CompleteOrdersTable() {
             Accept: "application/json",
             Authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       if (!res.ok) throw new Error("Failed to fetch agents");
@@ -160,7 +160,7 @@ export default function CompleteOrdersTable() {
             Authorization: `Bearer ${token}`,
             "Content-Type": "application/json",
           },
-        }
+        },
       );
 
       if (!res.ok) throw new Error("Failed to reset agent data");
@@ -215,11 +215,27 @@ export default function CompleteOrdersTable() {
     { key: "City", label: t("Orders.current.table.city") },
     { key: "Phone", label: t("Orders.current.table.phone") },
     { key: "TotalPrice", label: t("Orders.current.table.total_price") },
+    { key: "PaymentStatus", label: t("Orders.current.table.payment_status") },
     // { key: "date", label: t("Orders.current.table.date") },
     // { key: "Time", label: t("Orders.current.table.time") },
     { key: "Source", label: t("Orders.details.source") },
     { key: "Details", label: t("Orders.new.details") },
   ];
+
+  const isPaidOrder = (item) => {
+    return (
+      item?.is_paid === true ||
+      item?.is_paid === 1 ||
+      item?.is_paid === "1" ||
+      item?.is_paid === "true"
+    );
+  };
+
+    const getPaymentStatusBgColor = (isPaid) => {
+    return isPaid
+      ? "bg-green-200 text-green-800 dark:bg-green-900/40 dark:text-green-300"
+      : "bg-red-200 text-red-800 dark:bg-red-900/40 dark:text-red-300";
+  };
 
   // Pass the entire order object to the modal
   const openDetailsModal = (order) => {
@@ -266,7 +282,12 @@ export default function CompleteOrdersTable() {
           </p>
 
           {selectedAgent && (
-            <Can any={[permissions.mandubs.update, permissions.mandubs.resetPassword]}>
+            <Can
+              any={[
+                permissions.mandubs.update,
+                permissions.mandubs.resetPassword,
+              ]}
+            >
               <Button
                 onClick={() => resetAgentData(selectedAgent.value)}
                 className="bg-red-500 text-white px-4 py-2 rounded"
@@ -329,7 +350,7 @@ export default function CompleteOrdersTable() {
                       req.custom_from &&
                         req.custom_from.toLowerCase() !== "unknown"
                         ? req.custom_from
-                        : "student"
+                        : "student",
                     )}`}
                   >
                     {t(
@@ -338,21 +359,30 @@ export default function CompleteOrdersTable() {
                         req.custom_from.toLowerCase() !== "unknown"
                           ? req.custom_from.toLowerCase()
                           : "student"
-                      }`
+                      }`,
                     )}
                   </TableCell>
                   <TableCell>{req.city || "-"}</TableCell>
                   <TableCell>{req.phone || "-"}</TableCell>
                   <TableCell>{req.total_price || "-"}</TableCell>
-                  <TableCell>
-                    {req.details?.[0]?.book_data?.[0]?.source
-                      ? t(
-                          `Orders.source.${req.details[0].book_data[0].source
-                            .toLowerCase()
-                            .replace(/\s+/g, "")}`
-                        )
-                      : "-"}
+                  <TableCell
+                    className={`font-medium text-center ${getPaymentStatusBgColor(
+                      isPaidOrder(req),
+                    )}`}
+                    >
+                    {isPaidOrder(req)
+                      ? t("Orders.current.table.paid")
+                      : t("Orders.current.table.unpaid")}
                   </TableCell>
+                    <TableCell>
+                      {req.details?.[0]?.book_data?.[0]?.source
+                        ? t(
+                            `Orders.source.${req.details[0].book_data[0].source
+                              .toLowerCase()
+                              .replace(/\s+/g, "")}`,
+                          )
+                        : "-"}
+                    </TableCell>
                   <TableCell>
                     <Button
                       className="w-full"
@@ -478,7 +508,7 @@ export default function CompleteOrdersTable() {
                                         0,
                                         book.book_name
                                           .split(" ")
-                                          .indexOf("Book")
+                                          .indexOf("Book"),
                                       )
                                       .join(" ")
                                   : book.book_name
@@ -486,7 +516,7 @@ export default function CompleteOrdersTable() {
                                       .slice(
                                         book.book_name
                                           .split(" ")
-                                          .indexOf("مذكرة") + 1
+                                          .indexOf("مذكرة") + 1,
                                       )
                                       .join(" ")}
                               </span>
