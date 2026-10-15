@@ -29,6 +29,7 @@ import CommonPagination from "@/components/CommonPagination";
 import { CircularProgress } from "@/components/ui/progress";
 import UpdatingTeacher from "./UpdatingTeacher";
 import { useLiveClassToken } from "../../hooks/useLiveClassToken";
+import LiveClassActions from "@/components/live-class/LiveClassActions";
 import { Switch } from "@/components/ui/switch";
 import Can, { useCan } from "@/components/auth/Can";
 import { permissions } from "@/src/permissions/permissions";
@@ -42,6 +43,8 @@ export default function ShowOnlinePackageBooking({ params }) {
   const [isEditTeacher, setIsEditTeacher] = useState(false);
   const [loadingItemId, setLoadingItemId] = useState(null);
   const [togglingVideoItemId, setTogglingVideoItemId] = useState(null);
+  const [togglingRecordItemId, setTogglingRecordItemId] = useState(null);
+  const [togglingPackageRecord, setTogglingPackageRecord] = useState(false);
 
   const { getLiveClassToken } = useLiveClassToken();
 
@@ -62,6 +65,8 @@ export default function ShowOnlinePackageBooking({ params }) {
     getCurrentData,
     updateBookingTeacher,
     togglePackageItemRecordVideo,
+    togglePackageItemRecord,
+    togglePackageRecord,
   } = useOnlinePackageBookingsHook();
 
   const handleToggleItemRecordVideo = async (itemId, checked) => {
@@ -70,6 +75,24 @@ export default function ShowOnlinePackageBooking({ params }) {
       await togglePackageItemRecordVideo(itemId, checked);
     } finally {
       setTogglingVideoItemId(null);
+    }
+  };
+
+  const handleToggleItemRecord = async (itemId, checked) => {
+    setTogglingRecordItemId(itemId);
+    try {
+      await togglePackageItemRecord(itemId, checked);
+    } finally {
+      setTogglingRecordItemId(null);
+    }
+  };
+
+  const handleTogglePackageRecord = async (checked) => {
+    setTogglingPackageRecord(true);
+    try {
+      await togglePackageRecord(id, checked);
+    } finally {
+      setTogglingPackageRecord(false);
     }
   };
 
@@ -99,12 +122,18 @@ export default function ShowOnlinePackageBooking({ params }) {
     },
 
     can(permissions.onlinePackageBookings.recordVideo) && {
+      key: "is_record",
+      label: t("OnlinePackageBookings.view.isRecord"),
+    },
+
+    can(permissions.onlinePackageBookings.recordVideo) && {
       key: "record_video",
       label: t("OnlinePackageBookings.view.recordVideo"),
     },
     canAny([
       permissions.recordings.view,
       permissions.onlinePackageBookings.updateItem,
+      permissions.meetings.generateToken,
     ]) && {
       key: "action",
       label: t("OnlinePackageBookings.view.action"),
@@ -158,6 +187,29 @@ export default function ShowOnlinePackageBooking({ params }) {
                   </span>
                 ))}
               </div>
+              {can(permissions.onlinePackageBookings.recordVideo) && (
+                <div className="flex items-center gap-4">
+                  <span className="font-semibold">
+                    {t("OnlinePackageBookings.view.packageRecording")}:
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <Switch
+                      size="sm"
+                      disabled={togglingPackageRecord}
+                      checked={Boolean(currentData?.is_record)}
+                      onCheckedChange={handleTogglePackageRecord}
+                      title={t(
+                        "OnlinePackageBookings.view.packageRecordingNote",
+                      )}
+                    />
+                    <span className="text-xs text-muted-foreground whitespace-nowrap">
+                      {currentData?.is_record
+                        ? t("OnlinePackageBookings.view.recordingEnabled")
+                        : t("OnlinePackageBookings.view.recordingDisabled")}
+                    </span>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </Card>
@@ -204,9 +256,7 @@ export default function ShowOnlinePackageBooking({ params }) {
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.to_time}
                   </TableCell>
-                  <Can
-                    permission={permissions.meetings.generateToken}
-                  >
+                  <Can permission={permissions.meetings.generateToken}>
                     <TableCell className="font-medium text-card-foreground/80">
                       <Button
                         variant="outline"
@@ -237,17 +287,47 @@ export default function ShowOnlinePackageBooking({ params }) {
                       <div className="flex items-center gap-2">
                         <Switch
                           size="sm"
-                          disabled={togglingVideoItemId === item.id}
+                          disabled={togglingRecordItemId === item.id}
+                          checked={Boolean(item.is_record)}
+                          onCheckedChange={(checked) =>
+                            handleToggleItemRecord(item.id, checked)
+                          }
+                          title={t("OnlinePackageBookings.view.isRecordNote")}
+                        />
+                        <span className="text-xs text-muted-foreground whitespace-nowrap">
+                          {item.is_record
+                            ? t("OnlinePackageBookings.view.recordingEnabled")
+                            : t("OnlinePackageBookings.view.recordingDisabled")}
+                        </span>
+                      </div>
+                    </TableCell>
+                  )}
+                  {can(permissions.onlinePackageBookings.recordVideo) && (
+                    <TableCell className="font-medium text-card-foreground/80">
+                      <div className="flex items-center gap-2">
+                        <Switch
+                          size="sm"
+                          disabled={
+                            togglingVideoItemId === item.id || !item.is_record
+                          }
                           checked={Boolean(item.record_video)}
                           onCheckedChange={(checked) =>
                             handleToggleItemRecordVideo(item.id, checked)
                           }
-                          title={t(
-                            "OnlinePackageBookings.view.recordVideoNote",
-                          )}
+                          title={
+                            !item.is_record
+                              ? t(
+                                  "OnlinePackageBookings.view.enableRecordingFirst",
+                                )
+                              : t(
+                                  "OnlinePackageBookings.view.recordVideoNote",
+                                )
+                          }
                         />
                         <span className="text-xs text-muted-foreground whitespace-nowrap">
-                          {item.record_video
+                          {!item.is_record
+                            ? t("OnlinePackageBookings.view.recordingDisabled")
+                            : item.record_video
                             ? t("OnlinePackageBookings.view.videoAndAudio")
                             : t("OnlinePackageBookings.view.audioOnly")}
                         </span>
@@ -257,6 +337,7 @@ export default function ShowOnlinePackageBooking({ params }) {
                   {canAny([
                     permissions.recordings.view,
                     permissions.onlinePackageBookings.updateItem,
+                    permissions.meetings.generateToken,
                   ]) && (
                     <TableCell className="ltr:pr-5 rtl:pl-5">
                       <DropdownMenu>
@@ -320,6 +401,18 @@ export default function ShowOnlinePackageBooking({ params }) {
                               />
                               {t("OnlinePackageBookings.view.editSchedule")}
                             </DropdownMenuItem>
+                          </Can>
+                          <Can permission={permissions.meetings.generateToken}>
+                            <LiveClassActions
+                              bookingId={item.id}
+                              bookingType="package_item"
+                              isGroupPackage={
+                                currentData?.type === "multiple" ||
+                                (Array.isArray(currentData?.users) &&
+                                  currentData.users.length > 1)
+                              }
+                              teacherName={item.teacher}
+                            />
                           </Can>
                         </DropdownMenuContent>
                       </DropdownMenu>

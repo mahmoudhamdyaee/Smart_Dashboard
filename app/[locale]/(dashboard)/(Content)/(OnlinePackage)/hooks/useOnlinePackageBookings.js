@@ -245,6 +245,118 @@ export const useOnlinePackageBookingsHook = () => {
     }
   }
 
+  async function togglePackageItemRecord(itemId, isRecord) {
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/bookings-online-package-items/${itemId}/record`,
+        {
+          method: "PATCH",
+          headers: {
+            "Accept-Language": locale,
+            Accept: "application/json",
+            "Content-Type": "application/json",
+            authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ is_record: isRecord, record: isRecord }),
+        }
+      );
+
+      const response = await res.json();
+      if (!res.ok) {
+        if (response?.message) {
+          toast.error(response?.message);
+        }
+        throw new Error(
+          response?.message || "Failed to update recording status"
+        );
+      }
+
+      toast.success(
+        response?.message || t("OnlinePackageBookings.view.recordSuccess")
+      );
+      const updatedData = response?.data;
+      setCurrentData((prev) => {
+        if (!prev) return prev;
+        return {
+          ...prev,
+          items: prev.items?.map((item) =>
+            item.id === itemId
+              ? {
+                  ...item,
+                  is_record:
+                    updatedData?.is_record !== undefined
+                      ? updatedData.is_record
+                      : isRecord,
+                  record_video:
+                    updatedData?.record_video !== undefined
+                      ? updatedData.record_video
+                      : isRecord
+                      ? item.record_video
+                      : false,
+                }
+              : item
+          ),
+        };
+      });
+      return response;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  }
+
+  async function togglePackageRecord(packageId, isRecord) {
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/bookings-online-packages/${packageId}/record`,
+        {
+          method: "PATCH",
+          headers: {
+            "Accept-Language": locale,
+            Accept: "application/json",
+            "Content-Type": "application/json",
+            authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ is_record: isRecord, record: isRecord }),
+        }
+      );
+
+      const response = await res.json();
+      if (!res.ok) {
+        if (response?.message) {
+          toast.error(response?.message);
+        }
+        throw new Error(
+          response?.message || "Failed to update package recording status"
+        );
+      }
+
+      toast.success(
+        response?.message || t("OnlinePackageBookings.view.recordSuccess")
+      );
+      const updatedData = response?.data;
+      setCurrentData((prev) => {
+        if (!prev) return prev;
+        return {
+          ...prev,
+          is_record:
+            updatedData?.is_record !== undefined
+              ? updatedData.is_record
+              : isRecord,
+          items: prev.items?.map((item) => ({
+            ...item,
+            is_record: isRecord,
+            record_video: isRecord ? item.record_video : false,
+          })),
+        };
+      });
+      return response;
+    } catch (error) {
+      console.log(error);
+      throw error;
+    }
+  }
+
   return {
     data,
     loading,
@@ -257,6 +369,8 @@ export const useOnlinePackageBookingsHook = () => {
     getBookingItem,
     updateBookingTeacher,
     togglePackageItemRecordVideo,
+    togglePackageItemRecord,
+    togglePackageRecord,
     bookingItem,
   };
 };

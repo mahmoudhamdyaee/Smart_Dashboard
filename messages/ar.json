@@ -309,7 +309,9 @@
       "packageName": "وصف الباقة",
       "courseName": "اسم الكورس",
       "teacherName": "اسم المدرس",
+      "teacherPhone": "رقم هاتف المعلم",
       "studentName": "اسم الطالب",
+      "studentPhone": "رقم هاتف الطالب",
       "endAt": "تاريخ الانتهاء",
       "nextSessionDate": "ميعاد الحصة القادمة",
       "type": "النوع",
@@ -345,7 +347,14 @@
       "recordingId": "التسجيل",
       "retry": "إعادة المحاولة",
       "unauthorized": "غير مصرح لك بمشاهدة هذا التسجيل",
-      "playbackError": "فشل التشغيل. جاري التحديث...",
+      "isRecord": "تسجيل الحصة",
+      "isRecordNote": "تشغيل أو إيقاف تسجيل الحصة",
+      "recordingEnabled": "مفعّل",
+      "recordingDisabled": "معطّل",
+      "enableRecordingFirst": "يجب تفعيل تسجيل الحصة أولاً",
+      "recordSuccess": "تم تحديث حالة تسجيل الحصة بنجاح.",
+      "packageRecording": "تسجيل الباقة بالكامل",
+      "packageRecordingNote": "تشغيل أو تعطيل التسجيل للباقة وجميع حصصها",
       "recordVideo": "تسجيل فيديو",
       "videoAndAudio": "فيديو وصوت",
       "audioOnly": "صوت فقط",
@@ -2378,7 +2387,8 @@
       "cancel": "تم إلغاء الحجز بنجاح.",
       "updateSuccess": "تم تحديث الحجز بنجاح.",
       "updateError": "فشل في تحديث الحجز.",
-      "recordVideoSuccess": "تم تحديث وضع تسجيل الفيديو بنجاح."
+      "recordVideoSuccess": "تم تحديث وضع تسجيل الفيديو بنجاح.",
+      "recordSuccess": "تم تحديث حالة تسجيل الحصة بنجاح."
     },
     "table": {
       "startDate": "تاريخ البدء",
@@ -2398,10 +2408,16 @@
       "Date": "التاريخ",
       "name": "الاسم",
       "phone": "رقم الهاتف",
+      "teacherPhone": "رقم هاتف المعلم",
       "status": "الحالة",
       "time": "الوقت",
       "action": "الإجراء",
       "actions": "الإجراءات",
+      "isRecord": "تسجيل الحصة",
+      "isRecordNote": "تشغيل أو إيقاف تسجيل الحصة",
+      "recordingEnabled": "مفعّل",
+      "recordingDisabled": "معطّل",
+      "enableRecordingFirst": "يجب تفعيل تسجيل الحصة أولاً",
       "recordVideo": "تسجيل فيديو",
       "recordVideoNote": "يجب التفعيل قبل بدء الجلسة",
       "videoAndAudio": "فيديو وصوت",
@@ -4501,6 +4517,11 @@
       "status": "الحالة",
       "roomName": "اسم الغرفة",
       "actions": "الإجراءات",
+      "isRecord": "تسجيل الاجتماع",
+      "isRecordNote": "تشغيل أو إيقاف تسجيل الاجتماع",
+      "recordingEnabled": "مفعّل",
+      "recordingDisabled": "معطّل",
+      "enableRecordingFirst": "يجب تفعيل تسجيل الاجتماع أولاً",
       "recordVideo": "تسجيل فيديو",
       "recordVideoNote": "يجب تفعيل هذا الخيار قبل بدء الاجتماع",
       "videoAndAudio": "فيديو وصوت",
@@ -4561,7 +4582,8 @@
       "updateSuccess": "تم تحديث الاجتماع بنجاح.",
       "deleteSuccess": "تم حذف الاجتماع بنجاح.",
       "copySuccess": "تم نسخ الرابط بنجاح.",
-      "recordVideoSuccess": "تم تحديث وضع تسجيل الفيديو بنجاح."
+      "recordVideoSuccess": "تم تحديث وضع تسجيل الفيديو بنجاح.",
+      "recordSuccess": "تم تحديث حالة تسجيل الاجتماع بنجاح."
     },
     "deleteDialog": {
       "title": "حذف الاجتماع",
@@ -4662,5 +4684,17 @@
       "Administrative Users": "المستخدمون الإداريون (المديرين)",
       "Roles & RBAC Governance": "الأدوار والصلاحيات"
     }
+  },
+  "LiveClassActions": {
+    "joinAsAdmin": "دخول كأدمن",
+    "copyTeacherLink": "نسخ رابط المعلم",
+    "copyStudentLink": "نسخ رابط الطالب",
+    "groupStudentTooltip": "هذا رابط موحد يمكن إرساله لجميع طلاب هذه المجموعة",
+    "singleStudentTooltip": "نسخ رابط انضمام الطالب",
+    "teacherTooltip": "نسخ رابط انضمام المعلم",
+    "noTeacherAssigned": "لم يتم تعيين معلم لهذه الحصة بعد",
+    "copyTeacherSuccess": "تم نسخ رابط المعلم بنجاح",
+    "copyStudentSuccess": "تم نسخ رابط الطالب بنجاح",
+    "errorGenerating": "فشل في إنشاء روابط الحصة"
   }
 }

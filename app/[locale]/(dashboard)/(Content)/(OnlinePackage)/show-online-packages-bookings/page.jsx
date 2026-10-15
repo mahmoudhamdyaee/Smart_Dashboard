@@ -84,7 +84,19 @@ export default function ShowOnlinePackagesBookings() {
       label: t("OnlinePackageBookings.table.packageName"),
     },
     { key: "course_name", label: t("OnlinePackageBookings.table.courseName") },
+    {
+      key: "user_name",
+      label: t("OnlinePackageBookings.table.studentName"),
+    },
+    {
+      key: "user_phone",
+      label: t("OnlinePackageBookings.table.studentPhone"),
+    },
     { key: "teacher", label: t("OnlinePackageBookings.table.teacherName") },
+    {
+      key: "teacher_phone",
+      label: t("OnlinePackageBookings.table.teacherPhone"),
+    },
     {
       key: "number_of_sessions",
       label: t("OnlinePackageBookings.table.numberOfSessions"),
@@ -222,12 +234,30 @@ export default function ShowOnlinePackagesBookings() {
                     {item.course_name}
                   </TableCell>
                   <TableCell className="font-medium text-card-foreground/80">
-                    {item.teacher}
+                    {item.user_name ||
+                      (Array.isArray(item.users)
+                        ? item.users.map((u) => u.name).filter(Boolean).join(" - ")
+                        : null) ||
+                      "---"}
+                  </TableCell>
+                  <TableCell className="font-medium text-card-foreground/80">
+                    {item.user_phone ||
+                      item.phone ||
+                      (Array.isArray(item.users)
+                        ? item.users.map((u) => u.phone).filter(Boolean).join(" - ")
+                        : null) ||
+                      "---"}
+                  </TableCell>
+                  <TableCell className="font-medium text-card-foreground/80">
+                    {item.teacher || "---"}
+                  </TableCell>
+                  <TableCell className="font-medium text-card-foreground/80">
+                    {item.teacher_phone || "---"}
                   </TableCell>
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.number_of_sessions}
                   </TableCell>
-                    <TableCell className="font-medium text-card-foreground/80">
+                  <TableCell className="font-medium text-card-foreground/80">
                     {item.next_session_date}
                   </TableCell>
                   <TableCell className="font-medium text-card-foreground/80">

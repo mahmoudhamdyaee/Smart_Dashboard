@@ -315,7 +315,9 @@
       "packageName": "Package Description",
       "courseName": "Course Name",
       "teacherName": "Teacher Name",
+      "teacherPhone": "Teacher Phone",
       "studentName": "Student Name",
+      "studentPhone": "Student Phone",
       "endAt": "End At",
       "numberOfSessions": "Number of Sessions",
       "nextSessionDate": "Next Session Date",
@@ -351,7 +353,14 @@
       "recordingId": "Recording",
       "retry": "Retry",
       "unauthorized": "You are not authorized to view this recording",
-      "playbackError": "Playback failed. Trying to refresh...",
+      "isRecord": "Record Session",
+      "isRecordNote": "Toggle session recording on or off",
+      "recordingEnabled": "Enabled",
+      "recordingDisabled": "Disabled",
+      "enableRecordingFirst": "Must enable session recording first",
+      "recordSuccess": "Recording status updated successfully.",
+      "packageRecording": "Package Recording",
+      "packageRecordingNote": "Toggle recording for entire package and all sessions",
       "recordVideo": "Video Recording",
       "videoAndAudio": "Video & Audio",
       "audioOnly": "Audio only (Default)",
@@ -2380,7 +2389,8 @@
       "cancel": "Reservation canceled successfully.",
       "updateSuccess": "Booking updated successfully.",
       "updateError": "Failed to update booking.",
-      "recordVideoSuccess": "Video recording mode updated successfully."
+      "recordVideoSuccess": "Video recording mode updated successfully.",
+      "recordSuccess": "Session recording status updated successfully."
     },
     "table": {
       "startDate": "Start Date",
@@ -2400,10 +2410,16 @@
       "Date": "Date",
       "name": "Name",
       "phone": "Phone",
+      "teacherPhone": "Teacher Phone",
       "status": "Status",
       "time": "Time",
       "action": "Action",
       "actions": "Actions",
+      "isRecord": "Record Session",
+      "isRecordNote": "Toggle session recording on or off",
+      "recordingEnabled": "Enabled",
+      "recordingDisabled": "Disabled",
+      "enableRecordingFirst": "Must enable session recording first",
       "recordVideo": "Video Recording",
       "recordVideoNote": "Must be enabled before session starts",
       "videoAndAudio": "Video & Audio",
@@ -4494,6 +4510,11 @@
       "status": "Status",
       "roomName": "Room Name",
       "actions": "Actions",
+      "isRecord": "Record Meeting",
+      "isRecordNote": "Toggle meeting recording on or off",
+      "recordingEnabled": "Enabled",
+      "recordingDisabled": "Disabled",
+      "enableRecordingFirst": "Must enable meeting recording first",
       "recordVideo": "Video Recording",
       "recordVideoNote": "Must be enabled before meeting starts",
       "videoAndAudio": "Video & Audio",
@@ -4554,7 +4575,8 @@
       "updateSuccess": "Meeting updated successfully.",
       "deleteSuccess": "Meeting deleted successfully.",
       "copySuccess": "Link copied to clipboard.",
-      "recordVideoSuccess": "Video recording mode updated successfully."
+      "recordVideoSuccess": "Video recording mode updated successfully.",
+      "recordSuccess": "Meeting recording status updated successfully."
     },
     "deleteDialog": {
       "title": "Delete Meeting",
@@ -4661,5 +4683,17 @@
     "update": "Service provider updated successfully!",
     "delete": "Service provider deleted successfully!",
     "error": "Something went wrong!"
+  },
+  "LiveClassActions": {
+    "joinAsAdmin": "Join as Admin",
+    "copyTeacherLink": "Copy Teacher Link",
+    "copyStudentLink": "Copy Student Link",
+    "groupStudentTooltip": "This is a unified link that can be shared with all students in this group",
+    "singleStudentTooltip": "Copy student join link",
+    "teacherTooltip": "Copy teacher join link",
+    "noTeacherAssigned": "No teacher has been assigned to this class yet",
+    "copyTeacherSuccess": "Teacher link copied successfully",
+    "copyStudentSuccess": "Student link copied successfully",
+    "errorGenerating": "Failed to generate class links"
   }
 }
