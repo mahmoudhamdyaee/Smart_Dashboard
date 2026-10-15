@@ -52,6 +52,7 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
     deleteMeeting,
     joinMeetingAsAdmin,
     toggleMeetingRecordVideo,
+    toggleMeetingRecord,
   } = adminMeetingsHook;
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -61,6 +62,7 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
   const [deletedData, setDeletedData] = useState(null);
   const [joiningId, setJoiningId] = useState(null);
   const [togglingVideoMeetingId, setTogglingVideoMeetingId] = useState(null);
+  const [togglingRecordMeetingId, setTogglingRecordMeetingId] = useState(null);
 
   const locale = useLocale();
   const router = useRouter();
@@ -73,6 +75,10 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
     { key: "start_time", label: t("AdminMeetings.table.startTime") },
     { key: "end_time", label: t("AdminMeetings.table.endTime") },
     { key: "status", label: t("AdminMeetings.table.status") },
+    can(permissions.meetings.recordVideo) && {
+      key: "is_record",
+      label: t("AdminMeetings.table.isRecord"),
+    },
     can(permissions.meetings.recordVideo) && {
       key: "record_video",
       label: t("AdminMeetings.table.recordVideo"),
@@ -117,6 +123,12 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
     setTogglingVideoMeetingId(meetingId);
     await toggleMeetingRecordVideo(meetingId, checked);
     setTogglingVideoMeetingId(null);
+  };
+
+  const handleToggleRecord = async (meetingId, checked) => {
+    setTogglingRecordMeetingId(meetingId);
+    await toggleMeetingRecord(meetingId, checked);
+    setTogglingRecordMeetingId(null);
   };
 
   const copyToClipboard = (text) => {
@@ -254,15 +266,44 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
                       <div className="flex items-center gap-2">
                         <Switch
                           size="sm"
-                          disabled={togglingVideoMeetingId === item.id}
+                          disabled={togglingRecordMeetingId === item.id}
+                          checked={Boolean(item.is_record)}
+                          onCheckedChange={(checked) =>
+                            handleToggleRecord(item.id, checked)
+                          }
+                          title={t("AdminMeetings.table.isRecordNote")}
+                        />
+                        <span className="text-xs text-muted-foreground whitespace-nowrap">
+                          {item.is_record
+                            ? t("AdminMeetings.table.recordingEnabled")
+                            : t("AdminMeetings.table.recordingDisabled")}
+                        </span>
+                      </div>
+                    </TableCell>
+                  )}
+                  {can(permissions.meetings.recordVideo) && (
+                    <TableCell className="font-medium text-card-foreground/80">
+                      <div className="flex items-center gap-2">
+                        <Switch
+                          size="sm"
+                          disabled={
+                            togglingVideoMeetingId === item.id ||
+                            !item.is_record
+                          }
                           checked={Boolean(item.record_video)}
                           onCheckedChange={(checked) =>
                             handleToggleRecordVideo(item.id, checked)
                           }
-                          title={t("AdminMeetings.table.recordVideoNote")}
+                          title={
+                            !item.is_record
+                              ? t("AdminMeetings.table.enableRecordingFirst")
+                              : t("AdminMeetings.table.recordVideoNote")
+                          }
                         />
                         <span className="text-xs text-muted-foreground whitespace-nowrap">
-                          {item.record_video
+                          {!item.is_record
+                            ? t("AdminMeetings.table.recordingDisabled")
+                            : item.record_video
                             ? t("AdminMeetings.table.videoAndAudio")
                             : t("AdminMeetings.table.audioOnly")}
                         </span>

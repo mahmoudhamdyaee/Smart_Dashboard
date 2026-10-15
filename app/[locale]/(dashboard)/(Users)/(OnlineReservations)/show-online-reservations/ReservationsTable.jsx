@@ -37,6 +37,7 @@ import "react-toastify/dist/ReactToastify.css";
 import UpdateBookingDialog from "./UpdateBookingDialog";
 import ChangeScheduleDialog from "./ChangeScheduleDialog";
 import { useLiveClassToken } from "@/app/[locale]/(dashboard)/(Content)/(OnlinePackage)/hooks/useLiveClassToken";
+import LiveClassActions from "@/components/live-class/LiveClassActions";
 import { Switch } from "@/components/ui/switch";
 import Can, { useCan } from "@/components/auth/Can";
 import { permissions } from "@/src/permissions/permissions";
@@ -52,6 +53,7 @@ export default function ReservationsTable({ reservationsHook }) {
     updateBooking,
     changeSchedule,
     toggleRecordVideo,
+    toggleRecord,
     teachers,
     loadingTeachers,
     fetchTeachers,
@@ -62,6 +64,7 @@ export default function ReservationsTable({ reservationsHook }) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [selectedBooking, setSelectedBooking] = useState(null);
   const [togglingRecordVideoId, setTogglingRecordVideoId] = useState(null);
+  const [togglingRecordId, setTogglingRecordId] = useState(null);
 
   const [isScheduleDialogOpen, setIsScheduleDialogOpen] = useState(false);
   const [selectedScheduleBooking, setSelectedScheduleBooking] = useState(null);
@@ -80,6 +83,12 @@ export default function ReservationsTable({ reservationsHook }) {
     setTogglingRecordVideoId(bookingId);
     await toggleRecordVideo(bookingId, checked);
     setTogglingRecordVideoId(null);
+  };
+
+  const handleToggleRecord = async (bookingId, checked) => {
+    setTogglingRecordId(bookingId);
+    await toggleRecord(bookingId, checked);
+    setTogglingRecordId(null);
   };
 
   const t = useTranslations();
@@ -105,6 +114,12 @@ export default function ReservationsTable({ reservationsHook }) {
       key: "teacher_name",
       label: t("Reservations.table.teacherName"),
     },
+
+    {
+      key: "teacher_phone",
+      label: t("Reservations.table.teacherPhone"),
+    },
+
     {
       key: "course",
       label: t("Reservations.table.course"),
@@ -131,6 +146,11 @@ export default function ReservationsTable({ reservationsHook }) {
     },
 
     can(permissions.bookings.recordVideo) && {
+      key: "is_record",
+      label: t("Reservations.table.isRecord"),
+    },
+
+    can(permissions.bookings.recordVideo) && {
       key: "record_video",
       label: t("Reservations.table.recordVideo"),
     },
@@ -138,6 +158,7 @@ export default function ReservationsTable({ reservationsHook }) {
       permissions.recordings.view,
       permissions.bookings.updateTime,
       permissions.bookings.updateUrls,
+      permissions.meetings.generateToken,
     ]) && {
       key: "actions",
       label: t("Reservations.table.actions"),
@@ -306,6 +327,9 @@ export default function ReservationsTable({ reservationsHook }) {
                   {item.teacher_name}
                 </TableCell>
                 <TableCell className="font-medium text-card-foreground/80">
+                  {item.teacher_phone}
+                </TableCell>
+                <TableCell className="font-medium text-card-foreground/80">
                   {item.course}
                 </TableCell>
                 <TableCell className="font-medium text-card-foreground/80">
@@ -350,15 +374,44 @@ export default function ReservationsTable({ reservationsHook }) {
                     <div className="flex items-center gap-2">
                       <Switch
                         size="sm"
-                        disabled={togglingRecordVideoId === item.id}
+                        disabled={togglingRecordId === item.id}
+                        checked={Boolean(item.is_record)}
+                        onCheckedChange={(checked) =>
+                          handleToggleRecord(item.id, checked)
+                        }
+                        title={t("Reservations.table.isRecordNote")}
+                      />
+                      <span className="text-xs text-muted-foreground whitespace-nowrap">
+                        {item.is_record
+                          ? t("Reservations.table.recordingEnabled")
+                          : t("Reservations.table.recordingDisabled")}
+                      </span>
+                    </div>
+                  </TableCell>
+                </Can>
+
+                <Can permission={permissions.bookings.recordVideo}>
+                  <TableCell className="font-medium text-card-foreground/80">
+                    <div className="flex items-center gap-2">
+                      <Switch
+                        size="sm"
+                        disabled={
+                          togglingRecordVideoId === item.id || !item.is_record
+                        }
                         checked={Boolean(item.record_video)}
                         onCheckedChange={(checked) =>
                           handleToggleRecordVideo(item.id, checked)
                         }
-                        title={t("Reservations.table.recordVideoNote")}
+                        title={
+                          !item.is_record
+                            ? t("Reservations.table.enableRecordingFirst")
+                            : t("Reservations.table.recordVideoNote")
+                        }
                       />
                       <span className="text-xs text-muted-foreground whitespace-nowrap">
-                        {item.record_video
+                        {!item.is_record
+                          ? t("Reservations.table.recordingDisabled")
+                          : item.record_video
                           ? t("Reservations.table.videoAndAudio")
                           : t("Reservations.table.audioOnly")}
                       </span>
@@ -371,6 +424,7 @@ export default function ReservationsTable({ reservationsHook }) {
                     permissions.recordings.view,
                     permissions.bookings.updateTime,
                     permissions.bookings.updateUrls,
+                    permissions.meetings.generateToken,
                   ]}
                 >
                   <TableCell className="text-card-foreground/80">
@@ -435,6 +489,14 @@ export default function ReservationsTable({ reservationsHook }) {
                               "Reservations.table.ActionCenter.updateUrlTeacher",
                             )}
                           </DropdownMenuItem>
+                        </Can>
+                        <Can permission={permissions.meetings.generateToken}>
+                          <LiveClassActions
+                            bookingId={item.id}
+                            bookingType="individual"
+                            teacherName={item.teacher_name}
+                            isGroupPackage={false}
+                          />
                         </Can>
                       </DropdownMenuContent>
                     </DropdownMenu>

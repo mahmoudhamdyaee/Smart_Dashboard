@@ -287,6 +287,80 @@ export const useAdminMeetingsHook = () => {
     }
   }
 
+  async function toggleMeetingRecord(meetingId, isRecord) {
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/admin-meetings/${meetingId}/record`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept-Language": locale,
+            Accept: "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ is_record: isRecord, record: isRecord }),
+        },
+      );
+
+      const response = await res.json();
+      if (!res.ok) {
+        toast.error(response?.message || "Failed to update recording status");
+        return { success: false, message: response?.message };
+      }
+
+      toast.success(
+        response?.message || t("AdminMeetings.toast.recordSuccess"),
+      );
+      const updatedData = response?.data;
+      setData((prev) =>
+        Array.isArray(prev)
+          ? prev.map((m) =>
+              m.id === meetingId
+                ? {
+                    ...m,
+                    is_record:
+                      updatedData?.is_record !== undefined
+                        ? updatedData.is_record
+                        : isRecord,
+                    record_video:
+                      updatedData?.record_video !== undefined
+                        ? updatedData.record_video
+                        : isRecord
+                        ? m.record_video
+                        : false,
+                  }
+                : m,
+            )
+          : prev,
+      );
+      if (meeting && meeting.id === meetingId) {
+        setMeeting((prev) =>
+          prev
+            ? {
+                ...prev,
+                is_record:
+                  updatedData?.is_record !== undefined
+                    ? updatedData.is_record
+                    : isRecord,
+                record_video:
+                  updatedData?.record_video !== undefined
+                    ? updatedData.record_video
+                    : isRecord
+                    ? prev.record_video
+                    : false,
+              }
+            : prev,
+        );
+      }
+      return { success: true, data: response.data || response };
+    } catch (error) {
+      console.error("Error updating recording status:", error);
+      toast.error(error?.message || "Failed to update recording status");
+      return { success: false, message: error?.message };
+    }
+  }
+
   return {
     data,
     meeting,
@@ -303,5 +377,6 @@ export const useAdminMeetingsHook = () => {
     deleteMeeting,
     joinMeetingAsAdmin,
     toggleMeetingRecordVideo,
+    toggleMeetingRecord,
   };
 };

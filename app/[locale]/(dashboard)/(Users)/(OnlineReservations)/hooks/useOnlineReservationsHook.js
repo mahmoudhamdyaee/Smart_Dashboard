@@ -212,6 +212,59 @@ export const useOnlineReservationsHook = () => {
     }
   }
 
+  async function toggleRecord(bookingId, isRecord) {
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/bookings/${bookingId}/record`,
+        {
+          method: "PATCH",
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+            authorization: `Bearer ${token}`,
+            "Accept-Language": locale,
+          },
+          body: JSON.stringify({ is_record: isRecord, record: isRecord }),
+        },
+      );
+
+      const response = await res.json();
+      if (!res.ok) {
+        toast.error(response.message || t("Reservations.toast.updateError"));
+        return { success: false, error: response.message };
+      }
+
+      toast.success(
+        response.message || t("Reservations.toast.recordSuccess"),
+      );
+      const updatedData = response?.data;
+      setData((prev) =>
+        prev?.map((item) =>
+          item.id === bookingId
+            ? {
+                ...item,
+                is_record:
+                  updatedData?.is_record !== undefined
+                    ? updatedData.is_record
+                    : isRecord,
+                record_video:
+                  updatedData?.record_video !== undefined
+                    ? updatedData.record_video
+                    : isRecord
+                    ? item.record_video
+                    : false,
+              }
+            : item,
+        ),
+      );
+      return { success: true, data: response };
+    } catch (error) {
+      console.log(error);
+      toast.error(error.message || t("Reservations.toast.updateError"));
+      return { success: false, error };
+    }
+  }
+
   return {
     pagination,
     data,
@@ -223,6 +276,7 @@ export const useOnlineReservationsHook = () => {
     changeSchedule,
     rescheduleAdminBooking,
     toggleRecordVideo,
+    toggleRecord,
     teachers,
     loadingTeachers,
     fetchTeachers,
