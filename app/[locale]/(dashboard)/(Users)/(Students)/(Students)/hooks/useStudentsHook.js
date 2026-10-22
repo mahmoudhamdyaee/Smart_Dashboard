@@ -22,6 +22,7 @@ export const useStudentsHook = () => {
   const [loadingOnlineTeachers, setLoadingOnlineTeachers] = useState(false);
   const [availabilitySlots, setAvailabilitySlots] = useState([]);
   const [loadingAvailability, setLoadingAvailability] = useState(false);
+  const [loadingAddAvailability, setLoadingAddAvailability] = useState(false);
   const [pagination, setPagination] = useState(null);
   const [page, setPage] = useState(1);
 
@@ -556,6 +557,71 @@ export const useStudentsHook = () => {
     }
   }
 
+  // Add Online Teacher Availability
+  async function addTeacherAvailability({
+    teacher_id,
+    date,
+    start_time,
+    end_time,
+    weekly_recurrence = false,
+  }) {
+    if (!teacher_id || !date || !start_time || !end_time) {
+      toast.error(
+        t("Students.subscribe.fillRequiredFieldsError") ||
+          "Please fill all required fields",
+      );
+      return { success: false };
+    }
+
+    const authToken =
+      typeof window !== "undefined" ? localStorage.getItem("token") : token;
+
+    setLoadingAddAvailability(true);
+    try {
+      const payload = {
+        teacher_id: Number(teacher_id),
+        date,
+        start_time,
+        end_time,
+        weekly_recurrence: Boolean(weekly_recurrence),
+      };
+
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-teacher-availabilities`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept-Language": locale,
+            Accept: "application/json",
+            authorization: `Bearer ${authToken}`,
+          },
+          body: JSON.stringify(payload),
+        },
+      );
+
+      const data = await res.json();
+
+      if (!res.ok || data?.status === 422 || data?.status === 400 || data?.success === false) {
+        const errMsg =
+          data?.message ||
+          (data?.errors && Object.values(data.errors).flat().join(" ")) ||
+          "Failed to add teacher availability";
+        toast.error(errMsg);
+        return { success: false, message: errMsg, data };
+      }
+
+      toast.success(data?.message || t("Students.subscribe.addSlotSuccess"));
+      return { success: true, data };
+    } catch (error) {
+      console.error("Error adding teacher availability:", error);
+      toast.error(error.message || "Failed to add teacher availability");
+      return { success: false, error };
+    } finally {
+      setLoadingAddAvailability(false);
+    }
+  }
+
   // Book Online Lesson for Student
   async function bookOnlineLesson(values, locale, resetForm) {
     try {
@@ -815,6 +881,8 @@ export const useStudentsHook = () => {
     availabilitySlots,
     loadingAvailability,
     getTeacherAvailability,
+    loadingAddAvailability,
+    addTeacherAvailability,
     bookOnlineLesson,
     // Package booking methods & states
     studentSubjects,
