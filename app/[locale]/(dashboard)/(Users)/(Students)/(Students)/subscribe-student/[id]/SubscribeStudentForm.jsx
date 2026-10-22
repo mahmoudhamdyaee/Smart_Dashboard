@@ -16,6 +16,7 @@ import { generateSlotOptions } from "./lib/subscribeStudentHelpers";
 import BackendSearchSelect from "@/components/ui/backend-search-select";
 import { useDebounce } from "@/hooks/useDebounce";
 import PaymentModal from "./PaymentModal";
+import AddTeacherAvailabilityModal from "./components/AddTeacherAvailabilityModal";
 import StudentPackageSubscription from "./components/StudentPackageSubscription";
 import Can from "@/components/auth/Can";
 import { permissions } from "@/src/permissions/permissions";
@@ -54,6 +55,8 @@ export default function SubscribeStudentForm() {
     availabilitySlots,
     loadingAvailability,
     getTeacherAvailability,
+    addTeacherAvailability,
+    loadingAddAvailability,
     bookOnlineLesson,
   } = studentsHook;
 
@@ -79,6 +82,14 @@ export default function SubscribeStudentForm() {
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
   const [paymentInvoiceUrl, setPaymentInvoiceUrl] = useState("");
   const [isCopied, setIsCopied] = useState(false);
+
+  // Add Availability Slot Modal state
+  const [isAddSlotModalOpen, setIsAddSlotModalOpen] = useState(false);
+
+  const handleSlotAdded = async ({ teacher_id, date }) => {
+    setSelectedDate(date);
+    await getTeacherAvailability(teacher_id, date);
+  };
 
   // 1. Fetch current student data only once when id is present
   useEffect(() => {
@@ -854,9 +865,9 @@ export default function SubscribeStudentForm() {
 
               {/* Date select */}
               <div className="col-span-2 flex flex-col gap-2">
-                <Label htmlFor="booking_date">
-                  {t("Students.subscribe.bookingDate")}
-                </Label>
+                  <Label htmlFor="booking_date">
+                    {t("Students.subscribe.bookingDate")}
+                  </Label>
                 <Input
                   type="date"
                   id="booking_date"
@@ -879,9 +890,21 @@ export default function SubscribeStudentForm() {
               {/* Available Slots */}
               {selectedOnlineTeacher && selectedDate && (
                 <div className="col-span-2 flex flex-col gap-3">
-                  <Label className="text-base font-semibold">
-                    {t("Students.subscribe.availableSlots")}
-                  </Label>
+                  <div className="flex items-center justify-between flex-wrap gap-2">
+                    <Label className="text-base font-semibold">
+                      {t("Students.subscribe.availableSlots")}
+                    </Label>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setIsAddSlotModalOpen(true)}
+                      className="text-xs h-8 gap-1.5"
+                    >
+                      <Icon icon="lucide:plus" className="w-3.5 h-3.5" />
+                      {t("Students.subscribe.addSlot")}
+                    </Button>
+                  </div>
                   {loadingAvailability ? (
                     <div className="flex items-center gap-2 text-sm text-gray-500 py-2">
                       <CircularProgress
@@ -895,7 +918,7 @@ export default function SubscribeStudentForm() {
                     </div>
                   ) : availabilitySlots.length === 0 ? (
                     <div className="text-sm py-3">
-                      {t("Students.subscribe.noSlotsAvailable")}
+                        {t("Students.subscribe.noSlotsAvailable")}
                     </div>
                   ) : (
                     <div className="flex flex-col gap-4">
@@ -1209,6 +1232,17 @@ export default function SubscribeStudentForm() {
         isOpen={isPaymentModalOpen}
         onClose={() => setIsPaymentModalOpen(false)}
         paymentUrl={paymentInvoiceUrl}
+      />
+
+      {/* Add Teacher Availability Modal */}
+      <AddTeacherAvailabilityModal
+        isOpen={isAddSlotModalOpen}
+        onClose={() => setIsAddSlotModalOpen(false)}
+        selectedTeacher={selectedOnlineTeacher}
+        selectedDate={selectedDate}
+        addTeacherAvailability={addTeacherAvailability}
+        loading={loadingAddAvailability}
+        onSlotAdded={handleSlotAdded}
       />
     </>
   );
