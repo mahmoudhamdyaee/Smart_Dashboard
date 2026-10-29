@@ -122,6 +122,13 @@ export const permissions = {
     create: "private_course.create",
     update: "private_course.update",
     delete: "private_course.delete",
+    settle: "private_course.settle",
+  },
+  homeTeachers: {
+    view: "private_course.view",
+    create: "private_course.create",
+    update: "private_course.update",
+    delete: "private_course.delete",
   },
   books: {
     view: "book.view",

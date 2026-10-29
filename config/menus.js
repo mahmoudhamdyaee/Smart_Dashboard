@@ -393,6 +393,12 @@ export const menusConfig = {
             permission: permissions.students.view,
           },
           {
+            title: "HomeTeachers",
+            href: "/show-home-teachers",
+            icon: User,
+            permission: permissions.privateCourses.view,
+          },
+          {
             title: "ShowPrivateClasses",
             href: "/show-private-classes",
             icon: BarTop,
@@ -403,18 +409,6 @@ export const menusConfig = {
             href: "/show-private-classes-bookings",
             icon: BarTop,
             permission: permissions.privateCourses.view,
-          },
-          {
-            title: "ShowApprovedPrivateClassesBookings",
-            href: "/show-approved-private-classes-bookings",
-            icon: BarTop,
-            permission: permissions.privateCourses.view,
-          },
-          {
-            title: "AddPrivateClass",
-            href: "/store-private-class",
-            icon: BarTop,
-            permission: permissions.privateCourses.create,
           },
         ],
       },
