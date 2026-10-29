@@ -26,7 +26,10 @@ import { useRouter } from "next/navigation";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Select from "react-select";
-import { usePrivateSubjectsHook, STAGE_OPTIONS } from "../hooks/usePrivateSubjectsHook";
+import {
+  usePrivateSubjectsHook,
+  STAGE_OPTIONS,
+} from "../hooks/usePrivateSubjectsHook";
 import { useDebounce } from "@/hooks/useDebounce";
 import CommonPagination from "@/components/CommonPagination";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
@@ -35,7 +38,7 @@ import { permissions } from "@/src/permissions/permissions";
 
 export default function PrivateSubjectsTable() {
   const { canAny } = useCan();
-  const { data, loading, getData, deleteData, deletingId, pagination, setData } =
+  const { data, loading, getData, deleteData, deletingId, pagination } =
     usePrivateSubjectsHook();
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -67,24 +70,21 @@ export default function PrivateSubjectsTable() {
   };
 
   useEffect(() => {
-    if (!selectedStage) {
-      if (setData) setData([]);
-      return;
-    }
     getData(debouncedSearch, page, selectedStage);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, page, selectedStage]);
 
   useEffect(() => {
     setPage(1);
   }, [debouncedSearch, selectedStage]);
-
   const columns = [
     { key: "name", label: t("PrivateSubjects.table.name") },
-    { key: "pricing_type", label: t("PrivateSubjects.table.pricingType") },
+    // { key: "pricing_type", label: t("PrivateSubjects.table.pricingType") },
     { key: "stage_or_grade", label: t("PrivateSubjects.table.stageOrGrade") },
     { key: "price_one", label: t("PrivateSubjects.table.price_one") },
-    { key: "price_one_and_half", label: t("PrivateSubjects.table.price_one_and_half") },
+    {
+      key: "price_one_and_half",
+      label: t("PrivateSubjects.table.price_one_and_half"),
+    },
     { key: "price_two", label: t("PrivateSubjects.table.price_two") },
     canAny([
       permissions.privateCourses.update,
@@ -124,7 +124,10 @@ export default function PrivateSubjectsTable() {
           onChange={(selectedOption) => {
             setSelectedStage(selectedOption ? selectedOption.value : null);
           }}
-          value={stagesOptions.find((option) => option.value === selectedStage) || null}
+          value={
+            stagesOptions.find((option) => option.value === selectedStage) ||
+            null
+          }
         />
       </div>
 
@@ -164,19 +167,6 @@ export default function PrivateSubjectsTable() {
                   </div>
                 </TableCell>
               </TableRow>
-            ) : !selectedStage ? (
-              <TableRow>
-                <TableCell colSpan={columns.length} className="text-center">
-                  <div className="flex flex-col justify-center items-center h-[277px] text-muted-foreground gap-2">
-                    <Icon icon="heroicons:academic-cap" className="w-8 h-8 opacity-40" />
-                    <span>
-                      {isAr
-                        ? "يرجى اختيار المرحلة الدراسية من القائمة أعلاه لعرض المواد"
-                        : "Please select an educational stage from above to view subjects"}
-                    </span>
-                  </div>
-                </TableCell>
-              </TableRow>
             ) : !data || data.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={columns.length} className="text-center">
@@ -187,21 +177,18 @@ export default function PrivateSubjectsTable() {
               </TableRow>
             ) : (
               data.map((item) => {
-                const isStagePricing = item.pricing_type === "stage" || (!item.grade_id && item.stage_id);
+                const isStagePricing =
+                  item.pricing_type === "stage" ||
+                  (!item.grade_id && item.stage_id);
                 return (
                   <TableRow key={item.id}>
                     {/* Subject Name */}
                     <TableCell className="font-medium text-card-foreground/80">
-                      {item.name_ar || item.name}
-                      {item.name_en && (
-                        <span className="block text-xs text-muted-foreground">
-                          {item.name_en}
-                        </span>
-                      )}
+                      {item.name}
                     </TableCell>
 
                     {/* Pricing Type Badge */}
-                    <TableCell className="font-medium text-card-foreground/80">
+                    {/* <TableCell className="font-medium text-card-foreground/80">
                       {isStagePricing ? (
                         <Badge color="info" variant="soft">
                           {t("PrivateSubjects.pricingTypeStage")}
@@ -211,11 +198,11 @@ export default function PrivateSubjectsTable() {
                           {t("PrivateSubjects.pricingTypeGrade")}
                         </Badge>
                       )}
-                    </TableCell>
+                    </TableCell> */}
 
                     {/* Stage or Grade */}
                     <TableCell className="font-medium text-card-foreground/80">
-                      {isStagePricing
+                          {isStagePricing
                         ? item.stage_name || (isAr ? "مرحلة كاملة" : "Full Stage")
                         : item.grade_name || (isAr ? "صف محدد" : "Specific Grade")}
                     </TableCell>
@@ -271,10 +258,14 @@ export default function PrivateSubjectsTable() {
                               </DropdownMenuLabel>
                               <DropdownMenuSeparator />
 
-                              <Can permission={permissions.privateCourses.update}>
+                              <Can
+                                permission={permissions.privateCourses.update}
+                              >
                                 <DropdownMenuItem
                                   onClick={() =>
-                                    router.push(`/${locale}/edit-private-class/${item.id}`)
+                                    router.push(
+                                      `/${locale}/edit-private-class/${item.id}`,
+                                    )
                                   }
                                 >
                                   <Icon
@@ -285,15 +276,22 @@ export default function PrivateSubjectsTable() {
                                 </DropdownMenuItem>
                               </Can>
 
-                              <Can permission={permissions.privateCourses.delete}>
+                              <Can
+                                permission={permissions.privateCourses.delete}
+                              >
                                 <DropdownMenuItem
                                   onClick={() => {
                                     setDeletedData(item);
                                     setIsDeleteDialogOpen(true);
                                   }}
                                 >
-                                  <Icon icon="heroicons:trash" className="h-4 w-4 mx-2" />
-                                  {t("PrivateSubjects.table.actionCenter.delete")}
+                                  <Icon
+                                    icon="heroicons:trash"
+                                    className="h-4 w-4 mx-2"
+                                  />
+                                  {t(
+                                    "PrivateSubjects.table.actionCenter.delete",
+                                  )}
                                 </DropdownMenuItem>
                               </Can>
                             </DropdownMenuContent>
@@ -330,8 +328,12 @@ export default function PrivateSubjectsTable() {
         description={t("PrivateSubjects.DeleteConfirmationDialog.description", {
           name: deletedData?.name_ar || deletedData?.name || "",
         })}
-        cancelText={t("PrivateSubjects.DeleteConfirmationDialog.cancelButtonText")}
-        confirmText={t("PrivateSubjects.DeleteConfirmationDialog.confirmButtonText")}
+        cancelText={t(
+          "PrivateSubjects.DeleteConfirmationDialog.cancelButtonText",
+        )}
+        confirmText={t(
+          "PrivateSubjects.DeleteConfirmationDialog.confirmButtonText",
+        )}
         loadingText={t("PrivateSubjects.DeleteConfirmationDialog.loadingText")}
         dir={isAr ? "rtl" : "ltr"}
       />

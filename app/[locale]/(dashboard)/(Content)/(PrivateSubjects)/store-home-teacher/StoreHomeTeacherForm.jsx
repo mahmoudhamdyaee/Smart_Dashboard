@@ -6,7 +6,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
-import { CircularProgress } from "@/components/ui/progress";
 import { useForm, Controller } from "react-hook-form";
 import Select from "react-select";
 import { useTranslations, useLocale } from "next-intl";
@@ -114,12 +113,12 @@ export default function StoreHomeTeacherForm() {
         {/* Name */}
         <div className="flex flex-col gap-2">
           <Label htmlFor="name" className={errors.name ? "text-red-600" : ""}>
-            {t("HomeTeachers.form.name")} *
+            {t("HomeTeachers.form.name")}
           </Label>
           <Input
             id="name"
-            placeholder={t("HomeTeachers.form.placeholders.name")}
-            {...register("name", { required: true, minLength: 2 })}
+            placeholder={t("HomeTeachers.form.name")}
+            {...register("name", { required: true })}
           />
           {errors.name && (
             <p className="text-xs text-red-600">
@@ -131,11 +130,11 @@ export default function StoreHomeTeacherForm() {
         {/* Phone */}
         <div className="flex flex-col gap-2">
           <Label htmlFor="phone" className={errors.phone ? "text-red-600" : ""}>
-            {t("HomeTeachers.form.phone")} *
+            {t("HomeTeachers.form.phone")}
           </Label>
           <Input
             id="phone"
-            placeholder={t("HomeTeachers.form.placeholders.phone")}
+            placeholder= {t("HomeTeachers.form.phone")}
             {...register("phone", { required: true })}
           />
           {errors.phone && (
@@ -241,7 +240,6 @@ export default function StoreHomeTeacherForm() {
           <Button type="submit" color="primary" disabled={loading}>
             {loading ? (
               <div className="flex items-center gap-2">
-                <CircularProgress size="xs" color="primary" loading />
                 <span>{t("HomeTeachers.form.submit")}...</span>
               </div>
             ) : (

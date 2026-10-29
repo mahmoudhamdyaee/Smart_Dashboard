@@ -19,9 +19,9 @@ export const usePrivateSubjectsHook = () => {
   const [loadingGrades, setLoadingGrades] = useState(false);
   const [pagination, setPagination] = useState(null);
 
+  const router = useRouter();
   const t = useTranslations();
   const locale = t("locale");
-  const router = useRouter();
 
   const getStagesOptions = () => {
     const isAr = locale === "ar";
@@ -33,18 +33,13 @@ export const usePrivateSubjectsHook = () => {
 
   // Get Subjects Data strictly requiring stageId
   async function getData(searchQuery = "", page = 1, stageId = null) {
-    if (!stageId) {
-      setData([]);
-      setPagination({ last_page: 1, total: 0 });
-      setLoading(false);
-      return;
-    }
-
     setLoading(true);
-    const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
+    const token =
+      typeof window !== "undefined" ? localStorage.getItem("token") : null;
     try {
-      let url = `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/private-subjects?page=${page}&per_page=15&stage_id=${stageId}`;
+      let url = `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/private-subjects?page=${page}&per_page=15`;
       if (searchQuery) url += `&search=${encodeURIComponent(searchQuery)}`;
+      if (stageId) url += `&stage_id=${stageId}`;
 
       const res = await fetch(url, {
         next: { revalidate: 0 },
@@ -64,7 +59,8 @@ export const usePrivateSubjectsHook = () => {
       if (response.meta) {
         setPagination({
           last_page: response.meta.last_page || 1,
-          total: response.meta.total || (response.data ? response.data.length : 0),
+          total:
+            response.meta.total || (response.data ? response.data.length : 0),
         });
       }
     } catch (error) {
@@ -78,7 +74,8 @@ export const usePrivateSubjectsHook = () => {
   // Get Current Data For Edit
   async function getCurrentData(id) {
     setLoading(true);
-    const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
+    const token =
+      typeof window !== "undefined" ? localStorage.getItem("token") : null;
     try {
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/private-subjects/${id}`,
@@ -89,7 +86,7 @@ export const usePrivateSubjectsHook = () => {
             authorization: `Bearer ${token}`,
             Accept: "application/json",
           },
-        }
+        },
       );
 
       if (!res.ok) {
@@ -109,15 +106,22 @@ export const usePrivateSubjectsHook = () => {
 
   // Edit Subject Data (Name & Prices)
   const EditData = async (id, values, targetLocale = locale) => {
-    const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
+    const token =
+      typeof window !== "undefined" ? localStorage.getItem("token") : null;
     try {
       setLoading(true);
       const payload = {
-        price_one: values.price_one !== undefined ? Number(values.price_one) : undefined,
-        price_one_and_half: values.price_one_and_half !== undefined ? Number(values.price_one_and_half) : undefined,
-        price_two: values.price_two !== undefined ? Number(values.price_two) : undefined,
-        name_ar: values.name_ar ?? values.name,
-        name_en: values.name_en,
+        price_one:
+          values.price_one !== undefined ? Number(values.price_one) : undefined,
+        price_one_and_half:
+          values.price_one_and_half !== undefined
+            ? Number(values.price_one_and_half)
+            : undefined,
+        price_two:
+          values.price_two !== undefined ? Number(values.price_two) : undefined,
+        name_ar: values.name,
+        name_en: values.name,
+        name: values.name,
       };
 
       const res = await fetch(
@@ -131,30 +135,18 @@ export const usePrivateSubjectsHook = () => {
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
       const response = await res.json();
 
       if (!res.ok) {
-        const errorMsg = response?.message || t("PrivateSubjects.toast.fetchError");
+        const errorMsg =
+          response?.message || t("PrivateSubjects.toast.fetchError");
         toast.error(errorMsg);
         throw new Error(errorMsg);
       } else {
         toast.success(t("PrivateSubjects.toast.update"));
-        // Update local state if exists
-        setData((prev) =>
-          prev
-            ? prev.map((item) =>
-                item.id === id
-                  ? {
-                      ...item,
-                      ...payload,
-                      name: values.name_ar || item.name,
-                    }
-                  : item
-              )
-            : prev
-        );
+        router.push(`/${targetLocale}/show-private-classes`);
       }
 
       return response;
@@ -169,7 +161,8 @@ export const usePrivateSubjectsHook = () => {
   // Get Grades Options
   async function fetchGrades() {
     setLoadingGrades(true);
-    const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
+    const token =
+      typeof window !== "undefined" ? localStorage.getItem("token") : null;
     try {
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/user/private-courses/select-all-grades`,
@@ -180,7 +173,7 @@ export const usePrivateSubjectsHook = () => {
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       if (!res.ok) {
@@ -200,23 +193,33 @@ export const usePrivateSubjectsHook = () => {
 
   // Store Data (Create Subject: Supports Stage or Grade pricing)
   const storeData = async (values, targetLocale = locale) => {
-    const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
+    const token =
+      typeof window !== "undefined" ? localStorage.getItem("token") : null;
     try {
       setLoading(true);
 
+      const pricing_type =
+        values.pricing_type || (values.stage_id ? "stage" : "grade");
       const payload = {
-        pricing_type: values.pricing_type || (values.stage_id ? "stage" : "grade"),
-        name_ar: values.name_ar,
-        name_en: values.name_en || "",
+        pricing_type,
+        name_ar: values.name || values.name_ar,
+        name_en: values.name || values.name_en || "",
+        name: values.name || values.name_ar,
         price_one: Number(values.price_one),
         price_one_and_half: Number(values.price_one_and_half),
         price_two: Number(values.price_two),
       };
 
-      if (payload.pricing_type === "stage") {
-        payload.stage_id = Number(values.stage_id);
+      if (pricing_type === "stage") {
+        payload.stage_id =
+          values.stage_id?.value !== undefined
+            ? Number(values.stage_id.value)
+            : Number(values.stage_id);
       } else {
-        payload.grade_id = Number(values.grade_id);
+        payload.grade_id =
+          values.grade_id?.value !== undefined
+            ? Number(values.grade_id.value)
+            : Number(values.grade_id);
       }
 
       const res = await fetch(
@@ -230,7 +233,7 @@ export const usePrivateSubjectsHook = () => {
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
       const response = await res.json();
 
@@ -240,6 +243,7 @@ export const usePrivateSubjectsHook = () => {
         throw new Error(msg);
       } else {
         toast.success(t("PrivateSubjects.toast.create"));
+        router.push(`/${targetLocale}/show-private-classes`);
       }
 
       return response;
@@ -254,7 +258,8 @@ export const usePrivateSubjectsHook = () => {
   // Delete Subject Data
   async function deleteData(id) {
     setDeletingId(id);
-    const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
+    const token =
+      typeof window !== "undefined" ? localStorage.getItem("token") : null;
     try {
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/delete-private-subject-price/${id}`,
@@ -265,7 +270,7 @@ export const usePrivateSubjectsHook = () => {
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       if (res.ok) {
@@ -281,7 +286,7 @@ export const usePrivateSubjectsHook = () => {
           {
             position: "top-right",
             autoClose: 3000,
-          }
+          },
         );
       }
     } catch (error) {
@@ -298,7 +303,8 @@ export const usePrivateSubjectsHook = () => {
   // Fetch subjects list strictly requiring stageId
   async function fetchSubjectsList(per_page = 100, stageId = null) {
     if (!stageId) return [];
-    const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
+    const token =
+      typeof window !== "undefined" ? localStorage.getItem("token") : null;
     try {
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/private-subjects?stage_id=${stageId}&per_page=${per_page}`,
@@ -308,7 +314,7 @@ export const usePrivateSubjectsHook = () => {
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
       if (!res.ok) throw new Error("Failed to fetch subjects list");
       const response = await res.json();
@@ -335,6 +341,5 @@ export const usePrivateSubjectsHook = () => {
     pagination,
     getStagesOptions,
     fetchSubjectsList,
-    setData,
   };
 };

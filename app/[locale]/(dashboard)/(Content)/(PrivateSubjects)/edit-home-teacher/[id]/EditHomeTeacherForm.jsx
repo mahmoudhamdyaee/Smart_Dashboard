@@ -60,13 +60,15 @@ export default function EditHomeTeacherForm({ initialData }) {
 
   const selectedStageIds = useMemo(() => {
     if (!watchedStages || !Array.isArray(watchedStages)) return [];
-    return watchedStages.map((s) => (s.value !== undefined ? Number(s.value) : Number(s)));
+    return watchedStages.map((s) =>
+      s.value !== undefined ? Number(s.value) : Number(s),
+    );
   }, [watchedStages]);
 
   const filteredSubjectsOptions = useMemo(() => {
     if (selectedStageIds.length === 0) return [];
     return subjectsOptions.filter((sub) =>
-      sub.stage_id ? selectedStageIds.includes(sub.stage_id) : true
+      sub.stage_id ? selectedStageIds.includes(sub.stage_id) : true,
     );
   }, [subjectsOptions, selectedStageIds]);
 
@@ -84,15 +86,20 @@ export default function EditHomeTeacherForm({ initialData }) {
         value: s.id,
         label: s.name,
       }));
-      const initialSubjects = (initialData.private_subjects || []).map((sub) => ({
-        value: sub.id,
-        label: sub.name,
-      }));
+      const initialSubjects = (initialData.private_subjects || []).map(
+        (sub) => ({
+          value: sub.id,
+          label: sub.name,
+        }),
+      );
 
       reset({
         name: initialData.name || "",
         phone: initialData.phone || "",
-        is_active: initialData.is_active !== undefined ? Boolean(initialData.is_active) : true,
+        is_active:
+          initialData.is_active !== undefined
+            ? Boolean(initialData.is_active)
+            : true,
         notes: initialData.notes || "",
         stages: initialStages,
         private_subjects: initialSubjects,
@@ -103,11 +110,17 @@ export default function EditHomeTeacherForm({ initialData }) {
   // When selected stages change, remove subjects that do not belong to the selected stages
   useEffect(() => {
     const currentSubjects = watch("private_subjects") || [];
-    if (Array.isArray(currentSubjects) && currentSubjects.length > 0 && selectedStageIds.length > 0) {
+    if (
+      Array.isArray(currentSubjects) &&
+      currentSubjects.length > 0 &&
+      selectedStageIds.length > 0
+    ) {
       const valid = currentSubjects.filter((item) => {
         const sid = item.value !== undefined ? item.value : item;
         const sub = subjectsOptions.find((s) => s.value === sid);
-        return sub && sub.stage_id ? selectedStageIds.includes(sub.stage_id) : true;
+        return sub && sub.stage_id
+          ? selectedStageIds.includes(sub.stage_id)
+          : true;
       });
       if (valid.length !== currentSubjects.length) {
         setValue("private_subjects", valid);
@@ -120,7 +133,9 @@ export default function EditHomeTeacherForm({ initialData }) {
       ? values.stages.map((st) => (st.value !== undefined ? st.value : st))
       : [];
     const private_subject_ids = Array.isArray(values.private_subjects)
-      ? values.private_subjects.map((sub) => (sub.value !== undefined ? sub.value : sub))
+      ? values.private_subjects.map((sub) =>
+          sub.value !== undefined ? sub.value : sub,
+        )
       : [];
 
     const payload = {
@@ -141,12 +156,12 @@ export default function EditHomeTeacherForm({ initialData }) {
         {/* Name */}
         <div className="flex flex-col gap-2">
           <Label htmlFor="name" className={errors.name ? "text-red-600" : ""}>
-            {t("HomeTeachers.form.name")} *
+            {t("HomeTeachers.form.name")}
           </Label>
           <Input
             id="name"
-            placeholder={t("HomeTeachers.form.placeholders.name")}
-            {...register("name", { required: true, minLength: 2 })}
+            placeholder={t("HomeTeachers.form.name")}
+            {...register("name", { required: true })}
           />
           {errors.name && (
             <p className="text-xs text-red-600">
@@ -158,11 +173,11 @@ export default function EditHomeTeacherForm({ initialData }) {
         {/* Phone */}
         <div className="flex flex-col gap-2">
           <Label htmlFor="phone" className={errors.phone ? "text-red-600" : ""}>
-            {t("HomeTeachers.form.phone")} *
+            {t("HomeTeachers.form.phone")}
           </Label>
           <Input
             id="phone"
-            placeholder={t("HomeTeachers.form.placeholders.phone")}
+            placeholder= {t("HomeTeachers.form.phone")}
             {...register("phone", { required: true })}
           />
           {errors.phone && (
@@ -207,7 +222,9 @@ export default function EditHomeTeacherForm({ initialData }) {
                 options={filteredSubjectsOptions}
                 placeholder={
                   selectedStageIds.length === 0
-                    ? (isAr ? "يرجى اختيار المرحلة أولاً لتحديد المواد" : "Please select stage(s) first")
+                    ? isAr
+                      ? "يرجى اختيار المرحلة أولاً لتحديد المواد"
+                      : "Please select stage(s) first"
                     : t("HomeTeachers.form.placeholders.selectSubjects")
                 }
                 className="react-select"
@@ -268,7 +285,6 @@ export default function EditHomeTeacherForm({ initialData }) {
           <Button type="submit" color="primary" disabled={loading}>
             {loading ? (
               <div className="flex items-center gap-2">
-                <CircularProgress size="xs" color="primary" loading />
                 <span>{t("HomeTeachers.form.update")}...</span>
               </div>
             ) : (

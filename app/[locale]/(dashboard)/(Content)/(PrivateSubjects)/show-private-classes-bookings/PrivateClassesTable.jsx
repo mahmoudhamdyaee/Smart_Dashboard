@@ -132,7 +132,9 @@ export default function PrivateClassesTable() {
   ];
 
   const loadData = () => {
-    const formattedStartDate = startDate ? format(startDate, "yyyy-MM-dd") : null;
+    const formattedStartDate = startDate
+      ? format(startDate, "yyyy-MM-dd")
+      : null;
     const formattedEndDate = endDate ? format(endDate, "yyyy-MM-dd") : null;
     getData({
       search: debouncedSearch,
@@ -148,7 +150,6 @@ export default function PrivateClassesTable() {
 
   useEffect(() => {
     loadData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     debouncedSearch,
     page,
@@ -201,8 +202,8 @@ export default function PrivateClassesTable() {
     const cleanPhone = phone ? phone.replace(/[^0-9]/g, "") : "";
     const msg = encodeURIComponent(
       isAr
-        ? `مرحباً ${studentName || ""}، رابط الدفع لحصة التدريس المنزلي عبر MyFatoorah:\n${url}`
-        : `Hello ${studentName || ""}, payment link for your home tutoring class:\n${url}`
+        ? `مرحباً ${studentName || ""}، رابط الدفع لحصة التدريس المنزلي:\n${url}`
+        : `Hello ${studentName || ""}, payment link for your home tutoring class:\n${url}`,
     );
     window.open(`https://wa.me/${cleanPhone}?text=${msg}`, "_blank");
   };
@@ -242,13 +243,15 @@ export default function PrivateClassesTable() {
             <p>
               {t("PrivateClasses.stats.totalTeacherDue")}:{" "}
               <span className="font-medium text-black dark:text-white">
-                {metaStats?.total_teacher_due || 0} {t("PrivateClasses.currency")}
+                {metaStats?.total_teacher_due || 0}{" "}
+                {t("PrivateClasses.currency")}
               </span>
             </p>
             <p>
               {t("PrivateClasses.stats.totalPlatformProfit")}:{" "}
               <span className="font-medium text-black dark:text-white">
-                {metaStats?.total_platform_profit || 0} {t("PrivateClasses.currency")}
+                {metaStats?.total_platform_profit || 0}{" "}
+                {t("PrivateClasses.currency")}
               </span>
             </p>
             <p>
@@ -271,9 +274,14 @@ export default function PrivateClassesTable() {
           <div className="flex flex-col items-end gap-1">
             <Button
               color="primary"
-              onClick={() => router.push(`/${locale}/store-private-class-booking`)}
+              onClick={() =>
+                router.push(`/${locale}/store-private-class-booking`)
+              }
             >
-              <Icon icon="heroicons:plus" className="w-5 h-5 ltr:mr-2 rtl:ml-2" />
+              <Icon
+                icon="heroicons:plus"
+                className="w-5 h-5 ltr:mr-2 rtl:ml-2"
+              />
               {t("PrivateClasses.createBooking")}
             </Button>
           </div>
@@ -288,7 +296,10 @@ export default function PrivateClassesTable() {
           isSearchable
           name="stage"
           className="react-select"
-          placeholder={t("PrivateClasses.table.filterStage") || (isAr ? "فلترة بالمرحلة الدراسية" : "Filter by Stage")}
+          placeholder={
+            t("PrivateClasses.table.filterStage") ||
+            (isAr ? "فلترة بالمرحلة الدراسية" : "Filter by Stage")
+          }
           classNamePrefix="select"
           options={stagesOptions}
           onChange={(selectedOption) => {
@@ -307,17 +318,24 @@ export default function PrivateClassesTable() {
           isDisabled={!stageFilter}
           placeholder={
             !stageFilter
-              ? (isAr ? "اختر المرحلة أولاً لفلترة المواد" : "Select stage first")
+              ? isAr
+                ? "اختر المرحلة أولاً لفلترة المواد"
+                : "Select stage first"
               : filteredSubjects.length === 0
-              ? (isAr ? "لا توجد مواد لهذه المرحلة" : "No subjects for this stage")
-              : (t("PrivateClasses.table.filterSubject") || (isAr ? "فلترة بالمادة" : "Filter by Subject"))
+                ? isAr
+                  ? "لا توجد مواد لهذه المرحلة"
+                  : "No subjects for this stage"
+                : t("PrivateClasses.table.filterSubject") ||
+                  (isAr ? "فلترة بالمادة" : "Filter by Subject")
           }
           classNamePrefix="select"
           options={filteredSubjects}
           onChange={(selectedOption) => {
             setSubjectFilter(selectedOption ? selectedOption.value : null);
           }}
-          value={filteredSubjects.find((opt) => opt.value === subjectFilter) || null}
+          value={
+            filteredSubjects.find((opt) => opt.value === subjectFilter) || null
+          }
         />
 
         {/* Status Filter */}
@@ -332,7 +350,9 @@ export default function PrivateClassesTable() {
           onChange={(selectedOption) => {
             setStatusFilter(selectedOption ? selectedOption.value : null);
           }}
-          value={statusOptions.find((opt) => opt.value === statusFilter) || null}
+          value={
+            statusOptions.find((opt) => opt.value === statusFilter) || null
+          }
         />
 
         {/* Payment Status Filter */}
@@ -345,9 +365,15 @@ export default function PrivateClassesTable() {
           classNamePrefix="select"
           options={paymentStatusOptions}
           onChange={(selectedOption) => {
-            setPaymentStatusFilter(selectedOption ? selectedOption.value : null);
+            setPaymentStatusFilter(
+              selectedOption ? selectedOption.value : null,
+            );
           }}
-          value={paymentStatusOptions.find((opt) => opt.value === paymentStatusFilter) || null}
+          value={
+            paymentStatusOptions.find(
+              (opt) => opt.value === paymentStatusFilter,
+            ) || null
+          }
         />
 
         {/* Start Date Popover */}
@@ -357,15 +383,23 @@ export default function PrivateClassesTable() {
               variant="outline"
               className={cn(
                 "justify-start text-left font-normal min-w-[200px]",
-                !startDate && "text-muted-foreground"
+                !startDate && "text-muted-foreground",
               )}
             >
               <CalendarIcon className="mr-2 h-4 w-4" />
-              {startDate ? format(startDate, "PPP") : <span>{t("PrivateClasses.table.startDate")}</span>}
+              {startDate ? (
+                format(startDate, "PPP")
+              ) : (
+                <span>{t("PrivateClasses.table.startDate")}</span>
+              )}
             </Button>
           </PopoverTrigger>
           <PopoverContent className="w-auto p-0" align="start">
-            <Calendar mode="single" selected={startDate} onSelect={setStartDate} />
+            <Calendar
+              mode="single"
+              selected={startDate}
+              onSelect={setStartDate}
+            />
           </PopoverContent>
         </Popover>
 
@@ -376,11 +410,15 @@ export default function PrivateClassesTable() {
               variant="outline"
               className={cn(
                 "justify-start text-left font-normal min-w-[200px]",
-                !endDate && "text-muted-foreground"
+                !endDate && "text-muted-foreground",
               )}
             >
               <CalendarIcon className="mr-2 h-4 w-4" />
-              {endDate ? format(endDate, "PPP") : <span>{t("PrivateClasses.table.endDate")}</span>}
+              {endDate ? (
+                format(endDate, "PPP")
+              ) : (
+                <span>{t("PrivateClasses.table.endDate")}</span>
+              )}
             </Button>
           </PopoverTrigger>
           <PopoverContent className="w-auto p-0" align="start">
@@ -437,16 +475,9 @@ export default function PrivateClassesTable() {
               data.map((item) => {
                 const studentName = item.student_name || item.name;
                 const studentPhone = item.student_phone || item.phone;
-                const studentWhatsapp =
-                  item.student_whatsapp_url ||
-                  (studentPhone ? `https://wa.me/${studentPhone.replace(/[^0-9]/g, "")}` : null);
-
-                const teacherWhatsapp =
-                  item.teacher_whatsapp_url ||
-                  (item.teacher_phone ? `https://wa.me/${item.teacher_phone.replace(/[^0-9]/g, "")}` : null);
-
                 const isPaid = item.payment_status === "paid";
-                const isCompleted = item.status === "completed" || item.is_settled;
+                const isCompleted =
+                  item.status === "completed" || item.is_settled;
                 const isCancelled = item.status === "cancelled";
 
                 return (
@@ -457,17 +488,6 @@ export default function PrivateClassesTable() {
                         <div>{studentName}</div>
                         <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-0.5">
                           <span>{studentPhone}</span>
-                          {studentWhatsapp && (
-                            <a
-                              href={studentWhatsapp}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-[#25D366] hover:opacity-80"
-                              title={isAr ? "مراسلة عبر واتساب" : "WhatsApp"}
-                            >
-                              <Icon icon="ri:whatsapp-fill" className="w-3.5 h-3.5" />
-                            </a>
-                          )}
                         </div>
                       </div>
                     </TableCell>
@@ -478,17 +498,6 @@ export default function PrivateClassesTable() {
                         <div>{item.teacher_name || "—"}</div>
                         <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-0.5">
                           <span>{item.teacher_phone}</span>
-                          {teacherWhatsapp && (
-                            <a
-                              href={teacherWhatsapp}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-[#25D366] hover:opacity-80"
-                              title={isAr ? "مراسلة عبر واتساب" : "WhatsApp"}
-                            >
-                              <Icon icon="ri:whatsapp-fill" className="w-3.5 h-3.5" />
-                            </a>
-                          )}
                         </div>
                       </div>
                     </TableCell>
@@ -523,11 +532,13 @@ export default function PrivateClassesTable() {
 
                     {/* Shares: Teacher (80%) vs Platform (20%) */}
                     <TableCell className="font-medium text-card-foreground/80 text-xs">
-                      <div>
-                        {isAr ? "مدرس" : "T"}: {item.teacher_share} {t("PrivateClasses.currency")}
+                      <div className="font-semibold text-foreground mb-1">
+                        {isAr ? "مدرس" : "T"}: {item.teacher_share}{" "}
+                        {t("PrivateClasses.currency")}
                       </div>
                       <div className="font-semibold text-foreground">
-                        {isAr ? "منصة" : "P"}: {item.platform_share} {t("PrivateClasses.currency")}
+                        {isAr ? "منصة" : "P"}: {item.platform_share}{" "}
+                        {t("PrivateClasses.currency")}
                       </div>
                     </TableCell>
 
@@ -535,37 +546,13 @@ export default function PrivateClassesTable() {
                     <TableCell className="font-medium text-card-foreground/80">
                       <div className="flex flex-col gap-1 items-start">
                         {isPaid ? (
-                          <Badge color="success" variant="soft">
+                          <Badge color="success" variant="soft" className="whitespace-nowrap">
                             {t("PrivateClasses.table.paid")}
                           </Badge>
                         ) : (
-                          <Badge color="warning" variant="soft">
+                          <Badge color="warning" variant="soft" className="whitespace-nowrap">
                             {t("PrivateClasses.table.unpaid")}
                           </Badge>
-                        )}
-
-                        {/* Copy / WhatsApp icons if unpaid */}
-                        {!isPaid && item.payment_url && (
-                          <div className="flex items-center gap-1 mt-1">
-                            <button
-                              type="button"
-                              onClick={() => handleCopyPaymentLink(item.payment_url)}
-                              className="text-muted-foreground hover:text-primary"
-                              title={t("PrivateClasses.table.copyPaymentLink")}
-                            >
-                              <Icon icon="heroicons:clipboard-document" className="w-3.5 h-3.5" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                handleShareWhatsApp(item.payment_url, studentPhone, studentName)
-                              }
-                              className="text-[#25D366] hover:opacity-80"
-                              title={t("PrivateClasses.table.shareWhatsApp")}
-                            >
-                              <Icon icon="ri:whatsapp-fill" className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
                         )}
                       </div>
                     </TableCell>
@@ -574,15 +561,15 @@ export default function PrivateClassesTable() {
                     <TableCell className="font-medium text-card-foreground/80">
                       <div>
                         {isCompleted ? (
-                          <Badge color="success" variant="soft">
+                          <Badge color="success" variant="soft" className="whitespace-nowrap">
                             {t("PrivateClasses.table.completed")}
                           </Badge>
                         ) : isCancelled ? (
-                          <Badge color="destructive" variant="soft">
+                          <Badge color="destructive" variant="soft" className="whitespace-nowrap">
                             {t("PrivateClasses.table.cancelled")}
                           </Badge>
                         ) : (
-                          <Badge color="warning" variant="soft">
+                          <Badge color="warning" variant="soft" className="whitespace-nowrap">
                             {t("PrivateClasses.table.pending")}
                           </Badge>
                         )}
@@ -614,10 +601,17 @@ export default function PrivateClassesTable() {
                               disabled={settlingId === item.id}
                             >
                               {settlingId === item.id ? (
-                                <CircularProgress size="xs" color="success" loading />
+                                <CircularProgress
+                                  size="xs"
+                                  color="success"
+                                  loading
+                                />
                               ) : (
                                 <>
-                                  <Icon icon="heroicons:check" className="w-3.5 h-3.5" />
+                                  <Icon
+                                    icon="heroicons:check"
+                                    className="w-3.5 h-3.5"
+                                  />
                                   <span>{isAr ? "تم" : "Settle"}</span>
                                 </>
                               )}
@@ -656,14 +650,18 @@ export default function PrivateClassesTable() {
                                   icon="heroicons:arrow-path"
                                   className="h-4 w-4 mx-2 text-primary"
                                 />
-                                {t("PrivateClasses.table.regeneratePaymentLink")}
+                                {t(
+                                  "PrivateClasses.table.regeneratePaymentLink",
+                                )}
                               </DropdownMenuItem>
                             )}
 
                             {/* Copy Link */}
                             {item.payment_url && (
                               <DropdownMenuItem
-                                onClick={() => handleCopyPaymentLink(item.payment_url)}
+                                onClick={() =>
+                                  handleCopyPaymentLink(item.payment_url)
+                                }
                               >
                                 <Icon
                                   icon="heroicons:clipboard-document"
@@ -677,7 +675,11 @@ export default function PrivateClassesTable() {
                             {item.payment_url && (
                               <DropdownMenuItem
                                 onClick={() =>
-                                  handleShareWhatsApp(item.payment_url, studentPhone, studentName)
+                                  handleShareWhatsApp(
+                                    item.payment_url,
+                                    studentPhone,
+                                    studentName,
+                                  )
                                 }
                               >
                                 <Icon
@@ -698,7 +700,10 @@ export default function PrivateClassesTable() {
                                 }}
                                 className="text-destructive focus:text-destructive"
                               >
-                                <Icon icon="heroicons:trash" className="h-4 w-4 mx-2" />
+                                <Icon
+                                  icon="heroicons:trash"
+                                  className="h-4 w-4 mx-2"
+                                />
                                 {t("PrivateClasses.table.delete")}
                               </DropdownMenuItem>
                             </Can>
@@ -745,8 +750,12 @@ export default function PrivateClassesTable() {
         onConfirm={handleDeleteConfirm}
         title={t("PrivateClasses.DeleteConfirmationDialog.title")}
         description={t("PrivateClasses.DeleteConfirmationDialog.description")}
-        cancelText={t("PrivateClasses.DeleteConfirmationDialog.cancelButtonText")}
-        confirmText={t("PrivateClasses.DeleteConfirmationDialog.confirmButtonText")}
+        cancelText={t(
+          "PrivateClasses.DeleteConfirmationDialog.cancelButtonText",
+        )}
+        confirmText={t(
+          "PrivateClasses.DeleteConfirmationDialog.confirmButtonText",
+        )}
         loadingText={t("PrivateClasses.DeleteConfirmationDialog.loadingText")}
         dir={isAr ? "rtl" : "ltr"}
       />

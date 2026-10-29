@@ -6,7 +6,10 @@ import { Controller, useForm } from "react-hook-form";
 import { CircularProgress } from "@/components/ui/progress";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import { usePrivateSubjectsHook, STAGE_OPTIONS } from "../hooks/usePrivateSubjectsHook";
+import {
+  usePrivateSubjectsHook,
+  STAGE_OPTIONS,
+} from "../hooks/usePrivateSubjectsHook";
 import Select from "react-select";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -22,8 +25,7 @@ export default function StorePrivateClassForm() {
     defaultValues: {
       stage_id: null,
       grade_id: null,
-      name_ar: "",
-      name_en: "",
+      name: "",
       price_one: "",
       price_one_and_half: "",
       price_two: "",
@@ -37,7 +39,6 @@ export default function StorePrivateClassForm() {
 
   useEffect(() => {
     fetchGrades();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const stagesOptions = STAGE_OPTIONS.map((st) => ({
@@ -49,17 +50,41 @@ export default function StorePrivateClassForm() {
     const submitValues = {
       ...values,
       pricing_type: pricingType,
-      stage_id: pricingType === "stage" ? values.stage_id?.value || values.stage_id : null,
-      grade_id: pricingType === "grade" ? values.grade_id?.value || values.grade_id : null,
+      stage_id:
+        pricingType === "stage"
+          ? values.stage_id?.value || values.stage_id
+          : null,
+      grade_id:
+        pricingType === "grade"
+          ? values.grade_id?.value || values.grade_id
+          : null,
     };
-    storeData(submitValues, locale);
+    storeData(submitValues);
   };
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="name" className={errors.name ? "text-red-600" : ""}>
+          {t("PrivateSubjects.store.name_ar")}
+        </Label>
+        <Input
+          type="text"
+          placeholder={t("PrivateSubjects.store.placeholders.name_ar")}
+          id="name"
+          {...register("name", { required: true })}
+        />
+        {errors.name && (
+          <p className="text-xs text-red-600 mt-1">
+            {t("PrivateSubjects.store.formErrors.nameMinL")}
+          </p>
+        )}
+      </div>
       {/* Pricing Type Toggle */}
       <div className="flex flex-col gap-2">
-        <Label className="font-medium">{t("PrivateSubjects.store.pricingType")}</Label>
+        <Label className="font-medium">
+          {t("PrivateSubjects.store.pricingType")}
+        </Label>
         <div className="grid grid-cols-2 gap-4">
           <button
             type="button"
@@ -89,8 +114,11 @@ export default function StorePrivateClassForm() {
       {/* Stage or Grade selection */}
       {pricingType === "stage" ? (
         <div className="flex flex-col gap-2">
-          <Label htmlFor="stage_id" className={errors.stage_id ? "text-red-600" : ""}>
-            {t("PrivateSubjects.store.stage_id")} *
+          <Label
+            htmlFor="stage_id"
+            className={errors.stage_id ? "text-red-600" : ""}
+          >
+            {t("PrivateSubjects.store.stage_id")}
           </Label>
           <Controller
             name="stage_id"
@@ -115,8 +143,11 @@ export default function StorePrivateClassForm() {
         </div>
       ) : (
         <div className="flex flex-col gap-2">
-          <Label htmlFor="grade_id" className={errors.grade_id ? "text-red-600" : ""}>
-            {t("PrivateSubjects.store.grade_id")} *
+          <Label
+            htmlFor="grade_id"
+            className={errors.grade_id ? "text-red-600" : ""}
+          >
+            {t("PrivateSubjects.store.grade_id")}
           </Label>
           <Controller
             name="grade_id"
@@ -143,39 +174,13 @@ export default function StorePrivateClassForm() {
         </div>
       )}
 
-      {/* Name Arabic */}
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="name_ar" className={errors.name_ar ? "text-red-600" : ""}>
-          {t("PrivateSubjects.store.name_ar")} *
-        </Label>
-        <Input
-          type="text"
-          placeholder={t("PrivateSubjects.store.placeholders.name_ar")}
-          id="name_ar"
-          {...register("name_ar", { required: true, minLength: 2 })}
-        />
-        {errors.name_ar && (
-          <p className="text-xs text-red-600 mt-1">
-            {t("PrivateSubjects.store.formErrors.nameMinL")}
-          </p>
-        )}
-      </div>
-
-      {/* Name English */}
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="name_en">{t("PrivateSubjects.store.name_en")}</Label>
-        <Input
-          type="text"
-          placeholder={t("PrivateSubjects.store.placeholders.name_en")}
-          id="name_en"
-          {...register("name_en")}
-        />
-      </div>
-
       {/* Price One */}
       <div className="flex flex-col gap-2">
-        <Label htmlFor="price_one" className={errors.price_one ? "text-red-600" : ""}>
-          {t("PrivateSubjects.store.price_one")} (1h) *
+        <Label
+          htmlFor="price_one"
+          className={errors.price_one ? "text-red-600" : ""}
+        >
+          {t("PrivateSubjects.store.price_one")}
         </Label>
         <Input
           type="number"
@@ -189,14 +194,19 @@ export default function StorePrivateClassForm() {
 
       {/* Price One and Half */}
       <div className="flex flex-col gap-2">
-        <Label htmlFor="price_one_and_half" className={errors.price_one_and_half ? "text-red-600" : ""}>
-          {t("PrivateSubjects.store.price_one_and_half")} (1.5h) *
+        <Label
+          htmlFor="price_one_and_half"
+          className={errors.price_one_and_half ? "text-red-600" : ""}
+        >
+          {t("PrivateSubjects.store.price_one_and_half")}
         </Label>
         <Input
           type="number"
           step="0.01"
           min="0"
-          placeholder={t("PrivateSubjects.store.placeholders.price_one_and_half")}
+          placeholder={t(
+            "PrivateSubjects.store.placeholders.price_one_and_half",
+          )}
           id="price_one_and_half"
           {...register("price_one_and_half", { required: true, min: 0 })}
         />
@@ -204,8 +214,11 @@ export default function StorePrivateClassForm() {
 
       {/* Price Two */}
       <div className="flex flex-col gap-2">
-        <Label htmlFor="price_two" className={errors.price_two ? "text-red-600" : ""}>
-          {t("PrivateSubjects.store.price_two")} (2h) *
+        <Label
+          htmlFor="price_two"
+          className={errors.price_two ? "text-red-600" : ""}
+        >
+          {t("PrivateSubjects.store.price_two")}
         </Label>
         <Input
           type="number"
@@ -217,9 +230,20 @@ export default function StorePrivateClassForm() {
         />
       </div>
 
-      <Button type="submit" color="primary" className="w-full mt-4" disabled={loading}>
+      <Button
+        type="submit"
+        color="primary"
+        className="w-full mt-4"
+        disabled={loading}
+      >
         {loading ? (
-          <CircularProgress value="50" color="primary" loading size="xs" className="w-6 h-6" />
+          <CircularProgress
+            value="50"
+            color="primary"
+            loading
+            size="xs"
+            className="w-6 h-6"
+          />
         ) : (
           t("PrivateSubjects.store.submit")
         )}

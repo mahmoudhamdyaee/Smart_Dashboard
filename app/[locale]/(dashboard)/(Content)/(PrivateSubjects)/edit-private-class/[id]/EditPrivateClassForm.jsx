@@ -19,8 +19,7 @@ export default function EditPrivateClassForm({ currentData }) {
     reset,
   } = useForm({
     defaultValues: {
-      name_ar: "",
-      name_en: "",
+      name: "",
       price_one: "",
       price_one_and_half: "",
       price_two: "",
@@ -35,8 +34,7 @@ export default function EditPrivateClassForm({ currentData }) {
   useEffect(() => {
     if (currentData) {
       reset({
-        name_ar: currentData?.name_ar || currentData?.name || "",
-        name_en: currentData?.name_en || "",
+        name: currentData?.name,
         price_one: currentData?.price_one || "",
         price_one_and_half: currentData?.price_one_and_half || "",
         price_two: currentData?.price_two || "",
@@ -52,23 +50,14 @@ export default function EditPrivateClassForm({ currentData }) {
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       {/* Name Arabic */}
       <div className="flex flex-col gap-2">
-        <Label htmlFor="name_ar">{t("PrivateSubjects.edit.subjectNameAr")}</Label>
+        <Label htmlFor="name">
+          {t("PrivateSubjects.edit.subjectNameAr")}
+        </Label>
         <Input
           type="text"
-          id="name_ar"
+          id="name"
           placeholder={t("PrivateSubjects.edit.placeholders.name_ar")}
-          {...register("name_ar", { required: true })}
-        />
-      </div>
-
-      {/* Name English */}
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="name_en">{t("PrivateSubjects.edit.subjectNameEn")}</Label>
-        <Input
-          type="text"
-          id="name_en"
-          placeholder={t("PrivateSubjects.edit.placeholders.name_en")}
-          {...register("name_en")}
+          {...register("name", { required: true })}
         />
       </div>
 
@@ -78,11 +67,10 @@ export default function EditPrivateClassForm({ currentData }) {
           htmlFor="price_one"
           className={errors["price_one"] ? "text-red-600" : ""}
         >
-          {t("PrivateSubjects.edit.price_one")} (1h) *
+          {t("PrivateSubjects.edit.price_one")}
         </Label>
         <Input
           type="number"
-          step="0.01"
           min="0"
           placeholder={t("PrivateSubjects.edit.placeholders.price_one")}
           id="price_one"
@@ -96,13 +84,14 @@ export default function EditPrivateClassForm({ currentData }) {
           htmlFor="price_one_and_half"
           className={errors["price_one_and_half"] ? "text-red-600" : ""}
         >
-          {t("PrivateSubjects.edit.price_one_and_half")} (1.5h) *
+          {t("PrivateSubjects.edit.price_one_and_half")}
         </Label>
         <Input
           type="number"
-          step="0.01"
           min="0"
-          placeholder={t("PrivateSubjects.edit.placeholders.price_one_and_half")}
+          placeholder={t(
+            "PrivateSubjects.edit.placeholders.price_one_and_half",
+          )}
           id="price_one_and_half"
           {...register("price_one_and_half", { required: true, min: 0 })}
         />
@@ -114,11 +103,10 @@ export default function EditPrivateClassForm({ currentData }) {
           htmlFor="price_two"
           className={errors["price_two"] ? "text-red-600" : ""}
         >
-          {t("PrivateSubjects.edit.price_two")} (2h) *
+          {t("PrivateSubjects.edit.price_two")}
         </Label>
         <Input
           type="number"
-          step="0.01"
           min="0"
           placeholder={t("PrivateSubjects.edit.placeholders.price_two")}
           id="price_two"
@@ -126,9 +114,20 @@ export default function EditPrivateClassForm({ currentData }) {
         />
       </div>
 
-      <Button type="submit" color="primary" className="w-full mt-4" disabled={loading}>
+      <Button
+        type="submit"
+        color="primary"
+        className="w-full mt-4"
+        disabled={loading}
+      >
         {loading ? (
-          <CircularProgress value="50" color="primary" loading size="xs" className="w-6 h-6" />
+          <CircularProgress
+            value="50"
+            color="primary"
+            loading
+            size="xs"
+            className="w-6 h-6"
+          />
         ) : (
           t("PrivateSubjects.edit.submit")
         )}

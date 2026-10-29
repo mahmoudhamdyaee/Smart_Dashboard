@@ -132,6 +132,7 @@ export const usePrivateClassesHook = () => {
       };
 
       if (values.student_id) payload.student_id = Number(values.student_id);
+      if (values.city_id) payload.city_id = Number(values.city_id);
       if (values.custom_price) payload.custom_price = Number(values.custom_price);
 
       const res = await fetch(
@@ -334,6 +335,46 @@ export const usePrivateClassesHook = () => {
     }
   };
 
+  const [citiesOptions, setCitiesOptions] = useState([]);
+  const [loadingCities, setLoadingCities] = useState(false);
+
+  // Fetch cities from /api/admin/cities
+  const fetchCities = async () => {
+    setLoadingCities(true);
+    const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/cities`,
+        {
+          next: { revalidate: 0 },
+          headers: {
+            "Accept-Language": locale,
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+          },
+        }
+      );
+      if (!res.ok) throw new Error("Failed to fetch cities");
+      const response = await res.json();
+      const rawList = response.data || [];
+      const formatted = rawList.map((city) => ({
+        value: city.name_ar || city.name,
+        label: locale === "ar" ? (city.name_ar || city.name) : (city.name_en || city.name || city.name_ar),
+        id: city.id,
+        name_ar: city.name_ar,
+        name_en: city.name_en,
+      }));
+      setCitiesOptions(formatted);
+      return formatted;
+    } catch (error) {
+      console.error("fetchCities error:", error);
+      setCitiesOptions([]);
+      return [];
+    } finally {
+      setLoadingCities(false);
+    }
+  };
+
   return {
     data,
     loading,
@@ -343,6 +384,9 @@ export const usePrivateClassesHook = () => {
     generatePaymentLink,
     deleteData,
     fetchSubjects,
+    citiesOptions,
+    loadingCities,
+    fetchCities,
     pagination,
     deletingId,
     settlingId,

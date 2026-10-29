@@ -4,25 +4,19 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { CircularProgress } from "@/components/ui/progress";
-import { Icon } from "@iconify/react";
 import { useForm, Controller } from "react-hook-form";
 import Select from "react-select";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { toast } from "react-toastify";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import { usePrivateClassesHook } from "../hooks/usePrivateClassesHook";
 import { useHomeTeachersHook } from "../hooks/useHomeTeachersHook";
-import { usePrivateSubjectsHook, STAGE_OPTIONS } from "../hooks/usePrivateSubjectsHook";
-
-const GOVERNORATES = [
-  "العاصمة",
-  "حولي",
-  "الفروانية",
-  "الأحمدي",
-  "مبارك الكبير",
-  "الجهراء",
-];
+import {
+  usePrivateSubjectsHook,
+  STAGE_OPTIONS,
+} from "../hooks/usePrivateSubjectsHook";
+import BookingSuccessScreen from "./BookingSuccessScreen";
 
 export default function StorePrivateBookingForm() {
   const t = useTranslations();
@@ -30,7 +24,13 @@ export default function StorePrivateBookingForm() {
   const isAr = locale === "ar";
   const router = useRouter();
 
-  const { createBooking, fetchSubjects } = usePrivateClassesHook();
+  const {
+    createBooking,
+    fetchSubjects,
+    citiesOptions,
+    loadingCities,
+    fetchCities,
+  } = usePrivateClassesHook();
   const { getTeachersSelect } = useHomeTeachersHook();
   const { fetchGrades } = usePrivateSubjectsHook();
 
@@ -42,6 +42,14 @@ export default function StorePrivateBookingForm() {
   const [subjectsList, setSubjectsList] = useState([]);
   const [teachersOptions, setTeachersOptions] = useState([]);
   const [loadingTeachers, setLoadingTeachers] = useState(false);
+
+  const paymentStatusOptions = useMemo(
+    () => [
+      { value: "unpaid", label: t("PrivateClasses.table.unpaid") },
+      { value: "paid", label: t("PrivateClasses.table.paid") },
+    ],
+    [t],
+  );
 
   const {
     register,
@@ -59,24 +67,26 @@ export default function StorePrivateBookingForm() {
       grade_id: null,
       private_subject_id: null,
       home_teacher_id: null,
-      hours: 1.5,
+      hours: { value: 1.5, label: isAr ? "1.5 ساعة (ساعة ونصف)" : "1.5 Hours" },
       date_time: "",
-      governorate: "حولي",
+      governorate: null,
       address: "",
       custom_price: "",
-      payment_status: "unpaid",
+      payment_status: { value: "unpaid", label: isAr ? "غير مدفوع" : "Unpaid" },
     },
   });
 
   const selectedStage = watch("stage_id");
   const selectedGrade = watch("grade_id");
   const selectedSubject = watch("private_subject_id");
+  const selectedHours = watch("hours");
 
-  // Load Grades on initial render
+  // Load Grades and Cities on initial render
   useEffect(() => {
     fetchGrades().then((res) => {
       if (res) setAllGrades(res);
     });
+    fetchCities();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -110,7 +120,7 @@ export default function StorePrivateBookingForm() {
           (teachers || []).map((tch) => ({
             value: tch.id,
             label: `${tch.name} (${tch.phone})`,
-          }))
+          })),
         );
       })
       .catch((e) => console.error(e))
@@ -125,7 +135,11 @@ export default function StorePrivateBookingForm() {
   // Filter grades strictly by selected stage
   const filteredGrades = selectedStage
     ? allGrades.filter((g) => {
-        const stageVal = Number(selectedStage?.value !== undefined ? selectedStage.value : selectedStage);
+        const stageVal = Number(
+          selectedStage?.value !== undefined
+            ? selectedStage.value
+            : selectedStage,
+        );
         if (stageVal === 1) return g.value >= 1 && g.value <= 5;
         if (stageVal === 2) return g.value >= 6 && g.value <= 9;
         if (stageVal === 3) return g.value >= 10 && g.value <= 12;
@@ -136,7 +150,9 @@ export default function StorePrivateBookingForm() {
   // Filter subjects strictly based on selected stage
   const filteredSubjectOptions = useMemo(() => {
     if (!selectedStage) return [];
-    const stageVal = Number(selectedStage?.value !== undefined ? selectedStage.value : selectedStage);
+    const stageVal = Number(
+      selectedStage?.value !== undefined ? selectedStage.value : selectedStage,
+    );
     return subjectsList
       .filter((sub) => {
         let subStage = sub.stage_id ? Number(sub.stage_id) : null;
@@ -152,22 +168,107 @@ export default function StorePrivateBookingForm() {
       }));
   }, [subjectsList, selectedStage]);
 
+  // Find currently selected subject object to extract official pricing
+  const selectedSubjectId =
+    selectedSubject?.value !== undefined
+      ? selectedSubject.value
+      : selectedSubject;
+
+  const currentSubjectObj = useMemo(() => {
+    if (!selectedSubjectId || !subjectsList || subjectsList.length === 0)
+      return null;
+    return subjectsList.find((s) => Number(s.id) === Number(selectedSubjectId));
+  }, [selectedSubjectId, subjectsList]);
+
+  // Selected hours as a number (1, 1.5, or 2)
+  const hoursNum =
+    Number(
+      selectedHours?.value !== undefined ? selectedHours.value : selectedHours,
+    ) || 1.5;
+
+  // Expected standard price calculated from selected subject and hours
+  const expectedPrice = useMemo(() => {
+    if (!currentSubjectObj) return null;
+    if (hoursNum === 1) return currentSubjectObj.price_one;
+    if (hoursNum === 1.5) return currentSubjectObj.price_one_and_half;
+    if (hoursNum === 2) return currentSubjectObj.price_two;
+    return null;
+  }, [currentSubjectObj, hoursNum]);
+
+  // Hours Dropdown Options (strictly 1, 1.5, 2)
+  const hoursOptions = useMemo(() => {
+    const p1 = currentSubjectObj?.price_one
+      ? ` (${currentSubjectObj.price_one} د.ك)`
+      : "";
+    const p15 = currentSubjectObj?.price_one_and_half
+      ? ` (${currentSubjectObj.price_one_and_half} د.ك)`
+      : "";
+    const p2 = currentSubjectObj?.price_two
+      ? ` (${currentSubjectObj.price_two} د.ك)`
+      : "";
+
+    const p1En = currentSubjectObj?.price_one
+      ? ` (${currentSubjectObj.price_one} KWD)`
+      : "";
+    const p15En = currentSubjectObj?.price_one_and_half
+      ? ` (${currentSubjectObj.price_one_and_half} KWD)`
+      : "";
+    const p2En = currentSubjectObj?.price_two
+      ? ` (${currentSubjectObj.price_two} KWD)`
+      : "";
+
+    return [
+      {
+        value: 1,
+        label: isAr ? `1 ساعة${p1}` : `1 Hour${p1En}`,
+      },
+      {
+        value: 1.5,
+        label: isAr ? `1.5 ساعة (ساعة ونصف)${p15}` : `1.5 Hours${p15En}`,
+      },
+      {
+        value: 2,
+        label: isAr ? `2 ساعة (ساعتان)${p2}` : `2 Hours${p2En}`,
+      },
+    ];
+  }, [isAr, currentSubjectObj]);
+
   const onSubmit = async (values) => {
     try {
       setSubmitting(true);
+      const govVal =
+        values.governorate?.name_ar ||
+        values.governorate?.value ||
+        values.governorate?.label ||
+        values.governorate ||
+        "";
+
+      const payStatus =
+        values.payment_status?.value || values.payment_status || "unpaid";
+
+      const hoursValue =
+        Number(
+          values.hours?.value !== undefined ? values.hours.value : values.hours,
+        ) || 1.5;
+
       const payload = {
         name: values.name,
         phone: values.phone,
         stage_id: values.stage_id?.value || values.stage_id,
         grade_id: values.grade_id?.value || values.grade_id,
-        private_subject_id: values.private_subject_id?.value || values.private_subject_id,
-        home_teacher_id: values.home_teacher_id?.value || values.home_teacher_id,
-        hours: values.hours,
+        private_subject_id:
+          values.private_subject_id?.value || values.private_subject_id,
+        home_teacher_id:
+          values.home_teacher_id?.value || values.home_teacher_id,
+        hours: hoursValue,
         date_time: values.date_time,
         address: values.address,
-        governorate: values.governorate,
-        custom_price: values.custom_price ? Number(values.custom_price) : undefined,
-        payment_status: values.payment_status || "unpaid",
+        governorate: govVal,
+        city_id: values.governorate?.id || undefined,
+        custom_price: values.custom_price
+          ? Number(values.custom_price)
+          : undefined,
+        payment_status: payStatus,
       };
 
       const res = await createBooking(payload);
@@ -187,23 +288,6 @@ export default function StorePrivateBookingForm() {
     }
   };
 
-  const handleCopyPaymentLink = (url) => {
-    if (url && navigator.clipboard) {
-      navigator.clipboard.writeText(url);
-      toast.success(t("PrivateClasses.toast.linkCopied"));
-    }
-  };
-
-  const handleShareWhatsApp = (url, phone, name) => {
-    const cleanPhone = phone ? phone.replace(/[^0-9]/g, "") : "";
-    const msg = encodeURIComponent(
-      isAr
-        ? `مرحباً ${name}، رابط الدفع لحصة التدريس المنزلي عبر MyFatoorah:\n${url}`
-        : `Hello ${name}, here is your payment link for the home tutoring session via MyFatoorah:\n${url}`
-    );
-    window.open(`https://wa.me/${cleanPhone}?text=${msg}`, "_blank");
-  };
-
   const handleCreateAnother = () => {
     setCreatedResult(null);
     reset({
@@ -213,97 +297,40 @@ export default function StorePrivateBookingForm() {
       grade_id: null,
       private_subject_id: null,
       home_teacher_id: null,
-      hours: 1.5,
+      hours: { value: 1.5, label: isAr ? "1.5 ساعة (ساعة ونصف)" : "1.5 Hours" },
       date_time: "",
-      governorate: "حولي",
+      governorate: null,
       address: "",
       custom_price: "",
-      payment_status: "unpaid",
+      payment_status: { value: "unpaid", label: isAr ? "غير مدفوع" : "Unpaid" },
     });
   };
 
   return (
     <Card className="p-6">
       {createdResult ? (
-        /* Success Screen with generated payment link */
-        <div className="py-8 space-y-6 text-center">
-          <div className="w-16 h-16 bg-success/15 text-success rounded-full flex items-center justify-center mx-auto">
-            <Icon icon="heroicons:check-circle" className="w-10 h-10" />
-          </div>
-
-          <div>
-            <h3 className="text-xl font-bold text-foreground">
-              {t("PrivateClasses.createModal.successTitle")}
-            </h3>
-            <p className="text-sm text-muted-foreground mt-1.5 max-w-md mx-auto">
-              {t("PrivateClasses.createModal.paymentUrlNote")}
-            </p>
-          </div>
-
-          {createdResult.payment_url && (
-            <div className="p-5 rounded-xl border border-primary/20 bg-primary/5 max-w-lg mx-auto space-y-4">
-              <div className="flex items-center gap-2 p-3 rounded-lg bg-background border text-xs font-mono break-all text-start">
-                <span className="flex-1 select-all">{createdResult.payment_url}</span>
-              </div>
-
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                <Button
-                  type="button"
-                  variant="outline"
-                  color="primary"
-                  className="w-full sm:w-auto flex items-center justify-center gap-2"
-                  onClick={() => handleCopyPaymentLink(createdResult.payment_url)}
-                >
-                  <Icon icon="heroicons:clipboard-document" className="w-4 h-4" />
-                  <span>{t("PrivateClasses.createModal.copyLink")}</span>
-                </Button>
-
-                <Button
-                  type="button"
-                  color="success"
-                  className="w-full sm:w-auto bg-[#25D366] hover:bg-[#1EBE5D] text-white flex items-center justify-center gap-2"
-                  onClick={() =>
-                    handleShareWhatsApp(
-                      createdResult.payment_url,
-                      createdResult.phone,
-                      createdResult.studentName
-                    )
-                  }
-                >
-                  <Icon icon="ri:whatsapp-fill" className="w-4 h-4" />
-                  <span>{t("PrivateClasses.createModal.sendWhatsApp")}</span>
-                </Button>
-              </div>
-            </div>
-          )}
-
-          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Button
-              type="button"
-              variant="outline"
-              color="secondary"
-              onClick={() => router.push(`/${locale}/show-private-classes-bookings`)}
-            >
-              {isAr ? "العودة إلى جدول الحجوزات" : "Back to Bookings"}
-            </Button>
-            <Button type="button" color="primary" onClick={handleCreateAnother}>
-              {isAr ? "إنشاء حجز آخر" : "Create Another Booking"}
-            </Button>
-          </div>
-        </div>
+        <BookingSuccessScreen
+          createdResult={createdResult}
+          onCreateAnother={handleCreateAnother}
+        />
       ) : (
         /* Form for Creating Booking */
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
           {/* Student Info */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-1">
-              <Label htmlFor="b_name" className={errors.name ? "text-red-600" : ""}>
-                {t("PrivateClasses.createModal.studentName")} *
+            <div className="flex flex-col gap-2">
+              <Label
+                htmlFor="name"
+                className={errors.name ? "text-red-600" : ""}
+              >
+                {t("PrivateClasses.createModal.studentName")}
               </Label>
               <Input
-                id="b_name"
-                placeholder={t("PrivateClasses.createModal.placeholders.studentName")}
-                {...register("name", { required: true, minLength: 2 })}
+                id="name"
+                placeholder={t(
+                  "PrivateClasses.createModal.placeholders.studentName",
+                )}
+                {...register("name", { required: true })}
               />
               {errors.name && (
                 <p className="text-xs text-red-600">
@@ -312,13 +339,18 @@ export default function StorePrivateBookingForm() {
               )}
             </div>
 
-            <div className="space-y-1">
-              <Label htmlFor="b_phone" className={errors.phone ? "text-red-600" : ""}>
-                {t("PrivateClasses.createModal.studentPhone")} *
+            <div className="flex flex-col gap-2">
+              <Label
+                htmlFor="phone"
+                className={errors.phone ? "text-red-600" : ""}
+              >
+                {t("PrivateClasses.createModal.studentPhone")}
               </Label>
               <Input
-                id="b_phone"
-                placeholder={t("PrivateClasses.createModal.placeholders.studentPhone")}
+                id="phone"
+                placeholder={t(
+                  "PrivateClasses.createModal.studentPhone",
+                )}
                 {...register("phone", { required: true })}
               />
               {errors.phone && (
@@ -332,9 +364,9 @@ export default function StorePrivateBookingForm() {
           {/* Stage, Grade, Subject */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Stage */}
-            <div className="space-y-1">
+            <div className="flex flex-col gap-2">
               <Label className={errors.stage_id ? "text-red-600" : ""}>
-                {t("PrivateClasses.createModal.stage")} *
+                {t("PrivateClasses.createModal.stage")}
               </Label>
               <Controller
                 name="stage_id"
@@ -344,7 +376,9 @@ export default function StorePrivateBookingForm() {
                   <Select
                     {...field}
                     options={stagesOptions}
-                    placeholder={t("PrivateClasses.createModal.placeholders.selectStage")}
+                    placeholder={t(
+                      "PrivateClasses.createModal.placeholders.selectStage",
+                    )}
                     className="react-select"
                     classNamePrefix="select"
                     isClearable
@@ -357,12 +391,17 @@ export default function StorePrivateBookingForm() {
                   />
                 )}
               />
+              {errors.stage_id && (
+                <p className="text-xs text-red-600">
+                  {isAr ? "المرحلة الدراسية مطلوبة" : "Stage is required"}
+                </p>
+              )}
             </div>
 
             {/* Grade */}
-            <div className="space-y-1">
+            <div className="flex flex-col gap-2">
               <Label className={errors.grade_id ? "text-red-600" : ""}>
-                {t("PrivateClasses.createModal.grade")} *
+                {t("PrivateClasses.createModal.grade")}
               </Label>
               <Controller
                 name="grade_id"
@@ -373,19 +412,28 @@ export default function StorePrivateBookingForm() {
                     {...field}
                     options={filteredGrades}
                     isDisabled={!selectedStage}
-                    placeholder={t("PrivateClasses.createModal.placeholders.selectGrade")}
+                    placeholder={t(
+                      "PrivateClasses.createModal.placeholders.selectGrade",
+                    )}
                     className="react-select"
                     classNamePrefix="select"
                     isClearable
                   />
                 )}
               />
+              {errors.grade_id && (
+                <p className="text-xs text-red-600">
+                  {isAr ? "الصف الدراسي مطلوب" : "Grade is required"}
+                </p>
+              )}
             </div>
 
             {/* Subject */}
-            <div className="space-y-1">
-              <Label className={errors.private_subject_id ? "text-red-600" : ""}>
-                {t("PrivateClasses.createModal.subject")} *
+            <div className="flex flex-col gap-2">
+              <Label
+                className={errors.private_subject_id ? "text-red-600" : ""}
+              >
+                {t("PrivateClasses.createModal.subject")}
               </Label>
               <Controller
                 name="private_subject_id"
@@ -398,10 +446,16 @@ export default function StorePrivateBookingForm() {
                     isDisabled={!selectedStage}
                     placeholder={
                       !selectedStage
-                        ? (isAr ? "يرجى اختيار المرحلة أولاً" : "Please select stage first")
+                        ? isAr
+                          ? "يرجى اختيار المرحلة أولاً"
+                          : "Please select stage first"
                         : filteredSubjectOptions.length === 0
-                        ? (isAr ? "لا توجد مواد لهذه المرحلة" : "No subjects for this stage")
-                        : t("PrivateClasses.createModal.placeholders.selectSubject")
+                          ? isAr
+                            ? "لا توجد مواد لهذه المرحلة"
+                            : "No subjects for this stage"
+                          : t(
+                              "PrivateClasses.createModal.placeholders.selectSubject",
+                            )
                     }
                     className="react-select"
                     classNamePrefix="select"
@@ -413,13 +467,18 @@ export default function StorePrivateBookingForm() {
                   />
                 )}
               />
+              {errors.private_subject_id && (
+                <p className="text-xs text-red-600">
+                  {isAr ? "المادة مطلوبة" : "Subject is required"}
+                </p>
+              )}
             </div>
           </div>
 
           {/* Home Teacher */}
-          <div className="space-y-1">
+          <div className="flex flex-col gap-2">
             <Label className={errors.home_teacher_id ? "text-red-600" : ""}>
-              {t("PrivateClasses.createModal.teacher")} *
+              {t("PrivateClasses.createModal.teacher")}
             </Label>
             <Controller
               name="home_teacher_id"
@@ -430,102 +489,209 @@ export default function StorePrivateBookingForm() {
                   {...field}
                   options={teachersOptions}
                   isLoading={loadingTeachers}
-                  placeholder={t("PrivateClasses.createModal.placeholders.selectTeacher")}
+                  placeholder={t(
+                    "PrivateClasses.createModal.placeholders.selectTeacher",
+                  )}
                   className="react-select"
                   classNamePrefix="select"
                   isClearable
                 />
               )}
             />
+            {errors.home_teacher_id && (
+              <p className="text-xs text-red-600">
+                {isAr ? "المدرس مطلوب" : "Teacher is required"}
+              </p>
+            )}
           </div>
 
-          {/* Hours & Date Time */}
+          {/* Hours (Dropdown strictly 1, 1.5, 2) & Date Time */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-1">
-              <Label htmlFor="b_hours">{t("PrivateClasses.createModal.hours")} *</Label>
-              <Input
-                id="b_hours"
-                type="number"
-                step="0.5"
-                min="0.5"
-                {...register("hours", { required: true })}
+            <div className="flex flex-col gap-2">
+              <Label className={errors.hours ? "text-red-600" : ""}>
+                {t("PrivateClasses.createModal.hours")}
+              </Label>
+              <Controller
+                name="hours"
+                control={control}
+                rules={{ required: true }}
+                render={({ field }) => (
+                  <Select
+                    {...field}
+                    options={hoursOptions}
+                    value={
+                      hoursOptions.find(
+                        (opt) =>
+                          Number(opt.value) ===
+                          Number(
+                            field.value?.value !== undefined
+                              ? field.value.value
+                              : field.value,
+                          ),
+                      ) || hoursOptions[1]
+                    }
+                    onChange={(opt) => field.onChange(opt)}
+                    className="react-select"
+                    classNamePrefix="select"
+                  />
+                )}
               />
+              {errors.hours && (
+                <p className="text-xs text-red-600">
+                  {isAr ? "عدد الساعات مطلوب" : "Hours is required"}
+                </p>
+              )}
             </div>
 
-            <div className="space-y-1">
-              <Label htmlFor="b_datetime">{t("PrivateClasses.createModal.dateTime")} *</Label>
+            <div className="flex flex-col gap-2">
+              <Label
+                htmlFor="date_time"
+                className={errors.date_time ? "text-red-600" : ""}
+              >
+                {t("PrivateClasses.createModal.dateTime")}
+              </Label>
               <Input
-                id="b_datetime"
+                id="date_time"
                 type="datetime-local"
                 {...register("date_time", { required: true })}
               />
+              {errors.date_time && (
+                <p className="text-xs text-red-600">
+                  {isAr
+                    ? "تاريخ ووقت الحصة مطلوب"
+                    : "Date and time is required"}
+                </p>
+              )}
             </div>
           </div>
 
-          {/* Governorate & Address */}
+          {/* Governorate (Cities API) & Address */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="space-y-1">
-              <Label htmlFor="b_gov">{t("PrivateClasses.createModal.governorate")} *</Label>
-              <select
-                id="b_gov"
-                {...register("governorate", { required: true })}
-                className="w-full p-2 border rounded-md outline-none bg-background text-sm focus:border-primary transition-colors"
-              >
-                {GOVERNORATES.map((gov) => (
-                  <option key={gov} value={gov}>
-                    {gov}
-                  </option>
-                ))}
-              </select>
+            <div className="flex flex-col gap-2">
+              <Label className={errors.governorate ? "text-red-600" : ""}>
+                {t("PrivateClasses.createModal.governorate")}
+              </Label>
+              <Controller
+                name="governorate"
+                control={control}
+                rules={{ required: true }}
+                render={({ field }) => (
+                  <Select
+                    {...field}
+                    options={citiesOptions}
+                    isLoading={loadingCities}
+                    placeholder={t(
+                      "PrivateClasses.createModal.placeholders.governorate",
+                    )}
+                    className="react-select"
+                    classNamePrefix="select"
+                    isClearable
+                  />
+                )}
+              />
+              {errors.governorate && (
+                <p className="text-xs text-red-600">
+                  {isAr ? "المحافظة مطلوبة" : "Governorate is required"}
+                </p>
+              )}
             </div>
 
-            <div className="col-span-2 space-y-1">
-              <Label htmlFor="b_address">{t("PrivateClasses.createModal.address")} *</Label>
+            <div className="col-span-1 md:col-span-2 flex flex-col gap-2">
+              <Label
+                htmlFor="address"
+                className={errors.address ? "text-red-600" : ""}
+              >
+                {t("PrivateClasses.createModal.address")}
+              </Label>
               <Input
-                id="b_address"
-                placeholder={t("PrivateClasses.createModal.placeholders.address")}
+                id="address"
+                placeholder={t(
+                  "PrivateClasses.createModal.address",
+                )}
                 {...register("address", { required: true })}
               />
+              {errors.address && (
+                <p className="text-xs text-red-600">
+                  {isAr ? "العنوان مطلوب" : "Address is required"}
+                </p>
+              )}
             </div>
           </div>
 
           {/* Custom Price & Payment Status */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-            <div className="space-y-1">
-              <Label htmlFor="b_custom_price">
-                {t("PrivateClasses.createModal.customPrice")}
-              </Label>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <Label htmlFor="custom_price">
+                  {t("PrivateClasses.createModal.customPrice")}
+                </Label>
+                {expectedPrice !== null && expectedPrice !== undefined && (
+                  <span className="text-xs font-semibold text-primary bg-primary/10 px-2.5 py-0.5 rounded-full border border-primary/20">
+                    {isAr
+                      ? `السعر المفروض: ${expectedPrice} د.ك`
+                      : `Standard Price: ${expectedPrice} KWD`}
+                  </span>
+                )}
+              </div>
               <Input
-                id="b_custom_price"
+                id="custom_price"
                 type="number"
                 step="0.01"
                 min="0"
-                placeholder={t("PrivateClasses.createModal.placeholders.customPrice")}
+                placeholder={
+                  expectedPrice !== null && expectedPrice !== undefined
+                    ? isAr
+                      ? `السعر المفروض ${expectedPrice} د.ك (اتركه فارغاً لاعتماده)`
+                      : `Standard ${expectedPrice} KWD (leave empty to use default)`
+                    : t("PrivateClasses.createModal.placeholders.customPrice")
+                }
                 {...register("custom_price")}
               />
+              {expectedPrice !== null && expectedPrice !== undefined && (
+                <p className="text-xs text-muted-foreground">
+                  {isAr
+                    ? `السعر المفروض لهذه المادة (${hoursNum} ساعة) هو ${expectedPrice} د.ك. اتركه فارغاً لاعتماده تلقائياً، أو اكتب سعراً خاصاً إن وجد.`
+                    : `The standard price for this subject (${hoursNum} hrs) is ${expectedPrice} KWD. Leave empty to use it, or enter a custom price.`}
+                </p>
+              )}
             </div>
 
-            <div className="space-y-1">
-              <Label htmlFor="b_pay_status">
-                {t("PrivateClasses.createModal.paymentStatus")}
-              </Label>
-              <select
-                id="b_pay_status"
-                {...register("payment_status")}
-                className="w-full p-2 border rounded-md outline-none bg-background text-sm focus:border-primary transition-colors"
-              >
-                <option value="unpaid">{t("PrivateClasses.table.unpaid")}</option>
-                <option value="paid">{t("PrivateClasses.table.paid")}</option>
-              </select>
+            <div className="flex flex-col gap-2">
+              <Label>{t("PrivateClasses.createModal.paymentStatus")}</Label>
+              <Controller
+                name="payment_status"
+                control={control}
+                render={({ field }) => (
+                  <Select
+                    {...field}
+                    options={paymentStatusOptions}
+                    value={
+                      paymentStatusOptions.find(
+                        (opt) =>
+                          opt.value ===
+                          (field.value?.value !== undefined
+                            ? field.value.value
+                            : field.value),
+                      ) || paymentStatusOptions[0]
+                    }
+                    onChange={(opt) => field.onChange(opt)}
+                    className="react-select"
+                    classNamePrefix="select"
+                  />
+                )}
+              />
             </div>
           </div>
 
-          <div className="pt-4 flex items-center justify-end gap-3 border-t">
+          {/* Form Actions */}
+          <div className="flex items-center justify-end gap-3 pt-4 border-t">
             <Button
               type="button"
               variant="outline"
               color="secondary"
-              onClick={() => router.push(`/${locale}/show-private-classes-bookings`)}
+              onClick={() =>
+                router.push(`/${locale}/show-private-classes-bookings`)
+              }
               disabled={submitting}
             >
               {t("PrivateSubjects.DeleteConfirmationDialog.cancelButtonText")}
@@ -533,7 +699,6 @@ export default function StorePrivateBookingForm() {
             <Button type="submit" color="primary" disabled={submitting}>
               {submitting ? (
                 <div className="flex items-center gap-2">
-                  <CircularProgress size="xs" color="primary" loading />
                   <span>{t("PrivateClasses.createModal.submit")}...</span>
                 </div>
               ) : (
@@ -543,7 +708,7 @@ export default function StorePrivateBookingForm() {
           </div>
         </form>
       )}
+      <ToastContainer />
     </Card>
   );
 }
-

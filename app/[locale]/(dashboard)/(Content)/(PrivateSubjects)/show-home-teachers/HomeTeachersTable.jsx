@@ -269,7 +269,7 @@ export default function HomeTeachersTable() {
                   <TableCell className="font-medium text-card-foreground/80">
                     <div className="flex flex-wrap gap-1">
                       {teacher.stages && teacher.stages.length > 0 ? (
-                        teacher.stages.map((st) => st.name).join(", ")
+                        teacher.stages.map((st) => st.name).join(" - ")
                       ) : (
                         <span>—</span>
                       )}
