@@ -388,10 +388,26 @@ export const menusConfig = {
         child: [
           {
             title: "StudentsHome",
-            href: "/show-all-users/home",
-            icon: User,
-            permission: permissions.students.view,
+            icon: BarTop,
+            nested: [
+              {
+                title: "StudentsHome",
+                href: "/show-private-classes-bookings",
+                permission: permissions.privateCourses.view,
+              },
+              {
+                title: "AddStudentHome",
+                href: "/store-private-class-booking",
+                permission: permissions.privateCourses.create,
+              },
+            ],
           },
+          // {
+          //   title: "StudentsHome",
+          //   href: "/show-all-users/home",
+          //   icon: User,
+          //   permission: permissions.students.view,
+          // },
           {
             title: "HomeTeachers",
             icon: User,
@@ -429,12 +445,12 @@ export const menusConfig = {
             ],
           },
 
-          {
-            title: "ShowPrivateClassesBookings",
-            href: "/show-private-classes-bookings",
-            icon: BarTop,
-            permission: permissions.privateCourses.view,
-          },
+          // {
+          //   title: "ShowPrivateClassesBookings",
+          //   href: "/show-private-classes-bookings",
+          //   icon: BarTop,
+          //   permission: permissions.privateCourses.view,
+          // },
         ],
       },
       {

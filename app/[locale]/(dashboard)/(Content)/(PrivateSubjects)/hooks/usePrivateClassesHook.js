@@ -21,6 +21,8 @@ export const usePrivateClassesHook = () => {
   const locale = t("locale");
   const PER_PAGE = 15;
 
+  const [lastParams, setLastParams] = useState(null);
+
   // Get Data with all query parameters (supports both object and positional signatures)
   const getData = async (
     arg1 = {},
@@ -51,12 +53,20 @@ export const usePrivateClassesHook = () => {
       grade_id = arg1.grade_id || "";
       private_subject_id = arg1.private_subject_id || "";
       home_teacher_id = arg1.home_teacher_id || "";
+      setLastParams({ ...arg1 });
     } else {
       search = typeof arg1 === "string" ? arg1 : "";
       page = argPage || 1;
       startDate = argStartDate || null;
       endDate = argEndDate || null;
       status = argStatus === "approved" ? "completed" : argStatus || "";
+      setLastParams({
+        search,
+        page,
+        startDate,
+        endDate,
+        status,
+      });
     }
     setLoading(true);
     const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
@@ -203,29 +213,12 @@ export const usePrivateClassesHook = () => {
           { autoClose: 4000 }
         );
 
-        // Update booking state locally
-        setData((prev) =>
-          prev
-            ? prev.map((item) =>
-                item.id === id
-                  ? {
-                      ...item,
-                      status: "completed",
-                      is_settled: true,
-                      settled_at: response?.data?.settled_at || new Date().toISOString(),
-                      settled_by_name: response?.data?.settled_by_name || "Admin",
-                    }
-                  : item
-              )
-            : prev
-        );
-
-        // Update stats
-        setMetaStats((prev) => ({
-          ...prev,
-          completed_count: (prev?.completed_count || 0) + 1,
-          pending_count: Math.max(0, (prev?.pending_count || 1) - 1),
-        }));
+        // Refetch fresh data and updated statistics from backend
+        if (lastParams) {
+          await getData(lastParams);
+        } else {
+          await getData();
+        }
       }
 
       return response;
@@ -295,11 +288,16 @@ export const usePrivateClassesHook = () => {
       );
 
       if (res.ok) {
-        setData((prev) => (prev ? prev.filter((item) => item.id !== id) : []));
         toast.success(t("PrivateClasses.toast.deleteSuccess"), {
           position: "top-right",
           autoClose: 3000,
         });
+        // Refetch fresh data and updated statistics from backend
+        if (lastParams) {
+          await getData(lastParams);
+        } else {
+          await getData();
+        }
       } else {
         const response = await res.json();
         toast.error(response?.message || "Failed to delete booking");

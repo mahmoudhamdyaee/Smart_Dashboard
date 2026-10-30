@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Table,
   TableBody,
@@ -20,7 +20,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Card } from "@/components/ui/card";
 import { CircularProgress } from "@/components/ui/progress";
-import { Badge } from "@/components/ui/badge";
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 import { ToastContainer } from "react-toastify";
@@ -95,21 +94,9 @@ export default function PrivateSubjectsTable() {
   return (
     <>
       {/* Top Header */}
-      <div className="flex items-center justify-between">
         <div className="text-2xl font-medium text-default-800 py-8">
           {t("PrivateSubjects.title")}
         </div>
-
-        <Can permission={permissions.privateCourses.create}>
-          <Button
-            onClick={() => router.push(`/${locale}/store-private-class`)}
-            color="primary"
-          >
-            <Icon icon="heroicons:plus" className="w-5 h-5 ltr:mr-2 rtl:ml-2" />
-            {t("PrivateSubjects.addSubject")}
-          </Button>
-        </Can>
-      </div>
 
       {/* Stage Dropdown Filter above card */}
       <div className="mb-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-4">

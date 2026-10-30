@@ -121,20 +121,8 @@ export default function HomeTeachersTable() {
   return (
     <>
       {/* Top Header */}
-      <div className="flex items-center justify-between">
-        <div className="text-2xl font-medium text-default-800 py-8">
-          {t("HomeTeachers.title")}
-        </div>
-
-        <Can permission={permissions.privateCourses.create}>
-          <Button
-            onClick={() => router.push(`/${locale}/store-home-teacher`)}
-            color="primary"
-          >
-            <Icon icon="heroicons:plus" className="w-5 h-5 ltr:mr-2 rtl:ml-2" />
-            {t("HomeTeachers.addTeacher")}
-          </Button>
-        </Can>
+      <div className="text-2xl font-medium text-default-800 py-8">
+        {t("HomeTeachers.title")}
       </div>
 
       {/* Dropdown Filters (matching AllusersTypeTable & PackagesReservationsTable) */}
@@ -281,7 +269,9 @@ export default function HomeTeachersTable() {
                     <div className="flex flex-wrap gap-1">
                       {teacher.private_subjects &&
                       teacher.private_subjects.length > 0 ? (
-                        teacher.private_subjects.map((sub) => sub.name).join(" - ")
+                        teacher.private_subjects
+                          .map((sub) => sub.name)
+                          .join(" - ")
                       ) : (
                         <span>—</span>
                       )}

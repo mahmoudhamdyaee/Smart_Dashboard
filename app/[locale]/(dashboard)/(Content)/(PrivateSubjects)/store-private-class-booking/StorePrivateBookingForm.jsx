@@ -67,7 +67,7 @@ export default function StorePrivateBookingForm() {
       grade_id: null,
       private_subject_id: null,
       home_teacher_id: null,
-      hours: { value: 1.5, label: isAr ? "1.5 ساعة (ساعة ونصف)" : "1.5 Hours" },
+      hours: null,
       date_time: "",
       governorate: null,
       address: "",
@@ -297,7 +297,7 @@ export default function StorePrivateBookingForm() {
       grade_id: null,
       private_subject_id: null,
       home_teacher_id: null,
-      hours: { value: 1.5, label: isAr ? "1.5 ساعة (ساعة ونصف)" : "1.5 Hours" },
+      hours: null,
       date_time: "",
       governorate: null,
       address: "",
@@ -528,11 +528,12 @@ export default function StorePrivateBookingForm() {
                               ? field.value.value
                               : field.value,
                           ),
-                      ) || hoursOptions[1]
+                      )
                     }
                     onChange={(opt) => field.onChange(opt)}
                     className="react-select"
                     classNamePrefix="select"
+                    isClearable
                   />
                 )}
               />
@@ -581,7 +582,7 @@ export default function StorePrivateBookingForm() {
                     options={citiesOptions}
                     isLoading={loadingCities}
                     placeholder={t(
-                      "PrivateClasses.createModal.placeholders.governorate",
+                      "PrivateClasses.createModal.governorate",
                     )}
                     className="react-select"
                     classNamePrefix="select"

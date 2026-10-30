@@ -14,7 +14,6 @@ import { Badge } from "@/components/ui/badge";
 import { Icon } from "@iconify/react";
 import { Button } from "@/components/ui/button";
 import { useTranslations, useLocale } from "next-intl";
-import { useRouter } from "next/navigation";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Select from "react-select";
@@ -39,18 +38,17 @@ import { Calendar } from "@/components/ui/calendar";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useDebounce } from "@/hooks/useDebounce";
-import Can, { useCan } from "@/components/auth/Can";
+import Can from "@/components/auth/Can";
 import { permissions } from "@/src/permissions/permissions";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 
 export default function PrivateClassesTable() {
-  const { can, canAny } = useCan();
   const {
     data,
     loading,
     getData,
     settleBooking,
-    generatePaymentLink,
+    // generatePaymentLink,
     deleteData,
     pagination,
     metaStats,
@@ -60,7 +58,6 @@ export default function PrivateClassesTable() {
   const t = useTranslations();
   const locale = useLocale();
   const isAr = locale === "ar";
-  const router = useRouter();
 
   // Filter States
   const [searchQuery, setSearchQuery] = useState("");
@@ -230,9 +227,7 @@ export default function PrivateClassesTable() {
       </div>
 
       {/* Overview / Stats - Identical to /online-settlement-teacher */}
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between pb-6">
-        <div>
-          <div className="mt-2 space-y-1 text-sm text-muted-foreground">
+          <div className="mt-2 mb-4 space-y-1 text-sm text-muted-foreground">
             <p>
               {t("PrivateClasses.stats.totalRevenue")}:{" "}
               <span className="font-medium text-black dark:text-white">
@@ -266,26 +261,7 @@ export default function PrivateClassesTable() {
               </span>
             </p>
           </div>
-        </div>
 
-        {/* Create Booking Button -> Routes to /store-private-class-booking */}
-        <Can permission={permissions.privateCourses.create}>
-          <div className="flex flex-col items-end gap-1">
-            <Button
-              color="primary"
-              onClick={() =>
-                router.push(`/${locale}/store-private-class-booking`)
-              }
-            >
-              <Icon
-                icon="heroicons:plus"
-                className="w-5 h-5 ltr:mr-2 rtl:ml-2"
-              />
-              {t("PrivateClasses.createBooking")}
-            </Button>
-          </div>
-        </Can>
-      </div>
 
       {/* Filters above Card (matching AllusersTypeTable & PackagesReservationsTable) */}
       <div className="mb-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-4">
@@ -381,7 +357,7 @@ export default function PrivateClassesTable() {
             <Button
               variant="outline"
               className={cn(
-                "justify-start text-left font-normal min-w-[200px]",
+                "justify-start text-left gap-2 font-normal min-w-[200px]",
                 !startDate && "text-muted-foreground",
               )}
             >
@@ -408,7 +384,7 @@ export default function PrivateClassesTable() {
             <Button
               variant="outline"
               className={cn(
-                "justify-start text-left font-normal min-w-[200px]",
+                "justify-start text-left gap-2 font-normal min-w-[200px]",
                 !endDate && "text-muted-foreground",
               )}
             >
@@ -599,8 +575,8 @@ export default function PrivateClassesTable() {
                             <DropdownMenuSeparator />
 
                             {/* الاعتماد والتصفية (زر تم) */}
-                            {!item.is_settled && !isCancelled && (
-                              <Can permission={permissions.privateCourses.create}>
+                            {!item.is_settled && !isCancelled && !isPaid && (
+                              <Can permission={permissions.privateCourses.settle}>
                                 <DropdownMenuItem
                                   onClick={() => {
                                     setSettlingBooking(item);
@@ -618,7 +594,7 @@ export default function PrivateClassesTable() {
                             )}
 
                             {/* Regenerate Link */}
-                            {!isPaid && (
+                            {/* {!isPaid && (
                               <DropdownMenuItem
                                 onClick={async () => {
                                   await generatePaymentLink(item.id);
@@ -632,7 +608,7 @@ export default function PrivateClassesTable() {
                                   "PrivateClasses.table.regeneratePaymentLink",
                                 )}
                               </DropdownMenuItem>
-                            )}
+                            )} */}
 
                             {/* Copy Link */}
                             {item.payment_url && !isPaid && (
