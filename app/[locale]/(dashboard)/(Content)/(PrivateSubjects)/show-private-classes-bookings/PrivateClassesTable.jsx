@@ -41,7 +41,6 @@ import { cn } from "@/lib/utils";
 import { useDebounce } from "@/hooks/useDebounce";
 import Can, { useCan } from "@/components/auth/Can";
 import { permissions } from "@/src/permissions/permissions";
-import SettleConfirmationModal from "./components/SettleConfirmationModal";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 
 export default function PrivateClassesTable() {
@@ -54,8 +53,6 @@ export default function PrivateClassesTable() {
     generatePaymentLink,
     deleteData,
     pagination,
-    deletingId,
-    settlingId,
     metaStats,
     fetchSubjects,
   } = usePrivateClassesHook();
@@ -173,13 +170,15 @@ export default function PrivateClassesTable() {
     endDate,
   ]);
 
-  const handleSettleConfirm = async (id) => {
-    try {
-      await settleBooking(id);
-      setIsSettleOpen(false);
-      setSettlingBooking(null);
-    } catch (err) {
-      console.error(err);
+  const handleSettleConfirm = async () => {
+    if (settlingBooking?.id) {
+      try {
+        await settleBooking(settlingBooking.id);
+        setIsSettleOpen(false);
+        setSettlingBooking(null);
+      } catch (err) {
+        console.error(err);
+      }
     }
   };
 
@@ -215,7 +214,7 @@ export default function PrivateClassesTable() {
     { key: "grade", label: t("PrivateClasses.table.grade") },
     { key: "date_time", label: t("PrivateClasses.table.date_time") },
     { key: "pricing", label: t("PrivateClasses.table.total_price") },
-    { key: "shares", label: isAr ? "النسب (80% / 20%)" : "Shares (80% / 20%)" },
+    { key: "shares", label: isAr ? "النسب" : "Shares" },
     { key: "payment", label: t("PrivateClasses.table.payment_status") },
     { key: "status", label: t("PrivateClasses.table.booking_status") },
     { key: "actions", label: t("PrivateClasses.table.actions") },
@@ -573,52 +572,12 @@ export default function PrivateClassesTable() {
                             {t("PrivateClasses.table.pending")}
                           </Badge>
                         )}
-
-                        {item.is_settled && (
-                          <div className="text-[10px] text-muted-foreground mt-1">
-                            <span className="font-semibold text-foreground">
-                              ✓ {t("PrivateClasses.table.settledBadge")}
-                            </span>
-                          </div>
-                        )}
                       </div>
                     </TableCell>
 
-                    {/* Actions: "تم" (Settle) & Dropdown */}
+                    {/* Actions: Dropdown */}
                     <TableCell className="ltr:pr-5 rtl:pl-5">
-                      <div className="flex items-center gap-2">
-                        {/* زر "تم" الأخضر للاعتماد والتصفية */}
-                        {!item.is_settled && !isCancelled && (
-                          <Can permission={permissions.privateCourses.settle}>
-                            <Button
-                              size="sm"
-                              color="success"
-                              className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold h-7 px-3 text-xs shadow-sm flex items-center gap-1"
-                              onClick={() => {
-                                setSettlingBooking(item);
-                                setIsSettleOpen(true);
-                              }}
-                              disabled={settlingId === item.id}
-                            >
-                              {settlingId === item.id ? (
-                                <CircularProgress
-                                  size="xs"
-                                  color="success"
-                                  loading
-                                />
-                              ) : (
-                                <>
-                                  <Icon
-                                    icon="heroicons:check"
-                                    className="w-3.5 h-3.5"
-                                  />
-                                  <span>{isAr ? "تم" : "Settle"}</span>
-                                </>
-                              )}
-                            </Button>
-                          </Can>
-                        )}
-
+                      <div>
                         {/* Dropdown Menu */}
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
@@ -639,6 +598,25 @@ export default function PrivateClassesTable() {
                             </DropdownMenuLabel>
                             <DropdownMenuSeparator />
 
+                            {/* الاعتماد والتصفية (زر تم) */}
+                            {!item.is_settled && !isCancelled && (
+                              <Can permission={permissions.privateCourses.create}>
+                                <DropdownMenuItem
+                                  onClick={() => {
+                                    setSettlingBooking(item);
+                                    setIsSettleOpen(true);
+                                  }}
+                                >
+                                  <Icon
+                                    icon="heroicons:check-circle"
+                                    className="h-4 w-4 mx-2"
+                                  />
+                                  {t("PrivateClasses.table.settleAction")}
+                                </DropdownMenuItem>
+                                <DropdownMenuSeparator />
+                              </Can>
+                            )}
+
                             {/* Regenerate Link */}
                             {!isPaid && (
                               <DropdownMenuItem
@@ -657,7 +635,7 @@ export default function PrivateClassesTable() {
                             )}
 
                             {/* Copy Link */}
-                            {item.payment_url && (
+                            {item.payment_url && !isPaid && (
                               <DropdownMenuItem
                                 onClick={() =>
                                   handleCopyPaymentLink(item.payment_url)
@@ -672,7 +650,7 @@ export default function PrivateClassesTable() {
                             )}
 
                             {/* Share WhatsApp */}
-                            {item.payment_url && (
+                            {item.payment_url && !isPaid && (
                               <DropdownMenuItem
                                 onClick={() =>
                                   handleShareWhatsApp(
@@ -728,16 +706,29 @@ export default function PrivateClassesTable() {
         </div>
       </Card>
 
-      {/* Settle Confirmation Modal ("تم") */}
-      <SettleConfirmationModal
+      {/* Settle Confirmation Dialog */}
+      <DeleteConfirmationDialog
         open={isSettleOpen}
-        booking={settlingBooking}
         onClose={() => {
           setIsSettleOpen(false);
           setSettlingBooking(null);
         }}
         onConfirm={handleSettleConfirm}
-        loading={settlingId === settlingBooking?.id}
+        title={t("PrivateClasses.settleModal.title")}
+        description={
+          settlingBooking
+            ? `${t("PrivateClasses.settleModal.description")} (${
+                settlingBooking.student_name || settlingBooking.name || ""
+              } - ${settlingBooking.teacher_name || ""} - ${
+                settlingBooking.total_price || ""
+              } ${t("PrivateClasses.currency")})`
+            : t("PrivateClasses.settleModal.description")
+        }
+        cancelText={t("PrivateClasses.settleModal.cancelButton")}
+        actionText={t("PrivateClasses.settleModal.confirmButton")}
+        loadingText={t("PrivateClasses.settleModal.loading")}
+        defaultToast={false}
+        dir={isAr ? "rtl" : "ltr"}
       />
 
       {/* Delete Confirmation Dialog */}
@@ -753,10 +744,11 @@ export default function PrivateClassesTable() {
         cancelText={t(
           "PrivateClasses.DeleteConfirmationDialog.cancelButtonText",
         )}
-        confirmText={t(
+        actionText={t(
           "PrivateClasses.DeleteConfirmationDialog.confirmButtonText",
         )}
         loadingText={t("PrivateClasses.DeleteConfirmationDialog.loadingText")}
+        defaultToast={false}
         dir={isAr ? "rtl" : "ltr"}
       />
 

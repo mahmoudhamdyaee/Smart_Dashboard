@@ -365,6 +365,11 @@
       "id": "private_course.delete",
       "name_en": "Delete",
       "name_ar": "حذف"
+    },
+    {
+      "id": "private_course.settle",
+      "name_en": "Settlement",
+      "name_ar": "اعتماد وتصفية الحساب"
     }
   ],
   "Books & Textbooks": [

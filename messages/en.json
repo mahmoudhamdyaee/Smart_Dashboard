@@ -4598,9 +4598,9 @@
     },
     "settleModal": {
       "title": "Settle & Approve Lesson (Done Button)",
-      "description": "Are you sure you want to mark this lesson as settled? Net platform profit (20%) will be transferred to general platform statistics.",
-      "teacherDue": "Net Teacher Share (80%):",
-      "platformProfit": "Net Platform Profit (20%):",
+      "description": "Are you sure you want to mark this lesson as settled? Net platform profit will be transferred to general platform statistics.",
+      "teacherDue": "Net Teacher Share:",
+      "platformProfit": "Net Platform Profit:",
       "totalPrice": "Total Lesson Price:",
       "confirmButton": "Confirm Settlement",
       "cancelButton": "Cancel",
