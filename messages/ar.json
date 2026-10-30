@@ -521,8 +521,8 @@
         "Online Package Bookings": "حجوزات باقات الأونلاين",
         "Standard Courses": "المواد",
         "Interactive Online Courses": "المواد الأونلاين",
-        "private_classes": "دروس التدريس المنزلي (الخصوصي)",
-        "Private Classes": "دروس التدريس المنزلي (الخصوصي)",
+        "private_classes": "دروس التدريس المنزلي",
+        "Private Classes": "دروس التدريس المنزلي",
         "Books & Textbooks": "المذكرات والكتب الدراسية",
         "Exams & Quizzes": "الاختبارات القصيرة",
         "Question Banks": "بنوك الأسئلة والاختبارات",
@@ -4547,9 +4547,9 @@
     }
   },
   "PrivateClasses": {
-    "title": "حجوزات التدريس المنزلي والتصفية",
+    "title": "طلاب الكورسات المنزلية",
     "titleApproved": "محصلة حجوزات التدريس المنزلي",
-    "createBooking": "إنشاء حجز جديد",
+    "createBooking": "اضافة طالب",
     "noData": "لا توجد حجوزات تدريس منزلي متاحة.",
     "searchPlaceholder": "بحث باسم الطالب، الهاتف، المدرس، العنوان...",
     "stats": {
@@ -4841,8 +4841,8 @@
       "Online Package Bookings": "حجوزات باقات الأونلاين",
       "Standard Courses": "المواد",
       "Interactive Online Courses": "المواد الأونلاين",
-      "private_classes": "دروس التدريس المنزلي (الخصوصي)",
-      "Private Classes": "دروس التدريس المنزلي (الخصوصي)",
+      "private_classes": "دروس التدريس المنزلي",
+      "Private Classes": "دروس التدريس المنزلي",
       "Books & Textbooks": "المذكرات والكتب الدراسية",
       "Exams & Quizzes": "الاختبارات القصيرة",
       "Question Banks": "بنوك الأسئلة والاختبارات",
