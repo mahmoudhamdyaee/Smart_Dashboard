@@ -113,8 +113,8 @@ export default function HomeTeachersTable() {
     { key: "status", label: t("HomeTeachers.table.status") },
     { key: "notes", label: t("HomeTeachers.table.notes") },
     canAny([
-      permissions.privateCourses.update,
-      permissions.privateCourses.delete,
+      permissions.homeTeachers.update,
+      permissions.homeTeachers.delete,
     ]) && { key: "actions", label: t("HomeTeachers.table.actions") },
   ].filter(Boolean);
 
@@ -299,8 +299,8 @@ export default function HomeTeachersTable() {
                   {/* Actions */}
                   <Can
                     any={[
-                      permissions.privateCourses.update,
-                      permissions.privateCourses.delete,
+                      permissions.homeTeachers.update,
+                      permissions.homeTeachers.delete,
                     ]}
                   >
                     <TableCell className="ltr:pr-5 rtl:pl-5">
@@ -332,7 +332,7 @@ export default function HomeTeachersTable() {
                             </DropdownMenuLabel>
                             <DropdownMenuSeparator />
 
-                            <Can permission={permissions.privateCourses.update}>
+                            <Can permission={permissions.homeTeachers.update}>
                               <DropdownMenuItem
                                 onClick={() =>
                                   router.push(
@@ -348,7 +348,7 @@ export default function HomeTeachersTable() {
                               </DropdownMenuItem>
                             </Can>
 
-                            <Can permission={permissions.privateCourses.delete}>
+                            <Can permission={permissions.homeTeachers.delete}>
                               <DropdownMenuItem
                                 onClick={() => {
                                   setDeletedTeacher(teacher);

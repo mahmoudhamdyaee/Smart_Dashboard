@@ -86,8 +86,8 @@ export default function PrivateSubjectsTable() {
     },
     { key: "price_two", label: t("PrivateSubjects.table.price_two") },
     canAny([
-      permissions.privateCourses.update,
-      permissions.privateCourses.delete,
+      permissions.privateSubjects.update,
+      permissions.privateSubjects.delete,
     ]) && { key: "action", label: t("PrivateSubjects.table.action") },
   ].filter(Boolean);
 
@@ -212,8 +212,8 @@ export default function PrivateSubjectsTable() {
                     {/* Actions */}
                     <Can
                       any={[
-                        permissions.privateCourses.update,
-                        permissions.privateCourses.delete,
+                        permissions.privateSubjects.update,
+                        permissions.privateSubjects.delete,
                       ]}
                     >
                       <TableCell className="ltr:pr-5 rtl:pl-5">
@@ -246,7 +246,7 @@ export default function PrivateSubjectsTable() {
                               <DropdownMenuSeparator />
 
                               <Can
-                                permission={permissions.privateCourses.update}
+                                permission={permissions.privateSubjects.update}
                               >
                                 <DropdownMenuItem
                                   onClick={() =>
@@ -264,7 +264,7 @@ export default function PrivateSubjectsTable() {
                               </Can>
 
                               <Can
-                                permission={permissions.privateCourses.delete}
+                                permission={permissions.privateSubjects.delete}
                               >
                                 <DropdownMenuItem
                                   onClick={() => {

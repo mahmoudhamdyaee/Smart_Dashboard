@@ -38,11 +38,12 @@ import { Calendar } from "@/components/ui/calendar";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useDebounce } from "@/hooks/useDebounce";
-import Can from "@/components/auth/Can";
+import Can, { useCan } from "@/components/auth/Can";
 import { permissions } from "@/src/permissions/permissions";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 
 export default function PrivateClassesTable() {
+  const { canAny } = useCan();
   const {
     data,
     loading,
@@ -214,8 +215,12 @@ export default function PrivateClassesTable() {
     { key: "shares", label: isAr ? "النسب" : "Shares" },
     { key: "payment", label: t("PrivateClasses.table.payment_status") },
     { key: "status", label: t("PrivateClasses.table.booking_status") },
-    { key: "actions", label: t("PrivateClasses.table.actions") },
-  ];
+    canAny([
+      permissions.privateCourses.settle,
+      permissions.privateCourses.generatePaymentLink,
+      permissions.privateCourses.delete,
+    ]) && { key: "actions", label: t("PrivateClasses.table.actions") },
+  ].filter(Boolean);
 
   return (
     <>
@@ -552,119 +557,143 @@ export default function PrivateClassesTable() {
                     </TableCell>
 
                     {/* Actions: Dropdown */}
-                    <TableCell className="ltr:pr-5 rtl:pl-5">
-                      <div>
-                        {/* Dropdown Menu */}
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button
-                              size="icon"
-                              color="secondary"
-                              className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
-                            >
-                              <Icon
-                                icon="heroicons:ellipsis-horizontal"
-                                className="h-6 w-6"
-                              />
-                            </Button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end" avoidCollisions>
-                            <DropdownMenuLabel>
-                              {t("PrivateClasses.table.actionCenter.title")}
-                            </DropdownMenuLabel>
-                            <DropdownMenuSeparator />
+                    <Can
+                      any={[
+                        permissions.privateCourses.settle,
+                        permissions.privateCourses.generatePaymentLink,
+                        permissions.privateCourses.delete,
+                      ]}
+                    >
+                      <TableCell className="ltr:pr-5 rtl:pl-5">
+                        <div>
+                          {/* Dropdown Menu */}
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button
+                                size="icon"
+                                color="secondary"
+                                className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
+                              >
+                                <Icon
+                                  icon="heroicons:ellipsis-horizontal"
+                                  className="h-6 w-6"
+                                />
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end" avoidCollisions>
+                              <DropdownMenuLabel>
+                                {t("PrivateClasses.table.actionCenter.title")}
+                              </DropdownMenuLabel>
+                              <DropdownMenuSeparator />
 
-                            {/* الاعتماد والتصفية (زر تم) */}
-                            {!item.is_settled && !isCancelled && !isPaid && (
-                              <Can permission={permissions.privateCourses.settle}>
+                              {/* الاعتماد والتصفية (زر تم) */}
+                              {!item.is_settled && !isCancelled && !isPaid && (
+                                <Can permission={permissions.privateCourses.settle}>
+                                  <DropdownMenuItem
+                                    onClick={() => {
+                                      setSettlingBooking(item);
+                                      setIsSettleOpen(true);
+                                    }}
+                                  >
+                                    <Icon
+                                      icon="heroicons:check-circle"
+                                      className="h-4 w-4 mx-2"
+                                    />
+                                    {t("PrivateClasses.table.settleAction")}
+                                  </DropdownMenuItem>
+                                  <DropdownMenuSeparator />
+                                </Can>
+                              )}
+
+                              {/* Regenerate Link */}
+                              {/* {!isPaid && (
+                                <Can permission={permissions.privateCourses.generatePaymentLink}>
+                                  <DropdownMenuItem
+                                    onClick={async () => {
+                                      await generatePaymentLink(item.id);
+                                    }}
+                                  >
+                                    <Icon
+                                      icon="heroicons:arrow-path"
+                                      className="h-4 w-4 mx-2 text-primary"
+                                    />
+                                    {t(
+                                      "PrivateClasses.table.regeneratePaymentLink",
+                                    )}
+                                  </DropdownMenuItem>
+                                </Can>
+                              )} */}
+
+                              {/* Copy Link */}
+                              {item.payment_url && !isPaid && (
+                                <Can
+                                  permission={
+                                    permissions.privateCourses
+                                      .generatePaymentLink
+                                  }
+                                >
+                                  <DropdownMenuItem
+                                    onClick={() =>
+                                      handleCopyPaymentLink(item.payment_url)
+                                    }
+                                  >
+                                    <Icon
+                                      icon="heroicons:clipboard-document"
+                                      className="h-4 w-4 mx-2"
+                                    />
+                                    {t("PrivateClasses.table.copyPaymentLink")}
+                                  </DropdownMenuItem>
+                                </Can>
+                              )}
+
+                              {/* Share WhatsApp */}
+                              {item.payment_url && !isPaid && (
+                                <Can
+                                  permission={
+                                    permissions.privateCourses
+                                      .generatePaymentLink
+                                  }
+                                >
+                                  <DropdownMenuItem
+                                    onClick={() =>
+                                      handleShareWhatsApp(
+                                        item.payment_url,
+                                        studentPhone,
+                                        studentName,
+                                      )
+                                    }
+                                  >
+                                    <Icon
+                                      icon="ri:whatsapp-fill"
+                                      className="h-4 w-4 mx-2 text-[#25D366]"
+                                    />
+                                    {t("PrivateClasses.table.shareWhatsApp")}
+                                  </DropdownMenuItem>
+                                </Can>
+                              )}
+
+                              {/* Delete */}
+                              <Can permission={permissions.privateCourses.delete}>
+                                <DropdownMenuSeparator />
                                 <DropdownMenuItem
                                   onClick={() => {
-                                    setSettlingBooking(item);
-                                    setIsSettleOpen(true);
+                                    setDeletedBooking(item);
+                                    setIsDeleteOpen(true);
                                   }}
+                                  className="text-destructive focus:text-destructive"
                                 >
                                   <Icon
-                                    icon="heroicons:check-circle"
+                                    icon="heroicons:trash"
                                     className="h-4 w-4 mx-2"
                                   />
-                                  {t("PrivateClasses.table.settleAction")}
+                                  {t("PrivateClasses.table.delete")}
                                 </DropdownMenuItem>
-                                <DropdownMenuSeparator />
                               </Can>
-                            )}
-
-                            {/* Regenerate Link */}
-                            {/* {!isPaid && (
-                              <DropdownMenuItem
-                                onClick={async () => {
-                                  await generatePaymentLink(item.id);
-                                }}
-                              >
-                                <Icon
-                                  icon="heroicons:arrow-path"
-                                  className="h-4 w-4 mx-2 text-primary"
-                                />
-                                {t(
-                                  "PrivateClasses.table.regeneratePaymentLink",
-                                )}
-                              </DropdownMenuItem>
-                            )} */}
-
-                            {/* Copy Link */}
-                            {item.payment_url && !isPaid && (
-                              <DropdownMenuItem
-                                onClick={() =>
-                                  handleCopyPaymentLink(item.payment_url)
-                                }
-                              >
-                                <Icon
-                                  icon="heroicons:clipboard-document"
-                                  className="h-4 w-4 mx-2"
-                                />
-                                {t("PrivateClasses.table.copyPaymentLink")}
-                              </DropdownMenuItem>
-                            )}
-
-                            {/* Share WhatsApp */}
-                            {item.payment_url && !isPaid && (
-                              <DropdownMenuItem
-                                onClick={() =>
-                                  handleShareWhatsApp(
-                                    item.payment_url,
-                                    studentPhone,
-                                    studentName,
-                                  )
-                                }
-                              >
-                                <Icon
-                                  icon="ri:whatsapp-fill"
-                                  className="h-4 w-4 mx-2 text-[#25D366]"
-                                />
-                                {t("PrivateClasses.table.shareWhatsApp")}
-                              </DropdownMenuItem>
-                            )}
-
-                            {/* Delete */}
-                            <Can permission={permissions.privateCourses.delete}>
-                              <DropdownMenuSeparator />
-                              <DropdownMenuItem
-                                onClick={() => {
-                                  setDeletedBooking(item);
-                                  setIsDeleteOpen(true);
-                                }}
-                                className="text-destructive focus:text-destructive"
-                              >
-                                <Icon
-                                  icon="heroicons:trash"
-                                  className="h-4 w-4 mx-2"
-                                />
-                                {t("PrivateClasses.table.delete")}
-                              </DropdownMenuItem>
-                            </Can>
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      </div>
-                    </TableCell>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </div>
+                      </TableCell>
+                    </Can>
                   </TableRow>
                 );
               })

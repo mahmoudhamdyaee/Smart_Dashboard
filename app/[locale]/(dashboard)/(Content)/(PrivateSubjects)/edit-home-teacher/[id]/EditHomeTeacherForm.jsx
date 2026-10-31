@@ -15,6 +15,8 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useHomeTeachersHook } from "../../hooks/useHomeTeachersHook";
 import { STAGE_OPTIONS } from "../../hooks/usePrivateSubjectsHook";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function EditHomeTeacherForm({ initialData }) {
   const t = useTranslations();
@@ -282,15 +284,17 @@ export default function EditHomeTeacherForm({ initialData }) {
           >
             {t("PrivateSubjects.DeleteConfirmationDialog.cancelButtonText")}
           </Button>
-          <Button type="submit" color="primary" disabled={loading}>
-            {loading ? (
-              <div className="flex items-center gap-2">
-                <span>{t("HomeTeachers.form.update")}...</span>
-              </div>
-            ) : (
-              t("HomeTeachers.form.update")
-            )}
-          </Button>
+          <Can permission={permissions.homeTeachers.update}>
+            <Button type="submit" color="primary" disabled={loading}>
+              {loading ? (
+                <div className="flex items-center gap-2">
+                  <span>{t("HomeTeachers.form.update")}...</span>
+                </div>
+              ) : (
+                t("HomeTeachers.form.update")
+              )}
+            </Button>
+          </Can>
         </div>
       </form>
       <ToastContainer />

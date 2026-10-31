@@ -89,12 +89,20 @@ export const ROUTE_PERMISSIONS = {
   "/show-online-courses/[id]": p.onlineCourses.view,
   "/edit-online-course/[courseId]": p.onlineCourses.update,
 
-  // Private Classes
-  "/show-private-classes": p.privateCourses.view,
+  // Home Tutoring Bookings (Private Classes)
   "/show-private-classes-bookings": p.privateCourses.view,
   "/show-approved-private-classes-bookings": p.privateCourses.view,
-  "/store-private-class": p.privateCourses.create,
-  "/edit-private-class/[id]": p.privateCourses.update,
+  "/store-private-class-booking": p.privateCourses.create,
+
+  // Home Tutoring Teachers
+  "/show-home-teachers": p.homeTeachers.view,
+  "/store-home-teacher": p.homeTeachers.create,
+  "/edit-home-teacher/[id]": p.homeTeachers.update,
+
+  // Home Tutoring Subjects & Pricing
+  "/show-private-classes": p.privateSubjects.view,
+  "/store-private-class": p.privateSubjects.create,
+  "/edit-private-class/[id]": p.privateSubjects.update,
 
   // Books
   "/show-grades-books": p.books.view,

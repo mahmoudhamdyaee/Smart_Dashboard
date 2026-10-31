@@ -17,6 +17,8 @@ import {
   STAGE_OPTIONS,
 } from "../hooks/usePrivateSubjectsHook";
 import BookingSuccessScreen from "./BookingSuccessScreen";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
 export default function StorePrivateBookingForm() {
   const t = useTranslations();
@@ -697,15 +699,17 @@ export default function StorePrivateBookingForm() {
             >
               {t("PrivateSubjects.DeleteConfirmationDialog.cancelButtonText")}
             </Button>
-            <Button type="submit" color="primary" disabled={submitting}>
-              {submitting ? (
-                <div className="flex items-center gap-2">
-                  <span>{t("PrivateClasses.createModal.submit")}...</span>
-                </div>
-              ) : (
-                t("PrivateClasses.createModal.submit")
-              )}
-            </Button>
+            <Can permission={permissions.privateCourses.create}>
+              <Button type="submit" color="primary" disabled={submitting}>
+                {submitting ? (
+                  <div className="flex items-center gap-2">
+                    <span>{t("PrivateClasses.createModal.submit")}...</span>
+                  </div>
+                ) : (
+                  t("PrivateClasses.createModal.submit")
+                )}
+              </Button>
+            </Can>
           </div>
         </form>
       )}

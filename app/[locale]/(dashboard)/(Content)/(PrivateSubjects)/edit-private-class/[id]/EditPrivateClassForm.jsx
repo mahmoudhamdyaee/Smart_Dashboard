@@ -8,6 +8,8 @@ import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 import { useParams } from "next/navigation";
 import { usePrivateSubjectsHook } from "../../hooks/usePrivateSubjectsHook";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -114,24 +116,26 @@ export default function EditPrivateClassForm({ currentData }) {
         />
       </div>
 
-      <Button
-        type="submit"
-        color="primary"
-        className="w-full mt-4"
-        disabled={loading}
-      >
-        {loading ? (
-          <CircularProgress
-            value="50"
-            color="primary"
-            loading
-            size="xs"
-            className="w-6 h-6"
-          />
-        ) : (
-          t("PrivateSubjects.edit.submit")
-        )}
-      </Button>
+      <Can permission={permissions.privateSubjects.update}>
+        <Button
+          type="submit"
+          color="primary"
+          className="w-full mt-4"
+          disabled={loading}
+        >
+          {loading ? (
+            <CircularProgress
+              value="50"
+              color="primary"
+              loading
+              size="xs"
+              className="w-6 h-6"
+            />
+          ) : (
+            t("PrivateSubjects.edit.submit")
+          )}
+        </Button>
+      </Can>
       <ToastContainer />
     </form>
   );
