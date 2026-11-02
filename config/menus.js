@@ -388,34 +388,69 @@ export const menusConfig = {
         child: [
           {
             title: "StudentsHome",
-            href: "/show-all-users/home",
+            icon: BarTop,
+            nested: [
+              {
+                title: "StudentsHome",
+                href: "/show-private-classes-bookings",
+                permission: permissions.privateCourses.view,
+              },
+              {
+                title: "AddStudentHome",
+                href: "/store-private-class-booking",
+                permission: permissions.privateCourses.create,
+              },
+            ],
+          },
+          // {
+          //   title: "StudentsHome",
+          //   href: "/show-all-users/home",
+          //   icon: User,
+          //   permission: permissions.students.view,
+          // },
+          {
+            title: "HomeTeachers",
             icon: User,
-            permission: permissions.students.view,
+            nested: [
+              {
+                title: "HomeTeachers",
+                href: "/show-home-teachers",
+                icon: User,
+                permission: permissions.homeTeachers.view,
+              },
+              {
+                title: "AddHomeTeacher",
+                href: "/store-home-teacher",
+                icon: UserPlus,
+                permission: permissions.homeTeachers.create,
+              },
+            ],
           },
           {
             title: "ShowPrivateClasses",
-            href: "/show-private-classes",
             icon: BarTop,
-            permission: permissions.privateCourses.view,
+            nested: [
+              {
+                title: "ShowPrivateClasses",
+                href: "/show-private-classes",
+                icon: BarTop,
+                permission: permissions.privateSubjects.view,
+              },
+              {
+                title: "AddPrivateClass",
+                href: "/store-private-class",
+                icon: BarTop,
+                permission: permissions.privateSubjects.create,
+              },
+            ],
           },
-          {
-            title: "ShowPrivateClassesBookings",
-            href: "/show-private-classes-bookings",
-            icon: BarTop,
-            permission: permissions.privateCourses.view,
-          },
-          {
-            title: "ShowApprovedPrivateClassesBookings",
-            href: "/show-approved-private-classes-bookings",
-            icon: BarTop,
-            permission: permissions.privateCourses.view,
-          },
-          {
-            title: "AddPrivateClass",
-            href: "/store-private-class",
-            icon: BarTop,
-            permission: permissions.privateCourses.create,
-          },
+
+          // {
+          //   title: "ShowPrivateClassesBookings",
+          //   href: "/show-private-classes-bookings",
+          //   icon: BarTop,
+          //   permission: permissions.privateCourses.view,
+          // },
         ],
       },
       {

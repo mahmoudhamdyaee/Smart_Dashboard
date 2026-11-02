@@ -1,9 +1,14 @@
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 import { useState } from "react";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+
+export const STAGE_OPTIONS = [
+  { value: 1, labelAr: "المرحلة الابتدائية", labelEn: "Primary School" },
+  { value: 2, labelAr: "المرحلة المتوسطة", labelEn: "Intermediate School" },
+  { value: 3, labelAr: "المرحلة الثانوية", labelEn: "High School" },
+];
 
 export const usePrivateSubjectsHook = () => {
   const [data, setData] = useState(null);
@@ -12,41 +17,54 @@ export const usePrivateSubjectsHook = () => {
   const [deletingId, setDeletingId] = useState(null);
   const [gradesOptions, setGradesOptions] = useState([]);
   const [loadingGrades, setLoadingGrades] = useState(false);
-const [pagination,setPagination] = useState(null);
-  const token = localStorage.getItem("token");
+  const [pagination, setPagination] = useState(null);
 
+  const router = useRouter();
   const t = useTranslations();
   const locale = t("locale");
-  const router = useRouter();
 
-  // Get Data
-  async function getData(searchQuery,page=1) {
+  const getStagesOptions = () => {
+    const isAr = locale === "ar";
+    return STAGE_OPTIONS.map((st) => ({
+      value: st.value,
+      label: isAr ? st.labelAr : st.labelEn,
+    }));
+  };
+
+  // Get Subjects Data strictly requiring stageId
+  async function getData(searchQuery = "", page = 1, stageId = null) {
     setLoading(true);
+    const token =
+      typeof window !== "undefined" ? localStorage.getItem("token") : null;
     try {
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/private-subjects?search=${searchQuery}&page=${page}`,
-        {
-          next: { revalidate: 0 },
-          headers: {
-            "Accept-Language": locale,
-            Accept: "application/json",
-            authorization: `Bearer ${token}`,
-          },
+      let url = `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/private-subjects?page=${page}&per_page=15`;
+      if (searchQuery) url += `&search=${encodeURIComponent(searchQuery)}`;
+      if (stageId) url += `&stage_id=${stageId}`;
+
+      const res = await fetch(url, {
+        next: { revalidate: 0 },
+        headers: {
+          "Accept-Language": locale,
+          Accept: "application/json",
+          authorization: `Bearer ${token}`,
         },
-      );
+      });
 
       if (!res.ok) {
         throw new Error("Failed to fetch data");
       }
 
       const response = await res.json();
-      setData(response.data);
-          setPagination({
-        last_page: response.meta.last_page,
-        total: response.meta.total,
-      });
+      setData(response.data || []);
+      if (response.meta) {
+        setPagination({
+          last_page: response.meta.last_page || 1,
+          total:
+            response.meta.total || (response.data ? response.data.length : 0),
+        });
+      }
     } catch (error) {
-      console.log(error);
+      console.error("fetch private subjects error:", error);
       toast.error(t("PrivateSubjects.toast.fetchError"));
     } finally {
       setLoading(false);
@@ -56,6 +74,8 @@ const [pagination,setPagination] = useState(null);
   // Get Current Data For Edit
   async function getCurrentData(id) {
     setLoading(true);
+    const token =
+      typeof window !== "undefined" ? localStorage.getItem("token") : null;
     try {
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/private-subjects/${id}`,
@@ -75,30 +95,43 @@ const [pagination,setPagination] = useState(null);
 
       const response = await res.json();
       setCurrentData(response.data);
+      return response.data;
     } catch (error) {
-      console.log(error);
+      console.error(error);
       toast.error(t("PrivateSubjects.toast.fetchError"));
     } finally {
       setLoading(false);
     }
   }
 
-  // Edit Data
-  const EditData = async (id, values, locale) => {
-    const formData = new FormData();
-    formData.append("price_one", values["price_one"] ?? "");
-    formData.append("price_one_and_half", values["price_one_and_half"] ?? "");
-    formData.append("price_two", values["price_two"] ?? "");
-
+  // Edit Subject Data (Name & Prices)
+  const EditData = async (id, values, targetLocale = locale) => {
+    const token =
+      typeof window !== "undefined" ? localStorage.getItem("token") : null;
     try {
       setLoading(true);
+      const payload = {
+        price_one:
+          values.price_one !== undefined ? Number(values.price_one) : undefined,
+        price_one_and_half:
+          values.price_one_and_half !== undefined
+            ? Number(values.price_one_and_half)
+            : undefined,
+        price_two:
+          values.price_two !== undefined ? Number(values.price_two) : undefined,
+        name_ar: values.name,
+        name_en: values.name,
+        name: values.name,
+      };
+
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/update-private-subject-price/${id}`,
         {
-          body: formData,
+          body: JSON.stringify(payload),
           method: "POST",
           headers: {
-            "Accept-Language": locale,
+            "Content-Type": "application/json",
+            "Accept-Language": targetLocale,
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
@@ -107,20 +140,20 @@ const [pagination,setPagination] = useState(null);
       const response = await res.json();
 
       if (!res.ok) {
-        if (response?.message) {
-          toast.error(response?.message);
-          throw Error(response?.message);
-        }
+        const errorMsg =
+          response?.message || t("PrivateSubjects.toast.fetchError");
+        toast.error(errorMsg);
+        throw new Error(errorMsg);
       } else {
         toast.success(t("PrivateSubjects.toast.update"));
-        router.push(`/${locale}/show-private-classes`);
+        router.push(`/${targetLocale}/show-private-classes`);
       }
 
       return response;
     } catch (error) {
-      console.log(error);
+      console.error("EditData error:", error);
+      throw error;
     } finally {
-      getData(locale);
       setLoading(false);
     }
   };
@@ -128,6 +161,8 @@ const [pagination,setPagination] = useState(null);
   // Get Grades Options
   async function fetchGrades() {
     setLoadingGrades(true);
+    const token =
+      typeof window !== "undefined" ? localStorage.getItem("token") : null;
     try {
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/user/private-courses/select-all-grades`,
@@ -147,33 +182,54 @@ const [pagination,setPagination] = useState(null);
 
       const response = await res.json();
       setGradesOptions(response.data || []);
+      return response.data || [];
     } catch (error) {
-      console.log(error);
+      console.error(error);
       toast.error(t("PrivateSubjects.toast.fetchError"));
     } finally {
       setLoadingGrades(false);
     }
   }
 
-  // Store Data (Create)
-  const storeData = async (values, locale) => {
-    const formData = new FormData();
-    formData.append("grade_id", values["grade_id"] ?? "");
-    formData.append("name_ar", values["name_ar"] ?? "");
-    formData.append("name_en", values["name_en"] ?? "");
-    formData.append("price_one", values["price_one"] ?? "");
-    formData.append("price_one_and_half", values["price_one_and_half"] ?? "");
-    formData.append("price_two", values["price_two"] ?? "");
-
+  // Store Data (Create Subject: Supports Stage or Grade pricing)
+  const storeData = async (values, targetLocale = locale) => {
+    const token =
+      typeof window !== "undefined" ? localStorage.getItem("token") : null;
     try {
       setLoading(true);
+
+      const pricing_type =
+        values.pricing_type || (values.stage_id ? "stage" : "grade");
+      const payload = {
+        pricing_type,
+        name_ar: values.name || values.name_ar,
+        name_en: values.name || values.name_en || "",
+        name: values.name || values.name_ar,
+        price_one: Number(values.price_one),
+        price_one_and_half: Number(values.price_one_and_half),
+        price_two: Number(values.price_two),
+      };
+
+      if (pricing_type === "stage") {
+        payload.stage_id =
+          values.stage_id?.value !== undefined
+            ? Number(values.stage_id.value)
+            : Number(values.stage_id);
+      } else {
+        payload.grade_id =
+          values.grade_id?.value !== undefined
+            ? Number(values.grade_id.value)
+            : Number(values.grade_id);
+      }
+
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/create-private-subject-price`,
         {
-          body: formData,
+          body: JSON.stringify(payload),
           method: "POST",
           headers: {
-            "Accept-Language": locale,
+            "Content-Type": "application/json",
+            "Accept-Language": targetLocale,
             Accept: "application/json",
             authorization: `Bearer ${token}`,
           },
@@ -182,26 +238,28 @@ const [pagination,setPagination] = useState(null);
       const response = await res.json();
 
       if (!res.ok) {
-        if (response?.message) {
-          toast.error(response?.message);
-          throw Error(response?.message);
-        }
+        const msg = response?.message || "Failed to create subject";
+        toast.error(msg);
+        throw new Error(msg);
       } else {
         toast.success(t("PrivateSubjects.toast.create"));
-        router.push(`/${locale}/show-private-classes`);
+        router.push(`/${targetLocale}/show-private-classes`);
       }
 
       return response;
     } catch (error) {
-      console.log(error);
+      console.error("storeData error:", error);
+      throw error;
     } finally {
       setLoading(false);
     }
   };
 
-  // Delete Data
+  // Delete Subject Data
   async function deleteData(id) {
     setDeletingId(id);
+    const token =
+      typeof window !== "undefined" ? localStorage.getItem("token") : null;
     try {
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/delete-private-subject-price/${id}`,
@@ -216,7 +274,7 @@ const [pagination,setPagination] = useState(null);
       );
 
       if (res.ok) {
-        setData((prev) => prev.filter((item) => item.id !== id));
+        setData((prev) => (prev ? prev.filter((item) => item.id !== id) : []));
         toast.success(t("PrivateSubjects.toast.delete"), {
           position: "top-right",
           autoClose: 3000,
@@ -242,6 +300,31 @@ const [pagination,setPagination] = useState(null);
     }
   }
 
+  // Fetch subjects list strictly requiring stageId
+  async function fetchSubjectsList(per_page = 100, stageId = null) {
+    if (!stageId) return [];
+    const token =
+      typeof window !== "undefined" ? localStorage.getItem("token") : null;
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/private-subjects?stage_id=${stageId}&per_page=${per_page}`,
+        {
+          headers: {
+            "Accept-Language": locale,
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+          },
+        },
+      );
+      if (!res.ok) throw new Error("Failed to fetch subjects list");
+      const response = await res.json();
+      return response.data || [];
+    } catch (error) {
+      console.error("fetchSubjectsList error:", error);
+      return [];
+    }
+  }
+
   return {
     data,
     loading,
@@ -256,5 +339,7 @@ const [pagination,setPagination] = useState(null);
     fetchGrades,
     deleteData,
     pagination,
+    getStagesOptions,
+    fetchSubjectsList,
   };
 };

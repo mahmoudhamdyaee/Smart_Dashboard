@@ -120,8 +120,22 @@ export const permissions = {
   privateCourses: {
     view: "private_course.view",
     create: "private_course.create",
+    generatePaymentLink: "private_course.generate_payment_link",
     update: "private_course.update",
     delete: "private_course.delete",
+    settle: "private_course.settle",
+  },
+  homeTeachers: {
+    view: "home_teacher.view",
+    create: "home_teacher.create",
+    update: "home_teacher.update",
+    delete: "home_teacher.delete",
+  },
+  privateSubjects: {
+    view: "private_subject.view",
+    create: "private_subject.create",
+    update: "private_subject.update",
+    delete: "private_subject.delete",
   },
   books: {
     view: "book.view",

@@ -153,6 +153,28 @@
       "name_ar": "عرض"
     }
   ],
+  "home_teachers": [
+    {
+      "id": "home_teacher.view",
+      "name_ar": "عرض مدرسي التدريس المنزلي",
+      "name_en": "View Home Tutoring Teachers"
+    },
+    {
+      "id": "home_teacher.create",
+      "name_ar": "إضافة مدرس تدريس منزلي",
+      "name_en": "Add Home Tutoring Teacher"
+    },
+    {
+      "id": "home_teacher.update",
+      "name_ar": "تعديل بيانات مدرس منزلي",
+      "name_en": "Update Home Tutoring Teacher"
+    },
+    {
+      "id": "home_teacher.delete",
+      "name_ar": "حذف مدرس تدريس منزلي",
+      "name_en": "Delete Home Tutoring Teacher"
+    }
+  ],
   "Course Packages": [
     {
       "id": "package_course.view",
@@ -345,26 +367,58 @@
       "name_ar": "تغيير حالة الصف كامل"
     }
   ],
+  "private_subjects": [
+    {
+      "id": "private_subject.view",
+      "name_ar": "عرض مواد التدريس المنزلي",
+      "name_en": "View Home Tutoring Subjects"
+    },
+    {
+      "id": "private_subject.create",
+      "name_ar": "إضافة مادة تدريس منزلي",
+      "name_en": "Create Home Tutoring Subject"
+    },
+    {
+      "id": "private_subject.update",
+      "name_ar": "تعديل مادة التدريس المنزلي",
+      "name_en": "Update Home Tutoring Subject"
+    },
+    {
+      "id": "private_subject.delete",
+      "name_ar": "حذف مادة تدريس منزلي",
+      "name_en": "Delete Home Tutoring Subject"
+    }
+  ],
   "private_classes": [
     {
       "id": "private_course.view",
-      "name_en": "View",
-      "name_ar": "عرض"
+      "name_ar": "عرض حجوزات التدريس المنزلي",
+      "name_en": "View Home Tutoring Bookings"
     },
     {
       "id": "private_course.create",
-      "name_en": "Add",
-      "name_ar": "إضافة"
+      "name_ar": "إنشاء حجز تدريس منزلي",
+      "name_en": "Create Home Tutoring Booking"
+    },
+    {
+      "id": "private_course.generate_payment_link",
+      "name_ar": "توليد وإرسال رابط الدفع للتدريس المنزلي",
+      "name_en": "Generate Home Tutoring Payment Link"
     },
     {
       "id": "private_course.update",
-      "name_en": "Edit",
-      "name_ar": "تعديل"
+      "name_ar": "تعديل حجز التدريس المنزلي",
+      "name_en": "Update Home Tutoring Booking"
     },
     {
       "id": "private_course.delete",
-      "name_en": "Delete",
-      "name_ar": "حذف"
+      "name_ar": "حذف أو إلغاء حجز تدريس منزلي",
+      "name_en": "Delete Home Tutoring Booking"
+    },
+    {
+      "id": "private_course.settle",
+      "name_ar": "تصفية واعتماد الحسابات المالية (تم)",
+      "name_en": "Settle and Approve Home Tutoring (Done)"
     }
   ],
   "Books & Textbooks": [

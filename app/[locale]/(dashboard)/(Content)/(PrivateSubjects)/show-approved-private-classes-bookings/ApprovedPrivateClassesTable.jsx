@@ -169,12 +169,12 @@ export default function ApprovedPrivateClassesTable() {
               <TableRow key={item.id}>
                 {/* name */}
                 <TableCell className="font-medium text-card-foreground/80">
-                  {item.name}
+                  {item.student_name || item.name}
                 </TableCell>
 
                 {/* phone */}
                 <TableCell className="font-medium text-card-foreground/80">
-                  {item.phone}
+                  {item.student_phone || item.phone}
                 </TableCell>
 
                 {/* date_time */}

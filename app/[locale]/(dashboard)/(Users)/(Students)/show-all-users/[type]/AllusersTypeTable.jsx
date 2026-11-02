@@ -43,7 +43,7 @@ import Can, { useCan } from "@/components/auth/Can";
 import { permissions } from "@/src/permissions/permissions";
 
 export default function AllusersTypeTable({ type }) {
-  const { canAny ,can} = useCan();
+  const { canAny, can } = useCan();
   const {
     data,
     loading,
@@ -88,9 +88,11 @@ export default function AllusersTypeTable({ type }) {
         { key: "Index", label: "#" },
         { key: "Name", label: t("Users.table.name") },
         { key: "Phone", label: t("Users.table.phone") },
-        { key: "password", label: t("Users.table.password") },
+        ...(type !== "home"
+          ? [{ key: "password", label: t("Users.table.password") }]
+          : []),
         { key: "grade", label: t("Users.table.grade") },
-        ...((type === "recorded" && can(permissions.subscriptions.view)) 
+        ...(type === "recorded" && can(permissions.subscriptions.view)
           ? [{ key: "subscriptions", label: t("Users.table.recordedCourse") }]
           : []),
         ...(type === "recorded" || type === "online"
@@ -246,13 +248,16 @@ export default function AllusersTypeTable({ type }) {
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.phone}
                   </TableCell>
-                  <TableCell className="font-medium text-card-foreground/80">
-                    {item.password}
-                  </TableCell>{" "}
+                  {type !== "home" && (
+                    <TableCell className="font-medium text-card-foreground/80">
+                      {item.password}
+                    </TableCell>
+                  )}
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.grade}
                   </TableCell>
-                    {type === "recorded" && can(permissions.subscriptions.view) && (
+                  {type === "recorded" &&
+                    can(permissions.subscriptions.view) && (
                       <TableCell>
                         <SubscriptionsPopup
                           item={item}
