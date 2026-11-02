@@ -107,7 +107,7 @@ export default function CurrentOrdersTable() {
 
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/cancelOrder/${selectedItem}/cancel`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/cancelOrder/${selectedItem}/cancel`,
         {
           method: "POST",
           headers: {
