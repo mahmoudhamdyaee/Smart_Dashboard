@@ -1066,7 +1066,7 @@
         },
         "modal": {
           "title": "Cancel Order",
-          "message": "Are you sure you want to cancel the order for {name}?",
+          "message": "Are you sure you want to cancel this order?",
           "yes": "Yes, Cancel",
           "no": "No, Keep It"
         }
