@@ -17,6 +17,7 @@ export default function ArchivedTeacherBookings({ id }) {
       loading={loading}
       teacher={teacher}
       bookings={bookings}
+      isArchive={true}
     />
   );
 }

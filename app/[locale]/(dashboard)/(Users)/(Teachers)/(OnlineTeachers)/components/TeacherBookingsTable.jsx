@@ -1,7 +1,12 @@
 "use client";
 
+import Select from "react-select";
+
 import { useTranslations } from "next-intl";
+import { useRouter, useSearchParams } from "next/navigation";
+import { format } from "date-fns";
 import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { CircularProgress } from "@/components/ui/progress";
 import {
   Table,
@@ -12,8 +17,27 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-export default function TeacherBookingsTable({ loading, teacher, bookings }) {
+export default function TeacherBookingsTable({
+  loading,
+  teacher,
+  bookings,
+  isArchive = false,
+}) {
   const t = useTranslations();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const selectedMonth =
+    searchParams.get("month") || format(new Date(), "yyyy-MM");
+  const selectedType = searchParams.get("type") || "";
+
+  const updateParams = (updates) => {
+    const params = new URLSearchParams(searchParams.toString());
+    Object.entries(updates).forEach(([key, val]) => {
+      if (val) params.set(key, val);
+      else params.delete(key);
+    });
+    router.replace(`?${params.toString()}`, { scroll: false });
+  };
 
   const isBookingPassed = (item) => {
     if (item?.is_passed !== undefined) return Boolean(item.is_passed);
@@ -29,6 +53,13 @@ export default function TeacherBookingsTable({ loading, teacher, bookings }) {
       return false;
     }
   };
+
+
+  const typeOptions = [
+    { value: "", label: t("settlements.filters.allTypes") },
+    { value: "booking", label: t("settlements.filters.booking") },
+    { value: "package", label: t("settlements.filters.package") },
+  ];
 
   return (
     <section className="py-6 space-y-6">
@@ -83,10 +114,32 @@ export default function TeacherBookingsTable({ loading, teacher, bookings }) {
 
       {/* Bookings Card */}
       <Card>
-        <div className="p-4 border-b">
+        <div className="p-4 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <h3 className="text-xl font-medium text-default-800">
             {t("settlements.bookings.title")}
           </h3>
+
+          {!isArchive && (
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="w-44">
+                <Select
+                  name="type"
+                  className="react-select"
+                  classNamePrefix="select"
+                  placeholder={t("settlements.filters.settlementType")}
+                  options={typeOptions}
+                  value={typeOptions.find((opt) => opt.value === selectedType) || typeOptions[0]}
+                  onChange={(val) => updateParams({ type: val ? val.value : "" })}
+                />
+              </div>
+              <Input
+                type="month"
+                value={selectedMonth}
+                onChange={(e) => updateParams({ month: e.target.value })}
+                className="w-auto min-w-[180px]"
+              />
+            </div>
+          )}
         </div>
 
         <Table>

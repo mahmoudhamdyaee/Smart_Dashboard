@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 import { CircularProgress } from "@/components/ui/progress";
@@ -29,6 +30,18 @@ export default function OnlineSettlementsPage({ hook, session }) {
   const hasSettleAction = can(permissions.teachersSettlement.settleSystem);
   const t = useTranslations();
   const locale = useLocale();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const selectedType = searchParams.get("type") || "";
+
+  const updateParams = (updates) => {
+    const params = new URLSearchParams(searchParams.toString());
+    Object.entries(updates).forEach(([key, val]) => {
+      if (val) params.set(key, val);
+      else params.delete(key);
+    });
+    router.replace(`?${params.toString()}`, { scroll: false });
+  };
 
   // Date Filter Mode: "month" or "range"
   const [filterMode, setFilterMode] = useState("month");
@@ -98,6 +111,7 @@ export default function OnlineSettlementsPage({ hook, session }) {
     fromDate,
     toDate,
     selectedTeacher,
+    selectedType,
     setSettlementsPage,
   ]);
 
@@ -110,6 +124,7 @@ export default function OnlineSettlementsPage({ hook, session }) {
         fromDate: filterMode === "range" ? fromDate : "",
         toDate: filterMode === "range" ? toDate : "",
         teacherId: selectedTeacher || "",
+        type: selectedType || "",
       });
     }
   }, [
@@ -119,7 +134,13 @@ export default function OnlineSettlementsPage({ hook, session }) {
     fromDate,
     toDate,
     selectedTeacher,
+    selectedType,
   ]);
+
+  const typeOptions = [
+    { value: "booking", label: t("settlements.filters.booking") },
+    { value: "package", label: t("settlements.filters.package") },
+  ];
 
   // Options for Teacher Select Dropdown
   const teacherOptions = (teachersList || []).map((teacher) => ({
@@ -223,7 +244,7 @@ export default function OnlineSettlementsPage({ hook, session }) {
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between pb-6">
         <div>
           <div className="mt-2 space-y-1 text-sm text-muted-foreground">
-            <p>
+            {/* <p>
               {t("settlements.platformAccount")}:{" "}
               <span className="font-medium text-black">
                 {calculatedPlatformAccount}
@@ -234,10 +255,10 @@ export default function OnlineSettlementsPage({ hook, session }) {
               <span className="font-medium text-black">
                 {calculatedAcademyAccount}
               </span>
-            </p>
-            <p>
+            </p> */}
+              <p className="text-2xl font-medium text-black/90 dark:text-white">
               {t("settlements.totalPrice")}:{" "}
-              <span className="font-medium text-black">
+              <span>
                 {calculatedTotalPrice}
               </span>
             </p>
@@ -305,6 +326,23 @@ export default function OnlineSettlementsPage({ hook, session }) {
                     (option) => option.value === selectedTeacher,
                   ) || null
                 }
+              />
+            </div>
+
+            {/* Type Filter */}
+            <div className="w-full sm:w-48">
+              <label className="text-sm font-medium mb-2 block">
+                {t("settlements.filters.settlementType")}
+              </label>
+              <Select
+                name="type"
+                className="react-select"
+                classNamePrefix="select"
+                placeholder={t("settlements.filters.settlementType")}
+                options={typeOptions}
+                value={typeOptions.find((opt) => opt.value === selectedType)}
+                onChange={(val) => updateParams({ type: val ? val.value : "" })}
+                isClearable
               />
             </div>
             <div className="flex flex-col sm:flex-row items-center gap-4">
@@ -465,7 +503,13 @@ export default function OnlineSettlementsPage({ hook, session }) {
                           !isUnSelectedFinished ? "bg-green-500" : "bg-red-500"
                         }`}
                       ></div>
-                      {item.date}
+                      <div>{item.date}</div>
+                      {item.end_date && (
+                        <div className="text-xs text-muted-foreground whitespace-nowrap mt-0.5">
+                          {locale === "ar" ? "(تنتهى فى) " : "(Expires at) "}
+                          {item.end_date}
+                        </div>
+                      )}
                     </TableCell>
                     {/* <TableCell>{item.start_time}</TableCell> */}
                     <TableCell>{item.hours}</TableCell>

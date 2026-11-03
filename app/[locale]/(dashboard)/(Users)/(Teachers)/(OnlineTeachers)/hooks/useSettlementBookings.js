@@ -1,10 +1,15 @@
 import { useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { format } from "date-fns";
 
 export const useSettlementBookingsHook = () => {
   const [loading, setLoading] = useState(false);
   const [teacher, setTeacher] = useState(null);
   const [bookings, setBookings] = useState([]);
+  const searchParams = useSearchParams();
+  const month = searchParams.get("month");
+  const type = searchParams.get("type");
 
   const token = localStorage.getItem("token");
 
@@ -15,9 +20,10 @@ export const useSettlementBookingsHook = () => {
     if (!teacherId) return;
     setLoading(true);
     try {
+      const effectiveMonth = month || format(new Date(), "yyyy-MM");
       const endpoint = isArchive
         ? `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/settlement-archive/${teacherId}/bookings`
-        : `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/second-settlement-account/${teacherId}/bookings`;
+        : `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/second-settlement-account/${teacherId}/bookings?month=${effectiveMonth}${type ? `&type=${type}` : ""}`;
 
       const res = await fetch(endpoint, {
         headers: {

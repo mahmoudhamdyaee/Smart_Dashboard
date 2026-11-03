@@ -124,7 +124,7 @@ export default function ShowOnlinePackagesBookings() {
           name="grade_id"
           className="react-select"
           placeholder={t(
-            "Packages.StoreOnlinePackages.placeholders.selectGrade"
+            "Packages.StoreOnlinePackages.placeholders.selectGrade",
           )}
           classNamePrefix="select"
           options={allGradeOptions}
@@ -156,7 +156,7 @@ export default function ShowOnlinePackagesBookings() {
           }
           isDisabled={loadingCourses || !selectedGrade}
           placeholder={t(
-            "Packages.StoreOnlinePackages.placeholders.selectCoursesPlaceholder"
+            "Packages.StoreOnlinePackages.placeholders.selectCoursesPlaceholder",
           )}
         />
         <Select
@@ -226,7 +226,13 @@ export default function ShowOnlinePackagesBookings() {
               </TableRow>
             ) : (
               data?.map((item) => (
-                <TableRow key={item.id}>
+                <TableRow
+                  key={item.id}
+                  onClick={() =>
+                    router.push(`show-online-packages-bookings/${item.id}`)
+                  }
+              className="cursor-pointer"
+                >
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.package_name}
                   </TableCell>
@@ -236,7 +242,10 @@ export default function ShowOnlinePackagesBookings() {
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.user_name ||
                       (Array.isArray(item.users)
-                        ? item.users.map((u) => u.name).filter(Boolean).join(" - ")
+                        ? item.users
+                            .map((u) => u.name)
+                            .filter(Boolean)
+                            .join(" - ")
                         : null) ||
                       "---"}
                   </TableCell>
@@ -244,7 +253,10 @@ export default function ShowOnlinePackagesBookings() {
                     {item.user_phone ||
                       item.phone ||
                       (Array.isArray(item.users)
-                        ? item.users.map((u) => u.phone).filter(Boolean).join(" - ")
+                        ? item.users
+                            .map((u) => u.phone)
+                            .filter(Boolean)
+                            .join(" - ")
                         : null) ||
                       "---"}
                   </TableCell>
@@ -284,15 +296,21 @@ export default function ShowOnlinePackagesBookings() {
                           </DropdownMenuLabel>
                           <DropdownMenuSeparator />
 
-                          <Can permission={permissions.onlinePackageBookings.view}>
+                          <Can
+                            permission={permissions.onlinePackageBookings.view}
+                          >
                             <DropdownMenuItem
-                              onClick={() =>
+                              onClick={(e) => {
+                                e.stopPropagation();
                                 router.push(
-                                  `show-online-packages-bookings/${item.id}`
-                                )
-                              }
+                                  `show-online-packages-bookings/${item.id}`,
+                                );
+                              }}
                             >
-                              <Icon icon="heroicons:eye" className="h-4 w-4 mx-2" />
+                              <Icon
+                                icon="heroicons:eye"
+                                className="h-4 w-4 mx-2"
+                              />
                               {t("OnlinePackage.table.ActionCenter.view")}
                             </DropdownMenuItem>
                           </Can>

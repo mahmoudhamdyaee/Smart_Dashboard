@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useDebounce } from "@/hooks/useDebounce";
 import { Button } from "@/components/ui/button";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 import { CircularProgress } from "@/components/ui/progress";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import Select from "react-select";
 // import { Calendar } from "@/components/ui/calendar";
 // import {
 //   Popover,
@@ -52,15 +54,15 @@ export default function SettlementsTable({
   const t = useTranslations();
   const locale = useLocale();
   const router = useRouter();
-  // const [fromDate, setFromDate] = useState(null);
-  // const [toDate, setToDate] = useState(null);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
-  // const [debouncedFromDate, setDebouncedFromDate] = useState("");
-  // const [debouncedToDate, setDebouncedToDate] = useState("");
-  const [selectedMonth, setSelectedMonth] = useState(
-    format(new Date(), "yyyy-MM"),
-  );
+  const searchParams = useSearchParams();
+  const urlSearch = searchParams.get("search") || "";
+  const selectedMonth =
+    searchParams.get("month") || format(new Date(), "yyyy-MM");
+  const selectedType = searchParams.get("type") || "";
+
+  const [searchQuery, setSearchQuery] = useState(urlSearch);
+  const debouncedSearch = useDebounce(searchQuery, 500);
+
   const [oneopen, setoneopen] = useState(false);
   const [settlementId, setSettlementId] = useState(null);
   const [settlementsPage, setSettlementsPage] = useState(1);
@@ -69,79 +71,60 @@ export default function SettlementsTable({
   const [isAdvanceOpen, setIsAdvanceOpen] = useState(false);
   const [advanceTeacher, setAdvanceTeacher] = useState(null);
 
-  // Debounced search for name
+  // Helper to update URL searchParams
+  const updateParams = (updates) => {
+    const params = new URLSearchParams(searchParams.toString());
+    Object.entries(updates).forEach(([key, val]) => {
+      if (val) params.set(key, val);
+      else params.delete(key);
+    });
+    router.replace(`?${params.toString()}`, { scroll: false });
+  };
+
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setDebouncedSearch(searchQuery);
-    }, 500);
-    return () => clearTimeout(timer);
-  }, [searchQuery]);
+    if (urlSearch !== searchQuery) {
+      setSearchQuery(urlSearch);
+    }
+  }, [urlSearch]);
 
-  // Debounced search for from date
-  // useEffect(() => {
-  //   const timer = setTimeout(() => {
-  //     if (fromDate) {
-  //       const formattedDate = format(fromDate, "yyyy-MM-dd");
-  //       setDebouncedFromDate(formattedDate);
-  //     } else {
-  //       setDebouncedFromDate("");
-  //     }
-  //   }, 500);
-  //   return () => clearTimeout(timer);
-  // }, [fromDate]);
-
-  // Debounced search for to date
-  // useEffect(() => {
-  //   const timer = setTimeout(() => {
-  //     if (toDate) {
-  //       const formattedDate = format(toDate, "yyyy-MM-dd");
-  //       setDebouncedToDate(formattedDate);
-  //     } else {
-  //       setDebouncedToDate("");
-  //     }
-  //   }, 500);
-  //   return () => clearTimeout(timer);
-  // }, [toDate]);
+  // Sync debounced search to URL searchParams
+  useEffect(() => {
+    if (debouncedSearch !== urlSearch) {
+      updateParams({ search: debouncedSearch });
+    }
+  }, [debouncedSearch]);
 
   // Reset page to 1 on search or month change
   useEffect(() => {
     setSettlementsPage(1);
-  }, [
-    debouncedSearch,
-    // debouncedFromDate,
-    // debouncedToDate,
-    selectedMonth,
-  ]);
+  }, [urlSearch, selectedMonth, selectedType]);
 
   useEffect(() => {
     if (fetchSettlementAccounts) {
       fetchSettlementAccounts(
         settlementsPage,
-        debouncedSearch,
-        // debouncedFromDate,
-        // debouncedToDate,
+        urlSearch,
         selectedMonth,
+        selectedType,
       );
     }
-  }, [
-    settlementsPage,
-    debouncedSearch,
-    // debouncedFromDate,
-    // debouncedToDate,
-    selectedMonth,
-  ]);
+  }, [settlementsPage, urlSearch, selectedMonth, selectedType]);
 
   const refreshData = () => {
     if (fetchSettlementAccounts) {
       fetchSettlementAccounts(
         settlementsPage,
-        debouncedSearch,
-        // debouncedFromDate,
-        // debouncedToDate,
+        urlSearch,
         selectedMonth,
+        selectedType,
       );
     }
   };
+
+  const typeOptions = [
+    { value: "booking", label: t("settlements.filters.booking") },
+    { value: "package", label: t("settlements.filters.package") },
+  ];
 
   return (
     <section className="py-6">
@@ -155,7 +138,7 @@ export default function SettlementsTable({
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between pb-6">
           <div>
             <div className="mt-2 space-y-1 text-sm text-muted-foreground">
-              <p>
+              {/* <p>
                 {t("settlements.platformAccount")}:{" "}
                 <span className="font-medium text-black dark:text-white">
                   {settlementOptions?.percentage_55 || 0}
@@ -166,7 +149,7 @@ export default function SettlementsTable({
                 <span className="font-medium text-black dark:text-white">
                   {settlementOptions?.percentage_45 || 0}
                 </span>
-              </p>
+              </p> */}
               {/* <p>
               {t("settlements.teachingProfit")}:{" "}
               <span className="font-medium text-black dark:text-white">
@@ -179,9 +162,9 @@ export default function SettlementsTable({
                 {settlementOptions?.supervisor_profit ?? settlementOptions?.total_supervisor_profit ?? 0}
               </span>
             </p> */}
-              <p>
+              <p className="text-2xl font-medium text-black/90 dark:text-white">
                 {t("settlements.totalPrice")}:{" "}
-                <span className="font-medium text-black dark:text-white">
+                <span>
                   {settlementOptions?.total_price || 0}
                 </span>
               </p>
@@ -229,6 +212,25 @@ export default function SettlementsTable({
                 className="w-full"
               />
             </div>
+            {/* Type Filter */}
+            {!isArchive && (
+              <div className="w-full sm:w-56">
+                <label className="text-sm font-medium mb-2 block">
+                  {t("settlements.filters.settlementType")}
+                </label>
+                <Select
+                  name="type"
+                  className="react-select"
+                  classNamePrefix="select"
+                  placeholder={t("settlements.filters.settlementType")}
+                  options={typeOptions}
+                  value={typeOptions.find((opt) => opt.value === selectedType)}
+                  onChange={(val) => updateParams({ type: val ? val.value : "" })}
+                  isClearable
+                />
+              </div>
+            )}
+
             {/* Month Filter */}
             {!isArchive && (
               <div>
@@ -238,7 +240,7 @@ export default function SettlementsTable({
                 <Input
                   type="month"
                   value={selectedMonth}
-                  onChange={(e) => setSelectedMonth(e.target.value)}
+                  onChange={(e) => updateParams({ month: e.target.value })}
                   className="w-full min-w-[200px]"
                 />
               </div>
@@ -467,9 +469,11 @@ export default function SettlementsTable({
                     key={item.teacher_id}
                     onClick={() =>
                       router.push(
-                        isArchive
-                          ? `/${locale}/archived-settlements/${item.teacher_id}`
-                          : `/${locale}/online-settlements/${item.teacher_id}`,
+                        `${
+                          isArchive
+                            ? `/${locale}/archived-settlements/${item.teacher_id}`
+                            : `/${locale}/online-settlements/${item.teacher_id}?month=${selectedMonth}`
+                        }`,
                       )
                     }
                     className="cursor-pointer"
@@ -645,7 +649,7 @@ export default function SettlementsTable({
               if (settleAllAccounts) {
                 await settleAllAccounts(
                   settlementsPage,
-                  debouncedSearch,
+                  urlSearch,
                   // debouncedFromDate,
                   // debouncedToDate,
                   selectedMonth,
@@ -656,7 +660,7 @@ export default function SettlementsTable({
                 await settleOneAccount(
                   settlementId,
                   settlementsPage,
-                  debouncedSearch,
+                  urlSearch,
                   // debouncedFromDate,
                   // debouncedToDate,
                   selectedMonth,

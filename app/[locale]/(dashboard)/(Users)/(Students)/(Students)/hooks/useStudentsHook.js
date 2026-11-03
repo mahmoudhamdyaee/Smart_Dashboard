@@ -496,8 +496,9 @@ export const useStudentsHook = () => {
     setLoadingOnlineTeachers(true);
     try {
       const userQuery = userId ? `&user_id=${userId}` : "";
+
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-teachers?search=${searchQuery}${userQuery}&per_page=100`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-teachers?search=${searchQuery}${userQuery}&has_availabilities=false&per_page=100`,
         {
           next: { revalidate: 0 },
           headers: {
