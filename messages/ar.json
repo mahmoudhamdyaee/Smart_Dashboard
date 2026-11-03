@@ -10,7 +10,7 @@
     "StudentsBooking": "طلاب الكورسات الحضورى",
     "StudentsOnlinePackage": "طلاب الباقات الاونلاين",
     "StudentsHome": "طلاب الكورسات المنزلية",
-    "AddStudentHome":"اضافة طالب",
+    "AddStudentHome": "اضافة طالب",
     "OnlineSubjects": "المواد الاونلاين",
     "goldenPackages": "الباقات الذهبية",
     "ShowOnlineSubjects": "عرض المواد الاونلاين",
@@ -3191,7 +3191,7 @@
       "addSlot": "إضافة ميعاد",
       "addSlotTitle": "إضافة ميعاد للمدرس",
       "addSlotSubtitle": "إضافة ميعاد متاح لهذا المدرس ليتمكن الطالب من حجزه",
-      "teacher": "المدرس",
+      "teacher": "المعلم",
       "slotDate": "تاريخ الميعاد",
       "startTime": "وقت البدء",
       "endTime": "وقت الانتهاء",
@@ -3237,7 +3237,6 @@
       "onlinePackageOption": "باقة أونلاين",
       "dahehPackageOption": "باقة دحيح",
       "vipPackageOption": "باقة VIP",
-      "teacher": "المعلم",
       "time": "الوقت",
       "sessionsCount": "حصة",
       "price": "السعر",
@@ -4348,7 +4347,11 @@
       "fromDate": "من تاريخ",
       "toDate": "إلى تاريخ",
       "selectFromDate": "اختر تاريخ البداية",
-      "selectToDate": "اختر تاريخ النهاية"
+      "selectToDate": "اختر تاريخ النهاية",
+      "settlementType": "نوع الحجز",
+      "allTypes": "الكل",
+      "booking": "الحجوزات الفردية",
+      "package": "الباقات"
     },
     "table": {
       "date": "التاريخ",
@@ -4402,7 +4405,8 @@
       "gender": "الجنس",
       "male": "ذكر",
       "female": "أنثى"
-    }
+    },
+    "grandTotalProfit": "الإجمالي الكلي للأرباح"
   },
   "HomeTeachers": {
     "title": "مدرسي التدريس المنزلي",

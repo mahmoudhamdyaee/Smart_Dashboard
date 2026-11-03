@@ -23,6 +23,7 @@ export const useSettlementTeacherHook = () => {
     // fromDateQuery = "",
     // toDateQuery = "",
     monthQuery = "",
+    typeQuery = "",
   ) {
     setLoading(true);
     try {
@@ -43,6 +44,9 @@ export const useSettlementTeacherHook = () => {
 
       if (monthQuery) {
         queryParams += `&month=${monthQuery}`;
+      }
+      if (typeQuery) {
+        queryParams += `&type=${typeQuery}`;
       }
 
       const res = await fetch(

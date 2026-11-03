@@ -3240,7 +3240,6 @@
       "onlinePackageOption": "Online Package",
       "dahehPackageOption": "Daheh Package",
       "vipPackageOption": "VIP Package",
-      "teacher": "Teacher",
       "time": "Time",
       "sessionsCount": "Sessions",
       "price": "Price",
@@ -4341,7 +4340,11 @@
       "fromDate": "From Date",
       "toDate": "To Date",
       "selectFromDate": "Select From Date",
-      "selectToDate": "Select To Date"
+      "selectToDate": "Select To Date",
+      "settlementType": "Type",
+      "allTypes": "All",
+      "booking": "Single Bookings",
+      "package": "Packages"
     },
     "table": {
       "date": "Date",
@@ -4395,7 +4398,8 @@
       "gender": "Gender",
       "male": "Male",
       "female": "Female"
-    }
+    },
+    "grandTotalProfit": "Grand Total Profit"
   },
   "HomeTeachers": {
     "title": "Home Tutoring Teachers",

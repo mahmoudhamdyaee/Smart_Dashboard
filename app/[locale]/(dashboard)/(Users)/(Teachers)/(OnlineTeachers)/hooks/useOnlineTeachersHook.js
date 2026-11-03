@@ -503,6 +503,7 @@ export const useOnlineTeachersHook = () => {
     fromDate = "",
     toDate = "",
     teacherId = "",
+    type = "",
   } = {}) {
     setLoading(true);
     try {
@@ -511,6 +512,7 @@ export const useOnlineTeachersHook = () => {
       if (toDate) params.append("to_date", toDate);
       if (month) params.append("month", month);
       if (teacherId) params.append("teacher_id", teacherId);
+      if (type) params.append("type", type);
 
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/settlement-account?${params.toString()}`,

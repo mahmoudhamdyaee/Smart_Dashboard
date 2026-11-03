@@ -10,7 +10,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CircularProgress } from "@/components/ui/progress";
-import { Calendar } from "@/components/ui/calendar";
+import { Calendar, CalendarTodayFooter } from "@/components/ui/calendar";
 import {
   Popover,
   PopoverContent,
@@ -24,7 +24,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import { CalendarIcon, ExternalLink } from "lucide-react";
@@ -93,6 +93,7 @@ export default function ReservationsTable({ reservationsHook }) {
 
   const t = useTranslations();
   const locale = t("locale");
+  const isAr = locale === "ar";
   const router = useRouter();
 
   const debouncedSearch = useDebounce(search, 500);
@@ -231,7 +232,7 @@ export default function ReservationsTable({ reservationsHook }) {
               <Button
                 variant="outline"
                 className={cn(
-                  "justify-start text-left font-normal min-w-[200px]",
+                  "justify-start gap-1.5 text-left font-normal min-w-[200px]",
                   !startDate && "text-muted-foreground",
                 )}
               >
@@ -249,6 +250,12 @@ export default function ReservationsTable({ reservationsHook }) {
                 selected={startDate}
                 onSelect={setStartDate}
                 initialFocus
+                footer={
+                  <CalendarTodayFooter
+                    onSelect={setStartDate}
+                    onClear={() => setStartDate(null)}
+                  />
+                }
               />
             </PopoverContent>
           </Popover>
@@ -257,7 +264,7 @@ export default function ReservationsTable({ reservationsHook }) {
               <Button
                 variant="outline"
                 className={cn(
-                  "justify-start text-left font-normal min-w-[200px]",
+                  "justify-start gap-1.5 text-left font-normal min-w-[200px]",
                   !endDate && "text-muted-foreground",
                 )}
               >
@@ -275,6 +282,12 @@ export default function ReservationsTable({ reservationsHook }) {
                 selected={endDate}
                 onSelect={setEndDate}
                 initialFocus
+                footer={
+                  <CalendarTodayFooter
+                    onSelect={setEndDate}
+                    onClear={() => setEndDate(null)}
+                  />
+                }
               />
             </PopoverContent>
           </Popover>
@@ -412,8 +425,8 @@ export default function ReservationsTable({ reservationsHook }) {
                         {!item.is_record
                           ? t("Reservations.table.recordingDisabled")
                           : item.record_video
-                          ? t("Reservations.table.videoAndAudio")
-                          : t("Reservations.table.audioOnly")}
+                            ? t("Reservations.table.videoAndAudio")
+                            : t("Reservations.table.audioOnly")}
                       </span>
                     </div>
                   </TableCell>

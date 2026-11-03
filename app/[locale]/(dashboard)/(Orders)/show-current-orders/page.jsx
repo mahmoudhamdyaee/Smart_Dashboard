@@ -24,16 +24,14 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Icon } from "@iconify/react";
-import {
-  Popover,
-  PopoverArrow,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
 import Select from "react-select";
 import { useForm, Controller } from "react-hook-form";
 import Can, { useCan } from "@/components/auth/Can";
 import { permissions } from "@/src/permissions/permissions";
+import toast from "react-hot-toast";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 
 export default function CurrentOrdersTable() {
   const { canAny } = useCan();
@@ -107,7 +105,6 @@ export default function CurrentOrdersTable() {
   };
 
   const handleDelete = async () => {
-
     try {
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/cancelOrder/${selectedItem}/cancel`,
@@ -118,10 +115,11 @@ export default function CurrentOrdersTable() {
           },
         },
       );
-
+      const result = await res.json();
       if (res.ok) {
         setData(data.filter((item) => item.id !== selectedItem));
         closeModal();
+        toast.success(result?.message || "تم الغاء الطلب بنجاح");
       }
     } catch (error) {
       console.error("Failed to delete order", error);
@@ -651,6 +649,7 @@ export default function CurrentOrdersTable() {
           </div>
         </Modal>
       </Card>
+      <ToastContainer/>
     </>
   );
 }

@@ -54,3 +54,4 @@ function Calendar({ className, classNames, showOutsideDays = true, ...props }) {
 Calendar.displayName = "Calendar";
 
 export { Calendar };
+export { CalendarTodayFooter } from "@/components/CalendarTodayFooter";
