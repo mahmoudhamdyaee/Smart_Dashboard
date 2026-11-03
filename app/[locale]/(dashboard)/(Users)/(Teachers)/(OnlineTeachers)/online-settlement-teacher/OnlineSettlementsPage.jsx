@@ -431,7 +431,7 @@ export default function OnlineSettlementsPage({ hook, session }) {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="w-[50px] text-center"></TableHead>
+              {/* <TableHead className="w-[50px] text-center"></TableHead> */}
               <TableHead>{t("settlements.table.date")}</TableHead>
               {/* <TableHead>{t("settlements.table.time")}</TableHead> */}
               <TableHead>{t("settlements.table.hours")}</TableHead>
@@ -484,11 +484,11 @@ export default function OnlineSettlementsPage({ hook, session }) {
                 return (
                   <TableRow
                     key={item.id}
-                    className={
-                      isUnSelectedFinished ? "bg-muted/40 opacity-75" : ""
-                    }
+                    // className={
+                    //   isUnSelectedFinished ? "bg-muted/40 opacity-75" : ""
+                    // }
                   >
-                    <TableCell className="text-center">
+                    {/* <TableCell className="text-center">
                       {!item.is_finished && (
                         <Checkbox
                           checked={Boolean(selectedItemsMap[item.id])}
@@ -496,13 +496,13 @@ export default function OnlineSettlementsPage({ hook, session }) {
                           title={t("settlements.selectForSettlement")}
                         />
                       )}
-                    </TableCell>
+                    </TableCell> */}
                     <TableCell className="relative">
-                      <div
+                      {/* <div
                         className={`w-1.5 h-1.5 rounded-full absolute top-1/2 start-1 -translate-y-1/2 ${
                           !isUnSelectedFinished ? "bg-green-500" : "bg-red-500"
                         }`}
-                      ></div>
+                      ></div> */}
                       <div>{item.date}</div>
                       {item.end_date && (
                         <div className="text-xs text-muted-foreground whitespace-nowrap mt-0.5">

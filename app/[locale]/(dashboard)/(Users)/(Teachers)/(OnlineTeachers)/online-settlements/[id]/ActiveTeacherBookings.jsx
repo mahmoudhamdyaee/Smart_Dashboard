@@ -6,7 +6,7 @@ import { useSettlementBookingsHook } from "../../hooks/useSettlementBookings";
 import TeacherBookingsTable from "../../components/TeacherBookingsTable";
 
 export default function ActiveTeacherBookings({ id }) {
-  const { loading, teacher, bookings, fetchBookings } =
+  const { loading, teacher, bookings, summary, fetchBookings } =
     useSettlementBookingsHook();
   const searchParams = useSearchParams();
   const month = searchParams.get("month");
@@ -21,6 +21,7 @@ export default function ActiveTeacherBookings({ id }) {
       loading={loading}
       teacher={teacher}
       bookings={bookings}
+      summary={summary}
       isArchive={false}
     />
   );

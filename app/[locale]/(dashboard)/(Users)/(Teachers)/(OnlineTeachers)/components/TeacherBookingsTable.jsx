@@ -8,6 +8,8 @@ import { format } from "date-fns";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { CircularProgress } from "@/components/ui/progress";
+import { Button } from "@/components/ui/button";
+import { X } from "lucide-react";
 import {
   Table,
   TableBody,
@@ -21,13 +23,13 @@ export default function TeacherBookingsTable({
   loading,
   teacher,
   bookings,
+  summary,
   isArchive = false,
 }) {
   const t = useTranslations();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const selectedMonth =
-    searchParams.get("month") || format(new Date(), "yyyy-MM");
+  const selectedMonth = searchParams.get("month") || "";
   const selectedType = searchParams.get("type") || "";
 
   const updateParams = (updates) => {
@@ -112,6 +114,69 @@ export default function TeacherBookingsTable({
         </Card>
       ) : null}
 
+      {/* Financial Summary */}
+      {summary && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {/* Total Price / Teaching Profit */}
+          <Card className="p-4 flex flex-col justify-between">
+            <span className="text-sm font-medium text-muted-foreground">
+              {t("settlements.totalPrice")}
+            </span>
+            <span className="text-2xl font-bold text-foreground mt-2">
+              {summary.total_price ?? summary.teaching_profit ?? 0}
+            </span>
+          </Card>
+
+          {/* Supervisor Profit (if supervisor or > 0) */}
+          {(Number(summary.supervisor_profit) > 0 || (summary.supervised_teachers && summary.supervised_teachers.length > 0)) && (
+            <Card className="p-4 flex flex-col justify-between">
+              <span className="text-sm font-medium text-muted-foreground">
+                {t("settlements.table.supervisorProfit") || t("settlements.supervisorProfit")}
+              </span>
+              <span className="text-2xl font-bold text-foreground mt-2">
+                {summary.supervisor_profit ?? 0}
+              </span>
+            </Card>
+          )}
+
+          {/* Grand Total Profit */}
+          {summary.grand_total_profit !== undefined && (
+            <Card className="p-4 flex flex-col justify-between">
+              <span className="text-sm font-medium text-muted-foreground">
+                {t("settlements.grandTotalProfit") || "الإجمالي الكلي"}
+              </span>
+              <span className="text-2xl font-bold text-foreground mt-2">
+                {summary.grand_total_profit ?? 0}
+              </span>
+            </Card>
+          )}
+
+          {/* Advance Paid */}
+          {summary.advance_paid !== undefined && (
+            <Card className="p-4 flex flex-col justify-between">
+              <span className="text-sm font-medium text-muted-foreground">
+                {t("settlements.table.advancePaid") || "السلفة"}
+              </span>
+              <span className="text-2xl font-bold text-destructive mt-2">
+                {summary.advance_paid ?? 0}
+              </span>
+            </Card>
+          )}
+
+          {/* Net Due */}
+          {summary.net_due !== undefined && (
+            <Card className="p-4 flex flex-col justify-between">
+              <span className="text-sm font-medium text-muted-foreground">
+                {t("settlements.table.netDue") || "الصافي المستحق"}
+              </span>
+              <span className="text-2xl font-bold text-green-600 mt-2">
+                {summary.net_due ?? 0}
+              </span>
+            </Card>
+          )}
+        </div>
+      )}
+
       {/* Bookings Card */}
       <Card>
         <div className="p-4 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -132,12 +197,25 @@ export default function TeacherBookingsTable({
                   onChange={(val) => updateParams({ type: val ? val.value : "" })}
                 />
               </div>
-              <Input
-                type="month"
-                value={selectedMonth}
-                onChange={(e) => updateParams({ month: e.target.value })}
-                className="w-auto min-w-[180px]"
-              />
+              <div className="relative flex items-center">
+                <Input
+                  type="month"
+                  value={selectedMonth}
+                  onChange={(e) => updateParams({ month: e.target.value })}
+                  className="w-auto min-w-[180px]"
+                />
+                {selectedMonth && (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="h-7 w-7 absolute end-1 text-muted-foreground hover:text-foreground"
+                    onClick={() => updateParams({ month: "" })}
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                )}
+              </div>
             </div>
           )}
         </div>

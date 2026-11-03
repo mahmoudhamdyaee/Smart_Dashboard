@@ -9,6 +9,7 @@ import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 import { CircularProgress } from "@/components/ui/progress";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { X } from "lucide-react";
 import Select from "react-select";
 // import { Calendar } from "@/components/ui/calendar";
 // import {
@@ -56,8 +57,7 @@ export default function SettlementsTable({
   const router = useRouter();
   const searchParams = useSearchParams();
   const urlSearch = searchParams.get("search") || "";
-  const selectedMonth =
-    searchParams.get("month") || format(new Date(), "yyyy-MM");
+  const selectedMonth = searchParams.get("month") || "";
   const selectedType = searchParams.get("type") || "";
 
   const [searchQuery, setSearchQuery] = useState(urlSearch);
@@ -237,12 +237,14 @@ export default function SettlementsTable({
                 <label className="text-sm font-medium mb-2 block">
                   {t("settlements.filters.month")}
                 </label>
-                <Input
-                  type="month"
-                  value={selectedMonth}
-                  onChange={(e) => updateParams({ month: e.target.value })}
-                  className="w-full min-w-[200px]"
-                />
+                <div className="relative flex items-center">
+                  <Input
+                    type="month"
+                    value={selectedMonth}
+                    onChange={(e) => updateParams({ month: e.target.value })}
+                    className="w-full min-w-[200px]"
+                  />
+                </div>
               </div>
             )}
 
@@ -472,7 +474,7 @@ export default function SettlementsTable({
                         `${
                           isArchive
                             ? `/${locale}/archived-settlements/${item.teacher_id}`
-                            : `/${locale}/online-settlements/${item.teacher_id}?month=${selectedMonth}`
+                            : `/${locale}/online-settlements/${item.teacher_id}${selectedMonth ? `?month=${selectedMonth}` : ""}`
                         }`,
                       )
                     }
@@ -670,9 +672,13 @@ export default function SettlementsTable({
           }}
           title={t("settlements.confirmTitle")}
           description={
-            settlementId === "all"
-              ? `${t("settlements.confirmMessageAll")} (${t("settlements.monthWarning", { month: selectedMonth })})`
-              : `${t("settlements.confirmMessage")} (${t("settlements.monthWarning", { month: selectedMonth })})`
+            selectedMonth
+              ? settlementId === "all"
+                ? `${t("settlements.confirmMessageAll")} (${t("settlements.monthWarning", { month: selectedMonth })})`
+                : `${t("settlements.confirmMessage")} (${t("settlements.monthWarning", { month: selectedMonth })})`
+              : settlementId === "all"
+                ? t("settlements.confirmMessageAll")
+                : t("settlements.confirmMessage")
           }
           cancelText={t("settlements.cancel")}
           actionText={t("settlements.confirm")}

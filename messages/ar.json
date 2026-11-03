@@ -4405,7 +4405,8 @@
       "gender": "الجنس",
       "male": "ذكر",
       "female": "أنثى"
-    }
+    },
+    "grandTotalProfit": "الإجمالي الكلي للأرباح"
   },
   "HomeTeachers": {
     "title": "مدرسي التدريس المنزلي",

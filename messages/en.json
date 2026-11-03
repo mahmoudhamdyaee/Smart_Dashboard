@@ -4398,7 +4398,8 @@
       "gender": "Gender",
       "male": "Male",
       "female": "Female"
-    }
+    },
+    "grandTotalProfit": "Grand Total Profit"
   },
   "HomeTeachers": {
     "title": "Home Tutoring Teachers",
