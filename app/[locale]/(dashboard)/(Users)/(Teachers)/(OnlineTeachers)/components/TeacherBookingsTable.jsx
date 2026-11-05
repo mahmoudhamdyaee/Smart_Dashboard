@@ -84,14 +84,14 @@ export default function TeacherBookingsTable({
                 {teacher.name || "---"}
               </span>
             </div>
-            <div>
+            {/* <div>
               <span className="font-semibold text-muted-foreground block mb-1">
                 {t("settlements.bookings.email")}
               </span>
               <span className="font-medium text-black dark:text-white">
                 {teacher.email || "---"}
               </span>
-            </div>
+            </div> */}
             <div>
               <span className="font-semibold text-muted-foreground block mb-1">
                 {t("Teachers.table.phone")}

@@ -183,7 +183,8 @@ export default function ShowOnlinePackageBooking({ params }) {
                 </span>
                 {currentData?.users?.map((user, i) => (
                   <span key={user.id}>
-                    {user.name} {i < currentData?.users?.length - 1 ? "-" : ""}
+                    {i > 0 && " - "}
+                    {user.name} ( {user.phone} )
                   </span>
                 ))}
               </div>
@@ -249,6 +250,10 @@ export default function ShowOnlinePackageBooking({ params }) {
                   </TableCell>
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.teacher || "---"}
+                    <br />
+                    <span className="text-xs text-muted-foreground">
+                      {item?.teacher_phone}
+                    </span>
                   </TableCell>
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.from_time}
@@ -319,17 +324,15 @@ export default function ShowOnlinePackageBooking({ params }) {
                               ? t(
                                   "OnlinePackageBookings.view.enableRecordingFirst",
                                 )
-                              : t(
-                                  "OnlinePackageBookings.view.recordVideoNote",
-                                )
+                              : t("OnlinePackageBookings.view.recordVideoNote")
                           }
                         />
                         <span className="text-xs text-muted-foreground whitespace-nowrap">
                           {!item.is_record
                             ? t("OnlinePackageBookings.view.recordingDisabled")
                             : item.record_video
-                            ? t("OnlinePackageBookings.view.videoAndAudio")
-                            : t("OnlinePackageBookings.view.audioOnly")}
+                              ? t("OnlinePackageBookings.view.videoAndAudio")
+                              : t("OnlinePackageBookings.view.audioOnly")}
                         </span>
                       </div>
                     </TableCell>
