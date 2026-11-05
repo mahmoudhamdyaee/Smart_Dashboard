@@ -63,7 +63,7 @@ export const useSettlementTeacherHook = () => {
       if (res.ok) {
         setSettlements(result.data);
         setPagination(result.meta);
-        setSettlementOptions(result.options);
+        setSettlementOptions({ ...(result.options || {}), elementary: result.elementary || result.options?.elementary, middle: result.middle || result.options?.middle, high: result.high || result.options?.high });
       }
     } catch (err) {
       console.error("Settlement fetch failed:", err);

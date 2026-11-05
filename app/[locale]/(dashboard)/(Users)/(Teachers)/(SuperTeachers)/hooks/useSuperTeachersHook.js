@@ -191,6 +191,9 @@ export const useSuperTeachersHook = () => {
       values["gender"]?.value ?? values["gender"] ?? "",
     );
     formData.append("type", "recorded_course");
+    if (values["payment_link"]) {
+      formData.append("payment_link", values["payment_link"]);
+    }
 
     // course_ids
     if (values["course_ids"]) {
@@ -266,6 +269,7 @@ export const useSuperTeachersHook = () => {
       values["gender"]?.value ?? values["gender"] ?? "",
     );
     formData.append("type", "recorded_course");
+    formData.append("payment_link", values["payment_link"] ?? "");
 
     // course_ids
     if (values["course_ids"]) {

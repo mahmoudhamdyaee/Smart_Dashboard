@@ -256,11 +256,8 @@ export default function OnlineSettlementsPage({ hook, session }) {
                 {calculatedAcademyAccount}
               </span>
             </p> */}
-              <p className="text-2xl font-medium text-black/90 dark:text-white">
-              {t("settlements.totalPrice")}:{" "}
-              <span>
-                {calculatedTotalPrice}
-              </span>
+            <p className="text-2xl font-medium text-black/90 dark:text-white">
+              {t("settlements.totalPrice")}: <span>{calculatedTotalPrice}</span>
             </p>
           </div>
         </div>
@@ -487,6 +484,13 @@ export default function OnlineSettlementsPage({ hook, session }) {
                     // className={
                     //   isUnSelectedFinished ? "bg-muted/40 opacity-75" : ""
                     // }
+                    className={item.booking_id ? "cursor-pointer" : ""}
+                    onClick={() =>
+                      item.booking_id &&
+                      router.push(
+                        `/${locale}/show-online-packages-bookings/${item.booking_id}`,
+                      )
+                    }
                   >
                     {/* <TableCell className="text-center">
                       {!item.is_finished && (
@@ -525,7 +529,8 @@ export default function OnlineSettlementsPage({ hook, session }) {
                           size="sm"
                           variant="outline"
                           className="h-8 px-3 text-xs"
-                          onClick={() => {
+                          onClick={(e) => {
+                            e.stopPropagation();
                             setItemToSettle(item);
                             setSingleItemOpen(true);
                           }}

@@ -243,6 +243,13 @@ export const useOnlineTeachersHook = () => {
     formData.append("phone", values["phone"] ?? "");
     formData.append("years_of_experience", values["years_of_experience"] ?? "");
     formData.append("type", "online_course");
+    if (values["payment_link"]) {
+      formData.append("payment_link", values["payment_link"]);
+    }
+    const genderVal = values["gender"]?.value ?? values["gender"] ?? "";
+    if (genderVal) {
+      formData.append("gender", genderVal);
+    }
 
     /*
     // course_ids (old payload format commented out)
@@ -354,6 +361,11 @@ export const useOnlineTeachersHook = () => {
     formData.append("years_of_experience", values["years_of_experience"] ?? "");
     formData.append("phone", values["phone"] ?? "");
     formData.append("type", "online_course");
+    formData.append("payment_link", values["payment_link"] ?? "");
+    const genderVal = values["gender"]?.value ?? values["gender"] ?? "";
+    if (genderVal) {
+      formData.append("gender", genderVal);
+    }
 
     /*
     // course_ids (old payload format commented out)
@@ -528,9 +540,13 @@ export const useOnlineTeachersHook = () => {
       if (res.ok) {
         setSettlements(result.data || []);
         setSettlementsPagination(result.meta || {});
-        setSettlementOptions(
-          result.options?.salary || { percentage_55: 0, percentage_45: 0 },
-        );
+        setSettlementOptions({
+          ...(result.options?.salary || { percentage_55: 0, percentage_45: 0 }),
+          ...(result.options || {}),
+          elementary: result.elementary || result.options?.elementary,
+          middle: result.middle || result.options?.middle,
+          high: result.high || result.options?.high,
+        });
         setTeachersList(result.options?.teachers_list || []);
       }
     } catch (err) {

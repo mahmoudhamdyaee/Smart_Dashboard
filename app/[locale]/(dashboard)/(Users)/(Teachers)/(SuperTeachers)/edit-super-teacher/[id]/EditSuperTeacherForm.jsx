@@ -148,6 +148,7 @@ export default function EditSuperTeacherForm() {
         email: currentData.email,
         password: currentData.password,
         phone: currentData.phone,
+        payment_link: currentData.payment_link || "",
         bio_en: currentData.bio_en,
         bio_ar: currentData.bio_ar,
         description_en: currentData.description_en,
@@ -330,6 +331,19 @@ export default function EditSuperTeacherForm() {
               {t("SuperTeachers.form.formErrors.phoneRequired")}
             </Label>
           )}
+        </div>
+
+        {/* payment_link */}
+        <div className="col-span-2 flex flex-col gap-2">
+          <Label htmlFor="payment_link">
+            {t("onlineTeacher.paymentLink")}
+          </Label>
+          <Input
+            type="text"
+            placeholder={t("onlineTeacher.paymentLinkPlaceholder")}
+            id="payment_link"
+            {...register("payment_link")}
+          />
         </div>
 
         {/* Bio En */}

@@ -72,6 +72,12 @@ export const menusConfig = {
         title: "Content",
         icon: Note,
         child: [
+          // {
+          //   title: "RecordedAnalytics",
+          //   href: "/recorded-courses-analytics",
+          //   icon: ChartArea,
+          //   permission: permissions.courses.view,
+          // },
           {
             title: "StudentsCourse",
             href: "/show-all-users/recorded",
@@ -356,6 +362,12 @@ export const menusConfig = {
             icon: ChartBar,
             permission: permissions.teachersStat.view,
           },
+          // {
+          //   title: "OnlineAnalytics",
+          //   href: "/online-courses-analytics",
+          //   icon: ChartArea,
+          //   permission: permissions.onlineCourses.view,
+          // },
         ],
       },
       {

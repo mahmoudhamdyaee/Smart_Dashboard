@@ -1,4 +1,4 @@
-'use client';
+"use client";
 import {
   Table,
   TableBody,
@@ -6,10 +6,10 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table';
-import { Icon } from '@iconify/react';
-import { Button } from '@/components/ui/button';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+} from "@/components/ui/table";
+import { Icon } from "@iconify/react";
+import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,17 +17,17 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { Card } from '@/components/ui/card';
-import { CircularProgress } from '@/components/ui/progress';
-import { useTranslations } from 'next-intl';
-import { useRouter } from 'next/navigation';
-import { ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
-import { useState, useEffect } from 'react';
+} from "@/components/ui/dropdown-menu";
+import { Card } from "@/components/ui/card";
+import { CircularProgress } from "@/components/ui/progress";
+import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { useState, useEffect } from "react";
 
-import DeleteConfirmationDialog from '@/components/delete-confirmation-dialog';
-import ClearTeacherBalanceDialog from './ClearTeacherBalanceDialog';
+import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
+import ClearTeacherBalanceDialog from "./ClearTeacherBalanceDialog";
 import Can, { useCan } from "@/components/auth/Can";
 import { permissions } from "@/src/permissions/permissions";
 
@@ -46,8 +46,8 @@ export default function TeachersTable({ superTeacherHook }) {
     clearSingleTeacherBalance,
     clearAllRecordedBalances,
   } = superTeacherHook;
-  const [searchQuery, setSearchQuery] = useState('');
-  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [deletedData, setDeletedData] = useState(null);
 
@@ -57,22 +57,24 @@ export default function TeachersTable({ superTeacherHook }) {
   const [isClearAllOpen, setIsClearAllOpen] = useState(false);
 
   const t = useTranslations();
-  const locale = t('locale');
+  const locale = t("locale");
   const columns = [
-    { key: 'Image', label: t('Teachers.table.image') },
-    { key: 'Name', label: t('Teachers.table.name') },
-    { key: 'phone', label: t('Teachers.table.phone') },
-    { key: 'Courses', label: t('Teachers.table.courses') },
-    { key: 'Bio', label: t('Teachers.table.bio') },
-    { key: 'Experience', label: t('Teachers.table.experience') },
-    { key: 'Password', label: t('Teachers.table.password') },
+    { key: "Image", label: t("Teachers.table.image") },
+    { key: "Name", label: t("Teachers.table.name") },
+    { key: "phone", label: t("Teachers.table.phone") },
+    { key: "Courses", label: t("Teachers.table.courses") },
+    { key: "Bio", label: t("Teachers.table.bio") },
+    { key: "Experience", label: t("Teachers.table.experience") },
+    { key: "Password", label: t("Teachers.table.password") },
+    { key: "coursesBalance", label: t("Teachers.table.coursesBalance") },
+    { key: "notesBalance", label: t("Teachers.table.notesBalance") },
     canAny([
       permissions.teachersRecorded.view,
       permissions.teachersRecorded.update,
       permissions.teachersSettlement.clearBalance,
       permissions.teachersRecorded.delete,
       permissions.teachersOnline.impersonate,
-    ]) && { key: 'Action', label: t('Teachers.table.action') },
+    ]) && { key: "Action", label: t("Teachers.table.action") },
   ].filter(Boolean);
 
   const handleDeleteConfirmed = async (id) => {
@@ -83,7 +85,10 @@ export default function TeachersTable({ superTeacherHook }) {
 
   const handleClearSingleConfirmed = async (password) => {
     if (clearSingleTeacherBalance && clearSingleData?.id) {
-      const result = await clearSingleTeacherBalance(clearSingleData.id, password);
+      const result = await clearSingleTeacherBalance(
+        clearSingleData.id,
+        password,
+      );
       return result;
     }
   };
@@ -105,7 +110,7 @@ export default function TeachersTable({ superTeacherHook }) {
 
   // reset page to 1 on search
   useEffect(() => {
-    if (debouncedSearch !== '') {
+    if (debouncedSearch !== "") {
       setPage(1);
     }
   }, [debouncedSearch, setPage]);
@@ -131,14 +136,14 @@ export default function TeachersTable({ superTeacherHook }) {
 
       <Card>
         {/*  Search Input */}
-        <div className='p-4'>
+        <div className="p-4">
           <input
-            dir='rtl'
-            type='text'
+            dir="rtl"
+            type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={t('SuperTeachers.searchPlaceholder')}
-            className='w-full p-2 border rounded outline-none'
+            placeholder={t("SuperTeachers.searchPlaceholder")}
+            className="w-full p-2 border rounded outline-none"
           />
         </div>
         <Table>
@@ -152,14 +157,14 @@ export default function TeachersTable({ superTeacherHook }) {
           <TableBody>
             {loading ? (
               <TableRow>
-                <TableCell colSpan={columns.length} className='text-center'>
-                  <div className='flex justify-center items-center h-[277px]'>
+                <TableCell colSpan={columns.length} className="text-center">
+                  <div className="flex justify-center items-center h-[277px]">
                     <CircularProgress
-                      value='50'
-                      color='primary'
+                      value="50"
+                      color="primary"
                       loading
-                      size='xs'
-                      className='w-8 h-8'
+                      size="xs"
+                      className="w-8 h-8"
                     />
                   </div>
                 </TableCell>
@@ -170,51 +175,54 @@ export default function TeachersTable({ superTeacherHook }) {
                   <TableCell>
                     <Avatar>
                       <AvatarImage
-                        src={item.image || '/images/placeholder.jpg'}
+                        src={item.image || "/images/placeholder.jpg"}
                       />
                       <AvatarFallback>NA</AvatarFallback>
                     </Avatar>
                   </TableCell>
-                  <TableCell className='font-medium'>{item.name}</TableCell>
-                  <TableCell className='font-medium'>{item.phone}</TableCell>
+                  <TableCell className="font-medium">{item.name}</TableCell>
+                  <TableCell className="font-medium">{item.phone}</TableCell>
                   <TableCell>
                     {item.courses && item.courses.length > 0 ? (
                       item.courses.map((course, index) => (
-                        <div key={index} className='mb-2'>
+                        <div key={index} className="mb-2">
                           <strong>{course.course_name}</strong>
-                          <ul className='list-disc pl-4'>
+                          <ul className="list-disc pl-4">
                             {course.grades && course.grades.length > 0 ? (
                               course.grades.map((grade) => (
                                 <li key={grade.id}>{grade.grade}</li>
                               ))
                             ) : (
-                              <li>{t('Teachers.table.noGrades')}</li>
+                              <li>{t("Teachers.table.noGrades")}</li>
                             )}
                           </ul>
                         </div>
                       ))
                     ) : (
-                      <span>{t('Teachers.table.noCourses')}</span>
+                      <span>{t("Teachers.table.noCourses")}</span>
                     )}
                   </TableCell>
 
-                  <TableCell style={{ maxWidth: '300px' }}>
+                  <TableCell style={{ maxWidth: "300px" }}>
                     <div
                       style={{
-                        display: '-webkit-box',
-                        WebkitLineClamp: '2',
-                        WebkitBoxOrient: 'vertical',
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
+                        display: "-webkit-box",
+                        WebkitLineClamp: "2",
+                        WebkitBoxOrient: "vertical",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
                       }}
                     >
                       {item.bio_ar}
                     </div>
                   </TableCell>
                   <TableCell>{`${item.years_of_experience} ${t(
-                    'Teachers.table.years'
+                    "Teachers.table.years",
                   )}`}</TableCell>
-                  <TableCell className='font-medium'>{item.password}</TableCell>
+                  <TableCell className="font-medium">{item.password}</TableCell>
+                  <TableCell className="font-medium">{item.courses_balance}</TableCell>
+                  <TableCell className="font-medium">{item.notes_balance}</TableCell>
+
                   <Can
                     any={[
                       permissions.teachersRecorded.view,
@@ -224,104 +232,118 @@ export default function TeachersTable({ superTeacherHook }) {
                       permissions.teachersOnline.impersonate,
                     ]}
                   >
-                    <TableCell className='ltr:pr-5 rtl:pl-5'>
+                    <TableCell className="ltr:pr-5 rtl:pl-5">
                       {deletingId === item.id ? (
                         <div>
                           <CircularProgress
-                            value='50'
-                            color='primary'
+                            value="50"
+                            color="primary"
                             loading
-                            size='xs'
-                            className='w-8 h-8'
+                            size="xs"
+                            className="w-8 h-8"
                           />
                         </div>
                       ) : (
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
                             <Button
-                              size='icon'
-                              color='secondary'
-                              className='h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground'
+                              size="icon"
+                              color="secondary"
+                              className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
                             >
                               <Icon
-                                icon='heroicons:ellipsis-horizontal'
-                                className='h-6 w-6'
+                                icon="heroicons:ellipsis-horizontal"
+                                className="h-6 w-6"
                               />
                             </Button>
                           </DropdownMenuTrigger>
-                          <DropdownMenuContent align='end' avoidCollisions>
+                          <DropdownMenuContent align="end" avoidCollisions>
                             <DropdownMenuLabel>
-                              {t('Teachers.table.ActionCenter.title')}
+                              {t("Teachers.table.ActionCenter.title")}
                             </DropdownMenuLabel>
                             <DropdownMenuSeparator />
                             <Can permission={permissions.teachersRecorded.view}>
                               <DropdownMenuItem
-                                className='cursor-pointer'
+                                className="cursor-pointer"
                                 onClick={() =>
                                   router.push(`show-super-teachers/${item.id}`)
                                 }
                               >
                                 <Icon
-                                  icon='heroicons:eye'
-                                  className='h-4 w-4 mx-2'
+                                  icon="heroicons:eye"
+                                  className="h-4 w-4 mx-2"
                                 />
-                                {t('Teachers.table.ActionCenter.show')}
+                                {t("Teachers.table.ActionCenter.show")}
                               </DropdownMenuItem>
                             </Can>
-                            <Can permission={permissions.teachersRecorded.update}>
+                            <Can
+                              permission={permissions.teachersRecorded.update}
+                            >
                               <DropdownMenuItem
-                                className='cursor-pointer'
+                                className="cursor-pointer"
                                 onClick={() =>
                                   router.push(`edit-super-teacher/${item.id}`)
                                 }
                               >
                                 <Icon
-                                  icon='heroicons:pencil'
-                                  className='h-4 w-4 mx-2'
+                                  icon="heroicons:pencil"
+                                  className="h-4 w-4 mx-2"
                                 />
-                                {t('Teachers.table.ActionCenter.edit')}
+                                {t("Teachers.table.ActionCenter.edit")}
                               </DropdownMenuItem>
                             </Can>
-                            <Can permission={permissions.teachersSettlement.clearBalance}>
+                            <Can
+                              permission={
+                                permissions.teachersSettlement.clearBalance
+                              }
+                            >
                               <DropdownMenuItem
-                                className='cursor-pointer'
+                                className="cursor-pointer"
                                 onClick={() => {
                                   setClearSingleData(item);
                                   setIsClearSingleOpen(true);
                                 }}
                               >
                                 <Icon
-                                  icon='heroicons:arrow-path'
-                                  className='h-4 w-4 mx-2'
+                                  icon="heroicons:arrow-path"
+                                  className="h-4 w-4 mx-2"
                                 />
-                                {t('Teachers.table.ActionCenter.clearBalance')}
+                                {t("Teachers.table.ActionCenter.clearBalance")}
                               </DropdownMenuItem>
                             </Can>
-                            <Can permission={permissions.teachersRecorded.delete}>
+                            <Can
+                              permission={permissions.teachersRecorded.delete}
+                            >
                               <DropdownMenuItem
-                                className='cursor-pointer'
+                                className="cursor-pointer"
                                 onClick={() => {
                                   setDeletedData(item);
                                   setIsDeleteDialogOpen(true);
                                 }}
                               >
                                 <Icon
-                                  icon='heroicons:trash'
-                                  className='h-4 w-4 mx-2'
+                                  icon="heroicons:trash"
+                                  className="h-4 w-4 mx-2"
                                 />
-                                {t('Teachers.table.ActionCenter.delete')}
+                                {t("Teachers.table.ActionCenter.delete")}
                               </DropdownMenuItem>
                             </Can>
-                            <Can permission={permissions.teachersOnline.impersonate}>
+                            <Can
+                              permission={
+                                permissions.teachersOnline.impersonate
+                              }
+                            >
                               <DropdownMenuItem
-                                className='cursor-pointer'
-                                onClick={() => loginAsTeacher(item.phone,item.password)}
+                                className="cursor-pointer"
+                                onClick={() =>
+                                  loginAsTeacher(item.phone, item.password)
+                                }
                               >
                                 <Icon
-                                  icon='streamline-freehand:login-logout-key'
-                                  className='h-4 w-4 mx-2'
+                                  icon="streamline-freehand:login-logout-key"
+                                  className="h-4 w-4 mx-2"
                                 />
-                                {t('Teachers.loginAsTeacher')}
+                                {t("Teachers.loginAsTeacher")}
                               </DropdownMenuItem>
                             </Can>
                           </DropdownMenuContent>
@@ -345,9 +367,15 @@ export default function TeachersTable({ superTeacherHook }) {
         }}
         onConfirm={() => handleDeleteConfirmed(deletedData?.id)}
         title={t("SuperTeachers.DeleteConfirmationDialog.title")}
-        description={t("SuperTeachers.DeleteConfirmationDialog.description", { name: deletedData?.name })}
-        cancelText={t("SuperTeachers.DeleteConfirmationDialog.cancelButtonText")}
-        actionText={t("SuperTeachers.DeleteConfirmationDialog.confirmButtonText")}
+        description={t("SuperTeachers.DeleteConfirmationDialog.description", {
+          name: deletedData?.name,
+        })}
+        cancelText={t(
+          "SuperTeachers.DeleteConfirmationDialog.cancelButtonText",
+        )}
+        actionText={t(
+          "SuperTeachers.DeleteConfirmationDialog.confirmButtonText",
+        )}
         loadingText={t("SuperTeachers.DeleteConfirmationDialog.loadingText")}
         defaultToast={false}
         dir={locale === "ar" ? "rtl" : "ltr"}

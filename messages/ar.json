@@ -204,7 +204,9 @@
     "AddRole": "إضافة دور",
     "PlatformSettings": "إعدادات المنصة",
     "Settings": "الإعدادات",
-    "menu": "القائمة"
+    "menu": "القائمة",
+    "OnlineAnalytics": "إحصائيات وساعات الاونلاين",
+    "RecordedAnalytics": "إحصائيات وتفاعل المسجل"
   },
   "OnlinePackage": {
     "weekDay": "يوم الاسبوع",
@@ -969,7 +971,8 @@
       "ActionCenter": {
         "title": "مركز الإجراءات",
         "edit": "تعديل",
-        "delete": "حذف"
+        "delete": "حذف",
+        "enterLesson": "الدخول للدرس"
       }
     },
     "lateReplies": {
@@ -2828,7 +2831,9 @@
         "show": "عرض التفاصيل",
         "clearBalance": "تصفير الرصيد",
         "delete": "حذف"
-      }
+      },
+      "coursesBalance": "رصيد الكورسات",
+      "notesBalance": "رصيد المذكرات"
     },
     "types": {
       "online_course": "مادة عبر الإنترنت",
@@ -3173,7 +3178,11 @@
       "cancelButtonText": "إلغاء",
       "confirmButtonText": "حذف",
       "loadingText": "جاري الحذف ..."
-    }
+    },
+    "paymentLink": "رابط الدفع",
+    "paymentLinkPlaceholder": "أدخل رابط الدفع",
+    "gender": "النوع",
+    "genderRequired": "النوع مطلوب"
   },
   "Students": {
     "subscribe": {
@@ -4326,6 +4335,7 @@
     "platformAccount": "حساب المنصة ",
     "academyAccount": "حساب معهد اسكندرية ",
     "totalPrice": "الاجمالى",
+    "teacher_profit":"ربح التدريس",
     "title": "تسويات المعلمين ",
     "settleAll": "تسوية جميع الحسابات",
     "confirmTitle": "تأكيد التسوية",
@@ -4372,11 +4382,21 @@
       "total": "السعر الإجمالي",
       "price": "السعر",
       "teachingProfit": "ربح التدريس",
-      "supervisorProfit": "الإشراف",
+      "supervisorProfit": "ارباح الإشراف",
       "totalDue": "المستحق الكلي",
       "advancePaid": "السلفة",
-      "netDue": "الصافي",
-      "addAdvance": "سلفة"
+      "netDue": "صافي المستحق",
+      "addAdvance": "سلفة",
+      "paymentLink": "رابط الدفع",
+      "executedSessions": "الحصص المنفذة",
+      "futureSessions": "الحصص المستقبلية",
+      "viewSessions": "عرض الحصص",
+      "session": "الحصة",
+      "packageDetails": "تفاصيل حصص الباقة",
+      "noExecutedSessions": "لا توجد حصص منفذة",
+      "noFutureSessions": "لا توجد حصص مستقبلية",
+      "executedStatus": "منفذة",
+      "futureStatus": "مستقبلية"
     },
     "advances": {
       "title": "إضافة سلفة للمدرس",
@@ -4406,7 +4426,11 @@
       "male": "ذكر",
       "female": "أنثى"
     },
-    "grandTotalProfit": "الإجمالي الكلي للأرباح"
+    "grandTotalProfit": "الإجمالي المستحق",
+    "singleBookingsTitle": "جدول الحجوزات الفردية",
+    "packageBookingsTitle": "جدول الباقات",
+    "supervisedBookingsTitle": "جدول الإشراف",
+    "noBookings": "لا توجد حجوزات"
   },
   "HomeTeachers": {
     "title": "مدرسي التدريس المنزلي",

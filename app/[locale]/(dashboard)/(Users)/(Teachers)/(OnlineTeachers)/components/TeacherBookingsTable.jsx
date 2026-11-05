@@ -1,15 +1,13 @@
 "use client";
 
-import Select from "react-select";
-
+import { useState } from "react";
+// import Select from "react-select";
 import { useTranslations } from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
-import { format } from "date-fns";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { CircularProgress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
-import { X } from "lucide-react";
 import {
   Table,
   TableBody,
@@ -18,19 +16,20 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import PackageSessionsModal from "./PackageSessionsModal";
 
 export default function TeacherBookingsTable({
   loading,
-  teacher,
-  bookings,
-  summary,
+  data,
   isArchive = false,
 }) {
   const t = useTranslations();
   const router = useRouter();
   const searchParams = useSearchParams();
   const selectedMonth = searchParams.get("month") || "";
-  const selectedType = searchParams.get("type") || "";
+  // const selectedType = searchParams.get("type") || "";
+
+  const [activePackageModal, setActivePackageModal] = useState(null);
 
   const updateParams = (updates) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -40,28 +39,35 @@ export default function TeacherBookingsTable({
     });
     router.replace(`?${params.toString()}`, { scroll: false });
   };
+  const teacher = data?.teacher || {};
+  const singleBookings = data?.single_bookings || [];
+  const packageBookings = data?.package_bookings || [];
+  const supervisedBookings = data?.supervised_bookings || [];
+  const bookings = data?.bookings || [];
+  const stages = data?.stages || {};
 
-  const isBookingPassed = (item) => {
-    if (item?.is_passed !== undefined) return Boolean(item.is_passed);
-    if (item?.status === 'completed' || item?.status === 'finished') return true;
-    if (!item?.date && !item?.date_value) return false;
+  // const typeOptions = [
+  //   { value: "", label: t("settlements.filters.allTypes") },
+  //   { value: "booking", label: t("settlements.filters.booking") },
+  //   { value: "package", label: t("settlements.filters.package") },
+  // ];
 
-    try {
-      const rawDate = item.date_value || item.date;
-      const rawTime = item.end_time || item.start_time || item.time || "23:59";
-      const dateObj = new Date(`${rawDate} ${rawTime}`);
-      return !isNaN(dateObj.getTime()) && dateObj < new Date();
-    } catch {
-      return false;
-    }
+  // Stage profits data
+  const elementary = {
+    name: stages?.elementary?.name || t("settlements.table.elementary"),
+    hours: stages?.elementary?.hours ?? 0,
+    profit: stages?.elementary?.profit ?? 0,
   };
-
-
-  const typeOptions = [
-    { value: "", label: t("settlements.filters.allTypes") },
-    { value: "booking", label: t("settlements.filters.booking") },
-    { value: "package", label: t("settlements.filters.package") },
-  ];
+  const middle = {
+    name: stages?.middle?.name || t("settlements.table.middle"),
+    hours: stages?.middle?.hours ?? 0,
+    profit: stages?.middle?.profit ?? 0,
+  };
+  const high = {
+    name: stages?.high?.name || t("settlements.table.high"),
+    hours: stages?.high?.hours ?? 0,
+    profit: stages?.high?.profit ?? 0,
+  };
 
   return (
     <section className="py-6 space-y-6">
@@ -84,14 +90,32 @@ export default function TeacherBookingsTable({
                 {teacher.name || "---"}
               </span>
             </div>
-            <div>
-              <span className="font-semibold text-muted-foreground block mb-1">
-                {t("settlements.bookings.email")}
-              </span>
-              <span className="font-medium text-black dark:text-white">
-                {teacher.email || "---"}
-              </span>
-            </div>
+            {teacher.payment_link && (
+              <div>
+                <span className="font-semibold text-muted-foreground block mb-1">
+                  {t("settlements.table.paymentLink")}
+                </span>
+                {/^https?:\/\//i.test(teacher.payment_link) ||
+                /^[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(teacher.payment_link) ? (
+                  <a
+                    href={
+                      /^https?:\/\//i.test(teacher.payment_link)
+                        ? teacher.payment_link
+                        : `https://${teacher.payment_link}`
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium hover:underline inline-flex items-center gap-1 break-all"
+                  >
+                    <span>{teacher.payment_link}</span>
+                  </a>
+                ) : (
+                  <span className="font-medium text-black dark:text-white">
+                    {teacher.payment_link}
+                  </span>
+                )}
+              </div>
+            )}
             <div>
               <span className="font-semibold text-muted-foreground block mb-1">
                 {t("Teachers.table.phone")}
@@ -115,88 +139,129 @@ export default function TeacherBookingsTable({
       ) : null}
 
       {/* Financial Summary */}
-      {summary && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {/* Total Price / Teaching Profit */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Total Price / Teaching Profit */}
+        <Card className="p-4 flex flex-col justify-between">
+          <span className="text-sm font-medium text-muted-foreground">
+            {t("settlements.teacher_profit")}
+          </span>
+          <span className="text-2xl font-bold text-foreground mt-2">
+            {data?.teaching_profit}
+          </span>
+        </Card>
+
+        {/* Supervisor Profit (if supervisor or > 0) */}
+        {(Number(data?.supervisor_profit) > 0 ||
+          (data?.supervised_teachers && data?.supervised_teachers.length > 0) ||
+          supervisedBookings.length > 0) && (
           <Card className="p-4 flex flex-col justify-between">
             <span className="text-sm font-medium text-muted-foreground">
-              {t("settlements.totalPrice")}
+              {t("settlements.table.supervisorProfit")}
             </span>
             <span className="text-2xl font-bold text-foreground mt-2">
-              {summary.total_price ?? summary.teaching_profit ?? 0}
+              {data?.supervisor_profit}
             </span>
           </Card>
+        )}
 
-          {/* Supervisor Profit (if supervisor or > 0) */}
-          {(Number(summary.supervisor_profit) > 0 || (summary.supervised_teachers && summary.supervised_teachers.length > 0)) && (
-            <Card className="p-4 flex flex-col justify-between">
-              <span className="text-sm font-medium text-muted-foreground">
-                {t("settlements.table.supervisorProfit") || t("settlements.supervisorProfit")}
-              </span>
-              <span className="text-2xl font-bold text-foreground mt-2">
-                {summary.supervisor_profit ?? 0}
-              </span>
-            </Card>
-          )}
+        {/* Grand Total Profit */}
+        {data?.grand_total_profit !== undefined && (
+          <Card className="p-4 flex flex-col justify-between">
+            <span className="text-sm font-medium text-muted-foreground">
+              {t("settlements.grandTotalProfit")}
+            </span>
+            <span className="text-2xl font-bold text-foreground mt-2">
+              {data.grand_total_profit ?? 0}
+            </span>
+          </Card>
+        )}
 
-          {/* Grand Total Profit */}
-          {summary.grand_total_profit !== undefined && (
-            <Card className="p-4 flex flex-col justify-between">
-              <span className="text-sm font-medium text-muted-foreground">
-                {t("settlements.grandTotalProfit") || "الإجمالي الكلي"}
-              </span>
-              <span className="text-2xl font-bold text-foreground mt-2">
-                {summary.grand_total_profit ?? 0}
-              </span>
-            </Card>
-          )}
+        {/* Advance Paid */}
+        {data?.advance_paid !== undefined && (
+          <Card className="p-4 flex flex-col justify-between">
+            <span className="text-sm font-medium text-muted-foreground">
+              {t("settlements.table.advancePaid")}
+            </span>
+            <span className="text-2xl font-bold text-destructive mt-2">
+              {data.advance_paid ?? 0}
+            </span>
+          </Card>
+        )}
 
-          {/* Advance Paid */}
-          {summary.advance_paid !== undefined && (
-            <Card className="p-4 flex flex-col justify-between">
-              <span className="text-sm font-medium text-muted-foreground">
-                {t("settlements.table.advancePaid") || "السلفة"}
-              </span>
-              <span className="text-2xl font-bold text-destructive mt-2">
-                {summary.advance_paid ?? 0}
-              </span>
-            </Card>
-          )}
+        {/* Net Due */}
+        {data?.net_due !== undefined && (
+          <Card className="p-4 flex flex-col justify-between">
+            <span className="text-sm font-medium text-muted-foreground">
+              {t("settlements.table.netDue")}
+            </span>
+            <span className="text-2xl font-bold text-green-600 mt-2">
+              {data.net_due ?? 0}
+            </span>
+          </Card>
+        )}
+      </div>
 
-          {/* Net Due */}
-          {summary.net_due !== undefined && (
-            <Card className="p-4 flex flex-col justify-between">
-              <span className="text-sm font-medium text-muted-foreground">
-                {t("settlements.table.netDue") || "الصافي المستحق"}
-              </span>
-              <span className="text-2xl font-bold text-green-600 mt-2">
-                {summary.net_due ?? 0}
-              </span>
-            </Card>
-          )}
+      {/* Stage Profits Summary (أرباح المراحل الدراسية) */}
+      {stages && (
+        <div className="flex flex-wrap items-center justify-around gap-4 py-3 rounded-lg border border-default-200 dark:border-default-800 bg-default-50/60 dark:bg-default-900/30 text-sm">
+          <div className="flex items-center gap-2">
+            <span className="font-medium text-muted-foreground">
+              {elementary.name}:
+            </span>
+            <span className="font-bold text-foreground text-base">
+              {elementary.profit}
+            </span>
+          </div>
+
+          <div className="hidden sm:block h-4 w-px bg-default-200 dark:bg-default-700" />
+
+          <div className="flex items-center gap-2">
+            <span className="font-medium text-muted-foreground">
+              {middle.name}:
+            </span>
+            <span className="font-bold text-foreground text-base">
+              {middle.profit}
+            </span>
+          </div>
+
+          <div className="hidden sm:block h-4 w-px bg-default-200 dark:bg-default-700" />
+
+          <div className="flex items-center gap-2">
+            <span className="font-medium text-muted-foreground">
+              {high.name}:
+            </span>
+            <span className="font-bold text-foreground text-base">
+              {high.profit}
+            </span>
+          </div>
         </div>
       )}
 
-      {/* Bookings Card */}
-      <Card>
-        <div className="p-4 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <h3 className="text-xl font-medium text-default-800">
-            {t("settlements.bookings.title")}
-          </h3>
+      {/* ================== الجدول الأول: جدول الحجوزات الفردية ================== */}
+      {!isArchive && (
+        <Card>
+          <div className="p-4 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <h3 className="text-xl font-medium text-default-800">
+              {t("settlements.singleBookingsTitle")}
+            </h3>
 
-          {!isArchive && (
             <div className="flex flex-wrap items-center gap-2">
-              <div className="w-44">
-                <Select
-                  name="type"
-                  className="react-select"
-                  classNamePrefix="select"
-                  placeholder={t("settlements.filters.settlementType")}
-                  options={typeOptions}
-                  value={typeOptions.find((opt) => opt.value === selectedType) || typeOptions[0]}
-                  onChange={(val) => updateParams({ type: val ? val.value : "" })}
-                />
-              </div>
+              {/* <div className="w-44">
+                  <Select
+                    name="type"
+                    className="react-select"
+                    classNamePrefix="select"
+                    placeholder={t("settlements.filters.settlementType")}
+                    options={typeOptions}
+                    value={
+                      typeOptions.find((opt) => opt.value === selectedType) ||
+                      typeOptions[0]
+                    }
+                    onChange={(val) =>
+                      updateParams({ type: val ? val.value : "" })
+                    }
+                  />
+                </div> */}
               <div className="relative flex items-center">
                 <Input
                   type="month"
@@ -204,80 +269,320 @@ export default function TeacherBookingsTable({
                   onChange={(e) => updateParams({ month: e.target.value })}
                   className="w-auto min-w-[180px]"
                 />
-                {selectedMonth && (
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    className="h-7 w-7 absolute end-1 text-muted-foreground hover:text-foreground"
-                    onClick={() => updateParams({ month: "" })}
-                  >
-                    <X className="h-4 w-4" />
-                  </Button>
-                )}
               </div>
             </div>
-          )}
-        </div>
+          </div>
 
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>{t("settlements.table.date")}</TableHead>
-              <TableHead>{t("settlements.table.hours")}</TableHead>
-              <TableHead>{t("settlements.table.grade")}</TableHead>
-              <TableHead>{t("settlements.table.course")}</TableHead>
-              <TableHead>{t("settlements.table.type")}</TableHead>
-              <TableHead>{t("settlements.table.userName")}</TableHead>
-              <TableHead>{t("settlements.table.salary")}</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {loading ? (
+          <Table>
+            <TableHeader>
               <TableRow>
-                <TableCell colSpan={8} className="text-center h-[200px]">
-                  <CircularProgress
-                    loading
-                    size="xs"
-                    className="w-6 h-6 mx-auto"
-                  />
-                </TableCell>
+                <TableHead>{t("settlements.table.userName")}</TableHead>
+                <TableHead>{t("Teachers.table.phone")}</TableHead>
+                <TableHead>{t("settlements.table.date")}</TableHead>
+                <TableHead>{t("settlements.table.time")}</TableHead>
+                <TableHead>{t("settlements.table.hours")}</TableHead>
+                <TableHead>{t("settlements.table.grade")}</TableHead>
+                <TableHead>{t("settlements.table.course")}</TableHead>
+                <TableHead>{t("settlements.table.salary")}</TableHead>
               </TableRow>
-            ) : bookings?.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={8} className="text-center">
-                  <div className="flex justify-center items-center h-[200px] text-muted-foreground">
-                    {t("settlements.noData")}
-                  </div>
-                </TableCell>
-              </TableRow>
-            ) : (
-              bookings.map((item, index) => {
-                const passed = isBookingPassed(item);
-
-                return (
+            </TableHeader>
+            <TableBody>
+              {loading ? (
+                <TableRow>
+                  <TableCell colSpan={8} className="text-center h-[200px]">
+                    <CircularProgress
+                      loading
+                      size="xs"
+                      className="w-6 h-6 mx-auto"
+                    />
+                  </TableCell>
+                </TableRow>
+              ) : singleBookings.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={8} className="text-center">
+                    <div className="flex justify-center items-center h-[150px] text-muted-foreground">
+                      {t("settlements.noBookings")}
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ) : (
+                singleBookings.map((item, index) => (
                   <TableRow key={item.id || index}>
+                    <TableCell className="font-medium">
+                      {item.student_name || item.user || "---"}
+                    </TableCell>
+                    <TableCell>
+                      {item.student_phone || item.phone || "---"}
+                    </TableCell>
                     <TableCell>{item.date || "---"}</TableCell>
-                    <TableCell>{item.hours || 0}</TableCell>
+                    <TableCell>
+                      {item.time ||
+                        (item.from_time && item.to_time
+                          ? `${item.from_time} - ${item.to_time}`
+                          : item.start_time || "---")}
+                    </TableCell>
+                    <TableCell>{item.hours ?? 1}</TableCell>
                     <TableCell>{item.grade || "---"}</TableCell>
                     <TableCell className="font-medium">
-                      {item.course || "---"}
-                    </TableCell>
-                    <TableCell>{item.type || "---"}</TableCell>
-                    <TableCell className="font-medium">
-                      {item.user || "---"}
+                      {item.course || item.subject || "---"}
                     </TableCell>
                     <TableCell className="font-semibold">
-                      {item.salary ?? 0}
+                      {item.teacher_profit ?? item.salary ?? 0}
                     </TableCell>
                   </TableRow>
-                );
-              })
-            )}
-          </TableBody>
-        </Table>
-      </Card>
+                ))
+              )}
+            </TableBody>
+          </Table>
+        </Card>
+      )}
+
+      {/* ================== الجدول الثاني: جدول الباقات ================== */}
+      {!isArchive && (
+        <Card>
+          <div className="p-4 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <h3 className="text-xl font-medium text-default-800">
+              {t("settlements.packageBookingsTitle")}
+            </h3>
+          </div>
+
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>{t("settlements.table.userName")}</TableHead>
+                <TableHead>{t("Teachers.table.phone")}</TableHead>
+                <TableHead>{t("settlements.table.grade")}</TableHead>
+                <TableHead>{t("settlements.table.course")}</TableHead>
+                <TableHead>{t("settlements.table.executedSessions")}</TableHead>
+                <TableHead>{t("settlements.table.futureSessions")}</TableHead>
+                <TableHead>{t("settlements.table.salary")}</TableHead>
+                <TableHead></TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {loading ? (
+                <TableRow>
+                  <TableCell colSpan={8} className="text-center h-[200px]">
+                    <CircularProgress
+                      loading
+                      size="xs"
+                      className="w-6 h-6 mx-auto"
+                    />
+                  </TableCell>
+                </TableRow>
+              ) : packageBookings.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={8} className="text-center">
+                    <div className="flex justify-center items-center h-[150px] text-muted-foreground">
+                      {t("settlements.noBookings")}
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ) : (
+                packageBookings.map((item, index) => (
+                  <TableRow key={item.id || index}>
+                    <TableCell className="font-medium">
+                      {item.student_name || item.user || "---"}
+                    </TableCell>
+                    <TableCell>
+                      {item.student_phone || item.phone || "---"}
+                    </TableCell>
+                    <TableCell>{item.grade || "---"}</TableCell>
+                    <TableCell className="font-medium">
+                      {item.course || item.subject || "---"}
+                    </TableCell>
+                    <TableCell>
+                      {item.executed_sessions_count ??
+                        (item.executed_sessions
+                          ? item.executed_sessions.length
+                          : 0)}
+                    </TableCell>
+                    <TableCell>
+                      {item.future_sessions_count ??
+                        (item.future_sessions
+                          ? item.future_sessions.length
+                          : 0)}
+                    </TableCell>
+                    <TableCell className="font-semibold">
+                      {item.teacher_profit ?? item.salary ?? 0}
+                    </TableCell>
+                    <TableCell>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setActivePackageModal(item)}
+                      >
+                        {t("settlements.table.viewSessions")}
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                ))
+              )}
+            </TableBody>
+          </Table>
+        </Card>
+      )}
+
+      {/* ================== الجدول الثالث: جدول الإشراف ================== */}
+      {!isArchive && supervisedBookings.length > 0 && (
+        <Card>
+          <div className="p-4 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <h3 className="text-xl font-medium text-default-800">
+              {t("settlements.supervisedBookingsTitle")}
+            </h3>
+          </div>
+
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>{t("settlements.table.teacherName")}</TableHead>
+                <TableHead>{t("settlements.table.userName")}</TableHead>
+                <TableHead>{t("Teachers.table.phone")}</TableHead>
+                <TableHead>{t("settlements.table.grade")}</TableHead>
+                <TableHead>{t("settlements.table.course")}</TableHead>
+                <TableHead>{t("settlements.table.executedSessions")}</TableHead>
+                <TableHead>{t("settlements.table.futureSessions")}</TableHead>
+                <TableHead>{t("settlements.table.supervisorProfit")}</TableHead>
+                <TableHead></TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {loading ? (
+                <TableRow>
+                  <TableCell colSpan={9} className="text-center h-[200px]">
+                    <CircularProgress
+                      loading
+                      size="xs"
+                      className="w-6 h-6 mx-auto"
+                    />
+                  </TableCell>
+                </TableRow>
+              ) : (
+                supervisedBookings.map((item, index) => {
+                  const hasSessions =
+                    (item.executed_sessions &&
+                      item.executed_sessions.length > 0) ||
+                    (item.future_sessions && item.future_sessions.length > 0);
+
+                  return (
+                    <TableRow key={item.id || index}>
+                      <TableCell className="font-medium">
+                        {item.teacher || "---"}
+                      </TableCell>
+                      <TableCell>
+                        {item.student_name || item.user || "---"}
+                      </TableCell>
+                      <TableCell>
+                        {item.student_phone || item.phone || "---"}
+                      </TableCell>
+                      <TableCell>{item.grade || "---"}</TableCell>
+                      <TableCell className="font-medium">
+                        {item.course || item.subject || "---"}
+                      </TableCell>
+                      <TableCell>
+                        {item.executed_sessions_count ??
+                          (item.executed_sessions
+                            ? item.executed_sessions.length
+                            : 0)}
+                      </TableCell>
+                      <TableCell>
+                        {item.future_sessions_count ??
+                          (item.future_sessions
+                            ? item.future_sessions.length
+                            : 0)}
+                      </TableCell>
+                      <TableCell className="font-semibold">
+                        {item.paid_amount_kwd ?? 0}
+                      </TableCell>
+                      <TableCell>
+                        {hasSessions && (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setActivePackageModal(item)}
+                          >
+                            {t("settlements.table.viewSessions")}
+                          </Button>
+                        )}
+                      </TableCell>
+                    </TableRow>
+                  );
+                })
+              )}
+            </TableBody>
+          </Table>
+        </Card>
+      )}
+      {isArchive && (
+        <Card>
+          <div className="p-4 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <h3 className="text-xl font-medium text-default-800">
+              {t("settlements.bookings.title")}
+            </h3>
+          </div>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>{t("settlements.table.date")}</TableHead>
+                <TableHead>{t("settlements.table.hours")}</TableHead>
+                <TableHead>{t("settlements.table.grade")}</TableHead>
+                <TableHead>{t("settlements.table.course")}</TableHead>
+                <TableHead>{t("settlements.table.type")}</TableHead>
+                <TableHead>{t("settlements.table.userName")}</TableHead>
+                <TableHead>{t("settlements.table.salary")}</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {loading ? (
+                <TableRow>
+                  <TableCell colSpan={8} className="text-center h-[200px]">
+                    <CircularProgress
+                      loading
+                      size="xs"
+                      className="w-6 h-6 mx-auto"
+                    />
+                  </TableCell>
+                </TableRow>
+              ) : bookings?.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={8} className="text-center">
+                    <div className="flex justify-center items-center h-[200px] text-muted-foreground">
+                      {t("settlements.noData")}
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ) : (
+                bookings.map((item, index) => {
+                  return (
+                    <TableRow key={item.id || index}>
+                      <TableCell>{item.date || "---"}</TableCell>
+                      <TableCell>{item.hours || 0}</TableCell>
+                      <TableCell>{item.grade || "---"}</TableCell>
+                      <TableCell className="font-medium">
+                        {item.course || "---"}
+                      </TableCell>
+                      <TableCell>{item.type || "---"}</TableCell>
+                      <TableCell className="font-medium">
+                        {item.user || "---"}
+                      </TableCell>
+                      <TableCell className="font-semibold">
+                        {item.salary ?? 0}
+                      </TableCell>
+                    </TableRow>
+                  );
+                })
+              )}
+            </TableBody>
+          </Table>
+        </Card>
+      )}
+
+      {/* Package & Supervised Sessions Modal */}
+      <PackageSessionsModal
+        isOpen={Boolean(activePackageModal)}
+        onClose={() => setActivePackageModal(null)}
+        packageData={activePackageModal}
+      />
     </section>
   );
 }
-

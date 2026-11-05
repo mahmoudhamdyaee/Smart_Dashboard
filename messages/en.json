@@ -210,7 +210,9 @@
     "Settings": "Settings",
     "StudentsHome": "Home Tutoring Students",
     "AddStudentHome": "Add Student",
-    "menu": "Menu"
+    "menu": "Menu",
+    "OnlineAnalytics": "Online Courses Analytics",
+    "RecordedAnalytics": "Recorded Courses Analytics"
   },
   "OnlinePackage": {
     "EditOnlinePackage": {
@@ -1213,7 +1215,8 @@
       "ActionCenter": {
         "title": "Action Center",
         "edit": "Edit",
-        "delete": "Delete"
+        "delete": "Delete",
+        "enterLesson": "Go to Lesson"
       }
     },
     "lateReplies": {
@@ -2830,7 +2833,9 @@
         "show": "Show Details",
         "clearBalance": "Clear Balance",
         "delete": "Delete"
-      }
+      },
+      "coursesBalance": "Courses Balance",
+      "notesBalance": "Notes Balance"
     },
     "types": {
       "online_course": "Online Course",
@@ -3176,7 +3181,11 @@
       "cancelButtonText": "Cancel",
       "confirmButtonText": "Delete",
       "loadingText": "Deleting..."
-    }
+    },
+    "paymentLink": "Payment Link",
+    "paymentLinkPlaceholder": "Enter payment link (optional)...",
+    "gender": "Gender",
+    "genderRequired": "Gender is required"
   },
   "Students": {
     "subscribe": {
@@ -4369,7 +4378,17 @@
       "totalDue": "Total Due",
       "advancePaid": "Advance Paid",
       "netDue": "Net Due",
-      "addAdvance": "Advance"
+      "addAdvance": "Advance",
+      "paymentLink": "Payment Link",
+      "executedSessions": "Executed Sessions",
+      "futureSessions": "Future Sessions",
+      "viewSessions": "View Sessions",
+      "session": "Session",
+      "packageDetails": "Package Sessions Details",
+      "noExecutedSessions": "No executed sessions",
+      "noFutureSessions": "No future sessions",
+      "executedStatus": "Executed",
+      "futureStatus": "Future"
     },
     "advances": {
       "title": "Add Teacher Advance",
@@ -4399,7 +4418,11 @@
       "male": "Male",
       "female": "Female"
     },
-    "grandTotalProfit": "Grand Total Profit"
+    "grandTotalProfit": "Grand Total Profit",
+    "singleBookingsTitle": "Single Bookings",
+    "packageBookingsTitle": "Package Bookings",
+    "supervisedBookingsTitle": "Supervised Bookings",
+    "noBookings": "No bookings available"
   },
   "HomeTeachers": {
     "title": "Home Tutoring Teachers",

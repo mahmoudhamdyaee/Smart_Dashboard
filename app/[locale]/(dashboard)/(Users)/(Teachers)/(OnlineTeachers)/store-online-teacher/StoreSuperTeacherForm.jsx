@@ -41,6 +41,11 @@ export default function StoreSuperTeacherForm() {
   const locale = t("locale");
   const isRTL = locale === "ar";
 
+  const genderOptions = [
+    { value: "male", label: t("SuperTeachers.form.male") },
+    { value: "female", label: t("SuperTeachers.form.female")},
+  ];
+
   // State to store image preview
   const [imagePreview, setImagePreview] = useState(null);
   const [selectedCourses, setSelectedCourses] = useState([]);
@@ -282,6 +287,56 @@ export default function StoreSuperTeacherForm() {
               {t("SuperTeachers.StoreSuperTeachers.formErrors.phoneRequired")}
             </Label>
           )}
+        </div>
+
+        {/* gender */}
+        <div className="col-span-2 flex flex-col gap-2">
+          <Label
+            htmlFor="gender"
+            className={`${
+              errors["gender"]?.type === "required" && "text-red-600"
+            }`}
+          >
+            {t("SuperTeachers.form.gender")}{" "}
+            {errors["gender"]?.type === "required" && "*"}
+          </Label>
+          <Controller
+            control={control}
+            name="gender"
+            rules={{ required: true }}
+            render={({ field: { onChange, value, ref } }) => (
+              <Select
+                inputRef={ref}
+                isClearable={false}
+                isSearchable={false}
+                name="gender"
+                placeholder={t("SuperTeachers.form.gender")}
+                options={genderOptions}
+                className="react-select"
+                classNamePrefix="select"
+                onChange={onChange}
+                value={value}
+              />
+            )}
+          />
+          {errors["gender"]?.type === "required" && (
+            <Label htmlFor="gender" className="text-red-600 mt-2">
+              {t("SuperTeachers.form.formErrors.genderRequired")}
+            </Label>
+          )}
+        </div>
+
+        {/* payment_link */}
+        <div className="col-span-2 flex flex-col gap-2">
+          <Label htmlFor="payment_link">
+            {t("onlineTeacher.paymentLink")}
+          </Label>
+          <Input
+            type="text"
+            placeholder={t("onlineTeacher.paymentLinkPlaceholder")}
+            id="payment_link"
+            {...register("payment_link")}
+          />
         </div>
 
         {/* Course select (First) */}
