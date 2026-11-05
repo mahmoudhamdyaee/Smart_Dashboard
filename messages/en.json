@@ -1215,7 +1215,8 @@
       "ActionCenter": {
         "title": "Action Center",
         "edit": "Edit",
-        "delete": "Delete"
+        "delete": "Delete",
+        "enterLesson": "Go to Lesson"
       }
     },
     "lateReplies": {

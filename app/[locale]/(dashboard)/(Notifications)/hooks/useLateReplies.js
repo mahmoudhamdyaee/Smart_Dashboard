@@ -12,6 +12,7 @@ export const useLateRepliesHook = () => {
     useNotificationsStore();
   const [loadingNotifications, setLoadingNotifications] = useState(false);
   const [selectedNotificationId, setSelectedNotificationId] = useState(null);
+  const [openingLessonId, setOpeningLessonId] = useState(null);
 
   const token =
     typeof window !== "undefined" ? localStorage.getItem("token") : null;
@@ -120,12 +121,66 @@ export const useLateRepliesHook = () => {
     }
   }
 
+  async function openLesson(comment) {
+    if (!comment?.id) return;
+    setOpeningLessonId(comment.id);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/unread-comments/${comment.id}/token`,
+        {
+          headers: {
+            "Accept-Language": locale,
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+          },
+        },
+      );
+
+      const response = await res.json();
+      if (!res.ok) {
+        toast.error(
+          response?.message || "Failed to generate lesson access token",
+        );
+        return false;
+      }
+
+      const tokenData = response?.data || {};
+      const tempToken = tokenData.temp_token;
+      const lessonId = tokenData.lesson_id || comment.lesson_id;
+      const teacherId = tokenData.teacher_id || comment.teacher_id;
+      const courseId = tokenData.course_id || comment.course_id;
+
+      if (!tempToken) {
+        toast.error("Failed to retrieve temporary token");
+        return false;
+      }
+
+      const baseUrl = (
+        process.env.NEXT_PUBLIC_Main_SITE_URL || "https://smartstudent.live"
+      )
+        .trim()
+        .replace(/\/+$/, "");
+
+      const targetUrl = `${baseUrl}/${locale || "ar"}/lessons/${lessonId}/${teacherId}?course=${courseId}&temp_token=${tempToken}`;
+      window.open(targetUrl, "_blank", "noopener,noreferrer");
+      return true;
+    } catch (error) {
+      console.error("Error opening lesson:", error);
+      toast.error(error?.message || "Failed to open lesson");
+      return false;
+    } finally {
+      setOpeningLessonId(null);
+    }
+  }
+
   return {
     allComments,
     loadingNotifications,
     selectedNotificationId,
+    openingLessonId,
     getNotifications,
     deleteNotification,
     readNotification,
+    openLesson,
   };
 };

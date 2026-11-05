@@ -971,7 +971,8 @@
       "ActionCenter": {
         "title": "مركز الإجراءات",
         "edit": "تعديل",
-        "delete": "حذف"
+        "delete": "حذف",
+        "enterLesson": "الدخول للدرس"
       }
     },
     "lateReplies": {

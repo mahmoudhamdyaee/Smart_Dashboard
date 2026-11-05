@@ -27,15 +27,17 @@ import Can, { useCan } from "@/components/auth/Can";
 import { permissions } from "@/src/permissions/permissions";
 
 export default function LateRepliesTable() {
-  const { can } = useCan();
+  const { can, canAny } = useCan();
   const t = useTranslations();
 
   const {
     allComments,
     loadingNotifications,
     selectedNotificationId,
+    openingLessonId,
     deleteNotification,
     readNotification,
+    openLesson,
   } = useLateRepliesHook();
 
   useEffect(() => {
@@ -55,7 +57,11 @@ export default function LateRepliesTable() {
     { key: "lesson_name", label: t("Notifications.lateReplies.table.lesson") },
     { key: "content", label: t("Notifications.lateReplies.table.content") },
     { key: "created_at", label: t("Notifications.lateReplies.table.date") },
-    can(permissions.comments.delete) && {
+    canAny([
+      permissions.comments.delete,
+      permissions.comments.view,
+      permissions.comments.read,
+    ]) && {
       key: "action",
       label: t("Notifications.table.action"),
     },
@@ -133,12 +139,19 @@ export default function LateRepliesTable() {
                   </TableCell>
 
                   {/* الإجراءات */}
-                  <Can permission={permissions.comments.delete}>
+                  <Can
+                    any={[
+                      permissions.comments.delete,
+                      permissions.comments.view,
+                      permissions.comments.read,
+                    ]}
+                  >
                     <TableCell
                       className="ltr:pr-5 rtl:pl-5"
                       onClick={(e) => e.stopPropagation()}
                     >
-                      {selectedNotificationId === item.id ? (
+                      {selectedNotificationId === item.id ||
+                      openingLessonId === item.id ? (
                         <div>
                           <CircularProgress
                             value="50"
@@ -167,8 +180,28 @@ export default function LateRepliesTable() {
                               {t("Notifications.table.ActionCenter.title")}
                             </DropdownMenuLabel>
                             <DropdownMenuSeparator />
+                            <Can
+                              any={[
+                                permissions.comments.view,
+                                permissions.comments.read,
+                              ]}
+                            >
+                              <DropdownMenuItem
+                                className="cursor-pointer"
+                                onClick={() => openLesson(item)}
+                              >
+                                <Icon
+                                  icon="heroicons:arrow-top-right-on-square"
+                                  className="h-4 w-4 mx-2"
+                                />
+                                {t(
+                                  "Notifications.table.ActionCenter.enterLesson",
+                                )}
+                              </DropdownMenuItem>
+                            </Can>
                             <Can permission={permissions.comments.delete}>
                               <DropdownMenuItem
+                                className="cursor-pointer"
                                 onClick={() => deleteNotification(item.id)}
                               >
                                 <Icon
