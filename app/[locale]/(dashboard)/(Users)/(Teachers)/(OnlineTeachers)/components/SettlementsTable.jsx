@@ -131,75 +131,14 @@ export default function SettlementsTable({
 
       {/* Percentages / Overview - Always visible */}
       {!isArchive && (
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between pb-6">
-          <div>
-            <div className="mt-2 space-y-1 text-sm text-muted-foreground">
-              {/* <p>
-                {t("settlements.platformAccount")}:{" "}
-                <span className="font-medium text-black dark:text-white">
-                  {settlementOptions?.percentage_55 || 0}
-                </span>
-              </p>
-              <p>
-                {t("settlements.academyAccount")}:{" "}
-                <span className="font-medium text-black dark:text-white">
-                  {settlementOptions?.percentage_45 || 0}
-                </span>
-              </p> */}
-              {/* <p>
-              {t("settlements.teachingProfit")}:{" "}
-              <span className="font-medium text-black dark:text-white">
-                {settlementOptions?.teaching_profit ?? settlementOptions?.total_teaching_profit ?? 0}
-              </span>
+        <div className="space-y-4 pb-6">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <p className="text-2xl font-bold text-foreground">
+              {t("settlements.totalPrice")}:{" "}
+              <span>{settlementOptions?.total_price || 0}</span>
             </p>
-            <p>
-              {t("settlements.supervisorProfit")}:{" "}
-              <span className="font-medium text-black dark:text-white">
-                {settlementOptions?.supervisor_profit ?? settlementOptions?.total_supervisor_profit ?? 0}
-              </span>
-            </p> */}
-              <p className="text-2xl font-medium text-black/90 dark:text-white">
-                {t("settlements.totalPrice")}:{" "}
-                <span>{settlementOptions?.total_price || 0}</span>
-              </p>
-              {settlementOptions?.elementary && (
-                <p>
-                  {t("settlements.table.elementary")}:{" "}
-                  <span className="font-medium text-black dark:text-white">
-                    {settlementOptions.elementary?.hours || 0}{" "}
-                    {t("settlements.table.hours")} (
-                    {t("settlements.table.price")}{" "}
-                    {settlementOptions.elementary?.price || 0})
-                  </span>
-                </p>
-              )}
-              {settlementOptions?.middle && (
-                <p>
-                  {t("settlements.table.middle")}:{" "}
-                  <span className="font-medium text-black dark:text-white">
-                    {settlementOptions.middle?.hours || 0}{" "}
-                    {t("settlements.table.hours")} (
-                    {t("settlements.table.price")}
-                    {settlementOptions.middle?.price || 0} )
-                  </span>
-                </p>
-              )}
-              {settlementOptions?.high && (
-                <p>
-                  {t("settlements.table.high")}:{" "}
-                  <span className="font-medium text-black dark:text-white">
-                    {settlementOptions.high?.hours || 0}{" "}
-                    {t("settlements.table.hours")} (
-                    {t("settlements.table.price")}
-                    {settlementOptions.high?.price || 0} )
-                  </span>
-                </p>
-              )}
-            </div>
-          </div>
 
-          {/* Settle Button - Hidden in archive & guarded with settle_payout */}
-          {!isArchive && (
+            {/* Settle Button - Hidden in archive & guarded with settle_payout */}
             <Can permission={permissions.teachersSettlement.settlePayout}>
               <div className="flex flex-col items-end gap-1">
                 <Button
@@ -217,6 +156,69 @@ export default function SettlementsTable({
                 </span>
               </div>
             </Can>
+          </div>
+
+          {(settlementOptions?.elementary ||
+            settlementOptions?.middle ||
+            settlementOptions?.high) && (
+            <div className="flex flex-wrap items-center justify-around gap-4 p-3 rounded-lg border border-default-200 dark:border-default-800 bg-default-50/60 dark:bg-default-900/30 text-sm">
+              {settlementOptions?.elementary && (
+                <div className="flex items-center gap-1.5">
+                  <span className="font-medium text-muted-foreground">
+                    {t("settlements.table.elementary")}:
+                  </span>
+                  <span className="font-semibold text-foreground">
+                    {settlementOptions.elementary?.hours || 0}{" "}
+                    {t("settlements.table.hours")}
+                  </span>
+                  <span className="text-xs text-muted-foreground">
+                    ({t("settlements.table.price")}{" "}
+                    {settlementOptions.elementary?.price || 0})
+                  </span>
+                </div>
+              )}
+
+              {settlementOptions?.elementary &&
+                (settlementOptions?.middle || settlementOptions?.high) && (
+                  <div className="hidden sm:block h-4 w-px bg-default-200 dark:bg-default-700" />
+                )}
+
+              {settlementOptions?.middle && (
+                <div className="flex items-center gap-1.5">
+                  <span className="font-medium text-muted-foreground">
+                    {t("settlements.table.middle")}:
+                  </span>
+                  <span className="font-semibold text-foreground">
+                    {settlementOptions.middle?.hours || 0}{" "}
+                    {t("settlements.table.hours")}
+                  </span>
+                  <span className="text-xs text-muted-foreground">
+                    ({t("settlements.table.price")}{" "}
+                    {settlementOptions.middle?.price || 0})
+                  </span>
+                </div>
+              )}
+
+              {settlementOptions?.middle && settlementOptions?.high && (
+                <div className="hidden sm:block h-4 w-px bg-default-200 dark:bg-default-700" />
+              )}
+
+              {settlementOptions?.high && (
+                <div className="flex items-center gap-1.5">
+                  <span className="font-medium text-muted-foreground">
+                    {t("settlements.table.high")}:
+                  </span>
+                  <span className="font-semibold text-foreground">
+                    {settlementOptions.high?.hours || 0}{" "}
+                    {t("settlements.table.hours")}
+                  </span>
+                  <span className="text-xs text-muted-foreground">
+                    ({t("settlements.table.price")}{" "}
+                    {settlementOptions.high?.price || 0})
+                  </span>
+                </div>
+              )}
+            </div>
           )}
         </div>
       )}

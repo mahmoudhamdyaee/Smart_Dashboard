@@ -1,6 +1,6 @@
 "use client";
 
-import  { useState } from "react";
+import { useState } from "react";
 // import Select from "react-select";
 import { useTranslations } from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -105,22 +105,9 @@ export default function TeacherBookingsTable({
                     }
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-medium text-primary hover:underline inline-flex items-center gap-1 break-all"
+                    className="font-medium hover:underline inline-flex items-center gap-1 break-all"
                   >
                     <span>{teacher.payment_link}</span>
-                    <svg
-                      className="w-3.5 h-3.5 inline-block shrink-0"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                      />
-                    </svg>
                   </a>
                 ) : (
                   <span className="font-medium text-black dark:text-white">
@@ -151,47 +138,15 @@ export default function TeacherBookingsTable({
         </Card>
       ) : null}
 
-      {/* Stage Profits Summary (أرباح المراحل الدراسية) */}
-      {stages && (
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <Card className="p-4 flex flex-col justify-between">
-            <span className="text-sm font-medium text-muted-foreground">
-              {elementary.name}
-            </span>
-            <span className="text-2xl font-bold text-foreground mt-2">
-              {elementary.profit}
-            </span>
-          </Card>
-
-          <Card className="p-4 flex flex-col justify-between">
-            <span className="text-sm font-medium text-muted-foreground">
-              {middle.name}
-            </span>
-            <span className="text-2xl font-bold text-foreground mt-2">
-              {middle.profit}
-            </span>
-          </Card>
-
-          <Card className="p-4 flex flex-col justify-between">
-            <span className="text-sm font-medium text-muted-foreground">
-              {high.name}
-            </span>
-            <span className="text-2xl font-bold text-foreground mt-2">
-              {high.profit}
-            </span>
-          </Card>
-        </div>
-      )}
-
       {/* Financial Summary */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Total Price / Teaching Profit */}
         <Card className="p-4 flex flex-col justify-between">
           <span className="text-sm font-medium text-muted-foreground">
-            {t("settlements.totalPrice")}
+            {t("settlements.teacher_profit")}
           </span>
           <span className="text-2xl font-bold text-foreground mt-2">
-            {data?.total_price}
+            {data?.teaching_profit}
           </span>
         </Card>
 
@@ -245,6 +200,42 @@ export default function TeacherBookingsTable({
           </Card>
         )}
       </div>
+
+      {/* Stage Profits Summary (أرباح المراحل الدراسية) */}
+      {stages && (
+        <div className="flex flex-wrap items-center justify-around gap-4 py-3 rounded-lg border border-default-200 dark:border-default-800 bg-default-50/60 dark:bg-default-900/30 text-sm">
+          <div className="flex items-center gap-2">
+            <span className="font-medium text-muted-foreground">
+              {elementary.name}:
+            </span>
+            <span className="font-bold text-foreground text-base">
+              {elementary.profit}
+            </span>
+          </div>
+
+          <div className="hidden sm:block h-4 w-px bg-default-200 dark:bg-default-700" />
+
+          <div className="flex items-center gap-2">
+            <span className="font-medium text-muted-foreground">
+              {middle.name}:
+            </span>
+            <span className="font-bold text-foreground text-base">
+              {middle.profit}
+            </span>
+          </div>
+
+          <div className="hidden sm:block h-4 w-px bg-default-200 dark:bg-default-700" />
+
+          <div className="flex items-center gap-2">
+            <span className="font-medium text-muted-foreground">
+              {high.name}:
+            </span>
+            <span className="font-bold text-foreground text-base">
+              {high.profit}
+            </span>
+          </div>
+        </div>
+      )}
 
       {/* ================== الجدول الأول: جدول الحجوزات الفردية ================== */}
       {!isArchive && (
@@ -450,10 +441,8 @@ export default function TeacherBookingsTable({
                 <TableHead>{t("settlements.table.grade")}</TableHead>
                 <TableHead>{t("settlements.table.course")}</TableHead>
                 <TableHead>{t("settlements.table.executedSessions")}</TableHead>
-                <TableHead>{t("settlements.table.futureSessions") }</TableHead>
-                <TableHead>
-                  {t("settlements.table.supervisorProfit")}
-                </TableHead>
+                <TableHead>{t("settlements.table.futureSessions")}</TableHead>
+                <TableHead>{t("settlements.table.supervisorProfit")}</TableHead>
                 <TableHead></TableHead>
               </TableRow>
             </TableHeader>
@@ -503,10 +492,7 @@ export default function TeacherBookingsTable({
                             : 0)}
                       </TableCell>
                       <TableCell className="font-semibold">
-                        {item.supervisor_bonus ??
-                          item.teacher_profit ??
-                          item.salary ??
-                          0}
+                        {item.paid_amount_kwd ?? 0}
                       </TableCell>
                       <TableCell>
                         {hasSessions && (
