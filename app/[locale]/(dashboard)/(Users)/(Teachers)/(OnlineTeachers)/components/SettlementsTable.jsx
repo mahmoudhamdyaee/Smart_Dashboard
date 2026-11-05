@@ -9,7 +9,6 @@ import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 import { CircularProgress } from "@/components/ui/progress";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { X } from "lucide-react";
 import Select from "react-select";
 // import { Calendar } from "@/components/ui/calendar";
 // import {
@@ -25,9 +24,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-// import { CalendarIcon } from "lucide-react";
-import { format } from "date-fns";
-import { cn } from "@/lib/utils";
 import PaginationSection from "../online-settlement-teacher/PaginationSection";
 import { ToastContainer } from "react-toastify";
 import AdvanceModal from "./AdvanceModal";
@@ -164,10 +160,41 @@ export default function SettlementsTable({
             </p> */}
               <p className="text-2xl font-medium text-black/90 dark:text-white">
                 {t("settlements.totalPrice")}:{" "}
-                <span>
-                  {settlementOptions?.total_price || 0}
-                </span>
+                <span>{settlementOptions?.total_price || 0}</span>
               </p>
+              {settlementOptions?.elementary && (
+                <p>
+                  {t("settlements.table.elementary")}:{" "}
+                  <span className="font-medium text-black dark:text-white">
+                    {settlementOptions.elementary?.hours || 0}{" "}
+                    {t("settlements.table.hours")} (
+                    {t("settlements.table.price")}{" "}
+                    {settlementOptions.elementary?.price || 0})
+                  </span>
+                </p>
+              )}
+              {settlementOptions?.middle && (
+                <p>
+                  {t("settlements.table.middle")}:{" "}
+                  <span className="font-medium text-black dark:text-white">
+                    {settlementOptions.middle?.hours || 0}{" "}
+                    {t("settlements.table.hours")} (
+                    {t("settlements.table.price")}
+                    {settlementOptions.middle?.price || 0} )
+                  </span>
+                </p>
+              )}
+              {settlementOptions?.high && (
+                <p>
+                  {t("settlements.table.high")}:{" "}
+                  <span className="font-medium text-black dark:text-white">
+                    {settlementOptions.high?.hours || 0}{" "}
+                    {t("settlements.table.hours")} (
+                    {t("settlements.table.price")}
+                    {settlementOptions.high?.price || 0} )
+                  </span>
+                </p>
+              )}
             </div>
           </div>
 
@@ -225,7 +252,9 @@ export default function SettlementsTable({
                   placeholder={t("settlements.filters.settlementType")}
                   options={typeOptions}
                   value={typeOptions.find((opt) => opt.value === selectedType)}
-                  onChange={(val) => updateParams({ type: val ? val.value : "" })}
+                  onChange={(val) =>
+                    updateParams({ type: val ? val.value : "" })
+                  }
                   isClearable
                 />
               </div>
@@ -325,7 +354,7 @@ export default function SettlementsTable({
               >
                 {t("settlements.table.teacherName")}
               </TableHead>
-              <TableHead
+              {/* <TableHead
                 colSpan={2}
                 className="text-center font-semibold table-group-divider"
               >
@@ -342,21 +371,21 @@ export default function SettlementsTable({
                 className="text-center font-semibold table-group-divider"
               >
                 {t("settlements.table.high")}
-              </TableHead>
+              </TableHead> */}
 
               {/* Teaching & Supervision Profit */}
               <TableHead
                 rowSpan={2}
                 className="text-center font-semibold align-middle table-group-divider"
               >
-                {t("settlements.table.teachingProfit") || "ربح التدريس"}
+                {t("settlements.table.teachingProfit")}
               </TableHead>
 
               <TableHead
                 rowSpan={2}
                 className="text-center font-semibold align-middle table-group-divider"
               >
-                {t("settlements.table.supervisorProfit") || "الإشراف"}
+                {t("settlements.table.supervisorProfit")}
               </TableHead>
 
               {/* Financial Totals */}
@@ -364,21 +393,21 @@ export default function SettlementsTable({
                 rowSpan={2}
                 className="text-center font-semibold align-middle table-group-divider"
               >
-                {t("settlements.table.totalDue") || "المستحق الكلي"}
+                {t("settlements.table.totalDue")}
               </TableHead>
 
               <TableHead
                 rowSpan={2}
                 className="text-center font-semibold align-middle table-group-divider"
               >
-                {t("settlements.table.advancePaid") || "السلفة"}
+                {t("settlements.table.advancePaid")}
               </TableHead>
 
               <TableHead
                 rowSpan={2}
                 className="text-center font-semibold align-middle table-group-divider"
               >
-                {t("settlements.table.netDue") || "الصافي"}
+                {t("settlements.table.netDue")}
               </TableHead>
 
               {hasActions && (
@@ -392,7 +421,7 @@ export default function SettlementsTable({
                 </TableHead>
               )}
             </TableRow>
-            <TableRow>
+            {/* <TableRow>
               <TableHead className="text-center">
                 {t("settlements.table.hours")}
               </TableHead>
@@ -413,7 +442,7 @@ export default function SettlementsTable({
                   {t("settlements.table.price")}
                 </span>
               </TableHead>
-            </TableRow>
+            </TableRow> */}
           </TableHeader>
           <TableBody>
             {loading ? (
@@ -493,7 +522,7 @@ export default function SettlementsTable({
                     </TableCell>
 
                     {/* Elementary */}
-                    <TableCell
+                    {/* <TableCell
                       className={cn(
                         "text-center",
                         !item.elementary && "bg-muted/40 text-muted-foreground",
@@ -508,10 +537,10 @@ export default function SettlementsTable({
                       )}
                     >
                       {item.elementary?.price ?? "-"}
-                    </TableCell>
+                    </TableCell> */}
 
                     {/* Middle */}
-                    <TableCell
+                    {/* <TableCell
                       className={cn(
                         "text-center",
                         !item.middle && "bg-muted/40 text-muted-foreground",
@@ -526,10 +555,10 @@ export default function SettlementsTable({
                       )}
                     >
                       {item.middle?.price ?? "-"}
-                    </TableCell>
+                    </TableCell> */}
 
                     {/* High */}
-                    <TableCell
+                    {/* <TableCell
                       className={cn(
                         "text-center",
                         !item.high && "bg-muted/40 text-muted-foreground",
@@ -544,7 +573,7 @@ export default function SettlementsTable({
                       )}
                     >
                       {item.high?.price ?? "-"}
-                    </TableCell>
+                    </TableCell> */}
 
                     {/* Teaching Profit */}
                     <TableCell className="text-center table-group-divider">
@@ -594,7 +623,9 @@ export default function SettlementsTable({
                         onClick={(e) => e.stopPropagation()}
                       >
                         <div className="flex items-center justify-center gap-2">
-                          <Can permission={permissions.teachersSettlement.advance}>
+                          <Can
+                            permission={permissions.teachersSettlement.advance}
+                          >
                             <Button
                               size="sm"
                               variant="outline"
@@ -608,7 +639,11 @@ export default function SettlementsTable({
                             </Button>
                           </Can>
 
-                          <Can permission={permissions.teachersSettlement.settlePayout}>
+                          <Can
+                            permission={
+                              permissions.teachersSettlement.settlePayout
+                            }
+                          >
                             <Button
                               size="sm"
                               color="primary"

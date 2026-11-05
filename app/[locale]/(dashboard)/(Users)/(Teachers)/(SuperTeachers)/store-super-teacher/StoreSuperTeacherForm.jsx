@@ -272,6 +272,19 @@ export default function StoreSuperTeacherForm() {
           )}
         </div>
 
+        {/* payment_link */}
+        <div className="col-span-2 flex flex-col gap-2">
+          <Label htmlFor="payment_link">
+            {t("onlineTeacher.paymentLink")}
+          </Label>
+          <Input
+            type="text"
+            placeholder={t("onlineTeacher.paymentLinkPlaceholder")}
+            id="payment_link"
+            {...register("payment_link")}
+          />
+        </div>
+
         {/* Bio En */}
         <div className="col-span-2 flex flex-col gap-2">
           <Label

@@ -2832,7 +2832,9 @@
         "show": "Show Details",
         "clearBalance": "Clear Balance",
         "delete": "Delete"
-      }
+      },
+      "coursesBalance": "Courses Balance",
+      "notesBalance": "Notes Balance"
     },
     "types": {
       "online_course": "Online Course",
@@ -4376,7 +4378,16 @@
       "advancePaid": "Advance Paid",
       "netDue": "Net Due",
       "addAdvance": "Advance",
-      "paymentLink": "Payment Link"
+      "paymentLink": "Payment Link",
+      "executedSessions": "Executed Sessions",
+      "futureSessions": "Future Sessions",
+      "viewSessions": "View Sessions",
+      "session": "Session",
+      "packageDetails": "Package Sessions Details",
+      "noExecutedSessions": "No executed sessions",
+      "noFutureSessions": "No future sessions",
+      "executedStatus": "Executed",
+      "futureStatus": "Future"
     },
     "advances": {
       "title": "Add Teacher Advance",
@@ -4406,7 +4417,11 @@
       "male": "Male",
       "female": "Female"
     },
-    "grandTotalProfit": "Grand Total Profit"
+    "grandTotalProfit": "Grand Total Profit",
+    "singleBookingsTitle": "Single Bookings",
+    "packageBookingsTitle": "Package Bookings",
+    "supervisedBookingsTitle": "Supervised Bookings",
+    "noBookings": "No bookings available"
   },
   "HomeTeachers": {
     "title": "Home Tutoring Teachers",
