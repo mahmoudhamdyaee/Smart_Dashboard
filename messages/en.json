@@ -210,7 +210,9 @@
     "Settings": "Settings",
     "StudentsHome": "Home Tutoring Students",
     "AddStudentHome": "Add Student",
-    "menu": "Menu"
+    "menu": "Menu",
+    "OnlineAnalytics": "Online Courses Analytics",
+    "RecordedAnalytics": "Recorded Courses Analytics"
   },
   "OnlinePackage": {
     "EditOnlinePackage": {
@@ -3176,7 +3178,11 @@
       "cancelButtonText": "Cancel",
       "confirmButtonText": "Delete",
       "loadingText": "Deleting..."
-    }
+    },
+    "paymentLink": "Payment Link",
+    "paymentLinkPlaceholder": "Enter payment link (optional)...",
+    "gender": "Gender",
+    "genderRequired": "Gender is required"
   },
   "Students": {
     "subscribe": {
@@ -4369,7 +4375,8 @@
       "totalDue": "Total Due",
       "advancePaid": "Advance Paid",
       "netDue": "Net Due",
-      "addAdvance": "Advance"
+      "addAdvance": "Advance",
+      "paymentLink": "Payment Link"
     },
     "advances": {
       "title": "Add Teacher Advance",

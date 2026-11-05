@@ -204,7 +204,9 @@
     "AddRole": "إضافة دور",
     "PlatformSettings": "إعدادات المنصة",
     "Settings": "الإعدادات",
-    "menu": "القائمة"
+    "menu": "القائمة",
+    "OnlineAnalytics": "إحصائيات وساعات الاونلاين",
+    "RecordedAnalytics": "إحصائيات وتفاعل المسجل"
   },
   "OnlinePackage": {
     "weekDay": "يوم الاسبوع",
@@ -3173,7 +3175,11 @@
       "cancelButtonText": "إلغاء",
       "confirmButtonText": "حذف",
       "loadingText": "جاري الحذف ..."
-    }
+    },
+    "paymentLink": "رابط الدفع",
+    "paymentLinkPlaceholder": "أدخل رابط الدفع",
+    "gender": "النوع",
+    "genderRequired": "النوع مطلوب"
   },
   "Students": {
     "subscribe": {
@@ -4376,7 +4382,8 @@
       "totalDue": "المستحق الكلي",
       "advancePaid": "السلفة",
       "netDue": "الصافي",
-      "addAdvance": "سلفة"
+      "addAdvance": "سلفة",
+      "paymentLink": "رابط الدفع"
     },
     "advances": {
       "title": "إضافة سلفة للمدرس",

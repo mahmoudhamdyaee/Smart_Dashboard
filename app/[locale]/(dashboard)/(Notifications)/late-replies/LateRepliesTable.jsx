@@ -120,7 +120,10 @@ export default function LateRepliesTable() {
                   </TableCell>
 
                   {/* التعليق */}
-                  <TableCell className="font-medium text-card-foreground/80">
+                  <TableCell
+                    className="font-medium truncate max-w-lg text-card-foreground/80"
+                    title={item.content}
+                  >
                     {item.content ?? "-"}
                   </TableCell>
 

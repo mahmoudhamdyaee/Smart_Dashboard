@@ -43,7 +43,8 @@ export default function TeacherBookingsTable({
 
   const isBookingPassed = (item) => {
     if (item?.is_passed !== undefined) return Boolean(item.is_passed);
-    if (item?.status === 'completed' || item?.status === 'finished') return true;
+    if (item?.status === "completed" || item?.status === "finished")
+      return true;
     if (!item?.date && !item?.date_value) return false;
 
     try {
@@ -55,7 +56,6 @@ export default function TeacherBookingsTable({
       return false;
     }
   };
-
 
   const typeOptions = [
     { value: "", label: t("settlements.filters.allTypes") },
@@ -84,6 +84,40 @@ export default function TeacherBookingsTable({
                 {teacher.name || "---"}
               </span>
             </div>
+            {teacher.payment_link && (
+              <div>
+                <span className="font-semibold text-muted-foreground block mb-1">
+                  {t("settlements.table.paymentLink")}
+                </span>
+                {/^https?:\/\//i.test(teacher.payment_link) || /^[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(teacher.payment_link) ? (
+                  <a
+                    href={/^https?:\/\//i.test(teacher.payment_link) ? teacher.payment_link : `https://${teacher.payment_link}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-primary hover:underline inline-flex items-center gap-1 break-all"
+                  >
+                    <span>{teacher.payment_link}</span>
+                    <svg
+                      className="w-3.5 h-3.5 inline-block shrink-0"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth="2"
+                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                      />
+                    </svg>
+                  </a>
+                ) : (
+                  <span className="font-medium text-black dark:text-white">
+                    {teacher.payment_link}
+                  </span>
+                )}
+              </div>
+            )}
             {/* <div>
               <span className="font-semibold text-muted-foreground block mb-1">
                 {t("settlements.bookings.email")}
@@ -128,10 +162,13 @@ export default function TeacherBookingsTable({
           </Card>
 
           {/* Supervisor Profit (if supervisor or > 0) */}
-          {(Number(summary.supervisor_profit) > 0 || (summary.supervised_teachers && summary.supervised_teachers.length > 0)) && (
+          {(Number(summary.supervisor_profit) > 0 ||
+            (summary.supervised_teachers &&
+              summary.supervised_teachers.length > 0)) && (
             <Card className="p-4 flex flex-col justify-between">
               <span className="text-sm font-medium text-muted-foreground">
-                {t("settlements.table.supervisorProfit") || t("settlements.supervisorProfit")}
+                {t("settlements.table.supervisorProfit") ||
+                  t("settlements.supervisorProfit")}
               </span>
               <span className="text-2xl font-bold text-foreground mt-2">
                 {summary.supervisor_profit ?? 0}
@@ -193,8 +230,13 @@ export default function TeacherBookingsTable({
                   classNamePrefix="select"
                   placeholder={t("settlements.filters.settlementType")}
                   options={typeOptions}
-                  value={typeOptions.find((opt) => opt.value === selectedType) || typeOptions[0]}
-                  onChange={(val) => updateParams({ type: val ? val.value : "" })}
+                  value={
+                    typeOptions.find((opt) => opt.value === selectedType) ||
+                    typeOptions[0]
+                  }
+                  onChange={(val) =>
+                    updateParams({ type: val ? val.value : "" })
+                  }
                 />
               </div>
               <div className="relative flex items-center">
@@ -280,4 +322,3 @@ export default function TeacherBookingsTable({
     </section>
   );
 }
-
