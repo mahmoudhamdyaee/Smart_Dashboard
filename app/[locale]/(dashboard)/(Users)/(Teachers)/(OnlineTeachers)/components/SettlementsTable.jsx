@@ -150,10 +150,12 @@ export default function SettlementsTable({
                 >
                   {t("settlements.settleAll")}
                 </Button>
-                <span className="text-xs text-muted-foreground">
-                  {t("settlements.monthWarning", { month: selectedMonth }) ||
-                    `سيتم تسوية بيانات شهر [${selectedMonth}] فقط`}
-                </span>
+                {selectedMonth && (
+                  <span className="text-xs text-muted-foreground">
+                    {t("settlements.monthWarning", { month: selectedMonth }) ||
+                      `سيتم تسوية بيانات شهر [${selectedMonth}] فقط`}
+                  </span>
+                )}
               </div>
             </Can>
           </div>

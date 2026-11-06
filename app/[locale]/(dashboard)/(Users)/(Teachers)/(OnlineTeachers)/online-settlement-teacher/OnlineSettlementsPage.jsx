@@ -299,48 +299,51 @@ export default function OnlineSettlementsPage({ hook, session }) {
                 className="w-full"
               />
             </div> */}
+            <div className="w-full sm:flex items-center gap-2">
+              {/* Teacher Select Filter */}
+              <div className="flex-1">
+                <label className="text-sm font-medium mb-2 block">
+                  {t("settlements.filters.teacher")}
+                </label>
+                <Select
+                  isClearable
+                  isSearchable={true}
+                  name="teacher_id"
+                  className="react-select"
+                  classNamePrefix="select"
+                  placeholder={t("settlements.filters.allTeachers")}
+                  options={teacherOptions}
+                  onChange={(selectedOption) => {
+                    setSelectedTeacher(
+                      selectedOption ? selectedOption.value : null,
+                    );
+                  }}
+                  value={
+                    teacherOptions.find(
+                      (option) => option.value === selectedTeacher,
+                    ) || null
+                  }
+                />
+              </div>
 
-            {/* Teacher Select Filter */}
-            <div className="w-full sm:w-64">
-              <label className="text-sm font-medium mb-2 block">
-                {t("settlements.filters.teacher")}
-              </label>
-              <Select
-                isClearable
-                isSearchable={true}
-                name="teacher_id"
-                className="react-select"
-                classNamePrefix="select"
-                placeholder={t("settlements.filters.allTeachers")}
-                options={teacherOptions}
-                onChange={(selectedOption) => {
-                  setSelectedTeacher(
-                    selectedOption ? selectedOption.value : null,
-                  );
-                }}
-                value={
-                  teacherOptions.find(
-                    (option) => option.value === selectedTeacher,
-                  ) || null
-                }
-              />
-            </div>
-
-            {/* Type Filter */}
-            <div className="w-full sm:w-48">
-              <label className="text-sm font-medium mb-2 block">
-                {t("settlements.filters.settlementType")}
-              </label>
-              <Select
-                name="type"
-                className="react-select"
-                classNamePrefix="select"
-                placeholder={t("settlements.filters.settlementType")}
-                options={typeOptions}
-                value={typeOptions.find((opt) => opt.value === selectedType)}
-                onChange={(val) => updateParams({ type: val ? val.value : "" })}
-                isClearable
-              />
+              {/* Type Filter */}
+              <div className="flex-1">
+                <label className="text-sm font-medium mb-2 block">
+                  {t("settlements.filters.settlementType")}
+                </label>
+                <Select
+                  name="type"
+                  className="react-select"
+                  classNamePrefix="select"
+                  placeholder={t("settlements.filters.settlementType")}
+                  options={typeOptions}
+                  value={typeOptions.find((opt) => opt.value === selectedType)}
+                  onChange={(val) =>
+                    updateParams({ type: val ? val.value : "" })
+                  }
+                  isClearable
+                />
+              </div>
             </div>
             <div className="flex flex-col sm:flex-row items-center gap-4">
               {/* Date Filter Mode Selector */}
