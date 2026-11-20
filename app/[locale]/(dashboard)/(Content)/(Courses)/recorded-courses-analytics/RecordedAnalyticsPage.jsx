@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { useTranslations } from "next-intl";
+import Select from "react-select";
 import { CircularProgress } from "@/components/ui/progress";
 import { RecordedKPIStats } from "./components/RecordedKPIStats";
 import { GrowthTrendLineChart } from "./components/GrowthTrendLineChart";
@@ -9,7 +10,7 @@ import { TermsDataTable } from "./components/TermsDataTable";
 import { StudentEngagementTable } from "./components/StudentEngagementTable";
 import { InactiveStudentsDrawer } from "./components/InactiveStudentsDrawer";
 import { AcademicOutcomesSection } from "./components/AcademicOutcomesSection";
-import { Filter, RotateCcw } from "lucide-react";
+import { Filter, RotateCcw, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function RecordedAnalyticsPage() {
@@ -42,8 +43,8 @@ export default function RecordedAnalyticsPage() {
 
     // 1. Term subscriptions query params
     const termParams = new URLSearchParams();
-    if (fromYear) termParams.append("from_year", fromYear.toString());
-    if (toYear) termParams.append("to_year", toYear.toString());
+    if (fromYear != null) termParams.append("from_year", String(fromYear));
+    if (toYear != null) termParams.append("to_year", String(toYear));
     if (stageId) termParams.append("stage_id", stageId);
     if (termId) termParams.append("term_id", termId);
 

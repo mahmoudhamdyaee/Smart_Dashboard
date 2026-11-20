@@ -60,17 +60,17 @@ export const HomeTutoringDemandMap = ({ governorates = [] }) => {
         <Table>
           <TableHeader className="bg-default-50">
             <TableRow>
-              <TableHead className="py-3.5 px-6 text-start">{t("dashboard.governorate")}</TableHead>
-              <TableHead className="py-3.5 px-4 text-center">{t("dashboard.ordersCount")}</TableHead>
-              <TableHead className="py-3.5 px-4 text-center">{t("dashboard.revenueAmount")}</TableHead>
-              <TableHead className="py-3.5 px-6 text-center min-w-[200px]">{t("dashboard.governorateShare")}</TableHead>
-              <TableHead className="py-3.5 px-6 text-center">{t("dashboard.statuses")}</TableHead>
+              <TableHead >{t("dashboard.governorate")}</TableHead>
+              <TableHead >{t("dashboard.ordersCount")}</TableHead>
+              <TableHead >{t("dashboard.revenueAmount")}</TableHead>
+              <TableHead className="min-w-[200px]">{t("dashboard.governorateShare")}</TableHead>
+              <TableHead >{t("dashboard.statuses")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody className="divide-y divide-border">
             {governorates.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={5} className="text-center py-8 text-muted-foreground">
+                <TableCell colSpan={5} className="text-center rtl:last:text-center py-8 text-muted-foreground">
                   {t("common.noData")}
                 </TableCell>
               </TableRow>
@@ -80,19 +80,19 @@ export const HomeTutoringDemandMap = ({ governorates = [] }) => {
 
                 return (
                   <TableRow key={item.governorate || idx} className="hover:bg-muted/50 transition-colors">
-                    <TableCell className="py-4 px-6 font-semibold text-default-900">
+                    <TableCell className="font-semibold text-default-900">
                       <div className="flex items-center gap-2">
                         <MapPin className="w-4 h-4 text-purple-500 shrink-0" />
                         <span>{item.governorate}</span>
                       </div>
                     </TableCell>
-                    <TableCell className="py-4 px-4 text-center font-bold text-default-800">
+                    <TableCell className="font-bold text-default-800">
                       {item.orders_count} {t("common.orders")}
                     </TableCell>
-                    <TableCell className="py-4 px-4 text-center font-bold text-success">
+                    <TableCell className="font-bold text-success">
                       {Number(item.revenue_kwd || 0).toLocaleString()} {t("common.kwd")}
                     </TableCell>
-                    <TableCell className="py-4 px-6">
+                    <TableCell>
                       <div className="flex items-center gap-2.5">
                         <Progress
                           value={percentage}
@@ -105,7 +105,7 @@ export const HomeTutoringDemandMap = ({ governorates = [] }) => {
                         </span>
                       </div>
                     </TableCell>
-                    <TableCell className="py-4 px-6 text-center">
+                    <TableCell>
                       <div className="flex items-center justify-center gap-2">
                         <Badge
                           variant="soft"

@@ -4955,9 +4955,7 @@
       "live": "Live"
     },
     "dashboard": {
-      "title": "Executive Command Center — Live Platform Pulse & Omnichannel Financial Hub",
       "pulseTitle": "Real-Time Operations & Live Pulse",
-      "actionRequiredNow": "Total Action Required Now:",
       "activeStudentsToday": "Active Students Today",
       "activeStudentsTodaySub": "Studied or logged into platform today",
       "liveOnlineSessions": "Live Zoom Sessions Now",
@@ -5062,7 +5060,22 @@
       "toughestQuestionsSub": "Questions with highest failure rates and academic review recommendations",
       "errorRate": "Error Rate:",
       "recommendation": "Recommendation:",
-      "answerAttempts": "answer attempts"
+      "answerAttempts": "answer attempts",
+      "searchPlaceholder": "Search by course or stage...",
+      "filterStage": "Academic Stage",
+      "filterStatus": "Engagement Status",
+      "statusAll": "All Ratings",
+      "statusGood": "High Engagement",
+      "statusAttention": "Needs Attention",
+      "statusHasInactive": "Has Inactive Students",
+      "sortBy": "Sort by",
+      "sortDefault": "Default Order",
+      "sortSubscribersDesc": "Most Enrolled",
+      "sortEngagementDesc": "Highest Engagement",
+      "sortEngagementAsc": "Lowest Engagement",
+      "sortInactiveDesc": "Most Inactive",
+      "showingCourses": "Showing {shown} of {total} courses",
+      "noFilteredResults": "No courses match the current filter criteria"
     },
     "online": {
       "pageTitle": "Online Courses Analytics, Teaching Hours & Settlements",

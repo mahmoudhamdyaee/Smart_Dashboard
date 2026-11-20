@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -9,6 +9,8 @@ import { Activity, ShieldAlert, GraduationCap } from "lucide-react";
 
 export const AcademicHealthRetention = ({ academicHealth = {} }) => {
   const t = useTranslations("SmartAnalytics");
+  const locale = useLocale()
+  const dir = locale === "ar" ? "rtl" : "ltr";
 
   const completionRate = Number(academicHealth.video_completion_rate || 0);
   const atRiskCount = Number(academicHealth.at_risk_students_count || 0);
@@ -47,6 +49,8 @@ export const AcademicHealthRetention = ({ academicHealth = {} }) => {
               value={completionRate}
               color={completionRate >= 50 ? "success" : "warning"}
               size="md"
+              dir={dir}
+            
             />
             <p className="text-xs text-muted-foreground">
               {t("dashboard.completionDescription")}
@@ -78,6 +82,7 @@ export const AcademicHealthRetention = ({ academicHealth = {} }) => {
               <span className="text-3xl font-extrabold text-destructive">
                 {atRiskCount.toLocaleString()}
               </span>
+              <span className="text-lg">/ {academicHealth.total_subscribed_students}</span>
               <span className="text-xs text-muted-foreground">{t("dashboard.studentsInDangerZone")}</span>
             </div>
             <div className="p-3 rounded-lg bg-destructive/10 text-destructive text-xs leading-relaxed font-medium">

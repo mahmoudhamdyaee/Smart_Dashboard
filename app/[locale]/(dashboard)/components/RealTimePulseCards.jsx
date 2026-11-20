@@ -36,17 +36,6 @@ export const RealTimePulseCards = ({ pulse = {} }) => {
             {t("dashboard.pulseTitle")}
           </h3>
         </div>
-
-        {actionRequiredTotal > 0 && (
-          <Badge
-            color="destructive"
-            variant="soft"
-            className="flex items-center gap-1.5 px-3 py-1 text-xs font-bold animate-pulse"
-          >
-            <AlertCircle className="w-3.5 h-3.5" />
-            <span>{t("dashboard.actionRequiredNow")} {actionRequiredTotal}</span>
-          </Badge>
-        )}
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5">

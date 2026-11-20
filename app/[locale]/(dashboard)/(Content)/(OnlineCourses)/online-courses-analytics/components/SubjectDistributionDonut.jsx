@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { useTheme } from "next-themes";
 import { useTranslations } from "next-intl";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { formatDonutCenterLabel } from "@/lib/appex-chart-options";
 
 const Chart = dynamic(() => import("react-apexcharts"), { ssr: false });
 
@@ -43,19 +44,30 @@ export const SubjectDistributionDonut = ({ subjects = [], totalHours = 0 }) => {
     plotOptions: {
       pie: {
         donut: {
-          size: "68%",
+          size: "74%",
           labels: {
             show: true,
+            name: {
+              show: true,
+              fontSize: "13px",
+              fontWeight: 600,
+              color: isDark ? "#cbd5e1" : "#475569",
+              offsetY: -10,
+              formatter: (val, isTotal, w) => formatDonutCenterLabel(val, isTotal, w, 16),
+            },
             total: {
               show: true,
               label: t("online.totalHoursMonth"),
               color: isDark ? "#94a3b8" : "#64748b",
+              fontSize: "13px",
+              fontWeight: 600,
               formatter: () => `${totalHours || series.reduce((a, b) => a + b, 0)} ${t("common.hour")}`,
             },
             value: {
               color: isDark ? "#f8fafc" : "#0f172a",
               fontWeight: 700,
-              fontSize: "20px",
+              fontSize: "18px",
+              offsetY: 10,
             },
           },
         },

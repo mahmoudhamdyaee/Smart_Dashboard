@@ -6,6 +6,7 @@ import { useTheme } from "next-themes";
 import { useTranslations } from "next-intl";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { formatDonutCenterLabel } from "@/lib/appex-chart-options";
 import {
   TrendingUp,
   TrendingDown,
@@ -64,6 +65,10 @@ export const OmnichannelRevenueHub = ({ revenueHub = {} }) => {
           size: "70%",
           labels: {
             show: true,
+            name: {
+              show: true,
+              formatter: (val, isTotal, w) => formatDonutCenterLabel(val, isTotal, w),
+            },
             total: {
               show: true,
               label: t("dashboard.totalPlatformRevenue"),
@@ -82,7 +87,8 @@ export const OmnichannelRevenueHub = ({ revenueHub = {} }) => {
     tooltip: {
       theme: isDark ? "dark" : "light",
       y: {
-        formatter: (val) => `${Number(val).toLocaleString()} ${t("common.kwd")}`,
+        formatter: (val) =>
+          `${Number(val).toLocaleString()} ${t("common.kwd")}`,
       },
     },
   };
@@ -133,13 +139,20 @@ export const OmnichannelRevenueHub = ({ revenueHub = {} }) => {
             <div className="w-full h-72">
               <Chart
                 options={donutOptions}
-                series={chartSeries.length && chartSeries.some((v) => v > 0) ? chartSeries : [1]}
+                series={
+                  chartSeries.length && chartSeries.some((v) => v > 0)
+                    ? chartSeries
+                    : [1]
+                }
                 type="donut"
                 height="100%"
               />
             </div>
             <div className="text-xs text-muted-foreground text-center mt-2">
-              {t("dashboard.comparedToPrevPeriod")} <b>{prevRevenue.toLocaleString()} {t("common.kwd")}</b>
+              {t("dashboard.comparedToPrevPeriod")}{" "}
+              <b>
+                {prevRevenue.toLocaleString()} {t("common.kwd")}
+              </b>
             </div>
           </div>
 
@@ -157,11 +170,19 @@ export const OmnichannelRevenueHub = ({ revenueHub = {} }) => {
                 </Badge>
               </div>
               <div className="text-xl font-bold text-default-900">
-                {Number(streams.recorded?.revenue_kwd || 0).toLocaleString()} <span className="text-xs font-normal text-muted-foreground">{t("common.kwd")}</span>
+                {Number(streams.recorded?.revenue_kwd || 0).toLocaleString()}{" "}
+                <span className="text-xs font-normal text-muted-foreground">
+                  {t("common.kwd")}
+                </span>
               </div>
               <div className="text-xs text-muted-foreground pt-1 border-t border-primary/10 flex justify-between">
-                <span>{streams.recorded?.subscriptions_count || 0} {t("common.subscriptions")}</span>
-                <span>{streams.recorded?.students_count || 0} {t("common.students")}</span>
+                <span>
+                  {streams.recorded?.subscriptions_count || 0}{" "}
+                  {t("common.subscriptions")}
+                </span>
+                <span>
+                  {streams.recorded?.students_count || 0} {t("common.students")}
+                </span>
               </div>
             </div>
 
@@ -177,12 +198,23 @@ export const OmnichannelRevenueHub = ({ revenueHub = {} }) => {
                 </Badge>
               </div>
               <div className="text-xl font-bold text-default-900">
-                {Number(streams.online?.revenue_kwd || 0).toLocaleString()} <span className="text-xs font-normal text-muted-foreground">{t("common.kwd")}</span>
+                {Number(streams.online?.revenue_kwd || 0).toLocaleString()}{" "}
+                <span className="text-xs font-normal text-muted-foreground">
+                  {t("common.kwd")}
+                </span>
               </div>
               <div className="text-[11px] text-muted-foreground pt-1 border-t border-success/10 space-y-0.5">
                 <div className="flex justify-between">
-                  <span>{streams.online?.sessions_count || 0} {t("common.sessions")}</span>
-                  <span>{t("dashboard.platformCommission")} {Number(streams.online?.platform_commission_8 || 0).toLocaleString()} {t("common.kwd")}</span>
+                  <span>
+                    {streams.online?.sessions_count || 0} {t("common.sessions")}
+                  </span>
+                  <span>
+                    {t("dashboard.platformCommission")}{" "}
+                    {Number(
+                      streams.online?.platform_commission_8 || 0,
+                    ).toLocaleString()}{" "}
+                    {t("common.kwd")}
+                  </span>
                 </div>
               </div>
             </div>
@@ -199,11 +231,20 @@ export const OmnichannelRevenueHub = ({ revenueHub = {} }) => {
                 </Badge>
               </div>
               <div className="text-xl font-bold text-default-900">
-                {Number(streams.branch?.revenue_kwd || 0).toLocaleString()} <span className="text-xs font-normal text-muted-foreground">{t("common.kwd")}</span>
+                {Number(streams.branch?.revenue_kwd || 0).toLocaleString()}{" "}
+                <span className="text-xs font-normal text-muted-foreground">
+                  {t("common.kwd")}
+                </span>
               </div>
               <div className="text-xs text-muted-foreground pt-1 border-t border-amber-500/10 flex justify-between">
-                <span>{streams.branch?.subscriptions_count || 0} {t("common.subscriptions")}</span>
-                <span>{streams.branch?.students_count || 0} {t("dashboard.studentsInBranch")}</span>
+                <span>
+                  {streams.branch?.subscriptions_count || 0}{" "}
+                  {t("common.subscriptions")}
+                </span>
+                <span>
+                  {streams.branch?.students_count || 0}{" "}
+                  {t("dashboard.studentsInBranch")}
+                </span>
               </div>
             </div>
 
@@ -219,11 +260,25 @@ export const OmnichannelRevenueHub = ({ revenueHub = {} }) => {
                 </Badge>
               </div>
               <div className="text-xl font-bold text-default-900">
-                {Number(streams.home_tutoring?.revenue_kwd || 0).toLocaleString()} <span className="text-xs font-normal text-muted-foreground">{t("common.kwd")}</span>
+                {Number(
+                  streams.home_tutoring?.revenue_kwd || 0,
+                ).toLocaleString()}{" "}
+                <span className="text-xs font-normal text-muted-foreground">
+                  {t("common.kwd")}
+                </span>
               </div>
               <div className="text-[11px] text-muted-foreground pt-1 border-t border-purple-500/10 flex justify-between">
-                <span>{streams.home_tutoring?.orders_count || 0} {t("common.orders")}</span>
-                <span>{t("dashboard.platformShare")} {Number(streams.home_tutoring?.platform_share_kwd || 0).toLocaleString()} {t("common.kwd")}</span>
+                <span>
+                  {streams.home_tutoring?.orders_count || 0}{" "}
+                  {t("common.orders")}
+                </span>
+                <span>
+                  {t("dashboard.platformShare")}{" "}
+                  {Number(
+                    streams.home_tutoring?.platform_share_kwd || 0,
+                  ).toLocaleString()}{" "}
+                  {t("common.kwd")}
+                </span>
               </div>
             </div>
           </div>

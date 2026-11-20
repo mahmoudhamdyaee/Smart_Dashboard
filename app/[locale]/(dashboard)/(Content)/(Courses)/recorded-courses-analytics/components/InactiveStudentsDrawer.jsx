@@ -1,18 +1,25 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   Sheet,
   SheetContent,
   SheetHeader,
   SheetTitle,
-  SheetDescription,
+  // SheetDescription,
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CircularProgress } from "@/components/ui/progress";
-import { MessageSquare, Phone, Calendar, Clock, UserX, AlertCircle } from "lucide-react";
+import {
+  MessageSquare,
+  Phone,
+  Calendar,
+  Clock,
+  UserX,
+  AlertCircle,
+} from "lucide-react";
 
 export const InactiveStudentsDrawer = ({
   isOpen,
@@ -25,6 +32,8 @@ export const InactiveStudentsDrawer = ({
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
+  const locale = useLocale();
+  const isAr = locale === "ar";
 
   useEffect(() => {
     if (!isOpen || !courseId) return;
@@ -43,7 +52,7 @@ export const InactiveStudentsDrawer = ({
           authorization: `Bearer ${token}`,
           Accept: "application/json",
         },
-      }
+      },
     )
       .then((res) => {
         if (!res.ok) throw new Error("تعذر جلب قائمة الطلاب الخاملين للمادة");
@@ -70,25 +79,28 @@ export const InactiveStudentsDrawer = ({
 
   return (
     <Sheet open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <SheetContent side="right" className="w-full sm:max-w-md md:max-w-lg p-0 flex flex-col">
+      <SheetContent
+        side={isAr ? "right" : "left"}
+        dir={isAr ? "rtl" : "ltr"}
+        className="w-full sm:max-w-md md:max-w-lg p-0 flex flex-col"
+      >
         {/* Header */}
         <SheetHeader className="p-5 border-b border-border bg-default-50">
-          <div className="flex items-center gap-2">
-            <div className="p-2 bg-destructive/10 text-destructive rounded-lg">
-              <UserX className="w-5 h-5" />
-            </div>
-            <div>
-              <SheetTitle className="text-base font-bold text-default-900">
-                {t("recorded.inactiveDrawerTitle")} {courseName || data?.course_name || ""}
-              </SheetTitle>
-              <SheetDescription className="text-xs text-muted-foreground mt-0.5">
-                {t("recorded.inactiveDrawerSub")}
-              </SheetDescription>
-            </div>
-          </div>
+          <SheetTitle className="text-base font-bold text-default-900">
+            {t("recorded.inactiveDrawerTitle")}{" "}
+            {courseName || data?.course_name || ""}
+          </SheetTitle>
+          {/* <SheetDescription className="text-xs text-muted-foreground mt-0.5">
+            {t("recorded.inactiveDrawerSub")}
+          </SheetDescription> */}
           <div className="flex items-center gap-2 mt-2">
-            <Badge color="destructive" variant="soft" className="text-xs font-semibold">
-              {t("recorded.totalInactiveStudents")} {totalInactive} {t("common.student")}
+            <Badge
+              color="destructive"
+              variant="soft"
+              className="text-xs font-semibold"
+            >
+              {t("recorded.totalInactiveStudents")} {totalInactive}{" "}
+              {t("common.student")}
             </Badge>
           </div>
         </SheetHeader>
@@ -108,8 +120,12 @@ export const InactiveStudentsDrawer = ({
           ) : students.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-64 text-muted-foreground border border-dashed border-border rounded-xl p-6 text-center">
               <UserX className="w-8 h-8 text-muted-foreground/60 mb-2" />
-              <p className="text-sm font-medium">{t("recorded.noInactiveStudents")}</p>
-              <p className="text-xs mt-1">{t("recorded.noInactiveStudentsSub")}</p>
+              <p className="text-sm font-medium">
+                {t("recorded.noInactiveStudents")}
+              </p>
+              <p className="text-xs mt-1">
+                {t("recorded.noInactiveStudentsSub")}
+              </p>
             </div>
           ) : (
             students.map((student) => (
@@ -155,9 +171,13 @@ export const InactiveStudentsDrawer = ({
                       : "—"}
                   </span>
 
-                  <Badge variant="outline" className="text-xs font-medium bg-muted/40">
+                  <Badge
+                    variant="outline"
+                    className="text-xs font-medium bg-muted/40"
+                  >
                     <Clock className="w-3 h-3 mr-1" />
-                    {t("recorded.subscribedSince")} {student.days_since_subscription ?? 0} {t("recorded.days")}
+                    {t("recorded.subscribedSince")}{" "}
+                    {student.days_since_subscription ?? 0} {t("recorded.days")}
                   </Badge>
                 </div>
               </div>

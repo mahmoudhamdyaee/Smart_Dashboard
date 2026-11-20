@@ -28,8 +28,8 @@ export default function OnlineAnalyticsPage() {
     setLoading(true);
     const [year, month] = selectedMonth ? selectedMonth.split("-") : [];
     const queryParams = new URLSearchParams();
-    if (year) queryParams.append("year", parseInt(year, 10).toString());
-    if (month) queryParams.append("month", parseInt(month, 10).toString());
+    if (year && !isNaN(parseInt(year, 10))) queryParams.append("year", String(parseInt(year, 10)));
+    if (month && !isNaN(parseInt(month, 10))) queryParams.append("month", String(parseInt(month, 10)));
 
     const token =
       typeof window !== "undefined" ? localStorage.getItem("token") : null;
