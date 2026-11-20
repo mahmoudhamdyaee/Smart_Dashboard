@@ -3,7 +3,7 @@
 import React from "react";
 import dynamic from "next/dynamic";
 import { useTheme } from "next-themes";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Flame, Clock, CalendarDays, Activity } from "lucide-react";
@@ -12,6 +12,8 @@ const Chart = dynamic(() => import("react-apexcharts"), { ssr: false });
 
 export const WeeklyPeakHeatmap = ({ heatmapData }) => {
   const t = useTranslations("SmartAnalytics");
+  const locale = useLocale();
+  const isAr = locale === "ar";
   const { theme } = useTheme();
   const isDark = theme === "dark";
 
@@ -69,13 +71,21 @@ export const WeeklyPeakHeatmap = ({ heatmapData }) => {
       axisTicks: { show: false },
     },
     yaxis: {
+      opposite: isAr,
       labels: {
+        padding: 10,
         style: {
           colors: isDark ? "#94a3b8" : "#64748b",
           fontSize: "12px",
           fontFamily: "inherit",
-          marginRight:"11px"
+          padding: "10px",
         },
+      },
+    },
+    grid: {
+      padding: {
+        right: isAr ? 25 : 10,
+        left: isAr ? 10 : 15,
       },
     },
     tooltip: {

@@ -269,6 +269,12 @@ export const menusConfig = {
         icon: Note,
         child: [
           {
+            title: "OnlineAnalytics",
+            href: "/online-courses-analytics",
+            icon: ChartArea,
+            permission: permissions.onlineCourses.view,
+          },
+          {
             title: "OnlineTeacherSettlement",
             href: "/online-settlement-teacher",
             icon: BarTop,
@@ -366,12 +372,6 @@ export const menusConfig = {
             href: "/show-teacher-statistics",
             icon: ChartBar,
             permission: permissions.teachersStat.view,
-          },
-          {
-            title: "OnlineAnalytics",
-            href: "/online-courses-analytics",
-            icon: ChartArea,
-            permission: permissions.onlineCourses.view,
           },
         ],
       },

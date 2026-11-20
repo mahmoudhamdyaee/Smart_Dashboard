@@ -3,7 +3,7 @@
 import React from "react";
 import dynamic from "next/dynamic";
 import { useTheme } from "next-themes";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { TrendingUp, TrendingDown, Minus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -12,6 +12,8 @@ const Chart = dynamic(() => import("react-apexcharts"), { ssr: false });
 
 export const GrowthTrendLineChart = ({ chartData, summary }) => {
   const t = useTranslations("SmartAnalytics");
+  const locale = useLocale();
+  const isAr = locale === "ar";
   const { theme } = useTheme();
   const isDark = theme === "dark";
 
@@ -60,6 +62,7 @@ export const GrowthTrendLineChart = ({ chartData, summary }) => {
     },
     yaxis: [
       {
+        opposite: isAr,
         title: {
           text: t("recorded.enrolledStudents"),
           style: {
@@ -68,6 +71,7 @@ export const GrowthTrendLineChart = ({ chartData, summary }) => {
           },
         },
         labels: {
+          padding: 10,
           style: {
             colors: isDark ? "#94a3b8" : "#64748b",
             fontFamily: "inherit",
@@ -76,7 +80,7 @@ export const GrowthTrendLineChart = ({ chartData, summary }) => {
         },
       },
       {
-        opposite: true,
+        opposite: !isAr,
         title: {
           text: t("recorded.revenueSeries"),
           style: {
@@ -85,6 +89,7 @@ export const GrowthTrendLineChart = ({ chartData, summary }) => {
           },
         },
         labels: {
+          padding: 10,
           style: {
             colors: isDark ? "#94a3b8" : "#64748b",
             fontFamily: "inherit",
