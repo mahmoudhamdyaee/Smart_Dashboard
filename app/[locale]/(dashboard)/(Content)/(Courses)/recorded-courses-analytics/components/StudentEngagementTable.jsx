@@ -15,7 +15,8 @@ import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { Users, UserCheck, UserX, Activity, EyeOff } from "lucide-react";
+import { Users, UserCheck, UserX, Activity, EyeOff, Search } from "lucide-react";
+import { Input } from "@/components/ui/input";
 import CommonPagination from "@/components/CommonPagination";
 
 export const StudentEngagementTable = ({
@@ -28,16 +29,30 @@ export const StudentEngagementTable = ({
 
   const [page, setPage] = useState(1);
   const [selectedStage, setSelectedStage] = useState(null);
+  const [searchQuery, setSearchQuery] = useState("");
   const PER_PAGE = 5;
 
-  const courses = useMemo(
-    () => engagementData?.courses || [],
-    [engagementData],
+  const courses = engagementData?.courses || [];
+
+  // Read backend fields with fallback
+  const totalCourseSubscriptions = Number(
+    engagementData?.total_course_subscriptions ??
+      engagementData?.total_subscribers ??
+      0,
   );
-  const totalSubscribers = Number(engagementData?.total_subscribers || 0);
+  const uniqueStudentsCount = Number(
+    engagementData?.unique_students_count ?? 0,
+  );
   const activeViewers = Number(engagementData?.active_viewers || 0);
   const inactiveSubscribers = Number(engagementData?.inactive_subscribers || 0);
   const overallRate = engagementData?.overall_engagement_rate ?? 0;
+
+  // Reset internal filters and pagination whenever parent engagementData changes (e.g. Header filter changed)
+  useEffect(() => {
+    setSelectedStage(null);
+    setSearchQuery("");
+    setPage(1);
+  }, [engagementData]);
 
   // Extract distinct stages from courses dynamically for React-Select
   const stageOptions = useMemo(() => {
@@ -51,16 +66,27 @@ export const StudentEngagementTable = ({
     }));
   }, [courses]);
 
-  // Filter courses by stage only
+  // Filter courses by stage and search query
   const filteredCourses = useMemo(() => {
-    if (!selectedStage) return courses;
-    return courses.filter((c) => c.stage_name === selectedStage);
-  }, [courses, selectedStage]);
+    let result = courses;
+    if (selectedStage) {
+      result = result.filter((c) => c.stage_name === selectedStage);
+    }
+    if (searchQuery.trim()) {
+      const q = searchQuery.trim().toLowerCase();
+      result = result.filter(
+        (c) =>
+          c.course_name?.toLowerCase().includes(q) ||
+          c.stage_name?.toLowerCase().includes(q),
+      );
+    }
+    return result;
+  }, [courses, selectedStage, searchQuery]);
 
-  // Reset page to 1 whenever stage filter changes
+  // Reset page to 1 whenever local filters change
   useEffect(() => {
     setPage(1);
-  }, [selectedStage]);
+  }, [selectedStage, searchQuery]);
 
   const totalFiltered = filteredCourses.length;
   const totalPages = Math.ceil(totalFiltered / PER_PAGE) || 1;
@@ -76,15 +102,12 @@ export const StudentEngagementTable = ({
     return filteredCourses.slice(start, start + PER_PAGE);
   }, [filteredCourses, page]);
 
-  const paginationConfig = useMemo(
-    () => ({
-      current_page: page,
-      per_page: PER_PAGE,
-      total: totalFiltered,
-      last_page: totalPages,
-    }),
-    [page, totalFiltered, totalPages],
-  );
+  const paginationConfig = {
+    current_page: page,
+    per_page: PER_PAGE,
+    total: totalFiltered,
+    last_page: totalPages,
+  };
 
   return (
     <Card className="shadow-sm mb-6 overflow-hidden">
@@ -101,10 +124,27 @@ export const StudentEngagementTable = ({
 
           {/* Quick summary chips */}
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-default-100 text-default-700">
-              <Users className="w-3.5 h-3.5" />
-              {t("recorded.totalEnrolled")}:{" "}
-              <b>{totalSubscribers.toLocaleString()}</b>
+            <span
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-default-100 text-default-700"
+              title={t("recorded.courseSubscriptionsExplainer")}
+            >
+              <Users className="w-3.5 h-3.5 text-primary" />
+              <span>
+                {t("recorded.totalCourseSubscriptions")}:{" "}
+                <b className="font-bold text-default-900">
+                  {totalCourseSubscriptions.toLocaleString()}
+                </b>
+                {uniqueStudentsCount > 0 && (
+                  <span className="text-muted-foreground font-normal">
+                    {" "}
+                    (
+                    {t("recorded.forStudentsCount", {
+                      count: uniqueStudentsCount.toLocaleString(),
+                    })}
+                    )
+                  </span>
+                )}
+              </span>
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-success/10 text-success">
               <UserCheck className="w-3.5 h-3.5" />
@@ -124,25 +164,45 @@ export const StudentEngagementTable = ({
         </div>
       </CardHeader>
 
-      {/* Stage Filter Toolbar using React-Select (matching AllUsersTable style) */}
+      {/* Search and Stage Filter Toolbar */}
       <div className="p-4 bg-muted/20 border-b border-border flex flex-wrap items-center justify-between gap-4">
-        <div className="w-full sm:w-72">
-          <Select
-            isClearable
-            isSearchable={false}
-            name="stage"
-            className="react-select"
-            classNamePrefix="select"
-            placeholder={t("common.allStages")}
-            options={stageOptions}
-            onChange={(selectedOption) => {
-              setSelectedStage(selectedOption ? selectedOption.value : null);
-            }}
-            value={
-              stageOptions.find((option) => option.value === selectedStage) ||
-              null
-            }
-          />
+        <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto flex-1">
+          {/* Search by course name */}
+          <div className="relative w-full sm:w-64">
+            <Search className="w-4 h-4 text-muted-foreground absolute start-3 top-1/2 -translate-y-1/2" />
+            <Input
+              type="text"
+              placeholder={t("recorded.searchPlaceholder")}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="ps-9 h-9 text-xs bg-background"
+            />
+          </div>
+
+          {/* Optional Stage dropdown if multiple stages exist in the current dataset */}
+          {stageOptions.length > 1 && (
+            <div className="w-full sm:w-60">
+              <Select
+                isClearable
+                isSearchable={false}
+                name="stage"
+                className="react-select"
+                classNamePrefix="select"
+                placeholder={t("common.allStages")}
+                options={stageOptions}
+                onChange={(selectedOption) => {
+                  setSelectedStage(
+                    selectedOption ? selectedOption.value : null,
+                  );
+                }}
+                value={
+                  stageOptions.find(
+                    (option) => option.value === selectedStage,
+                  ) || null
+                }
+              />
+            </div>
+          )}
         </div>
       </div>
 
@@ -170,15 +230,18 @@ export const StudentEngagementTable = ({
                 >
                   <div className="flex flex-col items-center justify-center gap-2">
                     <p className="text-sm font-medium">
-                      {selectedStage
+                      {selectedStage || searchQuery
                         ? t("recorded.noFilteredResults")
                         : t("common.noData")}
                     </p>
-                    {selectedStage && (
+                    {(selectedStage || searchQuery) && (
                       <Button
                         size="sm"
                         variant="outline"
-                        onClick={() => setSelectedStage(null)}
+                        onClick={() => {
+                          setSelectedStage(null);
+                          setSearchQuery("");
+                        }}
                         className="text-xs mt-1"
                       >
                         {t("common.resetFilters")}

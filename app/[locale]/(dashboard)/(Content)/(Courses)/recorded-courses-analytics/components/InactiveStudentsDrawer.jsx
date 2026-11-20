@@ -26,6 +26,7 @@ export const InactiveStudentsDrawer = ({
   onClose,
   courseId,
   courseName,
+  fetchInactiveStudents,
 }) => {
   const t = useTranslations("SmartAnalytics");
 
@@ -42,37 +43,26 @@ export const InactiveStudentsDrawer = ({
     setLoading(true);
     setError(null);
 
-    const token =
-      typeof window !== "undefined" ? localStorage.getItem("token") : null;
-
-    fetch(
-      `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/analytics/course-inactive-students/${courseId}`,
-      {
-        headers: {
-          authorization: `Bearer ${token}`,
-          Accept: "application/json",
-        },
-      },
-    )
-      .then((res) => {
-        if (!res.ok) throw new Error("تعذر جلب قائمة الطلاب الخاملين للمادة");
-        return res.json();
-      })
-      .then((json) => {
-        if (isMounted) setData(json.data || null);
-      })
-      .catch((err) => {
+    const loadData = async () => {
+      try {
+        if (fetchInactiveStudents) {
+          const result = await fetchInactiveStudents(courseId);
+          if (isMounted) setData(result);
+        }
+      } catch (err) {
         console.error("Error fetching inactive students:", err);
         if (isMounted) setError(err.message || "حدث خطأ أثناء تحميل البيانات");
-      })
-      .finally(() => {
+      } finally {
         if (isMounted) setLoading(false);
-      });
+      }
+    };
+
+    loadData();
 
     return () => {
       isMounted = false;
     };
-  }, [isOpen, courseId]);
+  }, [isOpen, courseId, fetchInactiveStudents]);
 
   const students = data?.students || [];
   const totalInactive = data?.total_inactive ?? students.length;

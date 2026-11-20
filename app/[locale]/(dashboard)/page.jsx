@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React from "react";
 import { useTranslations } from "next-intl";
 import { useProfileStore } from "@/store";
-import { format } from "date-fns";
 import { Input } from "@/components/ui/input";
 import { CircularProgress } from "@/components/ui/progress";
 import { RealTimePulseCards } from "./components/RealTimePulseCards";
@@ -13,69 +12,20 @@ import { BranchCentersUtilization } from "./components/BranchCentersUtilization"
 import { AcademicHealthRetention } from "./components/AcademicHealthRetention";
 import { ShieldAlert, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useDashboardOverviewHook } from "./hooks/useDashboardOverviewHook";
 
 const Page = () => {
   const rootT = useTranslations();
   const t = useTranslations("SmartAnalytics");
   const { profile: userData } = useProfileStore();
 
-  const [selectedMonth, setSelectedMonth] = useState(() =>
-    format(new Date(), "yyyy-MM")
-  );
-  const [loading, setLoading] = useState(true);
-  const [dashboardData, setDashboardData] = useState(null);
-
-  const fetchOverview = useCallback(async () => {
-    setLoading(true);
-    const [year, month] = selectedMonth ? selectedMonth.split("-") : [];
-    const queryParams = new URLSearchParams();
-    if (year && !isNaN(parseInt(year, 10))) queryParams.append("year", String(parseInt(year, 10)));
-    if (month && !isNaN(parseInt(month, 10))) queryParams.append("month", String(parseInt(month, 10)));
-
-    const token =
-      typeof window !== "undefined" ? localStorage.getItem("token") : null;
-    const headers = {
-      authorization: `Bearer ${token}`,
-      Accept: "application/json",
-    };
-    const baseUrl = process.env.NEXT_PUBLIC_BACKEND_BASE_URL;
-
-    try {
-      const res = await fetch(
-        `${baseUrl}/api/admin/analytics/overview?${queryParams.toString()}`,
-        { headers }
-      );
-
-      if (res.ok) {
-        const json = await res.json();
-        setDashboardData(json.data || null);
-      } else {
-        try {
-          const fallbackRes = await fetch(
-            `${baseUrl}/api/admin/dashboard/overview?${queryParams.toString()}`,
-            { headers }
-          );
-          if (fallbackRes.ok) {
-            const fallbackJson = await fallbackRes.json();
-            setDashboardData(fallbackJson.data || null);
-          } else {
-            setDashboardData(null);
-          }
-        } catch {
-          setDashboardData(null);
-        }
-      }
-    } catch (err) {
-      console.error("Error fetching dashboard overview:", err);
-      setDashboardData(null);
-    } finally {
-      setLoading(false);
-    }
-  }, [selectedMonth]);
-
-  useEffect(() => {
-    fetchOverview();
-  }, [fetchOverview]);
+  const {
+    selectedMonth,
+    setSelectedMonth,
+    loading,
+    dashboardData,
+    fetchOverview,
+  } = useDashboardOverviewHook();
 
   return (
     <div className="py-6 space-y-6">

@@ -74,6 +74,7 @@ export const WeeklyPeakHeatmap = ({ heatmapData }) => {
           colors: isDark ? "#94a3b8" : "#64748b",
           fontSize: "12px",
           fontFamily: "inherit",
+          marginRight:"11px"
         },
       },
     },

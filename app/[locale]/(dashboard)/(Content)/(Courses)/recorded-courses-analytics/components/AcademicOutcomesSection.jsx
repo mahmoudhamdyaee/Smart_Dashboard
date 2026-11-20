@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -9,6 +9,8 @@ import { Award, AlertTriangle, HelpCircle, CheckCircle2 } from "lucide-react";
 
 export const AcademicOutcomesSection = ({ outcomesData }) => {
   const t = useTranslations("SmartAnalytics");
+  const locale =useLocale()
+  const dir = locale==="ar"?"rtl":"ltr"
 
   const passRates = outcomesData?.subjects_pass_rates || [];
   const toughestQuestions = outcomesData?.toughest_questions_top5 || [];
@@ -82,6 +84,7 @@ export const AcademicOutcomesSection = ({ outcomesData }) => {
                       value={passRate}
                       color={isHigh ? "success" : "warning"}
                       size="sm"
+                      dir={dir}
                     />
                   </div>
                 </div>
