@@ -232,41 +232,39 @@ export default function PrivateClassesTable() {
       </div>
 
       {/* Overview / Stats - Identical to /online-settlement-teacher */}
-          <div className="mt-2 mb-4 space-y-1 text-sm text-muted-foreground">
-            <p>
-              {t("PrivateClasses.stats.totalRevenue")}:{" "}
-              <span className="font-medium text-black dark:text-white">
-                {metaStats?.total_revenue || 0} {t("PrivateClasses.currency")}
-              </span>
-            </p>
-            <p>
-              {t("PrivateClasses.stats.totalTeacherDue")}:{" "}
-              <span className="font-medium text-black dark:text-white">
-                {metaStats?.total_teacher_due || 0}{" "}
-                {t("PrivateClasses.currency")}
-              </span>
-            </p>
-            <p>
-              {t("PrivateClasses.stats.totalPlatformProfit")}:{" "}
-              <span className="font-medium text-black dark:text-white">
-                {metaStats?.total_platform_profit || 0}{" "}
-                {t("PrivateClasses.currency")}
-              </span>
-            </p>
-            <p>
-              {t("PrivateClasses.stats.completedCount")}:{" "}
-              <span className="font-medium text-black dark:text-white">
-                {metaStats?.completed_count || 0}
-              </span>
-            </p>
-            <p>
-              {t("PrivateClasses.stats.pendingCount")}:{" "}
-              <span className="font-medium text-black dark:text-white">
-                {metaStats?.pending_count || 0}
-              </span>
-            </p>
-          </div>
-
+      <div className="mt-2 mb-4 space-y-1 text-sm text-muted-foreground">
+        <p>
+          {t("PrivateClasses.stats.totalRevenue")}:{" "}
+          <span className="font-medium text-black dark:text-white">
+            {metaStats?.total_revenue || 0} {t("PrivateClasses.currency")}
+          </span>
+        </p>
+        <p>
+          {t("PrivateClasses.stats.totalTeacherDue")}:{" "}
+          <span className="font-medium text-black dark:text-white">
+            {metaStats?.total_teacher_due || 0} {t("PrivateClasses.currency")}
+          </span>
+        </p>
+        <p>
+          {t("PrivateClasses.stats.totalPlatformProfit")}:{" "}
+          <span className="font-medium text-black dark:text-white">
+            {metaStats?.total_platform_profit || 0}{" "}
+            {t("PrivateClasses.currency")}
+          </span>
+        </p>
+        <p>
+          {t("PrivateClasses.stats.completedCount")}:{" "}
+          <span className="font-medium text-black dark:text-white">
+            {metaStats?.completed_count || 0}
+          </span>
+        </p>
+        <p>
+          {t("PrivateClasses.stats.pendingCount")}:{" "}
+          <span className="font-medium text-black dark:text-white">
+            {metaStats?.pending_count || 0}
+          </span>
+        </p>
+      </div>
 
       {/* Filters above Card (matching AllusersTypeTable & PackagesReservationsTable) */}
       <div className="mb-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-4">
@@ -526,11 +524,19 @@ export default function PrivateClassesTable() {
                     <TableCell className="font-medium text-card-foreground/80">
                       <div className="flex flex-col gap-1 items-start">
                         {isPaid ? (
-                          <Badge color="success" variant="soft" className="whitespace-nowrap">
+                          <Badge
+                            color="success"
+                            variant="soft"
+                            className="whitespace-nowrap"
+                          >
                             {t("PrivateClasses.table.paid")}
                           </Badge>
                         ) : (
-                          <Badge color="warning" variant="soft" className="whitespace-nowrap">
+                          <Badge
+                            color="warning"
+                            variant="soft"
+                            className="whitespace-nowrap"
+                          >
                             {t("PrivateClasses.table.unpaid")}
                           </Badge>
                         )}
@@ -541,15 +547,27 @@ export default function PrivateClassesTable() {
                     <TableCell className="font-medium text-card-foreground/80">
                       <div>
                         {isCompleted ? (
-                          <Badge color="success" variant="soft" className="whitespace-nowrap">
+                          <Badge
+                            color="success"
+                            variant="soft"
+                            className="whitespace-nowrap"
+                          >
                             {t("PrivateClasses.table.completed")}
                           </Badge>
                         ) : isCancelled ? (
-                          <Badge color="destructive" variant="soft" className="whitespace-nowrap">
+                          <Badge
+                            color="destructive"
+                            variant="soft"
+                            className="whitespace-nowrap"
+                          >
                             {t("PrivateClasses.table.cancelled")}
                           </Badge>
                         ) : (
-                          <Badge color="warning" variant="soft" className="whitespace-nowrap">
+                          <Badge
+                            color="warning"
+                            variant="soft"
+                            className="whitespace-nowrap"
+                          >
                             {t("PrivateClasses.table.pending")}
                           </Badge>
                         )}
@@ -587,8 +605,10 @@ export default function PrivateClassesTable() {
                               <DropdownMenuSeparator />
 
                               {/* الاعتماد والتصفية (زر تم) */}
-                              {!item.is_settled && !isCancelled && !isPaid && (
-                                <Can permission={permissions.privateCourses.settle}>
+                              {!item.is_settled && !isCancelled && (
+                                <Can
+                                  permission={permissions.privateCourses.settle}
+                                >
                                   <DropdownMenuItem
                                     onClick={() => {
                                       setSettlingBooking(item);
@@ -673,7 +693,9 @@ export default function PrivateClassesTable() {
                               )}
 
                               {/* Delete */}
-                              <Can permission={permissions.privateCourses.delete}>
+                              <Can
+                                permission={permissions.privateCourses.delete}
+                              >
                                 <DropdownMenuSeparator />
                                 <DropdownMenuItem
                                   onClick={() => {
