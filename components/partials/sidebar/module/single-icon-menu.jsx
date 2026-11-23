@@ -13,6 +13,7 @@ import { useTranslations } from "next-intl";
 const SingleIconMenu = ({ index, activeIndex, item, locationName, trans }) => {
   const { icon, title, href } = item;
   const t = useTranslations();
+  const cleanHref = href === "/" ? "" : href?.startsWith("/") ? href : `/${href}`;
   return (
     <>
       <TooltipProvider>
@@ -20,7 +21,7 @@ const SingleIconMenu = ({ index, activeIndex, item, locationName, trans }) => {
           <TooltipTrigger asChild>
             {href ? (
               <Link
-                href={`/${t("locale")}/${href}`}
+                href={`/${t("locale")}${cleanHref}`}
                 className={cn(
                   "h-12 w-12 mx-auto rounded-md  transition-all duration-300 flex flex-col items-center justify-center cursor-pointer relative",
                   {

@@ -16,12 +16,14 @@ import { useMediaQuery } from "@/hooks/use-media-query";
 import MenuOverlayPortal from "./MenuOverlayPortal";
 import { ChevronLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { useCan } from "@/components/auth/Can";
 import { getRequiredRoutePermission } from "@/src/permissions/routes";
 
 const ModuleSidebar = ({ trans }) => {
   const t = useTranslations();
+  const locale = useLocale();
+  const router = useRouter();
   const rawMenus = menusConfig?.sidebarNav?.modern || [];
   const { subMenu, setSubmenu, collapsed, setCollapsed, sidebarBg } =
     useSidebar();
@@ -42,22 +44,72 @@ const ModuleSidebar = ({ trans }) => {
   const pathname = usePathname();
   const locationName = getDynamicPath(pathname);
 
+  // البحث التكراري عن أول مسار متاح ومصرح به في القائمة
+  const getFirstPermittedHref = (item) => {
+    if (!item) return null;
+    if (item.href) return item.href;
+    if (item.child && Array.isArray(item.child)) {
+      for (const child of item.child) {
+        const h = getFirstPermittedHref(child);
+        if (h) return h;
+      }
+    }
+    if (item.nested && Array.isArray(item.nested)) {
+      for (const nested of item.nested) {
+        const h = getFirstPermittedHref(nested);
+        if (h) return h;
+      }
+    }
+    return null;
+  };
+
   const toggleSubMenu = (index) => {
     setActiveIndex(index);
-    if (menus[index]?.child) {
-      setCurrentSubMenu(menus[index]?.child);
+    const targetMenu = menus[index];
+
+    if (targetMenu?.child) {
+      setCurrentSubMenu(targetMenu.child);
       setSubmenu(false);
       setCollapsed(false);
       if (!isDesktop) {
         setMenuOverlay(true);
       }
+
+      // توجيه تلقائي لأول صفحة مصرح بها في القائمة الفرعية
+      const firstHref = getFirstPermittedHref(targetMenu);
+      if (firstHref) {
+        const cleanHref =
+          firstHref === "/"
+            ? ""
+            : firstHref.startsWith("/")
+            ? firstHref
+            : `/${firstHref}`;
+        const targetUrl = `/${locale}${cleanHref}`;
+        if (pathname !== targetUrl && locationName !== firstHref) {
+          router.push(targetUrl);
+        }
+      }
     } else {
       setSubmenu(true);
       setCollapsed(true);
 
+      const targetHref = targetMenu?.href;
+      if (targetHref) {
+        const cleanHref =
+          targetHref === "/"
+            ? ""
+            : targetHref.startsWith("/")
+            ? targetHref
+            : `/${targetHref}`;
+        const targetUrl = `/${locale}${cleanHref}`;
+        if (pathname !== targetUrl && locationName !== targetHref) {
+          router.push(targetUrl);
+        }
+      }
+
       if (!isDesktop) {
         // when location match need to close the sub menu
-        if (isLocationMatch(menus[index]?.href, locationName)) {
+        if (isLocationMatch(targetMenu?.href, locationName)) {
           setSubmenu(false);
         }
       }
