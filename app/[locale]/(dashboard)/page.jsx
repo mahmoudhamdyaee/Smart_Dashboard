@@ -1,106 +1,36 @@
-"use client";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import DashboardGreeting from "./DashboardGreeting";
+import DashboardAnalyticsContent from "./DashboardOverviewClient";
 
-import React from "react";
-import { useLocale, useTranslations } from "next-intl";
-import { useProfileStore } from "@/store";
-import { Input } from "@/components/ui/input";
-import { CircularProgress } from "@/components/ui/progress";
-import { RealTimePulseCards } from "./components/RealTimePulseCards";
-import { OmnichannelRevenueHub } from "./components/OmnichannelRevenueHub";
-import { HomeTutoringDemandMap } from "./components/HomeTutoringDemandMap";
-import { BranchCentersUtilization } from "./components/BranchCentersUtilization";
-import { AcademicHealthRetention } from "./components/AcademicHealthRetention";
-import { ShieldAlert, RefreshCw } from "lucide-react";
-// import { Button } from "@/components/ui/button";
-import { useDashboardOverviewHook } from "./hooks/useDashboardOverviewHook";
+export default async function Page() {
+  const session = await getServerSession(authOptions);
 
-const Page = () => {
-  const rootT = useTranslations();
-  const t = useTranslations("SmartAnalytics");
-  const { profile: userData } = useProfileStore();
-  const locale = useLocale();
-  const dir = locale === "ar" ? "rtl" : "ltr";
+  let hasOverviewPermission = false;
+  const token = session?.accessToken;
 
-  const {
-    selectedMonth,
-    setSelectedMonth,
-    loading,
-    dashboardData,
-    // fetchOverview,
-  } = useDashboardOverviewHook();
+  if (token) {
+    try {
+      const baseUrl = (process.env.NEXT_PUBLIC_BACKEND_BASE_URL || "").trim();
+      const response = await fetch(`${baseUrl}/api/admin/dashboard/profile`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        cache: "no-store",
+      });
 
-  return (
-    <div className="py-6 space-y-6">
-      {/* 1. ترويسة الترحيب بالأعلى وشريط الفلترة الزمني */}
-      <div className="p-6 rounded-2xl bg-gradient-to-r from-primary/10 via-primary/5 to-transparent border border-primary/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-default-900 tracking-tight">
-            {rootT("welcome")} {userData?.name || "Admin"} 👋
-          </h1>
-        </div>
+      if (response.ok) {
+        const data = await response.json();
+        hasOverviewPermission =
+          data?.data?.permissions?.["analytics.overview_view"] === true;
+      }
+    } catch (error) {
+      console.error("Error verifying analytics permission on server:", error);
+    }
+  }
 
-        {/* شريط الفلترة الشهري */}
-        <div className="flex items-center gap-3 p-1.5">
-          <label className="text-xs font-semibold text-default-700 whitespace-nowrap">
-            {t("common.statsPeriod")}
-          </label>
-          <Input
-            type="month"
-            value={selectedMonth}
-            onChange={(e) => setSelectedMonth(e.target.value)}
-            className="w-auto min-w-[160px] h-9 text-xs bg-background"
-          />
-          {/* <Button
-            size="icon"
-            variant="ghost"
-            className="h-8 w-8 text-muted-foreground hover:text-default-900"
-            onClick={fetchOverview}
-            title={t("common.refresh")}
-          >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
-          </Button> */}
-        </div>
-      </div>
-
-      {loading ? (
-        <div className="flex flex-col items-center justify-center h-80 gap-3 text-muted-foreground">
-          <CircularProgress loading size="md" />
-          <p className="text-sm font-medium">{t("common.loading")}</p>
-        </div>
-      ) : !dashboardData ? (
-        <div className="flex flex-col items-center justify-center h-64 text-muted-foreground border border-dashed border-border rounded-2xl p-6 text-center">
-          <ShieldAlert className="w-10 h-10 text-muted-foreground/60 mb-2" />
-          <p className="text-base font-semibold">{t("common.noData")}</p>
-          <p className="text-xs mt-1">{t("common.noDataSub")}</p>
-        </div>
-      ) : (
-        <>
-          {/* 1. شريط كروت النبض اللحظي والمهام العاجلة */}
-          <RealTimePulseCards pulse={dashboardData.pulse} />
-
-          {/* 2. المركز المالي الموحد لقنوات الدخل الأربعة */}
-          <OmnichannelRevenueHub revenueHub={dashboardData.revenue_hub} />
-
-          {/* 3. خريطة ورادار الطلب الجغرافي للتدريس المنزلي بالمحافظات */}
-          <HomeTutoringDemandMap
-            governorates={dashboardData.home_tutoring_by_governorate || []}
-            dir={dir}
-          />
-
-          {/* 4. كفاءة وإشغال مقرات وفروع المنصة */}
-          <BranchCentersUtilization
-            branches={dashboardData.branches_utilization || []}
-          />
-
-          {/* 5. مؤشرات النشاط الأكاديمي والاحتفاظ */}
-          <AcademicHealthRetention
-            academicHealth={dashboardData.academic_health || {}}
-            dir={dir}
-          />
-        </>
-      )}
-    </div>
-  );
-};
-
-export default Page;
+  if (!hasOverviewPermission) {
+    return <DashboardGreeting sessionUser={session?.user} />;
+  }
+  return <DashboardAnalyticsContent sessionUser={session?.user} />;
+}

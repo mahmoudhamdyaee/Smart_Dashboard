@@ -81,7 +81,7 @@ export const menusConfig = {
             title: "RecordedAnalytics",
             href: "/recorded-courses-analytics",
             icon: ChartArea,
-            permission: permissions.courses.view,
+            permission: permissions.analytics.recordedView,
           },
           {
             title: "StudentsCourse",
@@ -272,7 +272,7 @@ export const menusConfig = {
             title: "OnlineAnalytics",
             href: "/online-courses-analytics",
             icon: ChartArea,
-            permission: permissions.onlineCourses.view,
+            permission: permissions.analytics.onlineView,
           },
           {
             title: "OnlineTeacherSettlement",

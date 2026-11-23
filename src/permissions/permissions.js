@@ -259,6 +259,11 @@ export const permissions = {
     update: "role.update",
     delete: "role.delete",
   },
+  analytics: {
+    overviewView: "analytics.overview_view",
+    recordedView: "analytics.recorded_view",
+    onlineView: "analytics.online_view",
+  },
 };
 
 export default permissions;

@@ -548,7 +548,8 @@
         "SEO Meta Management": "إدارة تحسين محركات البحث (SEO)",
         "Platform Settings": "إعدادات المنصة",
         "Administrative Users": "المستخدمون الإداريون (المديرين)",
-        "Roles & RBAC Governance": "الأدوار والصلاحيات"
+        "Roles & RBAC Governance": "الأدوار والصلاحيات",
+        "Analytics & Reports": "الإحصائيات والتقارير"
       }
     },
     "DeleteConfirmationDialog": {
@@ -4898,7 +4899,8 @@
       "SEO Meta Management": "إدارة تحسين محركات البحث (SEO)",
       "Platform Settings": "إعدادات المنصة",
       "Administrative Users": "المستخدمون الإداريون (المديرين)",
-      "Roles & RBAC Governance": "الأدوار والصلاحيات"
+      "Roles & RBAC Governance": "الأدوار والصلاحيات",
+      "Analytics & Reports": "الإحصائيات والتقارير"
     }
   },
   "LiveClassActions": {

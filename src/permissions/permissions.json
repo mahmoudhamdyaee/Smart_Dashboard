@@ -799,5 +799,22 @@
       "name_en": "Delete",
       "name_ar": "حذف"
     }
+  ],
+  "Analytics & Reports": [
+    {
+      "id": "analytics.overview_view",
+      "name_en": "View Overview Analytics",
+      "name_ar": "عرض الإحصائيات العامة"
+    },
+    {
+      "id": "analytics.recorded_view",
+      "name_en": "View Recorded Courses Analytics",
+      "name_ar": "عرض إحصائيات الدورات المسجلة"
+    },
+    {
+      "id": "analytics.online_view",
+      "name_en": "View Online Courses Analytics",
+      "name_ar": "عرض إحصائيات الحصص التفاعلية"
+    }
   ]
 }

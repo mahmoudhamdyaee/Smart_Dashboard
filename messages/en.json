@@ -795,7 +795,8 @@
         "SEO Meta Management": "SEO Meta Management",
         "Platform Settings": "Platform Settings",
         "Administrative Users": "Administrative Users (Admins)",
-        "Roles & RBAC Governance": "Roles & RBAC Governance"
+        "Roles & RBAC Governance": "Roles & RBAC Governance",
+        "Analytics & Reports": "Analytics & Reports"
       }
     },
     "DeleteConfirmationDialog": {
@@ -4892,7 +4893,8 @@
       "SEO Meta Management": "SEO Meta Management",
       "Platform Settings": "Platform Settings",
       "Administrative Users": "Administrative Users (Admins)",
-      "Roles & RBAC Governance": "Roles & RBAC Governance"
+      "Roles & RBAC Governance": "Roles & RBAC Governance",
+      "Analytics & Reports": "Analytics & Reports"
     }
   },
   "toast": {
