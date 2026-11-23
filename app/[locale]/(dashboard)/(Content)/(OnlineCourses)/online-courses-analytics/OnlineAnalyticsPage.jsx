@@ -1,111 +1,170 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { format } from "date-fns";
+import Select from "react-select";
 import { Input } from "@/components/ui/input";
 import { CircularProgress } from "@/components/ui/progress";
 import { OnlineKPIStats } from "./components/OnlineKPIStats";
+import { OnlineFinancialSummary } from "./components/OnlineFinancialSummary";
 import { StagesGroupedBarChart } from "./components/StagesGroupedBarChart";
 import { SubjectDistributionDonut } from "./components/SubjectDistributionDonut";
 import { WeeklyPeakHeatmap } from "./components/WeeklyPeakHeatmap";
+import { TeacherSlotUtilizationTable } from "./components/TeacherSlotUtilizationTable";
+import { useOnlineAnalyticsHook } from "./hooks/useOnlineAnalyticsHook";
 
 export default function OnlineAnalyticsPage() {
-  const [selectedMonth, setSelectedMonth] = useState(() => format(new Date(), "yyyy-MM"));
-  const [loading, setLoading] = useState(false);
-  const [analyticsData, setAnalyticsData] = useState(null);
+  const t = useTranslations("SmartAnalytics");
+  const locale = useLocale();
+  const dir = locale === "ar" ? "rtl" : "ltr";
 
-  useEffect(() => {
-    let isMounted = true;
-    setLoading(true);
+  const {
+    selectedMonth,
+    setSelectedMonth,
+    stageId,
+    setStageId,
+    // handleResetFilters,
+    loading,
+    hoursData,
+    heatmapData,
+    teachersData,
+    // fetchData,
+  } = useOnlineAnalyticsHook();
 
-    const [year, month] = selectedMonth ? selectedMonth.split("-") : [];
-    const queryParams = new URLSearchParams();
-    if (year) queryParams.append("year", year);
-    if (month) queryParams.append("month", month);
+  const stageOptions = [
+    { value: "", label: t("common.allStages") },
+    { value: "1", label: t("common.elementaryStage") },
+    { value: "2", label: t("common.middleStage") },
+    { value: "3", label: t("common.highStage") },
+  ];
 
-    const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
-
-    fetch(`${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-courses/analytics?${queryParams.toString()}`, {
-      headers: {
-        authorization: `Bearer ${token}`,
-        Accept: "application/json",
-      },
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error("Failed to fetch analytics");
-        return res.json();
-      })
-      .then((json) => {
-        if (isMounted) setAnalyticsData(json.data || null);
-      })
-      .catch((err) => {
-        console.error("Error fetching online analytics:", err);
-        if (isMounted) setAnalyticsData(null);
-      })
-      .finally(() => {
-        if (isMounted) setLoading(false);
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, [selectedMonth]);
+  const currentMonth = format(new Date(), "yyyy-MM");
+  const isFiltered = Boolean(stageId) || selectedMonth !== currentMonth;
 
   return (
     <div className="py-6 space-y-6">
-      {/* Header & Filter Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-border">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">
         <div>
           <h2 className="text-2xl font-bold text-default-900">
-            📊 إحصائيات وساعات الكورسات الأونلاين
+            {t("online.pageTitle")}
           </h2>
           <p className="text-sm text-muted-foreground mt-1">
-            متابعة دقيقة لحجم الساعات التدريسية المنفذة وتوزيعها على المراحل والمواد
+            {t("online.pageSub")}
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <label className="text-sm font-medium text-default-700 whitespace-nowrap">
-            الشهر المستهدف:
-          </label>
-          <Input
-            type="month"
-            value={selectedMonth}
-            onChange={(e) => setSelectedMonth(e.target.value)}
-            className="w-auto min-w-[180px]"
-          />
+        {/* <div className="flex items-center gap-2">
+          {isFiltered && (
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={handleResetFilters}
+              className="text-xs inline-flex items-center gap-1.5"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>{t("common.resetFilters")}</span>
+            </Button>
+          )}
+
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={fetchData}
+            disabled={loading}
+            className="h-9 px-3 text-xs inline-flex items-center gap-1.5 border border-border"
+            title={t("common.refresh")}
+          >
+            <RefreshCw
+              className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`}
+            />
+            <span className="hidden sm:inline">{t("common.refresh")}</span>
+          </Button>
+        </div> */}
+      </div>
+
+      {/* Filter Row using React-Select (matching RecordedAnalyticsPage) */}
+      <div className="p-4 rounded-xl border border-border bg-card shadow-sm">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-end">
+          {/* 1. Target Month */}
+          <div>
+            <label className="text-xs font-semibold text-muted-foreground mb-1.5 block">
+              {t("common.targetMonth")}
+            </label>
+            <Input
+              type="month"
+              value={selectedMonth}
+              onChange={(e) => setSelectedMonth(e.target.value)}
+              className="w-full bg-background h-10 text-xs"
+            />
+          </div>
+
+          {/* 2. Stage Filter */}
+          <div>
+            <label className="text-xs font-semibold text-muted-foreground mb-1.5 block">
+              {t("online.filterStage")}
+            </label>
+            <Select
+              isClearable
+              isSearchable={false}
+              name="stage_id"
+              className="react-select"
+              classNamePrefix="select"
+              placeholder={t("common.allStages")}
+              options={stageOptions}
+              onChange={(selectedOption) => {
+                setStageId(selectedOption ? selectedOption.value : "");
+              }}
+              value={
+                stageOptions.find((opt) => opt.value === stageId) || null
+              }
+            />
+          </div>
         </div>
       </div>
 
       {loading ? (
-        <div className="flex justify-center items-center h-72">
+        <div className="flex flex-col items-center justify-center h-80 gap-3 text-muted-foreground">
           <CircularProgress loading size="md" />
-        </div>
-      ) : !analyticsData ? (
-        <div className="flex flex-col items-center justify-center h-64 text-muted-foreground border border-dashed border-border rounded-xl">
-          <p className="text-base font-medium">لا توجد بيانات متاحة لهذا الشهر</p>
-          <p className="text-xs mt-1">يرجى اختيار شهر آخر أو التأكد من توفر البيانات في الخادم</p>
+          <p className="text-sm">{t("common.loading")}</p>
         </div>
       ) : (
         <>
-          {/* KPI Summary Cards */}
+          {/* المهمة 1: بطاقات الـ KPI العلوية لساعات الشهر والمراحل */}
           <OnlineKPIStats
-            summary={analyticsData?.selected_period}
-            stages={analyticsData?.stages_distribution}
+            summary={hoursData?.selected_period}
+            stages={hoursData?.stages_distribution}
           />
 
-          {/* Charts Row */}
+          {/* المهمة 1: كروت وجدول الملخص المالي وتسويات المعلمين ومسار التسويات */}
+          <OnlineFinancialSummary
+            financialOverview={hoursData?.financial_overview}
+          />
+
+          {/* المهمة 1: مقارنة الشهور وتوزيع الساعات حسب المادة */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-2">
-              <StagesGroupedBarChart chartData={analyticsData?.monthly_comparison_chart} />
+              <StagesGroupedBarChart
+                chartData={hoursData?.monthly_comparison_chart}
+              />
             </div>
             <div>
-              <SubjectDistributionDonut subjects={analyticsData?.subjects_distribution} />
+              <SubjectDistributionDonut
+                subjects={hoursData?.subjects_distribution || []}
+                totalHours={hoursData?.selected_period?.total_hours || 0}
+              />
             </div>
           </div>
 
-          {/* Heatmap Section */}
-          <WeeklyPeakHeatmap heatmapData={analyticsData?.weekly_peak_hours} />
+          {/* المهمة 2: خريطة أوقات الذروة الأسبوعية للحصص */}
+          <WeeklyPeakHeatmap heatmapData={heatmapData} />
+
+          {/* المهمة 3: جدول كفاءة وإشغال المعلمين */}
+          <TeacherSlotUtilizationTable
+            teachersData={teachersData}
+            dir={dir}
+          />
         </>
       )}
     </div>

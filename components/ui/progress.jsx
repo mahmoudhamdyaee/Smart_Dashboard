@@ -27,7 +27,7 @@ const progressVariants = cva(
       color: "primary",
       size: "md",
     },
-  }
+  },
 );
 
 const circleVariants = cva("[&_[path-color]]:text-default-200 ", {
@@ -56,8 +56,18 @@ const circleVariants = cva("[&_[path-color]]:text-default-200 ", {
 });
 const Progress = React.forwardRef(
   (
-    { className, value, color, size, showValue, isStripe, isAnimate, ...props },
-    ref
+    {
+      className,
+      value,
+      color,
+      size,
+      showValue,
+      isStripe,
+      isAnimate,
+      dir = "rtl",
+      ...props
+    },
+    ref,
   ) => {
     const stripeStyles = isStripe
       ? {
@@ -74,13 +84,16 @@ const Progress = React.forwardRef(
           backgroundSize: "0.857rem 0.857rem",
         }
       : {};
+    const isRTL = dir === "rtl";
+
     return (
       <ProgressPrimitive.Root
         ref={ref}
+        dir={dir}
         className={cn(
           progressVariants({ color, size }),
 
-          className
+          className,
         )}
         {...props}
       >
@@ -90,10 +103,10 @@ const Progress = React.forwardRef(
             className,
             {
               "animate-stripes": isAnimate,
-            }
+            },
           )}
           style={{
-            transform: `translateX(-${100 - (value || 0)}%)`,
+            transform: `translateX(${isRTL ? "" : "-"}${100 - (value || 0)}%)`,
             ...stripeStyles,
           }}
         >
@@ -105,7 +118,7 @@ const Progress = React.forwardRef(
         </ProgressPrimitive.Indicator>
       </ProgressPrimitive.Root>
     );
-  }
+  },
 );
 Progress.displayName = ProgressPrimitive.Root.displayName;
 
@@ -122,7 +135,7 @@ const CircularProgress = React.forwardRef(
       isStripe,
       ...props
     },
-    ref
+    ref,
   ) => {
     const radius = 40;
     const circumference = 2 * Math.PI * radius;
@@ -138,7 +151,7 @@ const CircularProgress = React.forwardRef(
             className,
             {
               "animate-spin": loading,
-            }
+            },
           )}
           {...props}
           viewBox="0 0 100 100"
@@ -185,7 +198,7 @@ const CircularProgress = React.forwardRef(
         </svg>
       </div>
     );
-  }
+  },
 );
 CircularProgress.displayName = ProgressPrimitive.Root.displayName;
 export { Progress, CircularProgress };

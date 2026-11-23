@@ -1,32 +1,36 @@
-"use client";
-import { useTranslations } from "next-intl";
-import { useProfileStore } from "@/store";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth";
+import DashboardGreeting from "./DashboardGreeting";
+import DashboardAnalyticsContent from "./DashboardOverviewClient";
 
-const page = () => {
-  const t = useTranslations();
-  const { profile: userData } = useProfileStore();
+export default async function Page() {
+  const session = await getServerSession(authOptions);
 
-  return (
-    <div className="text-2xl font-semibold h-[90vh] w-full flex justify-center items-center">
-      {userData && (
-        <div className="hover-text-container">
-          <h1 className="text-6xl ">
-            {" "}
-            <span className="font-bold capitalize">
-              {t("welcome")} {userData?.name} 👋
-            </span>
-          </h1>
-          <h1 className="text-6xl hover-text animate-nameHover">
-            {" "}
-            <span className="font-bold capitalize">
-              {t("welcome")} {userData?.name} 👋
-            </span>
-          </h1>{" "}
-        </div>
-      )}
-    </div>
-  );
-};
+  let hasOverviewPermission = false;
+  const token = session?.accessToken;
 
-export default page;
+  if (token) {
+    try {
+      const baseUrl = (process.env.NEXT_PUBLIC_BACKEND_BASE_URL || "").trim();
+      const response = await fetch(`${baseUrl}/api/admin/dashboard/profile`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        cache: "no-store",
+      });
 
+      if (response.ok) {
+        const data = await response.json();
+        hasOverviewPermission =
+          data?.data?.permissions?.["analytics.overview_view"] === true;
+      }
+    } catch (error) {
+      console.error("Error verifying analytics permission on server:", error);
+    }
+  }
+
+  if (!hasOverviewPermission) {
+    return <DashboardGreeting sessionUser={session?.user} />;
+  }
+  return <DashboardAnalyticsContent sessionUser={session?.user} />;
+}

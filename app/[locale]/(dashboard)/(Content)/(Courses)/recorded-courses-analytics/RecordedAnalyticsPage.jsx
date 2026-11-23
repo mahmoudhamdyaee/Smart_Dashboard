@@ -1,128 +1,261 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import Select from "react-select";
 import { CircularProgress } from "@/components/ui/progress";
 import { RecordedKPIStats } from "./components/RecordedKPIStats";
 import { GrowthTrendLineChart } from "./components/GrowthTrendLineChart";
 import { TermsDataTable } from "./components/TermsDataTable";
+import { StudentEngagementTable } from "./components/StudentEngagementTable";
+import { InactiveStudentsDrawer } from "./components/InactiveStudentsDrawer";
+import { AcademicOutcomesSection } from "./components/AcademicOutcomesSection";
+import { RotateCcw } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useRecordedAnalyticsHook } from "./hooks/useRecordedAnalyticsHook";
+
+const FROM_YEAR_OPTIONS = [
+  { value: 2024, label: "2024" },
+  { value: 2025, label: "2025" },
+  { value: 2026, label: "2026" },
+  { value: 2027, label: "2027" },
+  { value: 2028, label: "2028" },
+  { value: 2029, label: "2029" },
+  { value: 2030, label: "2030" },
+];
+
+const TO_YEAR_OPTIONS = [
+  { value: 2024, label: "2024" },
+  { value: 2025, label: "2025" },
+  { value: 2026, label: "2026" },
+  { value: 2027, label: "2027" },
+  { value: 2028, label: "2028" },
+  { value: 2029, label: "2029" },
+  { value: 2030, label: "2030" },
+];
 
 export default function RecordedAnalyticsPage() {
-  const [startYear, setStartYear] = useState(2025);
-  const [endYear, setEndYear] = useState(2030);
-  const [loading, setLoading] = useState(false);
-  const [analyticsData, setAnalyticsData] = useState(null);
+  const t = useTranslations("SmartAnalytics");
 
-  useEffect(() => {
-    let isMounted = true;
-    setLoading(true);
+  const {
+    fromYear,
+    setFromYear,
+    toYear,
+    setToYear,
+    stageId,
+    setStageId,
+    termId,
+    setTermId,
+    loading,
+    termData,
+    engagementData,
+    outcomesData,
+    // fetchAnalytics,
+    fetchInactiveStudents,
+    handleResetFilters,
+  } = useRecordedAnalyticsHook();
 
-    const queryParams = new URLSearchParams({
-      start_year: startYear.toString(),
-      end_year: endYear.toString(),
-    });
+  // Drawer state for inactive students
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [selectedCourse, setSelectedCourse] = useState({ id: null, name: "" });
+  const locale = useLocale();
+  const dir = locale === "ar" ? "rtl" : "ltr";
 
-    const token =
-      typeof window !== "undefined" ? localStorage.getItem("token") : null;
+  const handleOpenInactiveDrawer = (courseId, courseName) => {
+    setSelectedCourse({ id: courseId, name: courseName });
+    setDrawerOpen(true);
+  };
 
-    fetch(
-      `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/recorded-courses/analytics?${queryParams.toString()}`,
-      {
-        headers: {
-          authorization: `Bearer ${token}`,
-          Accept: "application/json",
-        },
-      }
-    )
-      .then((res) => {
-        if (!res.ok) throw new Error("Failed to fetch analytics");
-        return res.json();
-      })
-      .then((json) => {
-        if (isMounted) setAnalyticsData(json.data || null);
-      })
-      .catch((err) => {
-        console.error("Error fetching recorded analytics:", err);
-        if (isMounted) setAnalyticsData(null);
-      })
-      .finally(() => {
-        if (isMounted) setLoading(false);
-      });
+  const stageOptions = [
+    { value: "1", label: t("common.elementaryStage") },
+    { value: "2", label: t("common.middleStage") },
+    { value: "3", label: t("common.highStage") },
+  ];
 
-    return () => {
-      isMounted = false;
-    };
-  }, [startYear, endYear]);
+  const termOptions = [
+    { value: "1", label: t("common.term1") },
+    { value: "2", label: t("common.term2") },
+  ];
+
+  const currentYear = new Date().getFullYear();
+  const nextYear = currentYear + 1;
+
+  const isFiltered =
+    fromYear !== currentYear ||
+    toYear !== nextYear ||
+    Boolean(stageId) ||
+    Boolean(termId);
 
   return (
     <div className="py-6 space-y-6">
-      {/* Header & Filter Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-border">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border">
         <div>
           <h2 className="text-2xl font-bold text-default-900">
-            📈 إحصائيات ونمو اشتراكات الكورسات المسجلة
+            {t("recorded.pageTitle")}
           </h2>
           <p className="text-sm text-muted-foreground mt-1">
-            متابعة نمو أعداد الطلاب المشتركين، نسب الاستمرارية، وحجم الاشتراكات والإيرادات عبر الفصول الدراسية
+            {t("recorded.pageSub")}
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-sm font-medium text-default-700">الفترة: من</span>
-          <select
-            value={startYear}
-            onChange={(e) => setStartYear(Number(e.target.value))}
-            className="h-9 px-3 rounded-md bg-card border border-border text-sm text-default-900 focus:outline-none focus:ring-1 focus:ring-primary"
+          {isFiltered && (
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={handleResetFilters}
+              className="text-xs inline-flex items-center gap-1.5"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>{t("common.resetFilters")}</span>
+            </Button>
+          )}
+
+          {/* <Button
+            size="sm"
+            variant="ghost"
+            onClick={fetchAnalytics}
+            disabled={loading}
+            className="h-9 px-3 text-xs inline-flex items-center gap-1.5 border border-border"
+            title={t("common.refresh")}
           >
-            {[2023, 2024, 2025, 2026, 2027].map((y) => (
-              <option key={y} value={y}>
-                {y}
-              </option>
-            ))}
-          </select>
-          <span className="text-sm font-medium text-default-700">إلى</span>
-          <select
-            value={endYear}
-            onChange={(e) => setEndYear(Number(e.target.value))}
-            className="h-9 px-3 rounded-md bg-card border border-border text-sm text-default-900 focus:outline-none focus:ring-1 focus:ring-primary"
-          >
-            {[2025, 2026, 2027, 2028, 2029, 2030].map((y) => (
-              <option key={y} value={y}>
-                {y}
-              </option>
-            ))}
-          </select>
+            <RefreshCw
+              className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`}
+            />
+            <span className="hidden sm:inline">{t("common.refresh")}</span>
+          </Button> */}
+        </div>
+      </div>
+
+      {/* Full-width Filter Row using React-Select (matching other pages) */}
+      <div className="p-4 rounded-xl border border-border bg-card shadow-sm">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {/* 1. From Year */}
+          <div>
+            <label className="text-xs font-semibold text-muted-foreground mb-1.5 block">
+              {t("common.from")}
+            </label>
+            <Select
+              isClearable
+              isSearchable={false}
+              name="from_year"
+              className="react-select"
+              classNamePrefix="select"
+              placeholder={t("common.from")}
+              options={FROM_YEAR_OPTIONS}
+              onChange={(selectedOption) => {
+                setFromYear(selectedOption ? selectedOption.value : null);
+              }}
+              value={
+                FROM_YEAR_OPTIONS.find((opt) => opt.value === fromYear) || null
+              }
+            />
+          </div>
+
+          {/* 2. To Year */}
+          <div>
+            <label className="text-xs font-semibold text-muted-foreground mb-1.5 block">
+              {t("common.to")}
+            </label>
+            <Select
+              isClearable
+              isSearchable={false}
+              name="to_year"
+              className="react-select"
+              classNamePrefix="select"
+              placeholder={t("common.to")}
+              options={TO_YEAR_OPTIONS}
+              onChange={(selectedOption) => {
+                setToYear(selectedOption ? selectedOption.value : null);
+              }}
+              value={
+                TO_YEAR_OPTIONS.find((opt) => opt.value === toYear) || null
+              }
+            />
+          </div>
+
+          {/* 3. Stage Filter */}
+          <div>
+            <label className="text-xs font-semibold text-muted-foreground mb-1.5 block">
+              {t("recorded.filterStage")}
+            </label>
+            <Select
+              isClearable
+              isSearchable={false}
+              name="stage_id"
+              className="react-select"
+              classNamePrefix="select"
+              placeholder={t("common.allStages")}
+              options={stageOptions}
+              onChange={(selectedOption) => {
+                setStageId(selectedOption ? selectedOption.value : "");
+              }}
+              value={stageOptions.find((opt) => opt.value === stageId) || null}
+            />
+          </div>
+
+          {/* 4. Term Filter */}
+          <div>
+            <label className="text-xs font-semibold text-muted-foreground mb-1.5 block">
+              {t("common.allTerms")}
+            </label>
+            <Select
+              isClearable
+              isSearchable={false}
+              name="term_id"
+              className="react-select"
+              classNamePrefix="select"
+              placeholder={t("common.allTerms")}
+              options={termOptions}
+              onChange={(selectedOption) => {
+                setTermId(selectedOption ? selectedOption.value : "");
+              }}
+              value={termOptions.find((opt) => opt.value === termId) || null}
+            />
+          </div>
         </div>
       </div>
 
       {loading ? (
-        <div className="flex justify-center items-center h-72">
+        <div className="flex flex-col items-center justify-center h-80 gap-3 text-muted-foreground">
           <CircularProgress loading size="md" />
-        </div>
-      ) : !analyticsData ? (
-        <div className="flex flex-col items-center justify-center h-64 text-muted-foreground border border-dashed border-border rounded-xl">
-          <p className="text-base font-medium">لا توجد بيانات متاحة لهذه الفترة</p>
-          <p className="text-xs mt-1">
-            يرجى التأكد من اختيار فترة صحيحة أو توفر البيانات في الخادم
-          </p>
+          <p className="text-sm">{t("common.loading")}</p>
         </div>
       ) : (
         <>
-          {/* KPI Summary Cards */}
-          <RecordedKPIStats
-            summary={analyticsData?.trajectory_summary}
-            terms={analyticsData?.terms_data || []}
-          />
+          {/* المهمة 1: بطاقات الـ KPI العلوية */}
+          <RecordedKPIStats summary={termData?.trajectory_summary} />
 
-          {/* Growth Trend Line / Area Chart */}
+          {/* المهمة 1: رسم مسار نمو المشتركين والإيرادات */}
           <GrowthTrendLineChart
-            chartData={analyticsData?.trajectory_chart}
-            summary={analyticsData?.trajectory_summary}
+            chartData={termData?.trajectory_chart}
+            summary={termData?.trajectory_summary}
           />
 
-          {/* Terms Subscriptions & Revenue Table */}
-          <TermsDataTable terms={analyticsData?.terms_data || []} />
+          {/* المهمة 1: جدول تفاصيل الفصول الدراسية والسنوات */}
+          <TermsDataTable terms={termData?.terms_data || []} />
+
+          {/* المهمة 2: جدول تفاعل واستهلاك الطلاب للمحتوى (Active vs Inactive Learners) */}
+          <StudentEngagementTable
+            engagementData={engagementData}
+            onOpenInactiveDrawer={handleOpenInactiveDrawer}
+            dir={dir}
+          />
+
+          {/* المهمة 4: مخرجات الاختبارات والأسئلة الأكثر صعوبة */}
+          <AcademicOutcomesSection outcomesData={outcomesData} dir={dir} />
         </>
       )}
+
+      {/* المهمة 3: النافذة الجانبية للطلاب الخاملين وزر الواتساب المباشر */}
+      <InactiveStudentsDrawer
+        isOpen={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        courseId={selectedCourse.id}
+        courseName={selectedCourse.name}
+        fetchInactiveStudents={fetchInactiveStudents}
+      />
     </div>
   );
 }

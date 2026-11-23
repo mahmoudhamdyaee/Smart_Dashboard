@@ -63,6 +63,11 @@ export const menusConfig = {
   sidebarNav: {
     modern: [
       {
+        title: "Dashboard",
+        icon: DashBoard,
+        href: "/",
+      },
+      {
         title: "Students",
         href: "/show-all-users",
         icon: User,
@@ -72,12 +77,12 @@ export const menusConfig = {
         title: "Content",
         icon: Note,
         child: [
-          // {
-          //   title: "RecordedAnalytics",
-          //   href: "/recorded-courses-analytics",
-          //   icon: ChartArea,
-          //   permission: permissions.courses.view,
-          // },
+          {
+            title: "RecordedAnalytics",
+            href: "/recorded-courses-analytics",
+            icon: ChartArea,
+            permission: permissions.analytics.recordedView,
+          },
           {
             title: "StudentsCourse",
             href: "/show-all-users/recorded",
@@ -264,6 +269,12 @@ export const menusConfig = {
         icon: Note,
         child: [
           {
+            title: "OnlineAnalytics",
+            href: "/online-courses-analytics",
+            icon: ChartArea,
+            permission: permissions.analytics.onlineView,
+          },
+          {
             title: "OnlineTeacherSettlement",
             href: "/online-settlement-teacher",
             icon: BarTop,
@@ -362,12 +373,6 @@ export const menusConfig = {
             icon: ChartBar,
             permission: permissions.teachersStat.view,
           },
-          // {
-          //   title: "OnlineAnalytics",
-          //   href: "/online-courses-analytics",
-          //   icon: ChartArea,
-          //   permission: permissions.onlineCourses.view,
-          // },
         ],
       },
       {

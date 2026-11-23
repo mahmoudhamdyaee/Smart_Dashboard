@@ -79,12 +79,14 @@ export const ROUTE_PERMISSIONS = {
   "/show-online-packages-bookings/[id]/edit-schedule/[itemId]": p.onlinePackageBookings.updateItem,
 
   // Courses & Stages
+  "/recorded-courses-analytics": p.analytics.recordedView,
   "/show-grades": p.courses.view,
   "/show-courses/[id]": p.courses.view,
   "/store-course": p.courses.create,
   "/edit-course/[courseId]": p.courses.update,
 
   // Online Interactive Courses
+  "/online-courses-analytics": p.analytics.onlineView,
   "/show-online-grades": p.onlineCourses.view,
   "/show-online-courses/[id]": p.onlineCourses.view,
   "/edit-online-course/[courseId]": p.onlineCourses.update,
