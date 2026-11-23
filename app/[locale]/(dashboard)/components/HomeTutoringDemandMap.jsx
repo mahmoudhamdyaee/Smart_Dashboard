@@ -15,7 +15,7 @@ import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { MapPin, CheckCircle, Clock } from "lucide-react";
 
-export const HomeTutoringDemandMap = ({ governorates = [] }) => {
+export const HomeTutoringDemandMap = ({ governorates = [], dir }) => {
   const t = useTranslations("SmartAnalytics");
 
   const totalOrders = governorates.reduce(
@@ -99,6 +99,7 @@ export const HomeTutoringDemandMap = ({ governorates = [] }) => {
                           color="primary"
                           size="sm"
                           className="flex-1"
+                          dir={dir}
                         />
                         <span className="text-xs font-bold text-primary min-w-[35px] text-left">
                           {percentage}%

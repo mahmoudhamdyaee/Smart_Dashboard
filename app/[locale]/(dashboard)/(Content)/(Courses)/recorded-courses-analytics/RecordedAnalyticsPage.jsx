@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import Select from "react-select";
 import { CircularProgress } from "@/components/ui/progress";
 import { RecordedKPIStats } from "./components/RecordedKPIStats";
@@ -10,7 +10,7 @@ import { TermsDataTable } from "./components/TermsDataTable";
 import { StudentEngagementTable } from "./components/StudentEngagementTable";
 import { InactiveStudentsDrawer } from "./components/InactiveStudentsDrawer";
 import { AcademicOutcomesSection } from "./components/AcademicOutcomesSection";
-import { RotateCcw, RefreshCw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useRecordedAnalyticsHook } from "./hooks/useRecordedAnalyticsHook";
 
@@ -50,7 +50,7 @@ export default function RecordedAnalyticsPage() {
     termData,
     engagementData,
     outcomesData,
-    fetchAnalytics,
+    // fetchAnalytics,
     fetchInactiveStudents,
     handleResetFilters,
   } = useRecordedAnalyticsHook();
@@ -58,6 +58,8 @@ export default function RecordedAnalyticsPage() {
   // Drawer state for inactive students
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState({ id: null, name: "" });
+  const locale = useLocale();
+  const dir = locale === "ar" ? "rtl" : "ltr";
 
   const handleOpenInactiveDrawer = (courseId, courseName) => {
     setSelectedCourse({ id: courseId, name: courseName });
@@ -87,7 +89,7 @@ export default function RecordedAnalyticsPage() {
   return (
     <div className="py-6 space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border">
         <div>
           <h2 className="text-2xl font-bold text-default-900">
             {t("recorded.pageTitle")}
@@ -110,7 +112,7 @@ export default function RecordedAnalyticsPage() {
             </Button>
           )}
 
-          <Button
+          {/* <Button
             size="sm"
             variant="ghost"
             onClick={fetchAnalytics}
@@ -122,7 +124,7 @@ export default function RecordedAnalyticsPage() {
               className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`}
             />
             <span className="hidden sm:inline">{t("common.refresh")}</span>
-          </Button>
+          </Button> */}
         </div>
       </div>
 
@@ -189,9 +191,7 @@ export default function RecordedAnalyticsPage() {
               onChange={(selectedOption) => {
                 setStageId(selectedOption ? selectedOption.value : "");
               }}
-              value={
-                stageOptions.find((opt) => opt.value === stageId) || null
-              }
+              value={stageOptions.find((opt) => opt.value === stageId) || null}
             />
           </div>
 
@@ -211,9 +211,7 @@ export default function RecordedAnalyticsPage() {
               onChange={(selectedOption) => {
                 setTermId(selectedOption ? selectedOption.value : "");
               }}
-              value={
-                termOptions.find((opt) => opt.value === termId) || null
-              }
+              value={termOptions.find((opt) => opt.value === termId) || null}
             />
           </div>
         </div>
@@ -242,10 +240,11 @@ export default function RecordedAnalyticsPage() {
           <StudentEngagementTable
             engagementData={engagementData}
             onOpenInactiveDrawer={handleOpenInactiveDrawer}
+            dir={dir}
           />
 
           {/* المهمة 4: مخرجات الاختبارات والأسئلة الأكثر صعوبة */}
-          <AcademicOutcomesSection outcomesData={outcomesData} />
+          <AcademicOutcomesSection outcomesData={outcomesData} dir={dir} />
         </>
       )}
 

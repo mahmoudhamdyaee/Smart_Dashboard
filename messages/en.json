@@ -4916,6 +4916,7 @@
   "SmartAnalytics": {
     "common": {
       "kwd": "KWD",
+      "egp": "EGP",
       "student": "Student",
       "students": "Students",
       "subscription": "Subscription",
@@ -5109,7 +5110,19 @@
       "subject": "Subject",
       "bookedSlots": "Booked Slots",
       "availableSlots": "Remaining Available Slots",
-      "utilizationRate": "Utilization Rate"
+      "utilizationRate": "Utilization Rate",
+      "filterStage": "Academic Stage:",
+      "pipelineTitle": "Settlement Pipeline Stages for {month}",
+      "pendingFirstSettlement": "First Settlement (Under Review)",
+      "approvedSecondSettlement": "Second Settlement (Approved Payout)",
+      "archivedSettlement": "Settlement Archive (Final Payout)",
+      "totalTeachersCount": "Total Online Teachers:",
+      "activeTeachersCount": "Active Teachers This Month:",
+      "totalDuesSummary": "Total Dues:",
+      "teacherNetShare": "Teacher Net Share (92%):",
+      "platformFee": "Platform Fee (8%):",
+      "searchTeacherPlaceholder": "Search by teacher or subject...",
+      "showingTeachers": "Showing {shown} of {total} active teachers"
     }
   }
 }

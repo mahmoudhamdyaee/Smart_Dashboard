@@ -5,6 +5,7 @@ export const useOnlineAnalyticsHook = () => {
   const [selectedMonth, setSelectedMonth] = useState(() =>
     format(new Date(), "yyyy-MM")
   );
+  const [stageId, setStageId] = useState("");
   const [loading, setLoading] = useState(true);
 
   const [hoursData, setHoursData] = useState(null);
@@ -19,6 +20,8 @@ export const useOnlineAnalyticsHook = () => {
       queryParams.append("year", String(parseInt(year, 10)));
     if (month && !isNaN(parseInt(month, 10)))
       queryParams.append("month", String(parseInt(month, 10)));
+    if (stageId)
+      queryParams.append("stage_id", String(stageId));
 
     const token =
       typeof window !== "undefined" ? localStorage.getItem("token") : null;
@@ -31,15 +34,15 @@ export const useOnlineAnalyticsHook = () => {
     try {
       const [hoursRes, heatmapRes, teachersRes] = await Promise.allSettled([
         fetch(
-          `${baseUrl}/api/admin/analytics/teaching-hours?${queryParams.toString()}&compare_months=6`,
+          `${baseUrl}/api/admin/analytics/teaching-hours?${queryParams}&compare_months=6`,
           { headers }
         ),
         fetch(
-          `${baseUrl}/api/admin/analytics/peak-hours-heatmap?${queryParams.toString()}`,
+          `${baseUrl}/api/admin/analytics/peak-hours-heatmap?${queryParams}`,
           { headers }
         ),
         fetch(
-          `${baseUrl}/api/admin/analytics/teachers-capacity?${queryParams.toString()}`,
+          `${baseUrl}/api/admin/analytics/teachers-capacity?${queryParams}`,
           { headers }
         ),
       ]);
@@ -84,13 +87,21 @@ export const useOnlineAnalyticsHook = () => {
     }
   };
 
+  const handleResetFilters = () => {
+    setSelectedMonth(format(new Date(), "yyyy-MM"));
+    setStageId("");
+  };
+
   useEffect(() => {
     fetchData();
-  }, [selectedMonth]);
+  }, [selectedMonth, stageId]);
 
   return {
     selectedMonth,
     setSelectedMonth,
+    stageId,
+    setStageId,
+    handleResetFilters,
     loading,
     hoursData,
     heatmapData,

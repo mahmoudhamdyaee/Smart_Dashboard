@@ -4916,6 +4916,7 @@
   "SmartAnalytics": {
     "common": {
       "kwd": "د.ك",
+      "egp": "جنيه",
       "student": "طالب",
       "students": "طلاب",
       "subscription": "اشتراك",
@@ -5109,7 +5110,19 @@
       "subject": "المادة",
       "bookedSlots": "الحصص المحجوزة",
       "availableSlots": "المواعيد المتاحة المتبقية",
-      "utilizationRate": "نسبة الإشغال"
+      "utilizationRate": "نسبة الإشغال",
+      "filterStage": "المرحلة الدراسية:",
+      "pipelineTitle": "مسار مراحل التسوية لشهر {month}",
+      "pendingFirstSettlement": "التسوية الأولى (قيد المراجعة والاعتماد)",
+      "approvedSecondSettlement": "التسوية الثانية (معتمدة بانتظار الصرف)",
+      "archivedSettlement": "أرشيف التسويات (المصروفة نهائياً)",
+      "totalTeachersCount": "إجمالي معلمي الأونلاين:",
+      "activeTeachersCount": "معلمون نشطون بحصص هذا الشهر:",
+      "totalDuesSummary": "إجمالي المستحقات:",
+      "teacherNetShare": "صافي المعلمين (92%):",
+      "platformFee": "عمولة المنصة (8%):",
+      "searchTeacherPlaceholder": "بحث باسم المعلم أو المادة...",
+      "showingTeachers": "عرض {shown} من {total} معلماً نشطاً"
     }
   }
 }

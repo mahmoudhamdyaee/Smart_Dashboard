@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useProfileStore } from "@/store";
 import { Input } from "@/components/ui/input";
 import { CircularProgress } from "@/components/ui/progress";
@@ -11,20 +11,22 @@ import { HomeTutoringDemandMap } from "./components/HomeTutoringDemandMap";
 import { BranchCentersUtilization } from "./components/BranchCentersUtilization";
 import { AcademicHealthRetention } from "./components/AcademicHealthRetention";
 import { ShieldAlert, RefreshCw } from "lucide-react";
-import { Button } from "@/components/ui/button";
+// import { Button } from "@/components/ui/button";
 import { useDashboardOverviewHook } from "./hooks/useDashboardOverviewHook";
 
 const Page = () => {
   const rootT = useTranslations();
   const t = useTranslations("SmartAnalytics");
   const { profile: userData } = useProfileStore();
+  const locale = useLocale();
+  const dir = locale === "ar" ? "rtl" : "ltr";
 
   const {
     selectedMonth,
     setSelectedMonth,
     loading,
     dashboardData,
-    fetchOverview,
+    // fetchOverview,
   } = useDashboardOverviewHook();
 
   return (
@@ -38,7 +40,7 @@ const Page = () => {
         </div>
 
         {/* شريط الفلترة الشهري */}
-        <div className="flex items-center gap-3 bg-card/90 p-2.5 rounded-xl border border-border shadow-xs">
+        <div className="flex items-center gap-3 p-1.5">
           <label className="text-xs font-semibold text-default-700 whitespace-nowrap">
             {t("common.statsPeriod")}
           </label>
@@ -48,7 +50,7 @@ const Page = () => {
             onChange={(e) => setSelectedMonth(e.target.value)}
             className="w-auto min-w-[160px] h-9 text-xs bg-background"
           />
-          <Button
+          {/* <Button
             size="icon"
             variant="ghost"
             className="h-8 w-8 text-muted-foreground hover:text-default-900"
@@ -56,7 +58,7 @@ const Page = () => {
             title={t("common.refresh")}
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
-          </Button>
+          </Button> */}
         </div>
       </div>
 
@@ -69,9 +71,7 @@ const Page = () => {
         <div className="flex flex-col items-center justify-center h-64 text-muted-foreground border border-dashed border-border rounded-2xl p-6 text-center">
           <ShieldAlert className="w-10 h-10 text-muted-foreground/60 mb-2" />
           <p className="text-base font-semibold">{t("common.noData")}</p>
-          <p className="text-xs mt-1">
-            {t("common.noDataSub")}
-          </p>
+          <p className="text-xs mt-1">{t("common.noDataSub")}</p>
         </div>
       ) : (
         <>
@@ -84,6 +84,7 @@ const Page = () => {
           {/* 3. خريطة ورادار الطلب الجغرافي للتدريس المنزلي بالمحافظات */}
           <HomeTutoringDemandMap
             governorates={dashboardData.home_tutoring_by_governorate || []}
+            dir={dir}
           />
 
           {/* 4. كفاءة وإشغال مقرات وفروع المنصة */}
@@ -94,6 +95,7 @@ const Page = () => {
           {/* 5. مؤشرات النشاط الأكاديمي والاحتفاظ */}
           <AcademicHealthRetention
             academicHealth={dashboardData.academic_health || {}}
+            dir={dir}
           />
         </>
       )}

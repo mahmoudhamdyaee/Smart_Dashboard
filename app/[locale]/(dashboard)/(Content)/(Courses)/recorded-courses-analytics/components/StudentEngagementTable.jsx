@@ -15,17 +15,23 @@ import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { Users, UserCheck, UserX, Activity, EyeOff, Search } from "lucide-react";
+import {
+  Users,
+  UserCheck,
+  UserX,
+  Activity,
+  EyeOff,
+  Search,
+} from "lucide-react";
 import { Input } from "@/components/ui/input";
 import CommonPagination from "@/components/CommonPagination";
 
 export const StudentEngagementTable = ({
   engagementData,
   onOpenInactiveDrawer,
+  dir,
 }) => {
   const t = useTranslations("SmartAnalytics");
-  const locale = useLocale();
-  const dir = locale === "ar" ? "rtl" : "ltr";
 
   const [page, setPage] = useState(1);
   const [selectedStage, setSelectedStage] = useState(null);

@@ -7,10 +7,9 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Award, AlertTriangle, HelpCircle, CheckCircle2 } from "lucide-react";
 
-export const AcademicOutcomesSection = ({ outcomesData }) => {
+export const AcademicOutcomesSection = ({ outcomesData ,dir }) => {
   const t = useTranslations("SmartAnalytics");
-  const locale =useLocale()
-  const dir = locale==="ar"?"rtl":"ltr"
+ 
 
   const passRates = outcomesData?.subjects_pass_rates || [];
   const toughestQuestions = outcomesData?.toughest_questions_top5 || [];

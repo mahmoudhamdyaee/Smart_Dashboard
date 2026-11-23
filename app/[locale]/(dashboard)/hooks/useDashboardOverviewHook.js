@@ -27,28 +27,13 @@ export const useDashboardOverviewHook = () => {
 
     try {
       const res = await fetch(
-        `${baseUrl}/api/admin/analytics/overview?${queryParams.toString()}`,
+        `${baseUrl}/api/admin/analytics/overview?${queryParams}`,
         { headers }
       );
 
       if (res.ok) {
         const json = await res.json();
         setDashboardData(json.data || null);
-      } else {
-        try {
-          const fallbackRes = await fetch(
-            `${baseUrl}/api/admin/dashboard/overview?${queryParams.toString()}`,
-            { headers }
-          );
-          if (fallbackRes.ok) {
-            const fallbackJson = await fallbackRes.json();
-            setDashboardData(fallbackJson.data || null);
-          } else {
-            setDashboardData(null);
-          }
-        } catch {
-          setDashboardData(null);
-        }
       }
     } catch (err) {
       console.error("Error fetching dashboard overview:", err);
