@@ -224,7 +224,11 @@ export const StudentEngagementTable = ({
                 {t("recorded.engagementRate")}
               </TableHead>
               <TableHead>{t("recorded.courseRating")}</TableHead>
-              <TableHead>{t("recorded.followUpAction")}</TableHead>
+              <TableHead>
+                <div className="w-full flex justify-start">
+                  {t("recorded.followUpAction")}
+                </div>
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody className="divide-y divide-border">

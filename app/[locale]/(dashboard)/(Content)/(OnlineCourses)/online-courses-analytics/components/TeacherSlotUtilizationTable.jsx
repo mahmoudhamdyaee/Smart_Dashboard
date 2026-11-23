@@ -136,7 +136,9 @@ export const TeacherSlotUtilizationTable = ({
               <TableHead>{t("online.bookedSlots")}</TableHead>
               <TableHead>{t("online.availableSlots")}</TableHead>
               <TableHead className="min-w-[200px]">
+                               <div className="w-full flex justify-start">
                 {t("online.utilizationRate")}
+</div>
               </TableHead>
             </TableRow>
           </TableHeader>

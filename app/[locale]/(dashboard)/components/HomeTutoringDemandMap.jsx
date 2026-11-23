@@ -64,7 +64,11 @@ export const HomeTutoringDemandMap = ({ governorates = [], dir }) => {
               <TableHead >{t("dashboard.ordersCount")}</TableHead>
               <TableHead >{t("dashboard.revenueAmount")}</TableHead>
               <TableHead className="min-w-[200px]">{t("dashboard.governorateShare")}</TableHead>
-              <TableHead >{t("dashboard.statuses")}</TableHead>
+              <TableHead >
+               <div className="w-full flex justify-start">
+                 {t("dashboard.statuses")}
+                </div>
+                </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody className="divide-y divide-border">

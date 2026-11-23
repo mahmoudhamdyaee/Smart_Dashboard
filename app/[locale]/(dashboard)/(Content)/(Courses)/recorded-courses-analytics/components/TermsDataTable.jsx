@@ -18,15 +18,15 @@ export const TermsDataTable = ({ terms = [] }) => {
 
   const totalStudents = terms.reduce(
     (acc, curr) => acc + (Number(curr.students_count) || 0),
-    0
+    0,
   );
   const totalSubscriptions = terms.reduce(
     (acc, curr) => acc + (Number(curr.subscriptions_count) || 0),
-    0
+    0,
   );
   const totalRevenue = terms.reduce(
     (acc, curr) => acc + (Number(curr.revenue_kwd) || 0),
-    0
+    0,
   );
 
   const getStatusBadge = (status, label) => {
@@ -70,18 +70,25 @@ export const TermsDataTable = ({ terms = [] }) => {
         <Table>
           <TableHeader className="bg-default-50">
             <TableRow>
-              <TableHead className="py-3.5 px-6 text-start">{t("recorded.termAndYear")}</TableHead>
-              <TableHead className="py-3.5 px-4 text-center">{t("recorded.termStatus")}</TableHead>
-              <TableHead className="py-3.5 px-4 text-center">{t("recorded.enrolledStudents")}</TableHead>
-              <TableHead className="py-3.5 px-4 text-center">{t("recorded.totalSubscriptions")}</TableHead>
-              <TableHead className="py-3.5 px-6 text-center">{t("recorded.revenue")}</TableHead>
-              <TableHead className="py-3.5 px-6 text-center">{t("recorded.avgPerStudent")}</TableHead>
+              <TableHead>{t("recorded.termAndYear")}</TableHead>
+              <TableHead>{t("recorded.termStatus")}</TableHead>
+              <TableHead>{t("recorded.enrolledStudents")}</TableHead>
+              <TableHead>{t("recorded.totalSubscriptions")}</TableHead>
+              <TableHead>{t("recorded.revenue")}</TableHead>
+              <TableHead>
+                <div className="w-full flex justify-start">
+                  {t("recorded.avgPerStudent")}
+                </div>
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody className="divide-y divide-border">
             {terms.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={6} className="text-center py-8 text-muted-foreground">
+                <TableCell
+                  colSpan={6}
+                  className="text-center py-8 text-muted-foreground"
+                >
                   {t("common.noData")}
                 </TableCell>
               </TableRow>
@@ -90,7 +97,8 @@ export const TermsDataTable = ({ terms = [] }) => {
                 const students = Number(term.students_count) || 0;
                 const subs = Number(term.subscriptions_count) || 0;
                 const revenue = Number(term.revenue_kwd) || 0;
-                const avgRevenue = Number(term.average_revenue_per_student) || 0;
+                const avgRevenue =
+                  Number(term.average_revenue_per_student) || 0;
 
                 return (
                   <TableRow
@@ -98,7 +106,9 @@ export const TermsDataTable = ({ terms = [] }) => {
                     className="hover:bg-muted/50 transition-colors"
                   >
                     <TableCell className="py-4 px-6 font-semibold text-default-900">
-                      {term.period_label || term.term_name || `Term ${term.term_id}`}
+                      {term.period_label ||
+                        term.term_name ||
+                        `Term ${term.term_id}`}
                     </TableCell>
                     <TableCell className="py-4 px-4 text-center">
                       {getStatusBadge(term.status, term.status_label)}
@@ -131,13 +141,17 @@ export const TermsDataTable = ({ terms = [] }) => {
                   {totalStudents.toLocaleString()} {t("common.student")}
                 </TableCell>
                 <TableCell className="py-4 px-4 text-center text-primary">
-                  {totalSubscriptions.toLocaleString()} {t("common.subscription")}
+                  {totalSubscriptions.toLocaleString()}{" "}
+                  {t("common.subscription")}
                 </TableCell>
                 <TableCell className="py-4 px-6 text-center text-success">
                   {totalRevenue.toLocaleString()} {t("common.kwd")}
                 </TableCell>
                 <TableCell className="py-4 px-6 text-center text-default-700">
-                  {totalStudents > 0 ? (totalRevenue / totalStudents).toFixed(2) : "0"} {t("common.kwd")}
+                  {totalStudents > 0
+                    ? (totalRevenue / totalStudents).toFixed(2)
+                    : "0"}{" "}
+                  {t("common.kwd")}
                 </TableCell>
               </TableRow>
             </tfoot>
