@@ -5038,6 +5038,7 @@
       "engagementTableTitle": "تفاعل واستهلاك الطلاب للمحتوى",
       "engagementTableSub": "متابعة الطلاب المشتركين الذين شاهدوا الفيديوهات فعلياً مقابل المشتركين الخاملين لكل مادة",
       "courseAndStage": "المادة الدراسية والمرحلة",
+      "grade": "الصف الدراسي",
       "totalEnrolled": "المشتركون بالمادة",
       "totalCourseSubscriptions": "إجمالي اشتراكات المواد",
       "forStudentsCount": "لعدد {count} طالب",

@@ -5038,6 +5038,7 @@
       "engagementTableTitle": "Student Content Engagement (Active vs Inactive Learners)",
       "engagementTableSub": "Tracking students who actually watched videos vs inactive subscribers per course",
       "courseAndStage": "Course & Academic Stage",
+      "grade": "Grade",
       "totalEnrolled": "Course Enrollments",
       "totalCourseSubscriptions": "Total Course Subscriptions",
       "forStudentsCount": "for {count} students",

@@ -83,7 +83,8 @@ export const StudentEngagementTable = ({
       result = result.filter(
         (c) =>
           c.course_name?.toLowerCase().includes(q) ||
-          c.stage_name?.toLowerCase().includes(q),
+          c.stage_name?.toLowerCase().includes(q) ||
+          c.grade_name?.toLowerCase().includes(q),
       );
     }
     return result;
@@ -217,6 +218,7 @@ export const StudentEngagementTable = ({
           <TableHeader className="bg-default-50">
             <TableRow>
               <TableHead>{t("recorded.courseAndStage")}</TableHead>
+              <TableHead>{t("recorded.grade")}</TableHead>
               <TableHead>{t("recorded.totalEnrolled")}</TableHead>
               <TableHead>{t("recorded.watchedVideos")}</TableHead>
               <TableHead>{t("recorded.inactiveLearners")}</TableHead>
@@ -235,7 +237,7 @@ export const StudentEngagementTable = ({
             {paginatedCourses.length === 0 ? (
               <TableRow>
                 <TableCell
-                  colSpan={7}
+                  colSpan={8}
                   className="text-center py-10 text-muted-foreground"
                 >
                   <div className="flex flex-col items-center justify-center gap-2">
@@ -279,6 +281,9 @@ export const StudentEngagementTable = ({
                       <div className="text-xs text-muted-foreground mt-0.5">
                         {course.stage_name}
                       </div>
+                    </TableCell>
+                    <TableCell className="py-4 px-6 font-medium text-default-800">
+                      {course.grade_name || "-"}
                     </TableCell>
                     <TableCell className="font-bold text-default-800">
                       {Number(course.subscribers_count || 0).toLocaleString()}
