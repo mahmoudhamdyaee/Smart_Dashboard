@@ -2682,6 +2682,7 @@
       "type": "Type",
       "scientific": "Scientific",
       "literary": "Literary",
+      "arabic": "Arabic",
       "general": "General",
       "image": "Cover Image",
       "icon": "Icon",
@@ -2720,6 +2721,8 @@
       "typeSelect": "Select Type",
       "scientific": "Scientific",
       "literary": "Literary",
+      "arabic": "Arabic",
+      "isActive": "Active",
       "termPrice": "Term Price",
       "monthlyPrice": "Monthly Price",
       "offer": "Discount / Offer (Optional)",
@@ -2739,6 +2742,7 @@
         "nameMinL": "Name must be at least 3 characters",
         "stageRequired": "Stage is required",
         "gradeRequired": "Grade is required",
+        "typeRequired": "Type is required",
         "termPriceRequired": "Term price is required",
         "monthlyPriceRequired": "Monthly price is required"
       }
@@ -2753,6 +2757,8 @@
       "typeSelect": "Select Type",
       "scientific": "Scientific",
       "literary": "Literary",
+      "arabic": "Arabic",
+      "isActive": "Active",
       "termPrice": "Term Price",
       "monthlyPrice": "Monthly Price",
       "offer": "Discount / Offer (Optional)",
@@ -2774,6 +2780,7 @@
         "nameMinL": "Name must be at least 3 characters",
         "stageRequired": "Stage is required",
         "gradeRequired": "Grade is required",
+        "typeRequired": "Type is required",
         "termPriceRequired": "Term price is required",
         "monthlyPriceRequired": "Monthly price is required"
       }
@@ -4568,6 +4575,7 @@
       "formErrors": {
         "stageRequired": "Stage is required",
         "gradeRequired": "Grade is required",
+        "typeRequired": "Type is required",
         "nameMinL": "Name must be at least 2 characters",
         "priceMin": "Price must be greater than or equal to 0"
       }

@@ -89,6 +89,7 @@ export const ROUTE_PERMISSIONS = {
   "/online-courses-analytics": p.analytics.onlineView,
   "/show-online-grades": p.onlineCourses.view,
   "/show-online-courses/[id]": p.onlineCourses.view,
+  "/store-online-course": p.onlineCourses.create,
   "/edit-online-course/[courseId]": p.onlineCourses.update,
 
   // Home Tutoring Bookings (Private Classes)

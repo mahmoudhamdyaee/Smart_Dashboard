@@ -2680,6 +2680,7 @@
       "type": "الشعبة",
       "scientific": "علمي",
       "literary": "أدبي",
+      "arabic": "عربي",
       "general": "عام",
       "image": "الغلاف",
       "icon": "الأيقونة",
@@ -2710,7 +2711,7 @@
     },
     "StoreCourses": {
       "title": "إضافة مادة جديدة",
-      "nameAr": "اسم المادة (بالعربية)",
+      "nameAr": "اسم المادة",
       "nameEn": "اسم المادة (بالإنجليزية)",
       "stage": "المرحلة الدراسية",
       "grade": "الصف الدراسي",
@@ -2718,6 +2719,8 @@
       "typeSelect": "اختر الشعبة",
       "scientific": "علمي",
       "literary": "أدبي",
+      "arabic": "عربي",
+      "isActive": "نشط",
       "termPrice": "سعر الترم",
       "monthlyPrice": "سعر الشهر",
       "offer": "قيمة الخصم / العرض (اختياري)",
@@ -2725,7 +2728,7 @@
       "icon": "أيقونة المادة",
       "submit": "إضافة المادة",
       "placeholders": {
-        "nameAr": "أدخل اسم المادة بالعربية",
+        "nameAr": "أدخل اسم المادة",
         "nameEn": "أدخل اسم المادة بالإنجليزية",
         "termPrice": "أدخل سعر الترم",
         "monthlyPrice": "أدخل سعر الشهر",
@@ -2737,6 +2740,7 @@
         "nameMinL": "يجب ألا يقل الاسم عن 3 أحرف",
         "stageRequired": "المرحلة مطلوبة",
         "gradeRequired": "الصف مطلوب",
+        "typeRequired": "الشعبة مطلوبة",
         "termPriceRequired": "سعر الترم مطلوب",
         "monthlyPriceRequired": "سعر الشهر مطلوب"
       }
@@ -2751,6 +2755,8 @@
       "typeSelect": "اختر الشعبة",
       "scientific": "علمي",
       "literary": "أدبي",
+      "arabic": "عربي",
+      "isActive": "نشط",
       "termPrice": "سعر الترم",
       "monthlyPrice": "سعر الشهر",
       "offer": "قيمة الخصم / العرض (اختياري)",
@@ -2772,6 +2778,7 @@
         "nameMinL": "يجب ألا يقل الاسم عن 3 أحرف",
         "stageRequired": "المرحلة مطلوبة",
         "gradeRequired": "الصف مطلوب",
+        "typeRequired": "الشعبة مطلوبة",
         "termPriceRequired": "سعر الترم مطلوب",
         "monthlyPriceRequired": "سعر الشهر مطلوب"
       }
