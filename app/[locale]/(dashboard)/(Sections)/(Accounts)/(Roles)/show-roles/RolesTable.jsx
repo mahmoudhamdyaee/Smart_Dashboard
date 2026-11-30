@@ -8,6 +8,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import TableEmptyRow from "@/components/TableEmptyRow";
 import { Icon } from "@iconify/react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -81,14 +82,11 @@ export default function RolesTable() {
               </TableCell>
             </TableRow>
           ) : !Array.isArray(data) || data.length === 0 ? (
-            <TableRow>
-              <TableCell
-                colSpan={columns.length}
-                className="text-center py-8 text-muted-foreground"
-              >
-                {t("Roles.table.noData")}
-              </TableCell>
-            </TableRow>
+            <TableEmptyRow
+              colSpan={columns.length}
+              text={t("Roles.table.noData")}
+              className="py-8"
+            />
           ) : (
             data?.map((item) => {
               const isSuper = item.name === "super_admin";

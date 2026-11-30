@@ -16,6 +16,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import TableEmptyRow from "@/components/TableEmptyRow";
 import PackageSessionsModal from "./PackageSessionsModal";
 
 export default function TeacherBookingsTable({
@@ -298,13 +299,11 @@ export default function TeacherBookingsTable({
                   </TableCell>
                 </TableRow>
               ) : singleBookings.length === 0 ? (
-                <TableRow>
-                  <TableCell colSpan={8} className="text-center">
-                    <div className="flex justify-center items-center h-[150px] text-muted-foreground">
-                      {t("settlements.noBookings")}
-                    </div>
-                  </TableCell>
-                </TableRow>
+                <TableEmptyRow
+                  colSpan={8}
+                  text={t("settlements.noBookings")}
+                  className="h-[150px] py-0"
+                />
               ) : (
                 singleBookings.map((item, index) => (
                   <TableRow key={item.id || index}>
@@ -371,13 +370,11 @@ export default function TeacherBookingsTable({
                   </TableCell>
                 </TableRow>
               ) : packageBookings.length === 0 ? (
-                <TableRow>
-                  <TableCell colSpan={8} className="text-center">
-                    <div className="flex justify-center items-center h-[150px] text-muted-foreground">
-                      {t("settlements.noBookings")}
-                    </div>
-                  </TableCell>
-                </TableRow>
+                <TableEmptyRow
+                  colSpan={8}
+                  text={t("settlements.noBookings")}
+                  className="h-[150px] py-0"
+                />
               ) : (
                 packageBookings.map((item, index) => (
                   <TableRow key={item.id || index}>
@@ -544,13 +541,11 @@ export default function TeacherBookingsTable({
                   </TableCell>
                 </TableRow>
               ) : bookings?.length === 0 ? (
-                <TableRow>
-                  <TableCell colSpan={8} className="text-center">
-                    <div className="flex justify-center items-center h-[200px] text-muted-foreground">
-                      {t("settlements.noData")}
-                    </div>
-                  </TableCell>
-                </TableRow>
+                <TableEmptyRow
+                  colSpan={8}
+                  text={t("settlements.noData")}
+                  className="h-[200px] py-0"
+                />
               ) : (
                 bookings.map((item, index) => {
                   return (

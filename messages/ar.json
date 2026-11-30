@@ -206,7 +206,8 @@
     "Settings": "الإعدادات",
     "menu": "القائمة",
     "OnlineAnalytics": "إحصائيات وساعات الاونلاين",
-    "RecordedAnalytics": "إحصائيات وتفاعل المسجل"
+    "RecordedAnalytics": "إحصائيات وتفاعل المسجل",
+    "LiveSessions": "متابعة الحصص (أونلاين ومنزلي)"
   },
   "OnlinePackage": {
     "weekDay": "يوم الاسبوع",
@@ -308,8 +309,107 @@
       "loadingText": "جاري الحذف ..."
     }
   },
+  "LiveSessions": {
+    "title": "متابعة الحصص الجارية والمجدولة (أونلاين ومنزلي)",
+    "subtitle": "متابعة موحدة لحصص الباقات الأونلاين، الحصص الفردية، وحصص التدريس المنزلي مع تذكير الواتساب المباشر",
+    "refresh": "تحديث",
+    "resetFilters": "إعادة ضبط الفلاتر",
+    "advancedFilters": "فلاتر متقدمة",
+    "summary": {
+      "liveNow": "حصص جارية الآن",
+      "today": "حصص اليوم",
+      "totalMatching": "إجمالي الحصص المطابقة"
+    },
+    "liveSection": {
+      "title": "الحصص الجارية الآن",
+      "empty": "لا توجد حصص جارية في هذه اللحظة",
+      "joinMeeting": "رابط الحصة"
+    },
+    "allSection": {
+      "title": "جميع الحصص المجدولة"
+    },
+    "tabs": {
+      "all": "الكل",
+      "live": "جارية الآن",
+      "today": "حصص اليوم",
+      "upcoming": "القادمة",
+      "past": "المنتهية"
+    },
+    "filters": {
+      "searchPlaceholder": "بحث باسم/هاتف الطالب أو المعلم، المادة، الباقة...",
+      "sessionType": "نوع الحصة",
+      "sessionTypes": {
+        "all": "كل الأنواع",
+        "online": "كل الأونلاين (باقات + فردي)",
+        "online_package": "باقة أونلاين",
+        "online_booking": "حصة فردية أونلاين",
+        "home_tutoring": "تدريس منزلي"
+      },
+      "date": "تاريخ محدد",
+      "from": "من تاريخ",
+      "to": "إلى تاريخ",
+      "stage": "المرحلة الدراسية",
+      "grade": "الصف الدراسي",
+      "onlineTeacher": "معلم الأونلاين",
+      "homeTeacher": "معلم التدريس المنزلي",
+      "onlineCourse": "مادة الأونلاين",
+      "privateSubject": "مادة التدريس المنزلي",
+      "packageType": "نوع الباقة",
+      "packageTypes": {
+        "single": "فردية",
+        "multiple": "متعددة / جماعية",
+        "group": "جماعية"
+      },
+      "paymentStatus": "حالة الدفع",
+      "paymentStatuses": {
+        "all": "الكل",
+        "paid": "مدفوعة",
+        "unpaid": "غير مدفوعة"
+      },
+      "hasTeacher": "تعيين المعلم",
+      "hasTeacherOptions": {
+        "all": "الكل",
+        "true": "بمعلم معيّن",
+        "false": "بدون معلم"
+      },
+      "sortDir": "الترتيب",
+      "sortOptions": {
+        "asc": "الأقرب وقتاً (تصاعدي)",
+        "desc": "الأحدث (تنازلي)"
+      },
+      "studentId": "معرف الطالب (ID)"
+    },
+    "table": {
+      "session": "الحصة والنوع",
+      "subjectAndGrade": "المادة والصف",
+      "teacher": "المعلم",
+      "students": "الطالب / الطلاب",
+      "dateTime": "التاريخ والوقت",
+      "status": "الحالة",
+      "whatsapp": "رسائل الواتساب",
+      "noTeacher": "لم يُعيّن معلم",
+      "hours": "ساعة",
+      "studentsCount": "طلاب",
+      "noData": "لا توجد حصص مطابقة للبحث أو الفلاتر المحددة"
+    },
+    "status": {
+      "live": "مباشر الآن",
+      "upcoming": "قادمة",
+      "past": "منتهية",
+      "today": "اليوم",
+      "paid": "مدفوع",
+      "unpaid": "غير مدفوع"
+    },
+    "whatsapp": {
+      "messageTeacher": "رسالة للمعلم",
+      "messageStudent": "رسالة للطالب",
+      "selectStudent": "اختر الطالب لإرسال رسالة"
+    }
+  },
   "OnlinePackageBookings": {
     "title": "حجوزات الباقات الاونلاين",
+    "filterByDate": "فلترة حسب اليوم",
+    "clearDate": "مسح التاريخ",
     "table": {
       "packageName": "وصف الباقة",
       "courseName": "اسم الكورس",
@@ -2680,6 +2780,7 @@
       "type": "الشعبة",
       "scientific": "علمي",
       "literary": "أدبي",
+      "arabic": "عربي",
       "general": "عام",
       "image": "الغلاف",
       "icon": "الأيقونة",
@@ -2710,7 +2811,7 @@
     },
     "StoreCourses": {
       "title": "إضافة مادة جديدة",
-      "nameAr": "اسم المادة (بالعربية)",
+      "nameAr": "اسم المادة",
       "nameEn": "اسم المادة (بالإنجليزية)",
       "stage": "المرحلة الدراسية",
       "grade": "الصف الدراسي",
@@ -2718,6 +2819,8 @@
       "typeSelect": "اختر الشعبة",
       "scientific": "علمي",
       "literary": "أدبي",
+      "arabic": "عربي",
+      "isActive": "نشط",
       "termPrice": "سعر الترم",
       "monthlyPrice": "سعر الشهر",
       "offer": "قيمة الخصم / العرض (اختياري)",
@@ -2725,7 +2828,7 @@
       "icon": "أيقونة المادة",
       "submit": "إضافة المادة",
       "placeholders": {
-        "nameAr": "أدخل اسم المادة بالعربية",
+        "nameAr": "أدخل اسم المادة",
         "nameEn": "أدخل اسم المادة بالإنجليزية",
         "termPrice": "أدخل سعر الترم",
         "monthlyPrice": "أدخل سعر الشهر",
@@ -2737,6 +2840,7 @@
         "nameMinL": "يجب ألا يقل الاسم عن 3 أحرف",
         "stageRequired": "المرحلة مطلوبة",
         "gradeRequired": "الصف مطلوب",
+        "typeRequired": "الشعبة مطلوبة",
         "termPriceRequired": "سعر الترم مطلوب",
         "monthlyPriceRequired": "سعر الشهر مطلوب"
       }
@@ -2751,6 +2855,8 @@
       "typeSelect": "اختر الشعبة",
       "scientific": "علمي",
       "literary": "أدبي",
+      "arabic": "عربي",
+      "isActive": "نشط",
       "termPrice": "سعر الترم",
       "monthlyPrice": "سعر الشهر",
       "offer": "قيمة الخصم / العرض (اختياري)",
@@ -2772,6 +2878,7 @@
         "nameMinL": "يجب ألا يقل الاسم عن 3 أحرف",
         "stageRequired": "المرحلة مطلوبة",
         "gradeRequired": "الصف مطلوب",
+        "typeRequired": "الشعبة مطلوبة",
         "termPriceRequired": "سعر الترم مطلوب",
         "monthlyPriceRequired": "سعر الشهر مطلوب"
       }
@@ -2781,6 +2888,54 @@
       "update": "تم تعديل المادة بنجاح",
       "delete": "تم حذف المادة بنجاح",
       "toggle": "تم تحديث حالة المادة بنجاح"
+    },
+    "reviews": {
+      "menuLabel": "ملفات المراجعة التفاعلية (HTML)",
+      "pageTitle": "ملفات المراجعة التفاعلية (HTML)",
+      "addReview": "إضافة ملف مراجعة",
+      "editReview": "تعديل ملف المراجعة",
+      "filterByTeacher": "تصفية حسب المدرس",
+      "allTeachers": "جميع المدرسين",
+      "generalCourse": "عام للمادة",
+      "table": {
+        "title": "العنوان",
+        "teacher": "المدرس",
+        "access": "الإتاحة",
+        "preview": "معاينة",
+        "action": "الإجراءات",
+        "noReviews": "لا توجد ملفات مراجعة تفاعلية حالياً"
+      },
+      "access": {
+        "free": "مجاني للجميع",
+        "paid": "للمشتركين فقط"
+      },
+      "previewBtn": "معاينة",
+      "form": {
+        "title": "عنوان المراجعة",
+        "titlePlaceholder": "عنوان المراجعة",
+        "titleRequired": "عنوان المراجعة مطلوب",
+        "teacher": "المدرس",
+        "teacherPlaceholder": "اختر المدرس أو اتركه عاماً للمادة",
+        "isFree": "متاح مجاناً للجميع (مشترك وغير مشترك)",
+        "file": "ملف HTML (.html أو .htm)",
+        "fileRequired": "ملف HTML مطلوب",
+        "fileInvalid": "يجب أن يكون الملف بصيغة .html أو .htm فقط",
+        "fileOptionalHint": "اتركه فارغاً للإبقاء على الملف الحالي",
+        "save": "حفظ",
+        "cancel": "إلغاء"
+      },
+      "deleteDialog": {
+        "title": "حذف ملف المراجعة",
+        "description": "هل أنت متأكد من حذف هذا الملف؟ لا يمكن التراجع عن هذا الإجراء.",
+        "cancelButtonText": "إلغاء",
+        "confirmButtonText": "حذف",
+        "loadingText": "جاري الحذف..."
+      },
+      "toast": {
+        "store": "تم إضافة ملف المراجعة بنجاح",
+        "update": "تم تعديل ملف المراجعة بنجاح",
+        "delete": "تم حذف ملف المراجعة بنجاح"
+      }
     }
   },
   "Teachers": {

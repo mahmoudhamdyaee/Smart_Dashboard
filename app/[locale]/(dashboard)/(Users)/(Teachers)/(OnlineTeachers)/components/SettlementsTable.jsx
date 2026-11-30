@@ -24,6 +24,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import TableEmptyRow from "@/components/TableEmptyRow";
 import PaginationSection from "../online-settlement-teacher/PaginationSection";
 import { ToastContainer } from "react-toastify";
 import AdvanceModal from "./AdvanceModal";
@@ -463,16 +464,11 @@ export default function SettlementsTable({
                 </TableCell>
               </TableRow>
             ) : settlements?.length === 0 ? (
-              <TableRow>
-                <TableCell
-                  colSpan={hasActions ? 13 : 12}
-                  className="text-center"
-                >
-                  <div className="flex justify-center items-center h-[200px] text-muted-foreground">
-                    {t("settlements.noData")}
-                  </div>
-                </TableCell>
-              </TableRow>
+              <TableEmptyRow
+                colSpan={hasActions ? 13 : 12}
+                text={t("settlements.noData")}
+                className="h-[200px] py-0"
+              />
             ) : (
               settlements?.map((item) => {
                 const teachingProfit =

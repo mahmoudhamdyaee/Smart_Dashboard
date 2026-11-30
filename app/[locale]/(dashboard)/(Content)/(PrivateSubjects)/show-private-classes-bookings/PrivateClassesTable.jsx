@@ -8,6 +8,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import TableEmptyRow from "@/components/TableEmptyRow";
 import { Card } from "@/components/ui/card";
 import { CircularProgress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
@@ -442,13 +443,11 @@ export default function PrivateClassesTable() {
                 </TableCell>
               </TableRow>
             ) : !data || data.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={columns.length} className="text-center">
-                  <div className="flex justify-center items-center h-[277px] text-muted-foreground">
-                    {t("PrivateClasses.noData")}
-                  </div>
-                </TableCell>
-              </TableRow>
+              <TableEmptyRow
+                colSpan={columns.length}
+                text={t("PrivateClasses.noData")}
+                className="h-[277px] py-0"
+              />
             ) : (
               data.map((item) => {
                 const studentName = item.student_name || item.name;

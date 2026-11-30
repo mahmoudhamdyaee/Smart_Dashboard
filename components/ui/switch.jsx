@@ -57,7 +57,7 @@ const Switch = React.forwardRef(
       )}
       <SwitchPrimitives.Thumb
         className={cn(
-          "pointer-events-none z-10 rounded-full bg-background shadow-lg ring-0 transition-transform duration-200 flex items-center justify-center data-[state=unchecked]:translate-x-0",
+          "pointer-events-none z-9 rounded-full bg-background shadow-lg ring-0 transition-transform duration-200 flex items-center justify-center data-[state=unchecked]:translate-x-0",
           {
             "h-3 w-3 data-[state=checked]:translate-x-[14px] rtl:data-[state=checked]:-translate-x-[14px]":
               size === "sm",

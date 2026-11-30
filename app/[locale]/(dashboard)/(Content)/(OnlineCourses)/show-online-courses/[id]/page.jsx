@@ -1,20 +1,46 @@
 "use client";
 import React from "react";
 import { useTranslations } from "next-intl";
-import { CircularProgress } from "@/components/ui/progress";
+import { Button } from "@/components/ui/button";
+import { Icon } from "@iconify/react";
+import { useRouter } from "next/navigation";
 import CoursesTable from "./CoursesTable";
-import { useCoursesHook } from "../../hooks/useCoursesHook";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 
-export default function ShowGrades({ params, searchParams }) {
+export default function ShowOnlineCourses({ params, searchParams }) {
   const t = useTranslations();
-  const { loading } = useCoursesHook();
+  const router = useRouter();
+  const locale = params.locale;
+  const onlineGradeId = params.id;
+  const type = searchParams?.type;
+  const title = searchParams?.title || "";
 
   return (
     <section className="py-6">
-      <div className="text-2xl font-medium text-default-800 py-8">
-        {searchParams.title}
+      <div className="flex items-center justify-between py-8">
+        <div className="text-2xl font-medium text-default-800">{title}</div>
+        <Can permission={permissions.onlineCourses.create}>
+          <Button
+            onClick={() =>
+              router.push(
+                `/${locale}/store-online-course?online_grade_id=${onlineGradeId}&title=${encodeURIComponent(
+                  title
+                )}${type ? `&type=${encodeURIComponent(type)}` : ""}${
+                  searchParams?.stage_id
+                    ? `&stage_id=${encodeURIComponent(searchParams.stage_id)}`
+                    : ""
+                }`
+              )
+            }
+            className="flex items-center gap-2"
+          >
+            <Icon icon="heroicons:plus" className="h-5 w-5" />
+            {t("Courses.table.addCourse")}
+          </Button>
+        </Can>
       </div>
-      <CoursesTable locale={params.locale} />
+      <CoursesTable locale={locale} />
     </section>
   );
 }

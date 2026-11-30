@@ -16,6 +16,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import TableEmptyRow from "@/components/TableEmptyRow";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -311,16 +312,11 @@ export default function TeacherAvailabilitiesTable() {
                 </TableRow>
               ))
             ) : (
-              <TableRow>
-                <TableCell
-                  colSpan={columns.length}
-                  className="text-center py-12 text-muted-foreground font-medium"
-                >
-                  <div className="flex justify-center items-center">
-                    {t("TeacherAvailabilities.table.noData")}
-                  </div>
-                </TableCell>
-              </TableRow>
+              <TableEmptyRow
+                colSpan={columns.length}
+                text={t("TeacherAvailabilities.table.noData")}
+                className="font-medium"
+              />
             )}
           </TableBody>
         </Table>

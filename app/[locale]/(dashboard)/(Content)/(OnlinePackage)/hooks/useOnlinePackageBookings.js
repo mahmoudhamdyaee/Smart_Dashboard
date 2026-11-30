@@ -22,7 +22,8 @@ export const useOnlinePackageBookingsHook = () => {
     page = 1,
     type = null,
     grade = null,
-    course = null
+    course = null,
+    date = ""
   ) {
     setLoading(true);
     try {
@@ -33,7 +34,7 @@ export const useOnlinePackageBookingsHook = () => {
           type ? `&type=${type}` : ""
         }${grade ? `&grade_id=${grade}` : ""}${
           course ? `&course_id=${course}` : ""
-        }`,
+        }${date ? `&date=${encodeURIComponent(date)}` : ""}`,
         {
           next: { revalidate: 0 },
           headers: {

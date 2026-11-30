@@ -16,6 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Users, CalendarCheck, CalendarX, Search } from "lucide-react";
 import CommonPagination from "@/components/CommonPagination";
+import TableEmptyRow from "@/components/TableEmptyRow";
 
 export const TeacherSlotUtilizationTable = ({
   teachersData,
@@ -144,16 +145,15 @@ export const TeacherSlotUtilizationTable = ({
           </TableHeader>
           <TableBody className="divide-y divide-border">
             {paginatedTeachers.length === 0 ? (
-              <TableRow>
-                <TableCell
-                  colSpan={5}
-                  className="text-center rtl:last:text-center py-8 text-muted-foreground"
-                >
-                  {searchQuery.trim()
+              <TableEmptyRow
+                colSpan={5}
+                text={
+                  searchQuery.trim()
                     ? t("recorded.noFilteredResults")
-                    : t("common.noData")}
-                </TableCell>
-              </TableRow>
+                    : t("common.noData")
+                }
+                className="py-8"
+              />
             ) : (
               paginatedTeachers.map((tc, idx) => {
                 const rate = Number(tc.utilization_rate || 0);

@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Card } from "@/components/ui/card";
 import { CircularProgress } from "@/components/ui/progress";
+import TableEmptyRow from "@/components/TableEmptyRow";
 import { useTranslations, useLocale } from "next-intl";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -238,13 +239,11 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
                 </TableCell>
               </TableRow>
             ) : !data || data.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={columns.length} className="text-center">
-                  <div className="flex justify-center items-center h-[200px] text-muted-foreground">
-                    {t("AdminMeetings.noData")}
-                  </div>
-                </TableCell>
-              </TableRow>
+              <TableEmptyRow
+                colSpan={columns.length}
+                text={t("AdminMeetings.noData")}
+                className="h-[200px] py-0"
+              />
             ) : (
               data?.map((item) => (
                 <TableRow key={item.id}>

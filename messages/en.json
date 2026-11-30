@@ -212,7 +212,8 @@
     "AddStudentHome": "Add Student",
     "menu": "Menu",
     "OnlineAnalytics": "Online Courses Analytics",
-    "RecordedAnalytics": "Recorded Courses Analytics"
+    "RecordedAnalytics": "Recorded Courses Analytics",
+    "LiveSessions": "Live & Scheduled Sessions"
   },
   "OnlinePackage": {
     "EditOnlinePackage": {
@@ -314,8 +315,107 @@
       "loadingText": "Deleting..."
     }
   },
+  "LiveSessions": {
+    "title": "Live & Scheduled Sessions (Online & Home)",
+    "subtitle": "Unified monitor for online package sessions, 1-on-1 bookings, and home tutoring with instant WhatsApp reminders",
+    "refresh": "Refresh",
+    "resetFilters": "Reset Filters",
+    "advancedFilters": "Advanced Filters",
+    "summary": {
+      "liveNow": "Live Now",
+      "today": "Today's Sessions",
+      "totalMatching": "Total Matching"
+    },
+    "liveSection": {
+      "title": "Currently Live Sessions",
+      "empty": "No sessions are currently live right now",
+      "joinMeeting": "Join Link"
+    },
+    "allSection": {
+      "title": "All Scheduled Sessions"
+    },
+    "tabs": {
+      "all": "All",
+      "live": "Live Now",
+      "today": "Today",
+      "upcoming": "Upcoming",
+      "past": "Past"
+    },
+    "filters": {
+      "searchPlaceholder": "Search student/teacher name or phone, subject, package...",
+      "sessionType": "Session Type",
+      "sessionTypes": {
+        "all": "All Types",
+        "online": "All Online (Packages + 1-on-1)",
+        "online_package": "Online Package",
+        "online_booking": "Online 1-on-1 Booking",
+        "home_tutoring": "Home Tutoring"
+      },
+      "date": "Specific Date",
+      "from": "From Date",
+      "to": "To Date",
+      "stage": "Stage",
+      "grade": "Grade",
+      "onlineTeacher": "Online Teacher",
+      "homeTeacher": "Home Teacher",
+      "onlineCourse": "Online Course",
+      "privateSubject": "Private Subject",
+      "packageType": "Package Type",
+      "packageTypes": {
+        "single": "Single",
+        "multiple": "Multiple / Group",
+        "group": "Group"
+      },
+      "paymentStatus": "Payment Status",
+      "paymentStatuses": {
+        "all": "All",
+        "paid": "Paid",
+        "unpaid": "Unpaid"
+      },
+      "hasTeacher": "Teacher Assignment",
+      "hasTeacherOptions": {
+        "all": "All",
+        "true": "Has Teacher",
+        "false": "No Teacher"
+      },
+      "sortDir": "Sort Order",
+      "sortOptions": {
+        "asc": "Earliest First (Asc)",
+        "desc": "Latest First (Desc)"
+      },
+      "studentId": "Student ID"
+    },
+    "table": {
+      "session": "Session & Type",
+      "subjectAndGrade": "Subject & Grade",
+      "teacher": "Teacher",
+      "students": "Student(s)",
+      "dateTime": "Date & Time",
+      "status": "Status",
+      "whatsapp": "WhatsApp",
+      "noTeacher": "No Teacher Assigned",
+      "hours": "hr",
+      "studentsCount": "students",
+      "noData": "No sessions match the selected filters"
+    },
+    "status": {
+      "live": "Live Now",
+      "upcoming": "Upcoming",
+      "past": "Past",
+      "today": "Today",
+      "paid": "Paid",
+      "unpaid": "Unpaid"
+    },
+    "whatsapp": {
+      "messageTeacher": "Message Teacher",
+      "messageStudent": "Message Student",
+      "selectStudent": "Select student to message"
+    }
+  },
   "OnlinePackageBookings": {
     "title": "Online Package Bookings",
+    "filterByDate": "Filter by Date",
+    "clearDate": "Clear date",
     "table": {
       "packageName": "Package Description",
       "courseName": "Course Name",
@@ -2682,6 +2782,7 @@
       "type": "Type",
       "scientific": "Scientific",
       "literary": "Literary",
+      "arabic": "Arabic",
       "general": "General",
       "image": "Cover Image",
       "icon": "Icon",
@@ -2720,6 +2821,8 @@
       "typeSelect": "Select Type",
       "scientific": "Scientific",
       "literary": "Literary",
+      "arabic": "Arabic",
+      "isActive": "Active",
       "termPrice": "Term Price",
       "monthlyPrice": "Monthly Price",
       "offer": "Discount / Offer (Optional)",
@@ -2739,6 +2842,7 @@
         "nameMinL": "Name must be at least 3 characters",
         "stageRequired": "Stage is required",
         "gradeRequired": "Grade is required",
+        "typeRequired": "Type is required",
         "termPriceRequired": "Term price is required",
         "monthlyPriceRequired": "Monthly price is required"
       }
@@ -2753,6 +2857,8 @@
       "typeSelect": "Select Type",
       "scientific": "Scientific",
       "literary": "Literary",
+      "arabic": "Arabic",
+      "isActive": "Active",
       "termPrice": "Term Price",
       "monthlyPrice": "Monthly Price",
       "offer": "Discount / Offer (Optional)",
@@ -2774,6 +2880,7 @@
         "nameMinL": "Name must be at least 3 characters",
         "stageRequired": "Stage is required",
         "gradeRequired": "Grade is required",
+        "typeRequired": "Type is required",
         "termPriceRequired": "Term price is required",
         "monthlyPriceRequired": "Monthly price is required"
       }
@@ -2783,6 +2890,54 @@
       "update": "Course Updated Successfully",
       "delete": "Course Deleted Successfully",
       "toggle": "Course Status Updated Successfully"
+    },
+    "reviews": {
+      "menuLabel": "Interactive Reviews (HTML)",
+      "pageTitle": "Interactive Reviews (HTML)",
+      "addReview": "Add Review File",
+      "editReview": "Edit Review File",
+      "filterByTeacher": "Filter by Teacher",
+      "allTeachers": "All Teachers",
+      "generalCourse": "General (Course)",
+      "table": {
+        "title": "Title",
+        "teacher": "Teacher",
+        "access": "Availability",
+        "preview": "Preview",
+        "action": "Actions",
+        "noReviews": "No interactive review files available"
+      },
+      "access": {
+        "free": "Free for All",
+        "paid": "Subscribers Only"
+      },
+      "previewBtn": "Preview",
+      "form": {
+        "title": "Review Title",
+        "titlePlaceholder": "e.g. Chapter 1 Review",
+        "titleRequired": "Review title is required",
+        "teacher": "Teacher (Optional)",
+        "teacherPlaceholder": "Select teacher or leave general",
+        "isFree": "Free for everyone (subscribed & non-subscribed)",
+        "file": "HTML File (.html or .htm)",
+        "fileRequired": "HTML file is required",
+        "fileInvalid": "File must be .html or .htm only",
+        "fileOptionalHint": "Leave empty to keep the current file",
+        "save": "Save",
+        "cancel": "Cancel"
+      },
+      "deleteDialog": {
+        "title": "Delete Review File",
+        "description": "Are you sure you want to delete this review file? This action cannot be undone.",
+        "cancelButtonText": "Cancel",
+        "confirmButtonText": "Delete",
+        "loadingText": "Deleting..."
+      },
+      "toast": {
+        "store": "Review file created successfully",
+        "update": "Review file updated successfully",
+        "delete": "Review file deleted successfully"
+      }
     }
   },
   "Teachers": {
@@ -4568,6 +4723,7 @@
       "formErrors": {
         "stageRequired": "Stage is required",
         "gradeRequired": "Grade is required",
+        "typeRequired": "Type is required",
         "nameMinL": "Name must be at least 2 characters",
         "priceMin": "Price must be greater than or equal to 0"
       }

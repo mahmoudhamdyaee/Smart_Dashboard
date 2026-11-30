@@ -82,6 +82,7 @@ export const ROUTE_PERMISSIONS = {
   "/recorded-courses-analytics": p.analytics.recordedView,
   "/show-grades": p.courses.view,
   "/show-courses/[id]": p.courses.view,
+  "/course-reviews/[courseId]": p.courses.view,
   "/store-course": p.courses.create,
   "/edit-course/[courseId]": p.courses.update,
 
@@ -89,6 +90,7 @@ export const ROUTE_PERMISSIONS = {
   "/online-courses-analytics": p.analytics.onlineView,
   "/show-online-grades": p.onlineCourses.view,
   "/show-online-courses/[id]": p.onlineCourses.view,
+  "/store-online-course": p.onlineCourses.create,
   "/edit-online-course/[courseId]": p.onlineCourses.update,
 
   // Home Tutoring Bookings (Private Classes)
@@ -127,6 +129,7 @@ export const ROUTE_PERMISSIONS = {
   "/edit-book-solution/[id]": p.bookSolutions.update,
 
   // Live Sessions & Meetings & Recordings
+  "/live-sessions": p.liveSessions.view,
   "/show-online-reservations": p.bookings.view,
   "/show-admin-meetings": p.meetings.view,
   "/store-admin-meeting": p.meetings.create,

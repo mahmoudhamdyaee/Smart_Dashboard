@@ -12,6 +12,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import TableEmptyRow from '@/components/TableEmptyRow';
 import { CircularProgress } from '@/components/ui/progress';
 import Select from 'react-select';
 import { useForm, Controller } from 'react-hook-form';
@@ -280,14 +281,11 @@ export default function CompleteOrdersTable() {
               </TableRow>
             ))
           ) : (
-            <TableRow>
-              <TableCell
-                colSpan={columns.length}
-                className='text-center text-gray-500'
-              >
-                {t('Orders.no-data-available')}
-              </TableCell>
-            </TableRow>
+            <TableEmptyRow
+              colSpan={columns.length}
+              text={t('Orders.no-data-available')}
+              className="text-gray-500"
+            />
           )}
         </TableBody>
       </Table>

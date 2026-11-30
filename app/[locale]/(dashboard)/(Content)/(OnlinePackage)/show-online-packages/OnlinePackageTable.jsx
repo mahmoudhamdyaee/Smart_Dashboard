@@ -25,6 +25,7 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useOnlinePackageHook } from "../hooks/useOnlinePackage";
 import CommonPagination from "@/components/CommonPagination";
+import TableEmptyRow from "@/components/TableEmptyRow";
 import { useEffect, useState } from "react";
 import Select from "react-select";
 import { useDebounce } from "@/hooks/useDebounce";
@@ -360,13 +361,11 @@ export default function OnlinePackageTable({
                 </TableCell>
               </TableRow>
             ) : data?.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={columns.length} className="text-center">
-                  <div className="flex justify-center items-center h-[277px]">
-                    <span>{t("OnlinePackage.noData")}</span>
-                  </div>
-                </TableCell>
-              </TableRow>
+              <TableEmptyRow
+                colSpan={columns.length}
+                text={t("OnlinePackage.noData")}
+                className="h-[277px] py-0"
+              />
             ) : (
               data?.map((item) => (
                 <TableRow

@@ -8,6 +8,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import TableEmptyRow from "@/components/TableEmptyRow";
 import { Icon } from "@iconify/react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -94,14 +95,11 @@ export default function AdminsTable() {
               </TableCell>
             </TableRow>
           ) : !data || data.length === 0 ? (
-            <TableRow>
-              <TableCell
-                colSpan={columns.length}
-                className="text-center py-8 text-muted-foreground"
-              >
-                {t("Admins.table.noData")}
-              </TableCell>
-            </TableRow>
+            <TableEmptyRow
+              colSpan={columns.length}
+              text={t("Admins.table.noData")}
+              className="py-8"
+            />
           ) : (
             data?.map((item) => {
               return (
