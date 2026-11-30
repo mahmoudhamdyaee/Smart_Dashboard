@@ -31,6 +31,7 @@ import Select from "react-select";
 import { useOnlinePackageHook } from "../hooks/useOnlinePackage";
 import Can, { useCan } from "@/components/auth/Can";
 import { permissions } from "@/src/permissions/permissions";
+import { Input } from "@/components/ui/input";
 
 export default function ShowOnlinePackagesBookings() {
   const t = useTranslations();
@@ -41,6 +42,7 @@ export default function ShowOnlinePackagesBookings() {
   const [typeValue, setTypeValue] = useState(null);
   const [selectedGrade, setSelectedGrade] = useState(null);
   const [selectedCourse, setSelectedCourse] = useState(null);
+  const [selectedDate, setSelectedDate] = useState("");
   const { data, loading, pagination, getData } = useOnlinePackageBookingsHook();
   const {
     allGradeOptions,
@@ -58,25 +60,40 @@ export default function ShowOnlinePackagesBookings() {
     { value: "multiple", label: t("Packages.options.multiple") },
   ];
 
-  // Reset page to 1 on search
+  // Reset page to 1 on search or filter change
   useEffect(() => {
     if (
       debouncedSearch !== "" ||
       typeValue !== null ||
       selectedGrade !== null ||
-      selectedCourse !== null
+      selectedCourse !== null ||
+      selectedDate !== ""
     ) {
       setPage(1);
     }
-  }, [debouncedSearch, typeValue, selectedGrade, selectedCourse]);
+  }, [debouncedSearch, typeValue, selectedGrade, selectedCourse, selectedDate]);
 
   useEffect(() => {
     fetchGrades();
   }, []);
 
   useEffect(() => {
-    getData(debouncedSearch, page, typeValue, selectedGrade, selectedCourse);
-  }, [debouncedSearch, page, typeValue, selectedGrade, selectedCourse]);
+    getData(
+      debouncedSearch,
+      page,
+      typeValue,
+      selectedGrade,
+      selectedCourse,
+      selectedDate
+    );
+  }, [
+    debouncedSearch,
+    page,
+    typeValue,
+    selectedGrade,
+    selectedCourse,
+    selectedDate,
+  ]);
 
   const columns = [
     {
@@ -117,7 +134,7 @@ export default function ShowOnlinePackagesBookings() {
       <div className="flex justify-between items-center text-2xl font-medium text-default-800 py-8">
         <h3>{t("OnlinePackageBookings.title")}</h3>
       </div>
-      <div className="mb-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-4">
+      <div className="mb-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-4">
         <Select
           isClearable
           isSearchable={false}
@@ -174,6 +191,33 @@ export default function ShowOnlinePackagesBookings() {
             typeOptions.find((option) => option.value === typeValue) || null
           }
         />
+        <div className="relative flex items-center">
+          <Input
+            type="date"
+            name="date"
+            value={selectedDate}
+            onChange={(e) => {
+              setSelectedDate(e.target.value);
+              setPage(1);
+            }}
+            title={t("OnlinePackageBookings.filterByDate")}
+            aria-label={t("OnlinePackageBookings.filterByDate")}
+            className="h-[38px] bg-background pe-8"
+          />
+          {selectedDate && (
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedDate("");
+                setPage(1);
+              }}
+              title={t("OnlinePackageBookings.clearDate")}
+              className="absolute end-2 text-muted-foreground hover:text-destructive p-1"
+            >
+              <Icon icon="heroicons:x-mark" className="h-4 w-4" />
+            </button>
+          )}
+        </div>
       </div>
       <Card>
         <div className="p-4 flex justify-between items-center gap-4">

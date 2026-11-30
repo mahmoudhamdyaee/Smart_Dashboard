@@ -206,7 +206,8 @@
     "Settings": "الإعدادات",
     "menu": "القائمة",
     "OnlineAnalytics": "إحصائيات وساعات الاونلاين",
-    "RecordedAnalytics": "إحصائيات وتفاعل المسجل"
+    "RecordedAnalytics": "إحصائيات وتفاعل المسجل",
+    "LiveSessions": "متابعة الحصص (أونلاين ومنزلي)"
   },
   "OnlinePackage": {
     "weekDay": "يوم الاسبوع",
@@ -308,8 +309,107 @@
       "loadingText": "جاري الحذف ..."
     }
   },
+  "LiveSessions": {
+    "title": "متابعة الحصص الجارية والمجدولة (أونلاين ومنزلي)",
+    "subtitle": "متابعة موحدة لحصص الباقات الأونلاين، الحصص الفردية، وحصص التدريس المنزلي مع تذكير الواتساب المباشر",
+    "refresh": "تحديث",
+    "resetFilters": "إعادة ضبط الفلاتر",
+    "advancedFilters": "فلاتر متقدمة",
+    "summary": {
+      "liveNow": "حصص جارية الآن",
+      "today": "حصص اليوم",
+      "totalMatching": "إجمالي الحصص المطابقة"
+    },
+    "liveSection": {
+      "title": "الحصص الجارية الآن (مباشر)",
+      "empty": "لا توجد حصص جارية في هذه اللحظة",
+      "joinMeeting": "رابط الحصة"
+    },
+    "allSection": {
+      "title": "جميع الحصص المجدولة"
+    },
+    "tabs": {
+      "all": "الكل",
+      "live": "جارية الآن",
+      "today": "حصص اليوم",
+      "upcoming": "القادمة",
+      "past": "المنتهية"
+    },
+    "filters": {
+      "searchPlaceholder": "بحث باسم/هاتف الطالب أو المعلم، المادة، الباقة...",
+      "sessionType": "نوع الحصة",
+      "sessionTypes": {
+        "all": "كل الأنواع",
+        "online": "كل الأونلاين (باقات + فردي)",
+        "online_package": "باقة أونلاين",
+        "online_booking": "حصة فردية أونلاين",
+        "home_tutoring": "تدريس منزلي"
+      },
+      "date": "تاريخ محدد",
+      "from": "من تاريخ",
+      "to": "إلى تاريخ",
+      "stage": "المرحلة الدراسية",
+      "grade": "الصف الدراسي",
+      "onlineTeacher": "معلم الأونلاين",
+      "homeTeacher": "معلم التدريس المنزلي",
+      "onlineCourse": "مادة الأونلاين",
+      "privateSubject": "مادة التدريس المنزلي",
+      "packageType": "نوع الباقة",
+      "packageTypes": {
+        "single": "فردية",
+        "multiple": "متعددة / جماعية",
+        "group": "جماعية"
+      },
+      "paymentStatus": "حالة الدفع",
+      "paymentStatuses": {
+        "all": "الكل",
+        "paid": "مدفوعة",
+        "unpaid": "غير مدفوعة"
+      },
+      "hasTeacher": "تعيين المعلم",
+      "hasTeacherOptions": {
+        "all": "الكل",
+        "true": "بمعلم معيّن",
+        "false": "بدون معلم"
+      },
+      "sortDir": "الترتيب",
+      "sortOptions": {
+        "asc": "الأقرب وقتاً (تصاعدي)",
+        "desc": "الأحدث (تنازلي)"
+      },
+      "studentId": "معرف الطالب (ID)"
+    },
+    "table": {
+      "session": "الحصة والنوع",
+      "subjectAndGrade": "المادة والصف",
+      "teacher": "المعلم",
+      "students": "الطالب / الطلاب",
+      "dateTime": "التاريخ والوقت",
+      "status": "الحالة",
+      "whatsapp": "رسائل الواتساب",
+      "noTeacher": "لم يُعيّن معلم",
+      "hours": "ساعة",
+      "studentsCount": "طلاب",
+      "noData": "لا توجد حصص مطابقة للبحث أو الفلاتر المحددة"
+    },
+    "status": {
+      "live": "مباشر الآن",
+      "upcoming": "قادمة",
+      "past": "منتهية",
+      "today": "اليوم",
+      "paid": "مدفوع",
+      "unpaid": "غير مدفوع"
+    },
+    "whatsapp": {
+      "messageTeacher": "رسالة للمعلم",
+      "messageStudent": "رسالة للطالب",
+      "selectStudent": "اختر الطالب لإرسال رسالة"
+    }
+  },
   "OnlinePackageBookings": {
     "title": "حجوزات الباقات الاونلاين",
+    "filterByDate": "فلترة حسب اليوم",
+    "clearDate": "مسح التاريخ",
     "table": {
       "packageName": "وصف الباقة",
       "courseName": "اسم الكورس",

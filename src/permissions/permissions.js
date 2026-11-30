@@ -176,6 +176,9 @@ export const permissions = {
     updateUrls: "booking.update_urls",
     recordVideo: "booking.record_video",
   },
+  liveSessions: {
+    view: "live_session.view",
+  },
   meetings: {
     view: "meeting.view",
     create: "meeting.create",

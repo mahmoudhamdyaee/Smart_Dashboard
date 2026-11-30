@@ -129,6 +129,7 @@ export const ROUTE_PERMISSIONS = {
   "/edit-book-solution/[id]": p.bookSolutions.update,
 
   // Live Sessions & Meetings & Recordings
+  "/live-sessions": p.liveSessions.view,
   "/show-online-reservations": p.bookings.view,
   "/show-admin-meetings": p.meetings.view,
   "/store-admin-meeting": p.meetings.create,

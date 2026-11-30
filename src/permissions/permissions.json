@@ -538,6 +538,11 @@
   ],
   "Live Bookings & Reservations": [
     {
+      "id": "live_session.view",
+      "name_en": "View Live & Scheduled Sessions",
+      "name_ar": "متابعة الحصص الجارية والمجدولة"
+    },
+    {
       "id": "booking.view",
       "name_en": "View",
       "name_ar": "عرض"
