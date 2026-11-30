@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { CircularProgress } from "@/components/ui/progress";
+import TableEmptyRow from "@/components/TableEmptyRow";
 import {
   Table,
   TableBody,
@@ -105,16 +106,14 @@ export default function RecordingsTable({
               </TableCell>
             </TableRow>
           ) : recordings.length === 0 ? (
-            <TableRow>
-              <TableCell
-                colSpan={totalCols}
-                className="rtl:last:text-center py-12 text-muted-foreground"
-              >
-                {showType
+            <TableEmptyRow
+              colSpan={totalCols}
+              text={
+                showType
                   ? t("AllRecordings.noRecordings")
-                  : t("OnlinePackageBookings.view.noRecordings")}
-              </TableCell>
-            </TableRow>
+                  : t("OnlinePackageBookings.view.noRecordings")
+              }
+            />
           ) : (
             recordings.map((item) => (
               <TableRow

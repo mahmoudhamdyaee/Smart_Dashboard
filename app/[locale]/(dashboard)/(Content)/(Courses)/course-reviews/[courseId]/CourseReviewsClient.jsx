@@ -27,6 +27,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CircularProgress } from "@/components/ui/progress";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
+import TableEmptyRow from "@/components/TableEmptyRow";
 import Can, { useCan } from "@/components/auth/Can";
 import { permissions } from "@/src/permissions/permissions";
 import { useCourseReviewsHook } from "../../hooks/useCourseReviewsHook";
@@ -192,14 +193,10 @@ export default function CourseReviewsClient({ locale }) {
                 </TableCell>
               </TableRow>
             ) : reviews.length === 0 ? (
-              <TableRow>
-                <TableCell
-                  colSpan={canManage ? 5 : 4}
-                  className="text-center py-12 text-muted-foreground"
-                >
-                  {t("Courses.reviews.table.noReviews")}
-                </TableCell>
-              </TableRow>
+              <TableEmptyRow
+                colSpan={canManage ? 5 : 4}
+                text={t("Courses.reviews.table.noReviews")}
+              />
             ) : (
               reviews.map((review) => (
                 <TableRow key={review.id}>

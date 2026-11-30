@@ -10,6 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import TableEmptyRow from "@/components/TableEmptyRow";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
@@ -84,14 +85,11 @@ export const TermsDataTable = ({ terms = [] }) => {
           </TableHeader>
           <TableBody className="divide-y divide-border">
             {terms.length === 0 ? (
-              <TableRow>
-                <TableCell
-                  colSpan={6}
-                  className="text-center py-8 text-muted-foreground"
-                >
-                  {t("common.noData")}
-                </TableCell>
-              </TableRow>
+              <TableEmptyRow
+                colSpan={6}
+                text={t("common.noData")}
+                className="py-8"
+              />
             ) : (
               terms.map((term, idx) => {
                 const students = Number(term.students_count) || 0;

@@ -18,6 +18,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import TableEmptyRow from "@/components/TableEmptyRow";
 import { format } from "date-fns";
 import PaginationSection from "./PaginationSection";
 import { ToastContainer } from "react-toastify";
@@ -463,16 +464,11 @@ export default function OnlineSettlementsPage({ hook, session }) {
                 </TableCell>
               </TableRow>
             ) : settlements?.length === 0 ? (
-              <TableRow>
-                <TableCell
-                  colSpan={hasSettleAction ? 10 : 9}
-                  className="text-center"
-                >
-                  <div className="flex justify-center items-center h-[200px] text-muted-foreground">
-                    {t("settlements.noData")}
-                  </div>
-                </TableCell>
-              </TableRow>
+              <TableEmptyRow
+                colSpan={hasSettleAction ? 10 : 9}
+                text={t("settlements.noData")}
+                className="h-[200px] py-0"
+              />
             ) : (
               settlements?.map((item) => {
                 const isUnSelectedFinished =

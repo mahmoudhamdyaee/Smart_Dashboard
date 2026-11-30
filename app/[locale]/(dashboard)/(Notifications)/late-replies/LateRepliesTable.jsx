@@ -7,6 +7,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import TableEmptyRow from "@/components/TableEmptyRow";
 import { Icon } from "@iconify/react";
 import { Button } from "@/components/ui/button";
 import {
@@ -94,13 +95,11 @@ export default function LateRepliesTable() {
                 </TableCell>
               </TableRow>
             ) : allComments?.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={columns.length} className="text-center">
-                  <div className="flex justify-center items-center h-[277px]">
-                    <span>{t("Notifications.no-contacts-available")}</span>
-                  </div>
-                </TableCell>
-              </TableRow>
+              <TableEmptyRow
+                colSpan={columns.length}
+                text={t("Notifications.no-contacts-available")}
+                className="h-[277px] py-0"
+              />
             ) : (
               [...allComments]?.reverse().map((item) => (
                 <TableRow

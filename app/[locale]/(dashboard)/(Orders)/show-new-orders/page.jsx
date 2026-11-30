@@ -13,6 +13,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import TableEmptyRow from "@/components/TableEmptyRow";
 import Pagination from "@mui/material/Pagination";
 import { CircularProgress } from "@/components/ui/progress";
 import {
@@ -348,11 +349,10 @@ export default function CurrentOrdersTable() {
                 </TableRow>
               ))
             ) : (
-              <TableRow>
-                <TableCell colSpan={columns.length} className="text-center">
-                  {t("Orders.current.table.no-data-available")}
-                </TableCell>
-              </TableRow>
+              <TableEmptyRow
+                colSpan={columns.length}
+                text={t("Orders.current.table.no-data-available")}
+              />
             )}
           </TableBody>
         </Table>

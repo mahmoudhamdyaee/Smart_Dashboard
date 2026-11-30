@@ -10,6 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import TableEmptyRow from "@/components/TableEmptyRow";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
@@ -73,11 +74,11 @@ export const HomeTutoringDemandMap = ({ governorates = [], dir }) => {
           </TableHeader>
           <TableBody className="divide-y divide-border">
             {governorates.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={5} className="text-center rtl:last:text-center py-8 text-muted-foreground">
-                  {t("common.noData")}
-                </TableCell>
-              </TableRow>
+              <TableEmptyRow
+                colSpan={5}
+                text={t("common.noData")}
+                className="py-8"
+              />
             ) : (
               governorates.map((item, idx) => {
                 const percentage = Number(item.percentage || 0);

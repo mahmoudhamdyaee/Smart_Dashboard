@@ -16,6 +16,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import CommonPagination from "@/components/CommonPagination";
+import TableEmptyRow from "@/components/TableEmptyRow";
 import { Icon } from "@iconify/react";
 import { useLiveSessionsHook } from "./hooks/useLiveSessionsHook";
 import LiveNowSection from "./components/LiveNowSection";
@@ -169,14 +170,7 @@ export default function LiveSessionsClient() {
                   </TableCell>
                 </TableRow>
               ) : sessions.length === 0 ? (
-                <TableRow>
-                  <TableCell
-                    colSpan={7}
-                    className="text-center rtl:last:text-center py-12 text-muted-foreground"
-                  >
-                    {t("table.noData")}
-                  </TableCell>
-                </TableRow>
+                <TableEmptyRow colSpan={7} text={t("table.noData")} />
               ) : (
                 sessions.map((row) => (
                   <TableRow

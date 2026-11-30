@@ -7,6 +7,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import TableEmptyRow from "@/components/TableEmptyRow";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CircularProgress } from "@/components/ui/progress";
@@ -235,21 +236,17 @@ export default function TeacherStatsTable({ teacherStatsHook }) {
               </TableCell>
             </TableRow>
           ) : !selectedDate ? (
-            <TableRow>
-              <TableCell colSpan={columns.length} className="text-center">
-                <div className="flex justify-center items-center h-[277px] text-muted-foreground">
-                  {t("TeacherStats.table.selectDate")}
-                </div>
-              </TableCell>
-            </TableRow>
+            <TableEmptyRow
+              colSpan={columns.length}
+              text={t("TeacherStats.table.selectDate")}
+              className="h-[277px] py-0"
+            />
           ) : data?.length === 0 ? (
-            <TableRow>
-              <TableCell colSpan={columns.length} className="text-center">
-                <div className="flex justify-center items-center h-[277px] text-muted-foreground">
-                  {t("TeacherStats.table.noData")}
-                </div>
-              </TableCell>
-            </TableRow>
+            <TableEmptyRow
+              colSpan={columns.length}
+              text={t("TeacherStats.table.noData")}
+              className="h-[277px] py-0"
+            />
           ) : (
             data?.map((item, index) => (
               <TableRow key={item.teacher_id}>

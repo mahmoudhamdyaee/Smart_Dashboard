@@ -7,6 +7,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import TableEmptyRow from "@/components/TableEmptyRow";
 import { Card } from "@/components/ui/card";
 import { CircularProgress } from "@/components/ui/progress";
 import { useTranslations } from "next-intl";
@@ -64,13 +65,11 @@ export default function ProfitArchiveTable({ profitArchiveHook }) {
               </TableCell>
             </TableRow>
           ) : !data || data.length === 0 ? (
-            <TableRow>
-              <TableCell colSpan={columns.length} className="text-center">
-                <div className="flex justify-center items-center h-[150px] text-default-500 font-medium">
-                  {t("ProfitArchive.table.noArchives")}
-                </div>
-              </TableCell>
-            </TableRow>
+            <TableEmptyRow
+              colSpan={columns.length}
+              text={t("ProfitArchive.table.noArchives")}
+              className="h-[150px] py-0 text-default-500 font-medium"
+            />
           ) : (
             data.map((item) => (
               <TableRow key={item.teacher_id}>

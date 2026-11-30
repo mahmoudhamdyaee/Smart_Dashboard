@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import CommonPagination from "@/components/CommonPagination";
+import TableEmptyRow from "@/components/TableEmptyRow";
 
 export const StudentEngagementTable = ({
   engagementData,
@@ -235,33 +236,28 @@ export const StudentEngagementTable = ({
           </TableHeader>
           <TableBody className="divide-y divide-border">
             {paginatedCourses.length === 0 ? (
-              <TableRow>
-                <TableCell
-                  colSpan={8}
-                  className="text-center py-10 text-muted-foreground"
-                >
-                  <div className="flex flex-col items-center justify-center gap-2">
-                    <p className="text-sm font-medium">
-                      {selectedStage || searchQuery
-                        ? t("recorded.noFilteredResults")
-                        : t("common.noData")}
-                    </p>
-                    {(selectedStage || searchQuery) && (
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => {
-                          setSelectedStage(null);
-                          setSearchQuery("");
-                        }}
-                        className="text-xs mt-1"
-                      >
-                        {t("common.resetFilters")}
-                      </Button>
-                    )}
-                  </div>
-                </TableCell>
-              </TableRow>
+              <TableEmptyRow colSpan={8} className="py-10">
+                <div className="flex flex-col items-center justify-center gap-2">
+                  <p className="text-sm font-medium">
+                    {selectedStage || searchQuery
+                      ? t("recorded.noFilteredResults")
+                      : t("common.noData")}
+                  </p>
+                  {(selectedStage || searchQuery) && (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => {
+                        setSelectedStage(null);
+                        setSearchQuery("");
+                      }}
+                      className="text-xs mt-1"
+                    >
+                      {t("common.resetFilters")}
+                    </Button>
+                  )}
+                </div>
+              </TableEmptyRow>
             ) : (
               paginatedCourses.map((course) => {
                 const isGood = course.status_color === "green";

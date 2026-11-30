@@ -8,6 +8,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import TableEmptyRow from "@/components/TableEmptyRow";
 import { Icon } from "@iconify/react";
 import { Button } from "@/components/ui/button";
 import {
@@ -233,13 +234,11 @@ export default function HomeTeachersTable() {
                 </TableCell>
               </TableRow>
             ) : !data || data.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={columns.length} className="text-center">
-                  <div className="flex justify-center items-center h-[277px] text-muted-foreground">
-                    {t("HomeTeachers.noData")}
-                  </div>
-                </TableCell>
-              </TableRow>
+              <TableEmptyRow
+                colSpan={columns.length}
+                text={t("HomeTeachers.noData")}
+                className="h-[277px] py-0"
+              />
             ) : (
               data.map((teacher) => (
                 <TableRow key={teacher.id}>
