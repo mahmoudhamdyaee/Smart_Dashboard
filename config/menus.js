@@ -329,12 +329,6 @@ export const menusConfig = {
             ],
           },
           {
-            title: "LiveSessions",
-            href: "/live-sessions",
-            icon: BarTop,
-            permission: permissions.liveSessions.view,
-          },
-          {
             title: "ShowOnlineReservations",
             href: "/show-online-reservations",
             icon: BarTop,

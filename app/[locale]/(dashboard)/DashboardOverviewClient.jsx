@@ -1,8 +1,12 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 import { CircularProgress } from "@/components/ui/progress";
 import { RealTimePulseCards } from "./components/RealTimePulseCards";
 import { OmnichannelRevenueHub } from "./components/OmnichannelRevenueHub";
@@ -32,8 +36,20 @@ export default function DashboardAnalyticsContent({ sessionUser }) {
           </h1>
         </div>
 
-        {/* شريط الفلترة الشهري */}
-        <div className="flex items-center gap-3 p-1.5">
+        {/* شريط الفلترة الشهري وزر متابعة الحصص */}
+        <div className="flex flex-wrap items-center gap-3 p-1.5">
+          <Can permission={permissions.liveSessions.view}>
+            <Link href={`/${locale}/live-sessions`}>
+              <Button type="button" size="sm" className="h-9 gap-2 shadow-sm">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                </span>
+                <span>{rootT("sideLinks.LiveSessions")}</span>
+              </Button>
+            </Link>
+          </Can>
+
           <label className="text-xs font-semibold text-default-700 whitespace-nowrap">
             {t("common.statsPeriod")}
           </label>
