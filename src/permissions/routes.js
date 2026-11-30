@@ -82,6 +82,7 @@ export const ROUTE_PERMISSIONS = {
   "/recorded-courses-analytics": p.analytics.recordedView,
   "/show-grades": p.courses.view,
   "/show-courses/[id]": p.courses.view,
+  "/course-reviews/[courseId]": p.courses.view,
   "/store-course": p.courses.create,
   "/edit-course/[courseId]": p.courses.update,
 

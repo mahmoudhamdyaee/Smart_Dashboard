@@ -69,6 +69,7 @@ export default function CoursesTable({ locale }) {
       label: t("Courses.table.teacherearnings"),
     },
     canAny([
+      permissions.courses.view,
       permissions.courses.update,
       permissions.courses.delete,
     ]) && {
@@ -169,6 +170,7 @@ export default function CoursesTable({ locale }) {
                         </div>
                 </TableCell>
                 {canAny([
+                  permissions.courses.view,
                   permissions.courses.update,
                   permissions.courses.delete,
                 ]) && (
@@ -191,6 +193,30 @@ export default function CoursesTable({ locale }) {
                           {t("Courses.ActionCenter.title")}
                         </DropdownMenuLabel>
                         <DropdownMenuSeparator />
+                        <Can permission={permissions.courses.view}>
+                          <DropdownMenuItem
+                            onClick={() => {
+                              const itemType = item.type || type || "";
+                              const titleParam = searchParams.get("title") || "";
+                              router.push(
+                                `/${locale}/course-reviews/${item.id}?course=${encodeURIComponent(
+                                  item.name || ""
+                                )}&grade_id=${id}${
+                                  itemType ? `&type=${encodeURIComponent(itemType)}` : ""
+                                }${
+                                  titleParam ? `&title=${encodeURIComponent(titleParam)}` : ""
+                                }`
+                              );
+                            }}
+                            className="cursor-pointer"
+                          >
+                            <Icon
+                              icon="heroicons:document-text"
+                              className="h-4 w-4 mx-2"
+                            />
+                            {t("Courses.reviews.menuLabel")}
+                          </DropdownMenuItem>
+                        </Can>
                         <Can permission={permissions.courses.update}>
                           <DropdownMenuItem
                             onClick={() => {

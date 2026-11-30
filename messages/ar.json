@@ -2788,6 +2788,54 @@
       "update": "تم تعديل المادة بنجاح",
       "delete": "تم حذف المادة بنجاح",
       "toggle": "تم تحديث حالة المادة بنجاح"
+    },
+    "reviews": {
+      "menuLabel": "ملفات المراجعة التفاعلية (HTML)",
+      "pageTitle": "ملفات المراجعة التفاعلية (HTML)",
+      "addReview": "إضافة ملف مراجعة",
+      "editReview": "تعديل ملف المراجعة",
+      "filterByTeacher": "تصفية حسب المدرس",
+      "allTeachers": "جميع المدرسين",
+      "generalCourse": "عام للمادة",
+      "table": {
+        "title": "العنوان",
+        "teacher": "المدرس",
+        "access": "الإتاحة",
+        "preview": "معاينة",
+        "action": "الإجراءات",
+        "noReviews": "لا توجد ملفات مراجعة تفاعلية حالياً"
+      },
+      "access": {
+        "free": "مجاني للجميع",
+        "paid": "للمشتركين فقط"
+      },
+      "previewBtn": "معاينة",
+      "form": {
+        "title": "عنوان المراجعة",
+        "titlePlaceholder": "عنوان المراجعة",
+        "titleRequired": "عنوان المراجعة مطلوب",
+        "teacher": "المدرس",
+        "teacherPlaceholder": "اختر المدرس أو اتركه عاماً للمادة",
+        "isFree": "متاح مجاناً للجميع (مشترك وغير مشترك)",
+        "file": "ملف HTML (.html أو .htm)",
+        "fileRequired": "ملف HTML مطلوب",
+        "fileInvalid": "يجب أن يكون الملف بصيغة .html أو .htm فقط",
+        "fileOptionalHint": "اتركه فارغاً للإبقاء على الملف الحالي",
+        "save": "حفظ",
+        "cancel": "إلغاء"
+      },
+      "deleteDialog": {
+        "title": "حذف ملف المراجعة",
+        "description": "هل أنت متأكد من حذف هذا الملف؟ لا يمكن التراجع عن هذا الإجراء.",
+        "cancelButtonText": "إلغاء",
+        "confirmButtonText": "حذف",
+        "loadingText": "جاري الحذف..."
+      },
+      "toast": {
+        "store": "تم إضافة ملف المراجعة بنجاح",
+        "update": "تم تعديل ملف المراجعة بنجاح",
+        "delete": "تم حذف ملف المراجعة بنجاح"
+      }
     }
   },
   "Teachers": {
