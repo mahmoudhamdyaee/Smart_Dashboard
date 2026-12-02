@@ -41,34 +41,34 @@ export default function LiveSessionsClient() {
     filterOptions,
   } = useLiveSessionsHook();
 
-  const renderLiveStatusBadge = (row) => {
-    if (row.is_live || row.live_status === "live") {
-      return (
-        <Badge color="success" variant="soft" className="text-[11px]">
-          {t("status.live")}
-        </Badge>
-      );
-    }
-    if (row.live_status === "past") {
-      return (
-        <Badge color="secondary" variant="soft" className="text-[11px]">
-          {t("status.past")}
-        </Badge>
-      );
-    }
-    if (row.live_status === "today") {
-      return (
-        <Badge color="warning" variant="soft" className="text-[11px]">
-          {t("status.today")}
-        </Badge>
-      );
-    }
-    return (
-      <Badge color="info" variant="soft" className="text-[11px]">
-        {t("status.upcoming")}
-      </Badge>
-    );
-  };
+  // const renderLiveStatusBadge = (row) => {
+  //   if (row.is_live || row.live_status === "live") {
+  //     return (
+  //       <Badge color="success" variant="soft" className="text-[11px]">
+  //         {t("status.live")}
+  //       </Badge>
+  //     );
+  //   }
+  //   if (row.live_status === "past") {
+  //     return (
+  //       <Badge color="secondary" variant="soft" className="text-[11px]">
+  //         {t("status.past")}
+  //       </Badge>
+  //     );
+  //   }
+  //   if (row.live_status === "today") {
+  //     return (
+  //       <Badge color="warning" variant="soft" className="text-[11px]">
+  //         {t("status.today")}
+  //       </Badge>
+  //     );
+  //   }
+  //   return (
+  //     <Badge color="info" variant="soft" className="text-[11px]">
+  //       {t("status.upcoming")}
+  //     </Badge>
+  //   );
+  // };
 
   return (
     <section className="py-6 space-y-6">
@@ -91,7 +91,10 @@ export default function LiveSessionsClient() {
           </div>
 
           <div className="px-3.5 py-2 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center gap-2">
-            <Icon icon="heroicons:calendar-days" className="w-4 h-4 text-amber-600" />
+            <Icon
+              icon="heroicons:calendar-days"
+              className="w-4 h-4 text-amber-600"
+            />
             <span className="text-xs text-muted-foreground">
               {t("summary.today")}:
             </span>
@@ -101,7 +104,10 @@ export default function LiveSessionsClient() {
           </div>
 
           <div className="px-3.5 py-2 rounded-xl bg-primary/10 border border-primary/20 flex items-center gap-2">
-            <Icon icon="heroicons:queue-list" className="w-4 h-4 text-primary" />
+            <Icon
+              icon="heroicons:queue-list"
+              className="w-4 h-4 text-primary"
+            />
             <span className="text-xs text-muted-foreground">
               {t("summary.totalMatching")}:
             </span>
@@ -150,7 +156,7 @@ export default function LiveSessionsClient() {
                 <TableHead>{t("table.teacher")}</TableHead>
                 <TableHead>{t("table.students")}</TableHead>
                 <TableHead>{t("table.dateTime")}</TableHead>
-                <TableHead>{t("table.status")}</TableHead>
+                {/* <TableHead>{t("table.status")}</TableHead> */}
                 <TableHead>{t("table.whatsapp")}</TableHead>
               </TableRow>
             </TableHeader>
@@ -185,7 +191,11 @@ export default function LiveSessionsClient() {
                             {row.session_type_label || row.session_type}
                           </Badge>
                           {row.package_type && (
-                            <Badge variant="soft" color="secondary" className="text-[10px]">
+                            <Badge
+                              variant="soft"
+                              color="secondary"
+                              className="text-[10px]"
+                            >
                               {row.package_type}
                             </Badge>
                           )}
@@ -204,7 +214,7 @@ export default function LiveSessionsClient() {
                               window.open(
                                 row.meeting_url,
                                 "_blank",
-                                "noopener,noreferrer"
+                                "noopener,noreferrer",
                               )
                             }
                             className="h-6 px-1.5 text-[11px] text-primary gap-1"
@@ -285,7 +295,7 @@ export default function LiveSessionsClient() {
                     </TableCell>
 
                     {/* Status & Payment */}
-                    <TableCell>
+                    {/* <TableCell>
                       <div className="flex flex-col gap-1 items-start">
                         {renderLiveStatusBadge(row)}
                         {row.payment_status && (
@@ -304,7 +314,7 @@ export default function LiveSessionsClient() {
                           </Badge>
                         )}
                       </div>
-                    </TableCell>
+                    </TableCell> */}
 
                     {/* WhatsApp Actions */}
                     <TableCell>

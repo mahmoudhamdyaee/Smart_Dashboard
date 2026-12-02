@@ -58,6 +58,9 @@ export default function SubscribeStudentForm() {
     addTeacherAvailability,
     loadingAddAvailability,
     bookOnlineLesson,
+    fetchOnlineGrades,
+    onlineGradesOptions,
+    loadingOnlineGrades,
   } = studentsHook;
 
   const locale = t("locale");
@@ -72,6 +75,7 @@ export default function SubscribeStudentForm() {
   const [isAddressModalOpen, setIsAddressModalOpen] = useState(false);
 
   // Online booking state
+  const [selectedOnlineGradeId, setSelectedOnlineGradeId] = useState(null);
   const [selectedOnlineTeacher, setSelectedOnlineTeacher] = useState(null);
   const [selectedDate, setSelectedDate] = useState("");
   const [selectedSlot, setSelectedSlot] = useState(null);
@@ -115,12 +119,25 @@ export default function SubscribeStudentForm() {
     }
   }, [subscriptionType, currentData?.grade_id, currentData?.specialty, locale]);
 
-  // 4. Fetch online teachers ONLY on-demand when subscriptionType is 3 (Online)
+  // 4. Fetch online teachers & online grades ONLY on-demand when subscriptionType is 3 (Online)
   useEffect(() => {
     if (subscriptionType === 3 && id) {
       getOnlineTeachers(debouncedTeacherSearch, id);
     }
   }, [subscriptionType, debouncedTeacherSearch, id]);
+
+  useEffect(() => {
+    if (subscriptionType === 3 && (!onlineGradesOptions || onlineGradesOptions.length === 0)) {
+      fetchOnlineGrades();
+    }
+  }, [subscriptionType]);
+
+  // Default selected grade for Online Teacher booking to student's grade
+  useEffect(() => {
+    if (currentData?.grade_id) {
+      setSelectedOnlineGradeId(currentData.grade_id);
+    }
+  }, [currentData?.grade_id]);
 
   // 5. Fetch cities ONLY on-demand when Address modal is opened
   useEffect(() => {
@@ -149,6 +166,7 @@ export default function SubscribeStudentForm() {
       const onlinePayload = {
         user_id: id,
         teacher_id: selectedOnlineTeacher.value,
+        grade_id: selectedOnlineGradeId ? Number(selectedOnlineGradeId) : null,
         date: selectedDate,
         start_time: selectedSlot.start_time,
         hours: selectedSlot.hours,
@@ -165,6 +183,7 @@ export default function SubscribeStudentForm() {
           address: "",
         });
         setSubscriptionType(null);
+        setSelectedOnlineGradeId(currentData?.grade_id ?? null);
         setSelectedOnlineTeacher(null);
         setSelectedDate("");
         setSelectedSlot(null);
@@ -836,6 +855,32 @@ export default function SubscribeStudentForm() {
           {/* Online Teacher handling */}
           {subscriptionType === 3 && (
             <>
+              {/* Online Grade select (defaults to student's grade) */}
+              <div className="col-span-2 flex flex-col gap-2">
+                <Label htmlFor="online_grade_id">
+                  {t("Courses.StoreCourses.grade")}
+                </Label>
+                <Select
+                  inputId="online_grade_id"
+                  isClearable
+                  isSearchable={false}
+                  isLoading={loadingOnlineGrades}
+                  className="react-select"
+                  classNamePrefix="select"
+                  placeholder={t("Courses.StoreCourses.grade")}
+                  options={onlineGradesOptions}
+                  value={
+                    onlineGradesOptions.find(
+                      (option) =>
+                        String(option.value) === String(selectedOnlineGradeId),
+                    ) || null
+                  }
+                  onChange={(option) =>
+                    setSelectedOnlineGradeId(option ? option.value : null)
+                  }
+                />
+              </div>
+
               {/* Online Teacher select with Backend Search */}
               <div className="col-span-2 flex flex-col gap-2">
                 <Label htmlFor="online_teacher_id">

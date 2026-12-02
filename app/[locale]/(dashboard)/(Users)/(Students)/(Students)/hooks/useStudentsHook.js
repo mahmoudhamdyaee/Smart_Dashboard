@@ -12,6 +12,8 @@ export const useStudentsHook = () => {
   const [deletingId, setDeletingId] = useState(null);
   const [gradesOptions, setGradesOptions] = useState(null);
   const [loadingGrades, setLoadingGrades] = useState(false);
+  const [onlineGradesOptions, setOnlineGradesOptions] = useState([]);
+  const [loadingOnlineGrades, setLoadingOnlineGrades] = useState(false);
   const [loadingCourses, setLoadingCourses] = useState(false);
   const [loadingPackages, setLoadingPackages] = useState(false);
   const [coursesData, setCoursesData] = useState([]);
@@ -131,6 +133,42 @@ export const useStudentsHook = () => {
       console.error("Error fetching grades:", error);
     } finally {
       setLoadingGrades(false);
+    }
+  };
+
+  // Fetch online grades for Online Teacher booking
+  const fetchOnlineGrades = async () => {
+    const authToken =
+      typeof window !== "undefined" ? localStorage.getItem("token") : token;
+    try {
+      setLoadingOnlineGrades(true);
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-grades`,
+        {
+          headers: {
+            "Accept-Language": locale,
+            authorization: `Bearer ${authToken}`,
+            Accept: "application/json",
+          },
+        },
+      );
+
+      if (!res.ok) {
+        throw new Error("Failed to fetch online grades");
+      }
+
+      const response = await res.json();
+      const list = Array.isArray(response?.data) ? response.data : [];
+      setOnlineGradesOptions(
+        list.map((grade) => ({
+          value: grade.id,
+          label: grade.name || grade.grade || `#${grade.id}`,
+        })),
+      );
+    } catch (error) {
+      console.error("Error fetching online grades:", error);
+    } finally {
+      setLoadingOnlineGrades(false);
     }
   };
 
@@ -630,6 +668,7 @@ export const useStudentsHook = () => {
       const payload = {
         user_id: values.user_id,
         teacher_id: values.teacher_id,
+        grade_id: values.grade_id ? Number(values.grade_id) : null,
         date: values.date,
         start_time: values.start_time,
         hours: values.hours,
@@ -863,6 +902,9 @@ export const useStudentsHook = () => {
     fetchGrades,
     gradesOptions,
     loadingGrades,
+    fetchOnlineGrades,
+    onlineGradesOptions,
+    loadingOnlineGrades,
     activateData,
     coursesData,
     getCourses,

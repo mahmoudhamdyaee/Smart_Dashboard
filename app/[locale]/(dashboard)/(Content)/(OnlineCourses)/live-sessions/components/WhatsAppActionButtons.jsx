@@ -32,7 +32,7 @@ export default function WhatsAppActionButtons({ row, compact = false }) {
           size="sm"
           variant="outline"
           onClick={() => openWhatsApp(row.teacher_whatsapp_url)}
-          className="h-8 px-2.5 text-xs border-emerald-500/40 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10 gap-1.5"
+          className="h-8 px-2.5 text-xs border-emerald-500/40 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10 gap-1.5 hover:text-black/80"
         >
           <Icon icon="logos:whatsapp-icon" className="w-3.5 h-3.5" />
           {!compact && <span>{t("whatsapp.messageTeacher")}</span>}
@@ -103,7 +103,7 @@ export default function WhatsAppActionButtons({ row, compact = false }) {
           size="sm"
           variant="outline"
           onClick={() => openWhatsApp(row.student_whatsapp_url)}
-          className="h-8 px-2.5 text-xs border-sky-500/40 text-sky-700 dark:text-sky-400 hover:bg-sky-500/10 gap-1.5"
+          className="h-8 px-2.5 text-xs border-sky-500/40 text-sky-700 dark:text-sky-400 hover:bg-sky-500/10 gap-1.5 hover:text-black/80"
         >
           <Icon icon="logos:whatsapp-icon" className="w-3.5 h-3.5" />
           {!compact && <span>{t("whatsapp.messageStudent")}</span>}
