@@ -22,6 +22,8 @@ import { useLiveSessionsHook } from "./hooks/useLiveSessionsHook";
 import LiveNowSection from "./components/LiveNowSection";
 import LiveSessionsFilters from "./components/LiveSessionsFilters";
 import WhatsAppActionButtons from "./components/WhatsAppActionButtons";
+import JoinActionButtons from "./components/JoinActionButtons";
+import SessionJoinActionButtons from "./components/SessionJoinActionButtons";
 
 export default function LiveSessionsClient() {
   const t = useTranslations("LiveSessions");
@@ -158,6 +160,7 @@ export default function LiveSessionsClient() {
                 <TableHead>{t("table.dateTime")}</TableHead>
                 {/* <TableHead>{t("table.status")}</TableHead> */}
                 <TableHead>{t("table.whatsapp")}</TableHead>
+                <TableHead>{t("table.joinLinks")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -319,6 +322,11 @@ export default function LiveSessionsClient() {
                     {/* WhatsApp Actions */}
                     <TableCell>
                       <WhatsAppActionButtons row={row} />
+                    </TableCell>
+
+                    {/* Join & Copy Link Actions */}
+                    <TableCell>
+                      <SessionJoinActionButtons row={row} />
                     </TableCell>
                   </TableRow>
                 ))
