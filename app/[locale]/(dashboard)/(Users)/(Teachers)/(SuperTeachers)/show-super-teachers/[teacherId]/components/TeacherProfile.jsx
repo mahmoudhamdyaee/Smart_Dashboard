@@ -1,6 +1,7 @@
 "use client";
 import { Icon } from "@iconify/react";
 import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 export default function TeacherProfile({ teacherDetails }) {
   if (!teacherDetails) return null;
@@ -27,7 +28,12 @@ export default function TeacherProfile({ teacherDetails }) {
             </span>
             <span className="flex items-center gap-1.5">
               <Icon icon="heroicons:phone" className="size-5 text-primary" />
-              {teacherDetails?.phone}
+              <span>{teacherDetails?.phone}</span>
+              {teacherDetails?.payment_method && (
+                <Badge variant="soft" color="info" className="text-xs">
+                  {teacherDetails.payment_method}
+                </Badge>
+              )}
             </span>
             {teacherDetails?.payment_link && (
               <span className="flex items-center gap-1.5">

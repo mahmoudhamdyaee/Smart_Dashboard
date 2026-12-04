@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { CircularProgress } from "@/components/ui/progress";
 import { Icon } from "@iconify/react";
 import WhatsAppActionButtons from "./WhatsAppActionButtons";
+import JoinActionButtons from "./JoinActionButtons";
+import SessionJoinActionButtons from "./SessionJoinActionButtons";
 
 export default function LiveNowSection({
   liveSessions = [],
@@ -111,26 +113,29 @@ export default function LiveNowSection({
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border/60">
-                  <WhatsAppActionButtons row={row} />
-                  {row.meeting_url && (
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      onClick={() =>
-                        window.open(
-                          row.meeting_url,
-                          "_blank",
-                          "noopener,noreferrer"
-                        )
-                      }
-                      className="h-8 px-2.5 text-xs gap-1"
-                    >
-                      <Icon icon="heroicons:video-camera" className="w-3.5 h-3.5" />
-                      {t("liveSection.joinMeeting")}
-                    </Button>
-                  )}
+                <div className="flex flex-col gap-2 pt-2 border-t border-border/60">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <WhatsAppActionButtons row={row} />
+                    {row.meeting_url && (
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={() =>
+                          window.open(
+                            row.meeting_url,
+                            "_blank",
+                            "noopener,noreferrer"
+                          )
+                        }
+                        className="h-8 px-2.5 text-xs gap-1"
+                      >
+                        <Icon icon="heroicons:video-camera" className="w-3.5 h-3.5" />
+                        {t("liveSection.joinMeeting")}
+                      </Button>
+                    )}
+                  </div>
+                  <SessionJoinActionButtons row={row} />
                 </div>
               </div>
             ))}

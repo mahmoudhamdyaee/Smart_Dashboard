@@ -255,6 +255,7 @@ export default function EditOnlineTeacher() {
         phone: currentData?.phone,
         gender: matchedGender,
         payment_link: currentData?.payment_link || "",
+        payment_method: currentData?.payment_method || "",
       });
 
       if (currentData?.image) {
@@ -533,6 +534,19 @@ export default function EditOnlineTeacher() {
             placeholder={t("onlineTeacher.paymentLinkPlaceholder")}
             id="payment_link"
             {...register("payment_link")}
+          />
+        </div>
+
+        {/* payment_method */}
+        <div className="col-span-2 flex flex-col gap-2">
+          <Label htmlFor="payment_method">
+            {t("onlineTeacher.paymentMethod")}
+          </Label>
+          <Input
+            type="text"
+            placeholder={t("onlineTeacher.paymentMethodPlaceholder")}
+            id="payment_method"
+            {...register("payment_method")}
           />
         </div>
 

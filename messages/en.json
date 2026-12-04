@@ -393,6 +393,7 @@
       "dateTime": "Date & Time",
       "status": "Status",
       "whatsapp": "WhatsApp",
+      "joinLinks": "Session Links",
       "noTeacher": "No Teacher Assigned",
       "hours": "hr",
       "studentsCount": "students",
@@ -3339,7 +3340,9 @@
       "loadingText": "Deleting..."
     },
     "paymentLink": "Payment Link",
-    "paymentLinkPlaceholder": "Enter payment link (optional)...",
+    "paymentLinkPlaceholder": "Enter payment link or number",
+    "paymentMethod": "Payment Method",
+    "paymentMethodPlaceholder": "InstaPay, Vodafone Cash ...",
     "gender": "Gender",
     "genderRequired": "Gender is required"
   },

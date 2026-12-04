@@ -285,6 +285,19 @@ export default function StoreSuperTeacherForm() {
           />
         </div>
 
+        {/* payment_method */}
+        <div className="col-span-2 flex flex-col gap-2">
+          <Label htmlFor="payment_method">
+            {t("onlineTeacher.paymentMethod")}
+          </Label>
+          <Input
+            type="text"
+            placeholder={t("onlineTeacher.paymentMethodPlaceholder")}
+            id="payment_method"
+            {...register("payment_method")}
+          />
+        </div>
+
         {/* Bio En */}
         <div className="col-span-2 flex flex-col gap-2">
           <Label

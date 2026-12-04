@@ -8,6 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { CircularProgress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import {
   Table,
   TableBody,
@@ -121,9 +122,16 @@ export default function TeacherBookingsTable({
               <span className="font-semibold text-muted-foreground block mb-1">
                 {t("Teachers.table.phone")}
               </span>
-              <span className="font-medium text-black dark:text-white">
-                {teacher.phone || "---"}
-              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-medium text-black dark:text-white">
+                  {teacher.phone || "---"}
+                </span>
+                {teacher.payment_method && (
+                  <Badge variant="soft" color="info" className="text-xs">
+                    {teacher.payment_method}
+                  </Badge>
+                )}
+              </div>
             </div>
             <div>
               <span className="font-semibold text-muted-foreground block mb-1">

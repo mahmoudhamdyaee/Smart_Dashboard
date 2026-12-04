@@ -387,6 +387,7 @@
       "dateTime": "التاريخ والوقت",
       "status": "الحالة",
       "whatsapp": "رسائل الواتساب",
+      "joinLinks": "روابط الحصة",
       "noTeacher": "لم يُعيّن معلم",
       "hours": "ساعة",
       "studentsCount": "طلاب",
@@ -3336,7 +3337,9 @@
       "loadingText": "جاري الحذف ..."
     },
     "paymentLink": "رابط الدفع",
-    "paymentLinkPlaceholder": "أدخل رابط الدفع",
+    "paymentLinkPlaceholder": "ادخل رابط الدفع أو الرقم",
+    "paymentMethod": "وسيلة الدفع",
+    "paymentMethodPlaceholder": "انستا باى، فودافون كاش …",
     "gender": "النوع",
     "genderRequired": "النوع مطلوب"
   },

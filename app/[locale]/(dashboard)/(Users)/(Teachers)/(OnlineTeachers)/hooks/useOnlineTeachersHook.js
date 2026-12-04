@@ -246,6 +246,9 @@ export const useOnlineTeachersHook = () => {
     if (values["payment_link"]) {
       formData.append("payment_link", values["payment_link"]);
     }
+    if (values["payment_method"]) {
+      formData.append("payment_method", values["payment_method"]);
+    }
     const genderVal = values["gender"]?.value ?? values["gender"] ?? "";
     if (genderVal) {
       formData.append("gender", genderVal);
@@ -362,6 +365,7 @@ export const useOnlineTeachersHook = () => {
     formData.append("phone", values["phone"] ?? "");
     formData.append("type", "online_course");
     formData.append("payment_link", values["payment_link"] ?? "");
+    formData.append("payment_method", values["payment_method"] ?? "");
     const genderVal = values["gender"]?.value ?? values["gender"] ?? "";
     if (genderVal) {
       formData.append("gender", genderVal);
