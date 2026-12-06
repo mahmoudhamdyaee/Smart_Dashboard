@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { CircularProgress } from "@/components/ui/progress";
 import { Icon } from "@iconify/react";
 import WhatsAppActionButtons from "./WhatsAppActionButtons";
-import JoinActionButtons from "./JoinActionButtons";
 import SessionJoinActionButtons from "./SessionJoinActionButtons";
 
 export default function LiveNowSection({
