@@ -9,6 +9,8 @@ export const useOnlineReservationsHook = () => {
   const [page, setPage] = useState(1);
   const [teachers, setTeachers] = useState([]);
   const [loadingTeachers, setLoadingTeachers] = useState(false);
+  const [students, setStudents] = useState([]);
+  const [loadingStudents, setLoadingStudents] = useState(false);
 
   const token = localStorage.getItem("token");
   const t = useTranslations();
@@ -84,6 +86,64 @@ export const useOnlineReservationsHook = () => {
       console.log(error);
       toast.error(error.message || t("Reservations.toast.updateError"));
       return { success: false, error };
+    }
+  }
+
+  async function updateBookingStudent(bookingId, userId) {
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/update-urls/bookings`,
+        {
+          method: "POST",
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+            authorization: `Bearer ${token}`,
+            "Accept-Language": locale,
+          },
+          body: JSON.stringify({
+            booking_id: bookingId,
+            user_id: userId,
+          }),
+        },
+      );
+
+      const response = await res.json();
+      if (!res.ok) {
+        throw new Error(response.message || "Failed to update booking");
+      }
+
+      toast.success(response.message || t("Reservations.toast.updateSuccess"));
+      return { success: true, data: response };
+    } catch (error) {
+      console.log(error);
+      toast.error(error.message || t("Reservations.toast.updateError"));
+      return { success: false, error };
+    }
+  }
+
+  async function fetchStudents(searchQuery = "") {
+    setLoadingStudents(true);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/users-all?search=${searchQuery}&per_page=15`,
+        {
+          headers: {
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+            "Accept-Language": locale,
+          },
+        },
+      );
+
+      if (res.ok) {
+        const response = await res.json();
+        setStudents(response.data || []);
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoadingStudents(false);
     }
   }
 
@@ -280,5 +340,9 @@ export const useOnlineReservationsHook = () => {
     teachers,
     loadingTeachers,
     fetchTeachers,
+    students,
+    loadingStudents,
+    fetchStudents,
+    updateBookingStudent,
   };
 };

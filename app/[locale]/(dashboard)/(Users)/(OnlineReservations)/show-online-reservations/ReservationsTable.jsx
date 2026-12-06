@@ -35,6 +35,7 @@ import { useDebounce } from "@/hooks/useDebounce";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import UpdateBookingDialog from "./UpdateBookingDialog";
+import UpdateStudentDialog from "./UpdateStudentDialog";
 import ChangeScheduleDialog from "./ChangeScheduleDialog";
 import { useLiveClassToken } from "@/app/[locale]/(dashboard)/(Content)/(OnlinePackage)/hooks/useLiveClassToken";
 import LiveClassActions from "@/components/live-class/LiveClassActions";
@@ -57,12 +58,18 @@ export default function ReservationsTable({ reservationsHook }) {
     teachers,
     loadingTeachers,
     fetchTeachers,
+    students,
+    loadingStudents,
+    fetchStudents,
+    updateBookingStudent,
   } = reservationsHook;
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
   const [search, setSearch] = useState("");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [selectedBooking, setSelectedBooking] = useState(null);
+  const [isStudentDialogOpen, setIsStudentDialogOpen] = useState(false);
+  const [selectedStudentBooking, setSelectedStudentBooking] = useState(null);
   const [togglingRecordVideoId, setTogglingRecordVideoId] = useState(null);
   const [togglingRecordId, setTogglingRecordId] = useState(null);
 
@@ -191,6 +198,16 @@ export default function ReservationsTable({ reservationsHook }) {
   const handleCloseDialog = () => {
     setIsDialogOpen(false);
     setSelectedBooking(null);
+  };
+
+  const handleOpenStudentDialog = (booking) => {
+    setSelectedStudentBooking(booking);
+    setIsStudentDialogOpen(true);
+  };
+
+  const handleCloseStudentDialog = () => {
+    setIsStudentDialogOpen(false);
+    setSelectedStudentBooking(null);
   };
 
   const handleOpenScheduleDialog = (booking) => {
@@ -502,6 +519,18 @@ export default function ReservationsTable({ reservationsHook }) {
                               "Reservations.table.ActionCenter.updateUrlTeacher",
                             )}
                           </DropdownMenuItem>
+                          <DropdownMenuItem
+                            className="cursor-pointer"
+                            onClick={() => handleOpenStudentDialog(item)}
+                          >
+                            <Icon
+                              icon="heroicons:user"
+                              className="h-4 w-4 mx-2"
+                            />
+                            {t(
+                              "Reservations.table.ActionCenter.updateStudent",
+                            )}
+                          </DropdownMenuItem>
                         </Can>
                         <Can permission={permissions.meetings.generateToken}>
                           <LiveClassActions
@@ -530,6 +559,18 @@ export default function ReservationsTable({ reservationsHook }) {
         teachers={teachers}
         loadingTeachers={loadingTeachers}
         fetchTeachers={fetchTeachers}
+        onSuccess={handleSuccess}
+      />
+
+      {/* Update Student Dialog */}
+      <UpdateStudentDialog
+        isOpen={isStudentDialogOpen}
+        onClose={handleCloseStudentDialog}
+        booking={selectedStudentBooking}
+        updateBookingStudent={updateBookingStudent}
+        students={students}
+        loadingStudents={loadingStudents}
+        fetchStudents={fetchStudents}
         onSuccess={handleSuccess}
       />
 
