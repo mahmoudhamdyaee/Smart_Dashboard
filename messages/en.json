@@ -334,6 +334,15 @@
     "allSection": {
       "title": "All Scheduled Sessions"
     },
+    "studentDialog": {
+      "title": "Update Student",
+      "student": "Student",
+      "selectStudent": "Select a student",
+      "searchStudent": "Search for student...",
+      "cancel": "Cancel",
+      "update": "Update",
+      "updating": "Updating..."
+    },
     "tabs": {
       "all": "All",
       "live": "Live Now",
@@ -2473,6 +2482,15 @@
       "requester_type": "Requester Type",
       "status": "Status"
     },
+    "studentDialog": {
+      "title": "Update Student",
+      "student": "Student",
+      "selectStudent": "Select a student",
+      "searchStudent": "Search for student...",
+      "cancel": "Cancel",
+      "update": "Update",
+      "updating": "Updating..."
+    },
     "tabs": {
       "details": "Details",
       "images": "Images"
@@ -2544,6 +2562,7 @@
         "cancel": "Cancel Reservation",
         "delete": "Delete Reservation",
         "updateUrlTeacher": "Update Teacher",
+        "updateStudent": "Update Student",
         "changeSchedule": "Change Schedule"
       }
     },
@@ -2573,6 +2592,15 @@
       "noTeacher": "No teacher assigned",
       "noUrl": "No URL set",
       "removeTeacher": "Remove Teacher",
+      "cancel": "Cancel",
+      "update": "Update",
+      "updating": "Updating..."
+    },
+    "studentDialog": {
+      "title": "Update Student",
+      "student": "Student",
+      "selectStudent": "Select a student",
+      "searchStudent": "Search for student...",
       "cancel": "Cancel",
       "update": "Update",
       "updating": "Updating..."

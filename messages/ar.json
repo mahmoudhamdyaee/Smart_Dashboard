@@ -328,6 +328,15 @@
     "allSection": {
       "title": "جميع الحصص المجدولة"
     },
+    "studentDialog": {
+      "title": "تحديث الطالب",
+      "student": "الطالب",
+      "selectStudent": "اختر طالب",
+      "searchStudent": "ابحث عن طالب...",
+      "cancel": "إلغاء",
+      "update": "تحديث",
+      "updating": "جاري التحديث..."
+    },
     "tabs": {
       "all": "الكل",
       "live": "جارية الآن",
@@ -2471,6 +2480,15 @@
       "requester_type": "نوع مقدم الطلب",
       "status": "الحالة"
     },
+    "studentDialog": {
+      "title": "تحديث الطالب",
+      "student": "الطالب",
+      "selectStudent": "اختر طالب",
+      "searchStudent": "ابحث عن طالب...",
+      "cancel": "إلغاء",
+      "update": "تحديث",
+      "updating": "جاري التحديث..."
+    },
     "tabs": {
       "details": "التفاصيل",
       "images": "الصور"
@@ -2542,6 +2560,7 @@
         "cancel": "إلغاء الحجز",
         "delete": "حذف الحجز",
         "updateUrlTeacher": "تحديث المعلم",
+        "updateStudent": "تحديث الطالب",
         "changeSchedule": "تغيير الميعاد"
       }
     },
@@ -2571,6 +2590,15 @@
       "noTeacher": "لا يوجد معلم مخصص",
       "noUrl": "لا يوجد رابط",
       "removeTeacher": "إزالة المعلم",
+      "cancel": "إلغاء",
+      "update": "تحديث",
+      "updating": "جاري التحديث..."
+    },
+    "studentDialog": {
+      "title": "تحديث الطالب",
+      "student": "الطالب",
+      "selectStudent": "اختر طالب",
+      "searchStudent": "ابحث عن طالب...",
       "cancel": "إلغاء",
       "update": "تحديث",
       "updating": "جاري التحديث..."
