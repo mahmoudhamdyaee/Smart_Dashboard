@@ -22,7 +22,6 @@ import { useLiveSessionsHook } from "./hooks/useLiveSessionsHook";
 import LiveNowSection from "./components/LiveNowSection";
 import LiveSessionsFilters from "./components/LiveSessionsFilters";
 import WhatsAppActionButtons from "./components/WhatsAppActionButtons";
-import JoinActionButtons from "./components/JoinActionButtons";
 import SessionJoinActionButtons from "./components/SessionJoinActionButtons";
 
 export default function LiveSessionsClient() {
