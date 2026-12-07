@@ -12,6 +12,8 @@ export const useOnlineTeachersHook = () => {
 
   const [coursesOptions, setCoursesOptions] = useState([]);
   const [loadingCourses, setLoadingCourses] = useState(false);
+  const [gradeCoursesMap, setGradeCoursesMap] = useState({});
+  const [loadingGradeCourses, setLoadingGradeCourses] = useState({});
 
   const [currentData, setCurrentData] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -166,6 +168,36 @@ export const useOnlineTeachersHook = () => {
     }
   };
 
+  // Fetch courses map for a specific grade (to resolve (course_name, grade_id) -> course_id)
+  const fetchCoursesMapForGrade = async (gradeId) => {
+    if (!gradeId) return [];
+    const key = String(gradeId);
+    if (gradeCoursesMap[key]) return gradeCoursesMap[key];
+    try {
+      setLoadingGradeCourses((prev) => ({ ...prev, [key]: true }));
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-grades/${gradeId}/courses`,
+        {
+          headers: {
+            "Accept-Language": locale,
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+          },
+        },
+      );
+      if (!res.ok) throw new Error("Failed to fetch courses for grade");
+      const response = await res.json();
+      const resData = response.data || [];
+      setGradeCoursesMap((prev) => ({ ...prev, [key]: resData }));
+      return resData;
+    } catch (error) {
+      console.error("Error fetching courses map for grade:", error);
+      return [];
+    } finally {
+      setLoadingGradeCourses((prev) => ({ ...prev, [key]: false }));
+    }
+  };
+
   // Fetch unique course names
   const fetchUniqueCourses = async () => {
     try {
@@ -302,6 +334,35 @@ export const useOnlineTeachersHook = () => {
       });
     }
 
+    // course_salary (per-subject pricing)
+    if (values["course_salary"] && Array.isArray(values["course_salary"])) {
+      values["course_salary"].forEach((entry, index) => {
+        const courseId = entry.course_id ?? "";
+        const gradeId = entry.grade_id ?? "";
+        const salary =
+          entry.salary !== "" &&
+          entry.salary !== null &&
+          entry.salary !== undefined
+            ? entry.salary
+            : 0;
+        const teacherSalary =
+          entry.teacher_salary !== "" &&
+          entry.teacher_salary !== null &&
+          entry.teacher_salary !== undefined
+            ? entry.teacher_salary
+            : 0;
+        if (courseId && gradeId) {
+          formData.append(`course_salary[${index}][course_id]`, courseId);
+          formData.append(`course_salary[${index}][grade_id]`, gradeId);
+          formData.append(`course_salary[${index}][salary]`, salary);
+          formData.append(
+            `course_salary[${index}][teacher_salary]`,
+            teacherSalary,
+          );
+        }
+      });
+    }
+
     if (
       values["supervised_teachers"] &&
       Array.isArray(values["supervised_teachers"])
@@ -418,6 +479,35 @@ export const useOnlineTeachersHook = () => {
           `grade_salary[${index}][teacher_salary]`,
           teacherSalary,
         );
+      });
+    }
+
+    // course_salary (per-subject pricing)
+    if (values["course_salary"] && Array.isArray(values["course_salary"])) {
+      values["course_salary"].forEach((entry, index) => {
+        const courseId = entry.course_id ?? "";
+        const gradeId = entry.grade_id ?? "";
+        const salary =
+          entry.salary !== "" &&
+          entry.salary !== null &&
+          entry.salary !== undefined
+            ? entry.salary
+            : 0;
+        const teacherSalary =
+          entry.teacher_salary !== "" &&
+          entry.teacher_salary !== null &&
+          entry.teacher_salary !== undefined
+            ? entry.teacher_salary
+            : 0;
+        if (courseId && gradeId) {
+          formData.append(`course_salary[${index}][course_id]`, courseId);
+          formData.append(`course_salary[${index}][grade_id]`, gradeId);
+          formData.append(`course_salary[${index}][salary]`, salary);
+          formData.append(
+            `course_salary[${index}][teacher_salary]`,
+            teacherSalary,
+          );
+        }
       });
     }
 
@@ -719,6 +809,9 @@ export const useOnlineTeachersHook = () => {
     fetchCoursesByGrade,
     loadingGrades,
     loadingCourses,
+    gradeCoursesMap,
+    loadingGradeCourses,
+    fetchCoursesMapForGrade,
     getData,
     page,
     setPage,

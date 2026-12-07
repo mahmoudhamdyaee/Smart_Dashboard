@@ -136,7 +136,10 @@ export default function SettlementsTable({
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <p className="text-2xl font-bold text-foreground">
               {t("settlements.totalPrice")}:{" "}
-              <span>{settlementOptions?.total_price || 0}</span>
+              <span>
+                {settlementOptions?.total_price || 0}{" "}
+                {t("settlements.currencyEgp")}
+              </span>
             </p>
 
             {/* Settle Button - Hidden in archive & guarded with settle_payout */}
@@ -176,7 +179,8 @@ export default function SettlementsTable({
                   </span>
                   <span className="text-xs text-muted-foreground">
                     ({t("settlements.table.price")}{" "}
-                    {settlementOptions.elementary?.price || 0})
+                    {settlementOptions.elementary?.price || 0}{" "}
+                    {t("settlements.currencyEgp")})
                   </span>
                 </div>
               )}
@@ -197,7 +201,8 @@ export default function SettlementsTable({
                   </span>
                   <span className="text-xs text-muted-foreground">
                     ({t("settlements.table.price")}{" "}
-                    {settlementOptions.middle?.price || 0})
+                    {settlementOptions.middle?.price || 0}{" "}
+                    {t("settlements.currencyEgp")})
                   </span>
                 </div>
               )}
@@ -217,7 +222,8 @@ export default function SettlementsTable({
                   </span>
                   <span className="text-xs text-muted-foreground">
                     ({t("settlements.table.price")}{" "}
-                    {settlementOptions.high?.price || 0})
+                    {settlementOptions.high?.price || 0}{" "}
+                    {t("settlements.currencyEgp")})
                   </span>
                 </div>
               )}
@@ -577,7 +583,7 @@ export default function SettlementsTable({
 
                     {/* Teaching Profit */}
                     <TableCell className="text-center table-group-divider">
-                      {teachingProfit}
+                      {teachingProfit} {t("settlements.currencyEgp")}
                     </TableCell>
 
                     {/* Supervision Column (Clickable for supervisors) */}
@@ -594,26 +600,26 @@ export default function SettlementsTable({
                     >
                       {isSupervisor ? (
                         <span className="underline font-semibold cursor-pointer">
-                          {supervisorProfit}
+                          {supervisorProfit} {t("settlements.currencyEgp")}
                         </span>
                       ) : (
-                        <span>0</span>
+                        <span>0 {t("settlements.currencyEgp")}</span>
                       )}
                     </TableCell>
 
                     {/* Total Due */}
                     <TableCell className="text-center table-group-divider font-semibold">
-                      {totalDue}
+                      {totalDue} {t("settlements.currencyEgp")}
                     </TableCell>
 
                     {/* Advance Paid */}
                     <TableCell className="text-center table-group-divider">
-                      {advancePaid}
+                      {advancePaid} {t("settlements.currencyEgp")}
                     </TableCell>
 
                     {/* Net Due */}
                     <TableCell className="text-center table-group-divider font-semibold">
-                      {netDue}
+                      {netDue} {t("settlements.currencyEgp")}
                     </TableCell>
 
                     {/* Actions */}

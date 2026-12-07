@@ -77,6 +77,7 @@ export default function SubscribeStudentForm() {
   // Online booking state
   const [selectedOnlineGradeId, setSelectedOnlineGradeId] = useState(null);
   const [selectedOnlineTeacher, setSelectedOnlineTeacher] = useState(null);
+  const [selectedOnlineCourse, setSelectedOnlineCourse] = useState(null);
   const [selectedDate, setSelectedDate] = useState("");
   const [selectedSlot, setSelectedSlot] = useState(null);
   const [teacherSearch, setTeacherSearch] = useState("");
@@ -154,6 +155,10 @@ export default function SubscribeStudentForm() {
         toast.error(t("Students.subscribe.selectTeacherError"));
         return;
       }
+      if (!selectedOnlineCourse) {
+        toast.error(t("Students.subscribe.selectCourseError"));
+        return;
+      }
       if (!selectedDate) {
         toast.error(t("Students.subscribe.selectDateError"));
         return;
@@ -167,6 +172,7 @@ export default function SubscribeStudentForm() {
         user_id: id,
         teacher_id: selectedOnlineTeacher.value,
         grade_id: selectedOnlineGradeId ? Number(selectedOnlineGradeId) : null,
+        course_id: selectedOnlineCourse.value,
         date: selectedDate,
         start_time: selectedSlot.start_time,
         hours: selectedSlot.hours,
@@ -185,6 +191,7 @@ export default function SubscribeStudentForm() {
         setSubscriptionType(null);
         setSelectedOnlineGradeId(currentData?.grade_id ?? null);
         setSelectedOnlineTeacher(null);
+        setSelectedOnlineCourse(null);
         setSelectedDate("");
         setSelectedSlot(null);
 
@@ -567,6 +574,62 @@ export default function SubscribeStudentForm() {
                   )}
                 </div>
               )}
+
+              {/* Live Price & Invoice Preview */}
+              {selectedOnlineCourse && (
+                <div className="col-span-2 rounded-lg border border-primary/20 bg-primary/5 p-4 flex flex-col gap-2">
+                  <div className="flex items-center gap-2 text-sm font-semibold text-primary">
+                    <Icon icon="lucide:receipt" className="w-4 h-4" />
+                    <span>{t("Students.subscribe.invoicePreview")}</span>
+                  </div>
+                  {(() => {
+                    const hourlyPrice =
+                      selectedOnlineCourse.salary !== null &&
+                      selectedOnlineCourse.salary !== undefined
+                        ? Number(selectedOnlineCourse.salary)
+                        : null;
+                    const hours = selectedSlot?.hours
+                      ? Number(selectedSlot.hours)
+                      : 1;
+                    const total =
+                      hourlyPrice !== null
+                        ? (hourlyPrice * hours).toFixed(2)
+                        : null;
+                    return (
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm pt-1">
+                        <div className="flex flex-col">
+                          <span className="text-xs text-muted-foreground">
+                            {t("Students.subscribe.hourlyPrice")}
+                          </span>
+                          <span className="font-semibold text-foreground">
+                            {hourlyPrice !== null
+                              ? `${hourlyPrice} ${t("Students.subscribe.currencyKwd")}`
+                              : "---"}
+                          </span>
+                        </div>
+                        <div className="flex flex-col">
+                          <span className="text-xs text-muted-foreground">
+                            {t("Students.subscribe.hoursCount")}
+                          </span>
+                          <span className="font-semibold text-foreground">
+                            {hours}
+                          </span>
+                        </div>
+                        <div className="flex flex-col">
+                          <span className="text-xs text-muted-foreground">
+                            {t("Students.subscribe.totalInvoice")}
+                          </span>
+                          <span className="font-bold text-primary text-base">
+                            {total !== null
+                              ? `${total} ${t("Students.subscribe.currencyKwd")}`
+                              : "---"}
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })()}
+                </div>
+              )}
             </>
           )}
 
@@ -875,9 +938,10 @@ export default function SubscribeStudentForm() {
                         String(option.value) === String(selectedOnlineGradeId),
                     ) || null
                   }
-                  onChange={(option) =>
-                    setSelectedOnlineGradeId(option ? option.value : null)
-                  }
+                  onChange={(option) => {
+                    setSelectedOnlineGradeId(option ? option.value : null);
+                    setSelectedOnlineCourse(null);
+                  }}
                 />
               </div>
 
@@ -900,6 +964,7 @@ export default function SubscribeStudentForm() {
                     );
                     const teacherObj = foundTeacher || { value: val, id: val };
                     setSelectedOnlineTeacher(teacherObj);
+                    setSelectedOnlineCourse(null);
                     setSelectedSlot(null);
                     if (val && selectedDate) {
                       getTeacherAvailability(val, selectedDate);
@@ -907,6 +972,59 @@ export default function SubscribeStudentForm() {
                   }}
                 />
               </div>
+
+              {/* Online Subject (course_id) select filtered to selected teacher + grade */}
+              {(() => {
+                const onlineCourseOptions = (
+                  selectedOnlineTeacher?.courses || []
+                ).reduce((acc, course) => {
+                  const matchedGrade = (course.grades || []).find(
+                    (g) =>
+                      selectedOnlineGradeId &&
+                      String(g.id) === String(selectedOnlineGradeId),
+                  );
+                  if (matchedGrade?.course_id) {
+                    acc.push({
+                      value: matchedGrade.course_id,
+                      label: course.course_name || course.name,
+                      salary: matchedGrade.salary ?? null,
+                    });
+                  }
+                  return acc;
+                }, []);
+
+                return (
+                  <div className="col-span-2 flex flex-col gap-2">
+                    <Label htmlFor="online_course_id">
+                      {t("Students.subscribe.selectSubject")}{" "}
+                      <span className="text-red-600">*</span>
+                    </Label>
+                    <Select
+                      inputId="online_course_id"
+                      isClearable
+                      isSearchable={true}
+                      className="react-select"
+                      classNamePrefix="select"
+                      placeholder={
+                        !selectedOnlineTeacher
+                          ? t("Students.subscribe.selectTeacherFirst")
+                          : !selectedOnlineGradeId
+                            ? t("Students.subscribe.selectGradeFirst")
+                            : t("Students.subscribe.placeholderSubject")
+                      }
+                      options={onlineCourseOptions}
+                      value={selectedOnlineCourse}
+                      onChange={(option) => setSelectedOnlineCourse(option)}
+                      isDisabled={
+                        !selectedOnlineTeacher || !selectedOnlineGradeId
+                      }
+                      noOptionsMessage={() =>
+                        t("Students.subscribe.noSubjectsForGrade")
+                      }
+                    />
+                  </div>
+                );
+              })()}
 
               {/* Date select */}
               <div className="col-span-2 flex flex-col gap-2">
@@ -1159,6 +1277,62 @@ export default function SubscribeStudentForm() {
                       })()}
                     </div>
                   )}
+                </div>
+              )}
+
+              {/* Live Price & Invoice Preview */}
+              {selectedOnlineCourse && (
+                <div className="col-span-2 rounded-lg border border-primary/20 bg-primary/5 p-4 flex flex-col gap-2">
+                  <div className="flex items-center gap-2 text-sm font-semibold text-primary">
+                    <Icon icon="lucide:receipt" className="w-4 h-4" />
+                    <span>{t("Students.subscribe.invoicePreview")}</span>
+                  </div>
+                  {(() => {
+                    const hourlyPrice =
+                      selectedOnlineCourse.salary !== null &&
+                      selectedOnlineCourse.salary !== undefined
+                        ? Number(selectedOnlineCourse.salary)
+                        : null;
+                    const hours = selectedSlot?.hours
+                      ? Number(selectedSlot.hours)
+                      : 1;
+                    const total =
+                      hourlyPrice !== null
+                        ? (hourlyPrice * hours).toFixed(2)
+                        : null;
+                    return (
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm pt-1">
+                        <div className="flex flex-col">
+                          <span className="text-xs text-muted-foreground">
+                            {t("Students.subscribe.hourlyPrice")}
+                          </span>
+                          <span className="font-semibold text-foreground">
+                            {hourlyPrice !== null
+                              ? `${hourlyPrice} ${t("Students.subscribe.currencyKwd")}`
+                              : "---"}
+                          </span>
+                        </div>
+                        <div className="flex flex-col">
+                          <span className="text-xs text-muted-foreground">
+                            {t("Students.subscribe.hoursCount")}
+                          </span>
+                          <span className="font-semibold text-foreground">
+                            {hours}
+                          </span>
+                        </div>
+                        <div className="flex flex-col">
+                          <span className="text-xs text-muted-foreground">
+                            {t("Students.subscribe.totalInvoice")}
+                          </span>
+                          <span className="font-bold text-primary text-base">
+                            {total !== null
+                              ? `${total} ${t("Students.subscribe.currencyKwd")}`
+                              : "---"}
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })()}
                 </div>
               )}
             </>
