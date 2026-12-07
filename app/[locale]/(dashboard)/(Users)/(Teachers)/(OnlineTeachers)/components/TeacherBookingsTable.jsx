@@ -155,7 +155,7 @@ export default function TeacherBookingsTable({
             {t("settlements.teacher_profit")}
           </span>
           <span className="text-2xl font-bold text-foreground mt-2">
-            {data?.teaching_profit}
+            {data?.teaching_profit ?? 0} {t("settlements.currencyEgp")}
           </span>
         </Card>
 
@@ -168,7 +168,7 @@ export default function TeacherBookingsTable({
               {t("settlements.table.supervisorProfit")}
             </span>
             <span className="text-2xl font-bold text-foreground mt-2">
-              {data?.supervisor_profit}
+              {data?.supervisor_profit ?? 0} {t("settlements.currencyEgp")}
             </span>
           </Card>
         )}
@@ -180,7 +180,7 @@ export default function TeacherBookingsTable({
               {t("settlements.grandTotalProfit")}
             </span>
             <span className="text-2xl font-bold text-foreground mt-2">
-              {data.grand_total_profit ?? 0}
+              {data.grand_total_profit ?? 0} {t("settlements.currencyEgp")}
             </span>
           </Card>
         )}
@@ -192,7 +192,7 @@ export default function TeacherBookingsTable({
               {t("settlements.table.advancePaid")}
             </span>
             <span className="text-2xl font-bold text-destructive mt-2">
-              {data.advance_paid ?? 0}
+              {data.advance_paid ?? 0} {t("settlements.currencyEgp")}
             </span>
           </Card>
         )}
@@ -204,7 +204,7 @@ export default function TeacherBookingsTable({
               {t("settlements.table.netDue")}
             </span>
             <span className="text-2xl font-bold text-green-600 mt-2">
-              {data.net_due ?? 0}
+              {data.net_due ?? 0} {t("settlements.currencyEgp")}
             </span>
           </Card>
         )}
@@ -218,7 +218,7 @@ export default function TeacherBookingsTable({
               {elementary.name}:
             </span>
             <span className="font-bold text-foreground text-base">
-              {elementary.profit}
+              {elementary.profit} {t("settlements.currencyEgp")}
             </span>
           </div>
 
@@ -229,7 +229,7 @@ export default function TeacherBookingsTable({
               {middle.name}:
             </span>
             <span className="font-bold text-foreground text-base">
-              {middle.profit}
+              {middle.profit} {t("settlements.currencyEgp")}
             </span>
           </div>
 
@@ -240,7 +240,7 @@ export default function TeacherBookingsTable({
               {high.name}:
             </span>
             <span className="font-bold text-foreground text-base">
-              {high.profit}
+              {high.profit} {t("settlements.currencyEgp")}
             </span>
           </div>
         </div>
@@ -331,10 +331,17 @@ export default function TeacherBookingsTable({
                     <TableCell>{item.hours ?? 1}</TableCell>
                     <TableCell>{item.grade || "---"}</TableCell>
                     <TableCell className="font-medium">
-                      {item.course || item.subject || "---"}
+                      {item.course_name || item.course || item.subject || "---"}
                     </TableCell>
                     <TableCell className="font-semibold">
-                      {item.teacher_profit ?? item.salary ?? 0}
+                      {item.teacher_profit ?? item.salary ?? 0}{" "}
+                      {t("settlements.currencyEgp")}
+                      {item.paid_amount_kwd !== undefined &&
+                        item.paid_amount_kwd !== null && (
+                          <span className="block text-xs font-normal text-muted-foreground">
+                            {item.paid_amount_kwd} {t("settlements.currencyKwd")}
+                          </span>
+                        )}
                     </TableCell>
                   </TableRow>
                 ))
@@ -394,7 +401,7 @@ export default function TeacherBookingsTable({
                     </TableCell>
                     <TableCell>{item.grade || "---"}</TableCell>
                     <TableCell className="font-medium">
-                      {item.course || item.subject || "---"}
+                      {item.course_name || item.course || item.subject || "---"}
                     </TableCell>
                     <TableCell>
                       {item.executed_sessions_count ??
@@ -409,7 +416,8 @@ export default function TeacherBookingsTable({
                           : 0)}
                     </TableCell>
                     <TableCell className="font-semibold">
-                      {item.teacher_profit ?? item.salary ?? 0}
+                      {item.teacher_profit ?? item.salary ?? 0}{" "}
+                      {t("settlements.currencyEgp")}
                     </TableCell>
                     <TableCell>
                       <Button
@@ -482,7 +490,7 @@ export default function TeacherBookingsTable({
                       </TableCell>
                       <TableCell>{item.grade || "---"}</TableCell>
                       <TableCell className="font-medium">
-                        {item.course || item.subject || "---"}
+                        {item.course_name || item.course || item.subject || "---"}
                       </TableCell>
                       <TableCell>
                         {item.executed_sessions_count ??
@@ -497,7 +505,7 @@ export default function TeacherBookingsTable({
                             : 0)}
                       </TableCell>
                       <TableCell className="font-semibold">
-                        {item.paid_amount_kwd ?? 0}
+                        {item.paid_amount_kwd ?? 0} {t("settlements.currencyKwd")}
                       </TableCell>
                       <TableCell>
                         {hasSessions && (
@@ -562,14 +570,14 @@ export default function TeacherBookingsTable({
                       <TableCell>{item.hours || 0}</TableCell>
                       <TableCell>{item.grade || "---"}</TableCell>
                       <TableCell className="font-medium">
-                        {item.course || "---"}
+                        {item.course_name || item.course || "---"}
                       </TableCell>
                       <TableCell>{item.type || "---"}</TableCell>
                       <TableCell className="font-medium">
                         {item.user || "---"}
                       </TableCell>
                       <TableCell className="font-semibold">
-                        {item.salary ?? 0}
+                        {item.salary ?? 0} {t("settlements.currencyEgp")}
                       </TableCell>
                     </TableRow>
                   );

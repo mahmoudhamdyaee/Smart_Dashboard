@@ -16,6 +16,9 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import Can from "@/components/auth/Can";
 import { permissions } from "@/src/permissions/permissions";
+import GradePricingCard, {
+  buildCourseSalaryPayload,
+} from "../components/GradePricingCard";
 
 export default function StoreSuperTeacherForm() {
   const {
@@ -34,6 +37,9 @@ export default function StoreSuperTeacherForm() {
     coursesOptions,
     loadingGrades,
     loadingCourses,
+    gradeCoursesMap,
+    loadingGradeCourses,
+    fetchCoursesMapForGrade,
     getData: getTeachers,
     data: teachers,
     loading: loadingTeachers,
@@ -50,6 +56,8 @@ export default function StoreSuperTeacherForm() {
   const [imagePreview, setImagePreview] = useState(null);
   const [selectedCourses, setSelectedCourses] = useState([]);
   const [selectedGrades, setSelectedGrades] = useState([]);
+  const [courseOverrides, setCourseOverrides] = useState({});
+  const [expandedGrades, setExpandedGrades] = useState({});
   const [showPassword, setShowPassword] = useState(false);
   const [teacherSearch, setTeacherSearch] = useState("");
   const debouncedTeacherSearch = useDebounce(teacherSearch, 500);
@@ -103,6 +111,7 @@ export default function StoreSuperTeacherForm() {
       ];
       setSelectedGrades(updated);
       setValue("grade_salary", updated, { shouldValidate: true });
+      fetchCoursesMapForGrade(gradeOption.value);
     }
   };
 
@@ -118,6 +127,45 @@ export default function StoreSuperTeacherForm() {
     const updated = [...selectedGrades];
     updated[index][field] = value;
     setSelectedGrades(updated);
+  };
+
+  const handleCourseOverrideChange = (gradeId, courseName, field, value) => {
+    const key = `${gradeId}::${courseName}`;
+    const gradeObj = selectedGrades.find(
+      (g) => String(g.grade_id) === String(gradeId),
+    );
+    setCourseOverrides((prev) => {
+      const existing = prev[key] || {
+        salary: gradeObj?.salary ?? "",
+        teacher_salary: gradeObj?.teacher_salary ?? "",
+        customized: true,
+      };
+      return {
+        ...prev,
+        [key]: {
+          ...existing,
+          [field]: value,
+          customized: true,
+        },
+      };
+    });
+  };
+
+  const handleResetCourseOverride = (gradeId, courseName) => {
+    const key = `${gradeId}::${courseName}`;
+    setCourseOverrides((prev) => {
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
+  };
+
+  const handleToggleExpandGrade = (gradeId) => {
+    fetchCoursesMapForGrade(gradeId);
+    setExpandedGrades((prev) => ({
+      ...prev,
+      [String(gradeId)]: !prev[String(gradeId)],
+    }));
   };
 
   const img = watch("image");
@@ -138,6 +186,12 @@ export default function StoreSuperTeacherForm() {
   }, [img]);
 
   const onSubmit = (values) => {
+    const courseSalaryPayload = buildCourseSalaryPayload(
+      selectedGrades,
+      selectedCourses,
+      gradeCoursesMap,
+      courseOverrides,
+    );
     const finalValues = {
       ...values,
       course_names: selectedCourses,
@@ -146,6 +200,7 @@ export default function StoreSuperTeacherForm() {
         salary: g.salary,
         teacher_salary: g.teacher_salary,
       })),
+      course_salary: courseSalaryPayload,
     };
     storeData(finalValues, locale);
   };
@@ -422,66 +477,24 @@ export default function StoreSuperTeacherForm() {
             </Label>
             <div className="flex flex-col gap-3 p-1">
               {selectedGrades.map((grade, index) => (
-                <div
+                <GradePricingCard
                   key={grade.grade_id}
-                  className="bg-background border border-default-200 rounded-md p-3 flex flex-col md:flex-row md:items-center justify-between gap-3"
-                >
-                  <div className="flex items-center gap-2 min-w-[140px]">
-                    <span className="font-medium text-sm text-default-800">
-                      {grade.gradeName}
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 flex-1 gap-3 max-w-md">
-                    <div className="space-y-1">
-                      <Label className="text-xs text-default-600">
-                        {t(
-                          "SuperTeachers.StoreSuperTeachers.placeholders.salary",
-                        )}
-                      </Label>
-                      <Input
-                        type="number"
-                        min="0"
-                        placeholder={t(
-                          "SuperTeachers.StoreSuperTeachers.placeholders.salary",
-                        )}
-                        value={grade.salary}
-                        onChange={(e) =>
-                          handleGradeSalaryChange(index, "salary", e.target.value)
-                        }
-                      />
-                    </div>
-                    <div className="space-y-1">
-                      <Label className="text-xs text-default-600">
-                        {t(
-                          "SuperTeachers.StoreSuperTeachers.placeholders.teacher_salary",
-                        )}
-                      </Label>
-                      <Input
-                        type="number"
-                        min="0"
-                        placeholder={t(
-                          "SuperTeachers.StoreSuperTeachers.placeholders.teacher_salary",
-                        )}
-                        value={grade.teacher_salary}
-                        onChange={(e) =>
-                          handleGradeSalaryChange(
-                            index,
-                            "teacher_salary",
-                            e.target.value,
-                          )
-                        }
-                      />
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => handleRemoveGrade(grade.grade_id)}
-                    className="self-end md:self-center text-destructive hover:bg-destructive/10 p-2 rounded-full transition-colors focus:outline-none cursor-pointer"
-                    title="حذف"
-                  >
-                    <Icon icon="heroicons:trash" className="w-5 h-5" />
-                  </button>
-                </div>
+                  grade={grade}
+                  index={index}
+                  selectedCourses={selectedCourses}
+                  gradeCourses={gradeCoursesMap[String(grade.grade_id)] || []}
+                  loadingGradeCourses={Boolean(
+                    loadingGradeCourses[String(grade.grade_id)],
+                  )}
+                  courseOverrides={courseOverrides}
+                  isExpanded={Boolean(expandedGrades[String(grade.grade_id)])}
+                  onToggleExpand={() => handleToggleExpandGrade(grade.grade_id)}
+                  onGradeSalaryChange={handleGradeSalaryChange}
+                  onCourseOverrideChange={handleCourseOverrideChange}
+                  onResetCourseOverride={handleResetCourseOverride}
+                  onRemoveGrade={handleRemoveGrade}
+                  t={t}
+                />
               ))}
             </div>
           </div>

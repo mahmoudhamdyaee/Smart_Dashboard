@@ -18,6 +18,9 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import Can from "@/components/auth/Can";
 import { permissions } from "@/src/permissions/permissions";
+import GradePricingCard, {
+  buildCourseSalaryPayload,
+} from "../../components/GradePricingCard";
 
 export default function EditOnlineTeacher() {
   const {
@@ -41,6 +44,9 @@ export default function EditOnlineTeacher() {
     coursesOptions,
     loadingGrades,
     loadingCourses,
+    gradeCoursesMap,
+    loadingGradeCourses,
+    fetchCoursesMapForGrade,
     getData: getTeachers,
     data: teachers,
     loading: loadingTeachers,
@@ -51,6 +57,9 @@ export default function EditOnlineTeacher() {
   const [showPassword, setShowPassword] = useState(false);
   const [selectedCourses, setSelectedCourses] = useState([]);
   const [selectedGrades, setSelectedGrades] = useState([]);
+  const [courseOverrides, setCourseOverrides] = useState({});
+  const [expandedGrades, setExpandedGrades] = useState({});
+  const [fallbackCourseIdMap, setFallbackCourseIdMap] = useState({});
   const [teacherSearch, setTeacherSearch] = useState("");
   const debouncedTeacherSearch = useDebounce(teacherSearch, 500);
   const [teacherNameMap, setTeacherNameMap] = useState({});
@@ -193,8 +202,22 @@ export default function EditOnlineTeacher() {
       setSelectedCourses(loadedCourseNames);
       setValue("course_names", loadedCourseNames);
 
-      // Extract unique grades with pricing from courses.grades.pivot
+      // 1. Hydrate grade defaults from grade_salary first (authoritative defaults),
+      // then fall back to courses.grades.pivot if grade_salary is missing an entry
       const gradeMap = new Map();
+      if (Array.isArray(currentData.grade_salary)) {
+        currentData.grade_salary.forEach((gs) => {
+          const gid = gs.grade_id ?? gs.id;
+          if (gid && !gradeMap.has(String(gid))) {
+            gradeMap.set(String(gid), {
+              grade_id: gid,
+              gradeName: gs.grade || gs.gradeName || `الصف ${gid}`,
+              salary: gs.salary ?? "",
+              teacher_salary: gs.teacher_salary ?? "",
+            });
+          }
+        });
+      }
       if (Array.isArray(currentData.courses)) {
         currentData.courses.forEach((c) => {
           if (Array.isArray(c.grades)) {
@@ -211,22 +234,57 @@ export default function EditOnlineTeacher() {
           }
         });
       }
-      if (Array.isArray(currentData.grade_salary)) {
-        currentData.grade_salary.forEach((gs) => {
-          const gid = gs.grade_id ?? gs.id;
-          if (gid && !gradeMap.has(String(gid))) {
-            gradeMap.set(String(gid), {
-              grade_id: gid,
-              gradeName: gs.grade || gs.gradeName || `الصف ${gid}`,
-              salary: gs.salary ?? "",
-              teacher_salary: gs.teacher_salary ?? "",
-            });
-          }
-        });
-      }
       const loadedGrades = Array.from(gradeMap.values());
       setSelectedGrades(loadedGrades);
       setValue("grade_salary", loadedGrades);
+
+      // 2. Hydrate per-subject overrides & course_id lookup from currentData.courses
+      const initialOverrides = {};
+      const initialFallbackIds = {};
+      if (Array.isArray(currentData.courses)) {
+        currentData.courses.forEach((c) => {
+          const cName = c.course_name || c.name;
+          if (!cName || !Array.isArray(c.grades)) return;
+          c.grades.forEach((g) => {
+            if (!g || !g.id) return;
+            const key = `${g.id}::${cName}`;
+            if (g.course_id) {
+              initialFallbackIds[key] = g.course_id;
+            }
+            const gradeDefault = gradeMap.get(String(g.id));
+            const pivotSalary = g.pivot?.salary;
+            const pivotTeacherSalary = g.pivot?.teacher_salary;
+            const defaultSalary = gradeDefault?.salary;
+            const defaultTeacherSalary = gradeDefault?.teacher_salary;
+
+            const salaryDiffers =
+              pivotSalary !== null &&
+              pivotSalary !== undefined &&
+              pivotSalary !== "" &&
+              Number(pivotSalary) !== Number(defaultSalary ?? 0);
+            const teacherSalaryDiffers =
+              pivotTeacherSalary !== null &&
+              pivotTeacherSalary !== undefined &&
+              pivotTeacherSalary !== "" &&
+              Number(pivotTeacherSalary) !== Number(defaultTeacherSalary ?? 0);
+
+            if (salaryDiffers || teacherSalaryDiffers) {
+              initialOverrides[key] = {
+                salary: pivotSalary ?? defaultSalary ?? "",
+                teacher_salary: pivotTeacherSalary ?? defaultTeacherSalary ?? "",
+                customized: true,
+              };
+            }
+          });
+        });
+      }
+      setFallbackCourseIdMap(initialFallbackIds);
+      setCourseOverrides(initialOverrides);
+
+      // Pre-fetch grade -> courses map for all loaded grades
+      loadedGrades.forEach((g) => {
+        if (g.grade_id) fetchCoursesMapForGrade(g.grade_id);
+      });
 
       const initialSupervisedTeachers = Array.isArray(
         currentData?.supervised_teachers,
@@ -298,6 +356,7 @@ export default function EditOnlineTeacher() {
       ];
       setSelectedGrades(updated);
       setValue("grade_salary", updated, { shouldValidate: true });
+      fetchCoursesMapForGrade(gradeOption.value);
     }
   };
 
@@ -315,7 +374,53 @@ export default function EditOnlineTeacher() {
     setSelectedGrades(updated);
   };
 
+  const handleCourseOverrideChange = (gradeId, courseName, field, value) => {
+    const key = `${gradeId}::${courseName}`;
+    const gradeObj = selectedGrades.find(
+      (g) => String(g.grade_id) === String(gradeId),
+    );
+    setCourseOverrides((prev) => {
+      const existing = prev[key] || {
+        salary: gradeObj?.salary ?? "",
+        teacher_salary: gradeObj?.teacher_salary ?? "",
+        customized: true,
+      };
+      return {
+        ...prev,
+        [key]: {
+          ...existing,
+          [field]: value,
+          customized: true,
+        },
+      };
+    });
+  };
+
+  const handleResetCourseOverride = (gradeId, courseName) => {
+    const key = `${gradeId}::${courseName}`;
+    setCourseOverrides((prev) => {
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
+  };
+
+  const handleToggleExpandGrade = (gradeId) => {
+    fetchCoursesMapForGrade(gradeId);
+    setExpandedGrades((prev) => ({
+      ...prev,
+      [String(gradeId)]: !prev[String(gradeId)],
+    }));
+  };
+
   const onSubmit = (values) => {
+    const courseSalaryPayload = buildCourseSalaryPayload(
+      selectedGrades,
+      selectedCourses,
+      gradeCoursesMap,
+      courseOverrides,
+      fallbackCourseIdMap,
+    );
     const finalValues = {
       ...values,
       course_names: selectedCourses,
@@ -324,6 +429,7 @@ export default function EditOnlineTeacher() {
         salary: g.salary,
         teacher_salary: g.teacher_salary,
       })),
+      course_salary: courseSalaryPayload,
     };
     EditData(id, finalValues, locale);
   };
@@ -620,66 +726,24 @@ export default function EditOnlineTeacher() {
             </Label>
             <div className="flex flex-col gap-3 p-1">
               {selectedGrades.map((grade, index) => (
-                <div
+                <GradePricingCard
                   key={grade.grade_id}
-                  className="bg-background border border-default-200 rounded-md p-3 flex flex-col md:flex-row md:items-center justify-between gap-3"
-                >
-                  <div className="flex items-center gap-2 min-w-[140px]">
-                    <span className="font-medium text-sm text-default-800">
-                      {grade.gradeName}
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 flex-1 gap-3 max-w-md">
-                    <div className="space-y-1">
-                      <Label className="text-xs text-default-600">
-                        {t(
-                          "SuperTeachers.StoreSuperTeachers.placeholders.salary",
-                        )}
-                      </Label>
-                      <Input
-                        type="number"
-                        step="0.01"
-                        placeholder={t(
-                          "SuperTeachers.StoreSuperTeachers.placeholders.salary",
-                        )}
-                        value={grade.salary}
-                        onChange={(e) =>
-                          handleGradeSalaryChange(index, "salary", e.target.value)
-                        }
-                      />
-                    </div>
-                    <div className="space-y-1">
-                      <Label className="text-xs text-default-600">
-                        {t(
-                          "SuperTeachers.StoreSuperTeachers.placeholders.teacher_salary",
-                        )}
-                      </Label>
-                      <Input
-                        type="number"
-                        step="0.01"
-                        placeholder={t(
-                          "SuperTeachers.StoreSuperTeachers.placeholders.teacher_salary",
-                        )}
-                        value={grade.teacher_salary}
-                        onChange={(e) =>
-                          handleGradeSalaryChange(
-                            index,
-                            "teacher_salary",
-                            e.target.value,
-                          )
-                        }
-                      />
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => handleRemoveGrade(grade.grade_id)}
-                    className="self-end md:self-center text-destructive hover:bg-destructive/10 p-2 rounded-full transition-colors focus:outline-none cursor-pointer"
-                    title="حذف"
-                  >
-                    <Icon icon="heroicons:trash" className="w-5 h-5" />
-                  </button>
-                </div>
+                  grade={grade}
+                  index={index}
+                  selectedCourses={selectedCourses}
+                  gradeCourses={gradeCoursesMap[String(grade.grade_id)] || []}
+                  loadingGradeCourses={Boolean(
+                    loadingGradeCourses[String(grade.grade_id)],
+                  )}
+                  courseOverrides={courseOverrides}
+                  isExpanded={Boolean(expandedGrades[String(grade.grade_id)])}
+                  onToggleExpand={() => handleToggleExpandGrade(grade.grade_id)}
+                  onGradeSalaryChange={handleGradeSalaryChange}
+                  onCourseOverrideChange={handleCourseOverrideChange}
+                  onResetCourseOverride={handleResetCourseOverride}
+                  onRemoveGrade={handleRemoveGrade}
+                  t={t}
+                />
               ))}
             </div>
           </div>

@@ -669,6 +669,7 @@ export const useStudentsHook = () => {
         user_id: values.user_id,
         teacher_id: values.teacher_id,
         grade_id: values.grade_id ? Number(values.grade_id) : null,
+        course_id: values.course_id ? Number(values.course_id) : null,
         date: values.date,
         start_time: values.start_time,
         hours: values.hours,
