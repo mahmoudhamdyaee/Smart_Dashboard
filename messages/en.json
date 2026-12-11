@@ -2951,6 +2951,7 @@
         "file": "HTML File (.html or .htm)",
         "fileRequired": "HTML file is required",
         "fileInvalid": "File must be .html or .htm only",
+        "fileTooLarge": "File size must not exceed 50 MB",
         "fileOptionalHint": "Leave empty to keep the current file",
         "save": "Save",
         "cancel": "Cancel"

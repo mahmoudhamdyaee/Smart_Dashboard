@@ -55,6 +55,8 @@ export default function CourseReviewModal({
       const name = file.name.toLowerCase();
       if (!name.endsWith(".html") && !name.endsWith(".htm")) {
         nextErrors.file = t("Courses.reviews.form.fileInvalid");
+      } else if (file.size > 50 * 1024 * 1024) {
+        nextErrors.file = t("Courses.reviews.form.fileTooLarge");
       }
     }
     setErrors(nextErrors);

@@ -2949,6 +2949,7 @@
         "file": "ملف HTML (.html أو .htm)",
         "fileRequired": "ملف HTML مطلوب",
         "fileInvalid": "يجب أن يكون الملف بصيغة .html أو .htm فقط",
+        "fileTooLarge": "حجم الملف يجب ألا يتجاوز 50 ميجابايت",
         "fileOptionalHint": "اتركه فارغاً للإبقاء على الملف الحالي",
         "save": "حفظ",
         "cancel": "إلغاء"
