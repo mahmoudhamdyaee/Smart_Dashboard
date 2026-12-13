@@ -20,35 +20,41 @@ export const useNotificationHook = () => {
     try {
       setIsPending(true);
 
-      const payload = {
-        title: values.title,
-        body: values.body,
-        send_to: values.send_to,
-        custom_data: {
-          custom_id: 1,
-          notification_type: "general",
-        },
-      };
+      const formData = new FormData();
+      formData.append("title", values.title);
+      formData.append("body", values.body);
+      formData.append("send_to", values.send_to);
+      formData.append("custom_data[custom_id]", "1");
+      formData.append("custom_data[notification_type]", "general");
 
       switch (values.send_to) {
         case "specific_stage":
-          payload.stage_id = values.stage_id;
+          if (values.stage_id) formData.append("stage_id", values.stage_id);
           break;
 
         case "specific_grade":
-          payload.grade_id = values.grade_id;
+          if (values.grade_id) formData.append("grade_id", values.grade_id);
           break;
 
         case "specific_user":
-          payload.user_id = values.user_id;
+          if (values.user_id) formData.append("user_id", values.user_id);
           break;
 
         case "specific_teacher":
-          payload.teacher_id = values.teacher_id;
+          if (values.teacher_id) formData.append("teacher_id", values.teacher_id);
           break;
 
         default:
           break;
+      }
+
+      const trimmedLink = values.link?.trim();
+      if (trimmedLink) {
+        formData.append("link", trimmedLink);
+      }
+
+      if (values.image instanceof File) {
+        formData.append("image", values.image);
       }
 
       const res = await fetch(
@@ -56,12 +62,11 @@ export const useNotificationHook = () => {
         {
           method: "POST",
           headers: {
-            "Content-Type": "application/json",
             Accept: "application/json",
             Authorization: `Bearer ${token}`,
             "Accept-Language": locale,
           },
-          body: JSON.stringify(payload),
+          body: formData,
         },
       );
 

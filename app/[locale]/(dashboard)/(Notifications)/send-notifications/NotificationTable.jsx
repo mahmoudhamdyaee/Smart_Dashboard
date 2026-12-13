@@ -27,6 +27,16 @@ import { useEffect } from "react";
 import Can, { useCan } from "@/components/auth/Can";
 import { permissions } from "@/src/permissions/permissions";
 
+const isSafeHttpUrl = (url) => {
+  if (!url || typeof url !== "string") return false;
+  try {
+    const parsed = new URL(url.trim());
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
+  } catch {
+    return false;
+  }
+};
+
 export default function NotificationTable({
   notifications,
   loadingNotifications,
@@ -45,6 +55,8 @@ export default function NotificationTable({
     { key: "title", label: t("Notifications.table.title") },
     { key: "body", label: t("Notifications.table.message") },
     { key: "type", label: t("Notifications.table.type") },
+    { key: "image", label: t("Notifications.table.image") },
+    { key: "link", label: t("Notifications.table.link") },
     { key: "date", label: t("Notifications.table.date") },
     canAny([permissions.notifications.delete]) && {
       key: "action",
@@ -95,6 +107,37 @@ export default function NotificationTable({
                   </TableCell>
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.notification_type}
+                  </TableCell>
+                  <TableCell className="font-medium text-card-foreground/80">
+                    {item.image ? (
+                      <img
+                        src={item.image}
+                        alt={item.title || "Notification"}
+                        className="h-10 w-10 rounded object-cover border"
+                      />
+                    ) : (
+                      "-"
+                    )}
+                  </TableCell>
+                  <TableCell className="font-medium text-card-foreground/80">
+                    {isSafeHttpUrl(item.link) ? (
+                      <Button asChild size="sm" variant="outline">
+                        <a
+                          href={item.link.trim()}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1"
+                        >
+                          <Icon
+                            icon="heroicons:arrow-top-right-on-square"
+                            className="h-4 w-4"
+                          />
+                          {t("Notifications.table.openLink")}
+                        </a>
+                      </Button>
+                    ) : (
+                      "-"
+                    )}
                   </TableCell>
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.date}

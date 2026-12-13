@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { useTranslations } from "next-intl";
 import Select from "react-select";
@@ -50,7 +50,42 @@ export default function SendNotificationsPage() {
 
   const sendTo = watch("send_to");
   const [userSearch, setUserSearch] = useState("");
+  const [imageFile, setImageFile] = useState(null);
+  const [imagePreview, setImagePreview] = useState(null);
+  const fileInputRef = useRef(null);
   const debouncedSearch = useDebounce(userSearch, 500);
+
+  useEffect(() => {
+    return () => {
+      if (imagePreview) {
+        URL.revokeObjectURL(imagePreview);
+      }
+    };
+  }, [imagePreview]);
+
+  const clearImage = () => {
+    if (imagePreview) {
+      URL.revokeObjectURL(imagePreview);
+    }
+    setImageFile(null);
+    setImagePreview(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
+
+  const handleImageChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) {
+      clearImage();
+      return;
+    }
+    if (imagePreview) {
+      URL.revokeObjectURL(imagePreview);
+    }
+    setImageFile(file);
+    setImagePreview(URL.createObjectURL(file));
+  };
 
   useEffect(() => {
     getGrades();
@@ -98,16 +133,18 @@ export default function SendNotificationsPage() {
   ];
 
   const onSubmit = async (values) => {
-    const response = await sendNotification(values);
-    if (response.success) {
+    const response = await sendNotification({ ...values, image: imageFile });
+    if (response?.success) {
       reset({
         title: "",
         body: "",
+        link: "",
         send_to: values.send_to,
         user_id: null,
         grade_id: null,
         stage_id: null,
       });
+      clearImage();
     }
   };
 
@@ -156,6 +193,70 @@ export default function SendNotificationsPage() {
                   {...register("body", { required: true, minLength: 3 })}
                 />
               </CommonLabel>
+            </div>
+
+            {/* Optional Link */}
+            <div className="col-span-4 md:col-span-2">
+              <CommonLabel
+                label={t("Notifications.form.link")}
+                htmlFor="link"
+                error={
+                  errors.link
+                    ? t("Notifications.form.formErrors.invalidLink")
+                    : ""
+                }
+              >
+                <Input
+                  id="link"
+                  type="url"
+                  placeholder={t("Notifications.form.placeholders.link")}
+                  {...register("link", {
+                    validate: (val) => {
+                      const trimmed = val?.trim();
+                      if (!trimmed) return true;
+                      try {
+                        const parsed = new URL(trimmed);
+                        return (
+                          parsed.protocol === "http:" ||
+                          parsed.protocol === "https:"
+                        );
+                      } catch {
+                        return false;
+                      }
+                    },
+                  })}
+                />
+              </CommonLabel>
+            </div>
+
+            {/* Optional Image */}
+            <div className="col-span-4 md:col-span-2">
+              <CommonLabel label={t("Notifications.form.image")} htmlFor="image">
+                <Input
+                  ref={fileInputRef}
+                  id="image"
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImageChange}
+                />
+              </CommonLabel>
+              {imagePreview && (
+                <div className="mt-3 flex items-center gap-3">
+                  <img
+                    src={imagePreview}
+                    alt="Notification preview"
+                    className="h-20 w-20 rounded-md border object-cover"
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={clearImage}
+                  >
+                    {t("Notifications.form.clearImage")}
+                  </Button>
+                </div>
+              )}
             </div>
 
             {/* Send To Selection */}
