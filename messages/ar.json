@@ -78,6 +78,7 @@
     "ShowExamBanks": "عرض البنوك",
     "AddExamBank": "اضافة بنك",
     "Students": "الطلاب",
+    "StudentsWhatsapp": "مراسلة الطلاب (واتساب)",
     "ShowStudents": "عرض الطلاب",
     "AddStudent": "اضافة طالب",
     "Statistics": "الإحصائيات",
@@ -5353,5 +5354,27 @@
       "searchTeacherPlaceholder": "بحث باسم المعلم أو المادة...",
       "showingTeachers": "عرض {shown} من {total} معلماً نشطاً"
     }
+  },
+  "StudentsWhatsapp": {
+    "title": "مراسلة الطلاب عبر واتساب",
+    "subtitle": "اكتب الرسالة ثم اختر الصف وأرسلها مباشرة لكل طالب عبر واتساب",
+    "messageLabel": "نص الرسالة",
+    "messagePlaceholder": "اكتب رسالتك هنا...",
+    "messageRequiredToast": "يرجى كتابة نص الرسالة أولاً قبل الإرسال",
+    "noPhoneToast": "لا يوجد رقم واتساب صالح لهذا الطالب",
+    "gradeFilter": "تصفية حسب الصف",
+    "allGrades": "جميع الصفوف",
+    "searchPlaceholder": "ابحث باسم الطالب أو رقم الهاتف...",
+    "totalStudents": "إجمالي الطلاب",
+    "table": {
+      "index": "#",
+      "name": "اسم الطالب",
+      "phone": "رقم الهاتف",
+      "grade": "الصف",
+      "action": "إرسال واتساب"
+    },
+    "sendButton": "إرسال واتساب",
+    "noPhone": "لا يوجد رقم",
+    "emptyState": "لا يوجد طلاب مطابقون للبحث أو الصف المحدد"
   }
 }

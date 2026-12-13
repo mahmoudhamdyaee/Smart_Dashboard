@@ -6,6 +6,7 @@ export const permissions = {
     delete: "student.delete",
     export: "student.export",
     subscribe: "student.subscribe",
+    whatsapp: "student.whatsapp",
   },
   subscriptions: {
     view: "subscription.view",

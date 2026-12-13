@@ -29,6 +29,11 @@
       "id": "student.subscribe",
       "name_en": "Manual Subscription",
       "name_ar": "اشتراك يدوي"
+    },
+    {
+      "id": "student.whatsapp",
+      "name_en": "Message via WhatsApp",
+      "name_ar": "مراسلة عبر واتساب"
     }
   ],
   "Subscription Management": [

@@ -74,6 +74,12 @@ export const menusConfig = {
         permission: permissions.students.view,
       },
       {
+        title: "StudentsWhatsapp",
+        href: "/students-whatsapp",
+        icon: Messages,
+        permission: permissions.students.whatsapp,
+      },
+      {
         title: "Content",
         icon: Note,
         child: [
