@@ -1323,6 +1323,9 @@
       "type": "Type",
       "users": "Users",
       "status": "Status",
+      "image": "Image",
+      "link": "Link",
+      "openLink": "Open Link",
       "action": "Action",
       "ActionCenter": {
         "title": "Action Center",
@@ -1355,16 +1358,21 @@
       "product": "Select Product",
       "type": "Select Type",
       "users": "Select Users",
+      "link": "Link (Optional)",
+      "image": "Image (Optional)",
+      "clearImage": "Remove Image",
       "submit": "Submit",
       "placeholders": {
         "title_en": "Enter Notification Title in English",
         "title_ar": "Enter Notification Title in Arabic",
         "message_en": "Enter Notification Message in English",
-        "message_ar": "Enter Notification Message in Arabic"
+        "message_ar": "Enter Notification Message in Arabic",
+        "link": "https://example.com"
       },
       "formErrors": {
         "nameMinL": "Notification title must be at least 3 characters long.",
-        "descMinL": "Notification message must be at least 3 characters long."
+        "descMinL": "Notification message must be at least 3 characters long.",
+        "invalidLink": "Please enter a valid URL starting with http:// or https://"
       }
     },
     "StoreNotifications": {
