@@ -4,6 +4,7 @@ export const ROUTE_PERMISSIONS = {
   // Students & Subscriptions
   "/show-all-users": p.students.view,
   "/show-all-users/[type]": p.students.view,
+  "/students-whatsapp": p.students.whatsapp,
   "/show-students": p.students.view,
   "/show-online-students": p.students.view,
   "/store-student": p.students.create,

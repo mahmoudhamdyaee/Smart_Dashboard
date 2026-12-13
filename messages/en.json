@@ -5,6 +5,7 @@
     "OnlineStudents": "Online Students",
     "ShowOnlineStudents": "Show Online Students",
     "Students": "Students",
+    "StudentsWhatsapp": "Students WhatsApp",
     "StudentsCourse": "Students Course",
     "StudentsOnlinePackage": "Students Online Package",
     "StudentsPackage": "Students Package",
@@ -5354,5 +5355,27 @@
       "searchTeacherPlaceholder": "Search by teacher or subject...",
       "showingTeachers": "Showing {shown} of {total} active teachers"
     }
+  },
+  "StudentsWhatsapp": {
+    "title": "Students WhatsApp Messaging",
+    "subtitle": "Write a message, filter by grade, and send it directly to each student via WhatsApp",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Write your message here...",
+    "messageRequiredToast": "Please enter a message before sending",
+    "noPhoneToast": "No valid WhatsApp phone number for this student",
+    "gradeFilter": "Filter by Grade",
+    "allGrades": "All Grades",
+    "searchPlaceholder": "Search by student name or phone...",
+    "totalStudents": "Total Students",
+    "table": {
+      "index": "#",
+      "name": "Student Name",
+      "phone": "Phone",
+      "grade": "Grade",
+      "action": "WhatsApp"
+    },
+    "sendButton": "Send WhatsApp",
+    "noPhone": "No phone",
+    "emptyState": "No students match the selected grade or search"
   }
 }
