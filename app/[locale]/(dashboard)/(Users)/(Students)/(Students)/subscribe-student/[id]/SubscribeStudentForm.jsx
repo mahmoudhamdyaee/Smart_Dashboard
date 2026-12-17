@@ -3,6 +3,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import { Controller, useForm } from "react-hook-form";
 import { CircularProgress } from "@/components/ui/progress";
 import { useTranslations } from "next-intl";
@@ -12,7 +13,11 @@ import { Icon } from "@iconify/react";
 import Select from "react-select";
 import { toast, ToastContainer } from "react-toastify";
 import { useParams } from "next/navigation";
-import { generateSlotOptions } from "./lib/subscribeStudentHelpers";
+import {
+  computeEndTime,
+  doSessionsOverlap,
+  generateSlotOptions,
+} from "./lib/subscribeStudentHelpers";
 import BackendSearchSelect from "@/components/ui/backend-search-select";
 import { useDebounce } from "@/hooks/useDebounce";
 import PaymentModal from "./PaymentModal";
@@ -80,8 +85,132 @@ export default function SubscribeStudentForm() {
   const [selectedOnlineCourse, setSelectedOnlineCourse] = useState(null);
   const [selectedDate, setSelectedDate] = useState("");
   const [selectedSlot, setSelectedSlot] = useState(null);
+  const [selectedOnlineSessions, setSelectedOnlineSessions] = useState([]);
+  const [onlineWithoutInvoice, setOnlineWithoutInvoice] = useState(false);
   const [teacherSearch, setTeacherSearch] = useState("");
   const debouncedTeacherSearch = useDebounce(teacherSearch, 500);
+
+  const getSlotDisableReason = (slotOption) => {
+    if (!slotOption || !selectedDate) return null;
+    const isAlreadyAdded = selectedOnlineSessions.some(
+      (session) =>
+        String(session.teacher_id) === String(selectedOnlineTeacher?.value) &&
+        session.date === selectedDate &&
+        session.start_time === slotOption.start_time &&
+        Number(session.hours) === Number(slotOption.hours),
+    );
+    if (isAlreadyAdded) return "alreadyAdded";
+    if (isSlotOverlappingWithSelected(slotOption)) return "overlaps";
+    return null;
+  };
+
+  const isSlotOverlappingWithSelected = (slotOption) => {
+    if (!slotOption || !selectedDate) return false;
+    return selectedOnlineSessions.some((session) =>
+      doSessionsOverlap(
+        {
+          date: selectedDate,
+          start_time: slotOption.start_time,
+          hours: slotOption.hours,
+        },
+        session,
+      ),
+    );
+  };
+
+  const handleAddOnlineSession = () => {
+    if (!selectedOnlineGradeId) {
+      toast.error(t("Students.subscribe.selectGradeFirst"));
+      return;
+    }
+    if (!selectedOnlineTeacher) {
+      toast.error(t("Students.subscribe.selectTeacherError"));
+      return;
+    }
+    if (!selectedOnlineCourse) {
+      toast.error(t("Students.subscribe.selectCourseError"));
+      return;
+    }
+    if (!selectedDate) {
+      toast.error(t("Students.subscribe.selectDateError"));
+      return;
+    }
+    if (!selectedSlot) {
+      toast.error(t("Students.subscribe.selectSlotError"));
+      return;
+    }
+
+    const disableReason = getSlotDisableReason(selectedSlot);
+    if (disableReason === "alreadyAdded") {
+      toast.error(t("Students.subscribe.slotAlreadyAdded"));
+      return;
+    }
+    if (disableReason === "overlaps") {
+      toast.error(t("Students.subscribe.slotOverlapsSelected"));
+      return;
+    }
+
+    const hourlyPrice =
+      selectedOnlineCourse.salary !== null &&
+      selectedOnlineCourse.salary !== undefined
+        ? Number(selectedOnlineCourse.salary)
+        : 0;
+    const hours = Number(selectedSlot.hours || 1);
+    const originalPrice = Number((hourlyPrice * hours).toFixed(2));
+    const endTime = computeEndTime(selectedSlot.start_time, hours);
+    const gradeObj = (onlineGradesOptions || []).find(
+      (g) => String(g.value) === String(selectedOnlineGradeId),
+    );
+
+    const newSession = {
+      id: `${selectedOnlineTeacher.value}-${selectedDate}-${selectedSlot.start_time}-${hours}-${Date.now()}`,
+      grade_id: selectedOnlineGradeId ? Number(selectedOnlineGradeId) : null,
+      grade_label: gradeObj?.label || "---",
+      teacher_id: Number(selectedOnlineTeacher.value),
+      teacher_label:
+        selectedOnlineTeacher.label ||
+        selectedOnlineTeacher.name ||
+        `#${selectedOnlineTeacher.value}`,
+      course_id: Number(selectedOnlineCourse.value),
+      course_label:
+        selectedOnlineCourse.label || `#${selectedOnlineCourse.value}`,
+      date: selectedDate,
+      start_time: selectedSlot.start_time,
+      end_time: endTime,
+      hours,
+      original_price: originalPrice,
+      custom_price: String(originalPrice),
+    };
+
+    setSelectedOnlineSessions((prev) => [...prev, newSession]);
+    setSelectedSlot(null);
+  };
+
+  const handleUpdateSessionPrice = (sessionId, newPrice) => {
+    setSelectedOnlineSessions((prev) =>
+      prev.map((session) =>
+        session.id === sessionId
+          ? { ...session, custom_price: newPrice }
+          : session,
+      ),
+    );
+  };
+
+  const handleResetSessionPrice = (sessionId) => {
+    setSelectedOnlineSessions((prev) =>
+      prev.map((session) =>
+        session.id === sessionId
+          ? { ...session, custom_price: String(session.original_price) }
+          : session,
+      ),
+    );
+  };
+
+  const handleRemoveOnlineSession = (sessionId) => {
+    setSelectedOnlineSessions((prev) =>
+      prev.filter((session) => session.id !== sessionId),
+    );
+  };
 
   // Payment Link Popup Modal state
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
@@ -151,31 +280,38 @@ export default function SubscribeStudentForm() {
     values.user_id = id;
 
     if (subscriptionType === 3) {
-      if (!selectedOnlineTeacher) {
-        toast.error(t("Students.subscribe.selectTeacherError"));
+      if (selectedOnlineSessions.length === 0) {
+        toast.error(t("Students.subscribe.selectAtLeastOneSession"));
         return;
       }
-      if (!selectedOnlineCourse) {
-        toast.error(t("Students.subscribe.selectCourseError"));
-        return;
-      }
-      if (!selectedDate) {
-        toast.error(t("Students.subscribe.selectDateError"));
-        return;
-      }
-      if (!selectedSlot) {
-        toast.error(t("Students.subscribe.selectSlotError"));
+
+      const hasInvalidPrice = selectedOnlineSessions.some((session) => {
+        if (
+          session.custom_price === "" ||
+          session.custom_price === null ||
+          session.custom_price === undefined
+        ) {
+          return true;
+        }
+        const numericPrice = Number(session.custom_price);
+        if (Number.isNaN(numericPrice) || numericPrice < 0) {
+          return true;
+        }
+        if (!onlineWithoutInvoice && numericPrice <= 0) {
+          return true;
+        }
+        return false;
+      });
+
+      if (hasInvalidPrice) {
+        toast.error(t("Students.subscribe.invalidSessionPrice"));
         return;
       }
 
       const onlinePayload = {
         user_id: id,
-        teacher_id: selectedOnlineTeacher.value,
-        grade_id: selectedOnlineGradeId ? Number(selectedOnlineGradeId) : null,
-        course_id: selectedOnlineCourse.value,
-        date: selectedDate,
-        start_time: selectedSlot.start_time,
-        hours: selectedSlot.hours,
+        without_invoice: onlineWithoutInvoice,
+        lessons: selectedOnlineSessions,
       };
 
       bookOnlineLesson(onlinePayload, locale, (invoiceUrl) => {
@@ -194,6 +330,8 @@ export default function SubscribeStudentForm() {
         setSelectedOnlineCourse(null);
         setSelectedDate("");
         setSelectedSlot(null);
+        setSelectedOnlineSessions([]);
+        setOnlineWithoutInvoice(false);
 
         if (invoiceUrl) {
           setPaymentInvoiceUrl(invoiceUrl);
@@ -575,59 +713,288 @@ export default function SubscribeStudentForm() {
                 </div>
               )}
 
-              {/* Live Price & Invoice Preview */}
-              {selectedOnlineCourse && (
-                <div className="col-span-2 rounded-lg border border-primary/20 bg-primary/5 p-4 flex flex-col gap-2">
-                  <div className="flex items-center gap-2 text-sm font-semibold text-primary">
-                    <Icon icon="lucide:receipt" className="w-4 h-4" />
-                    <span>{t("Students.subscribe.invoicePreview")}</span>
+              {/* Add Session Button */}
+              {selectedOnlineTeacher && selectedDate && (
+                <div className="col-span-2 flex justify-end">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={handleAddOnlineSession}
+                    className="gap-2 border-primary text-primary hover:bg-primary hover:text-white"
+                  >
+                    <Icon icon="lucide:plus-circle" className="w-4 h-4" />
+                    {t("Students.subscribe.addSession")}
+                  </Button>
+                </div>
+              )}
+
+              {/* Selected Sessions Review List */}
+              {selectedOnlineSessions.length > 0 && (
+                <div className="col-span-2 rounded-xl border border-gray-200 dark:border-slate-800 bg-white dark:bg-card p-4 space-y-3 shadow-sm">
+                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-gray-100 dark:border-slate-800">
+                    <div className="flex items-center gap-2">
+                      <Icon
+                        icon="lucide:calendar-check-2"
+                        className="w-5 h-5 text-primary"
+                      />
+                      <span className="font-semibold text-sm">
+                        {t("Students.subscribe.selectedSessions")} (
+                        {selectedOnlineSessions.length})
+                      </span>
+                    </div>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setSelectedOnlineSessions([])}
+                      className="text-xs text-destructive hover:text-destructive h-7 px-2"
+                    >
+                      {t("Students.subscribe.clearAll")}
+                    </Button>
                   </div>
-                  {(() => {
-                    const hourlyPrice =
-                      selectedOnlineCourse.salary !== null &&
-                      selectedOnlineCourse.salary !== undefined
-                        ? Number(selectedOnlineCourse.salary)
-                        : null;
-                    const hours = selectedSlot?.hours
-                      ? Number(selectedSlot.hours)
-                      : 1;
-                    const total =
-                      hourlyPrice !== null
-                        ? (hourlyPrice * hours).toFixed(2)
-                        : null;
-                    return (
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm pt-1">
-                        <div className="flex flex-col">
-                          <span className="text-xs text-muted-foreground">
-                            {t("Students.subscribe.hourlyPrice")}
-                          </span>
-                          <span className="font-semibold text-foreground">
-                            {hourlyPrice !== null
-                              ? `${hourlyPrice} ${t("Students.subscribe.currencyKwd")}`
-                              : "---"}
-                          </span>
+
+                  <div className="space-y-2.5">
+                    {selectedOnlineSessions.map((session) => {
+                      const isModified =
+                        String(session.custom_price) !==
+                        String(session.original_price);
+                      return (
+                        <div
+                          key={session.id}
+                          className="rounded-lg border border-gray-200 dark:border-slate-800 bg-gray-50/70 dark:bg-slate-900/40 p-3 flex flex-col gap-3"
+                        >
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="space-y-1 text-xs sm:text-sm">
+                              <div className="font-semibold text-foreground flex flex-wrap items-center gap-x-2 gap-y-1">
+                                <span>{session.teacher_label}</span>
+                                <span className="text-muted-foreground">•</span>
+                                <span className="text-primary">
+                                  {session.course_label}
+                                </span>
+                                <span className="text-muted-foreground">•</span>
+                                <span className="text-muted-foreground font-normal">
+                                  {session.grade_label}
+                                </span>
+                              </div>
+                              <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+                                <span className="flex items-center gap-1">
+                                  <Icon
+                                    icon="lucide:calendar"
+                                    className="w-3.5 h-3.5"
+                                  />
+                                  {session.date}
+                                </span>
+                                <span
+                                  dir="ltr"
+                                  className="flex items-center gap-1"
+                                >
+                                  <Icon
+                                    icon="lucide:clock"
+                                    className="w-3.5 h-3.5"
+                                  />
+                                  {session.start_time} - {session.end_time}
+                                </span>
+                                <span>
+                                  ({session.hours}{" "}
+                                  {t("Students.subscribe.hoursCount")})
+                                </span>
+                              </div>
+                            </div>
+
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="icon"
+                              onClick={() =>
+                                handleRemoveOnlineSession(session.id)
+                              }
+                              title={t("Students.subscribe.removeSession")}
+                              className="h-8 w-8 text-destructive hover:text-destructive hover:bg-destructive/10 shrink-0"
+                            >
+                              <Icon icon="lucide:trash-2" className="w-4 h-4" />
+                            </Button>
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end pt-2 border-t border-gray-200/70 dark:border-slate-800">
+                            <div className="text-xs text-muted-foreground">
+                              {t("Students.subscribe.originalPrice")}:{" "}
+                              <span className="font-semibold text-foreground">
+                                {session.original_price}{" "}
+                                {t("Students.subscribe.currencyKwd")}
+                              </span>
+                            </div>
+
+                            <div className="flex flex-col gap-1">
+                              <Label
+                                htmlFor={`session-price-${session.id}`}
+                                className="text-xs"
+                              >
+                                {t("Students.subscribe.sessionPrice")} (
+                                {t("Students.subscribe.currencyKwd")})
+                              </Label>
+                              <div className="flex items-center gap-1.5">
+                                <Input
+                                  id={`session-price-${session.id}`}
+                                  type="number"
+                                  min="0"
+                                  step="0.01"
+                                  value={session.custom_price}
+                                  onChange={(e) =>
+                                    handleUpdateSessionPrice(
+                                      session.id,
+                                      e.target.value,
+                                    )
+                                  }
+                                  className="h-8 text-sm"
+                                />
+                                {isModified && (
+                                  <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() =>
+                                      handleResetSessionPrice(session.id)
+                                    }
+                                    className="h-8 px-2 text-xs shrink-0"
+                                  >
+                                    {t("Students.subscribe.resetPrice")}
+                                  </Button>
+                                )}
+                              </div>
+                            </div>
+                          </div>
                         </div>
-                        <div className="flex flex-col">
-                          <span className="text-xs text-muted-foreground">
-                            {t("Students.subscribe.hoursCount")}
-                          </span>
-                          <span className="font-semibold text-foreground">
-                            {hours}
-                          </span>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Global "Book without invoice" toggle */}
+              <div className="col-span-2 rounded-lg border border-gray-200 dark:border-slate-800 bg-gray-50/60 dark:bg-slate-900/30 p-3.5 flex items-center justify-between gap-4">
+                <div className="space-y-0.5">
+                  <Label
+                    htmlFor="online_without_invoice"
+                    className="text-sm font-semibold cursor-pointer"
+                  >
+                    {t("Students.subscribe.withoutInvoice")}
+                  </Label>
+                  <p className="text-xs text-muted-foreground">
+                    {t("Students.subscribe.withoutInvoiceDesc")}
+                  </p>
+                </div>
+                <Switch
+                  id="online_without_invoice"
+                  checked={onlineWithoutInvoice}
+                  onCheckedChange={setOnlineWithoutInvoice}
+                />
+              </div>
+
+              {/* Live Price & Invoice Preview */}
+              {(selectedOnlineSessions.length > 0 || selectedOnlineCourse) && (
+                <div className="col-span-2 rounded-lg border border-primary/20 bg-primary/5 p-4 flex flex-col gap-2">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <div className="flex items-center gap-2 text-sm font-semibold text-primary">
+                      <Icon icon="lucide:receipt" className="w-4 h-4" />
+                      <span>{t("Students.subscribe.invoicePreview")}</span>
+                    </div>
+                    {onlineWithoutInvoice && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 px-2.5 py-0.5 text-xs font-medium">
+                        <Icon icon="lucide:check-circle" className="w-3.5 h-3.5" />
+                        {t("Students.subscribe.withoutInvoiceBadge")}
+                      </span>
+                    )}
+                  </div>
+                  {selectedOnlineSessions.length > 0 ? (
+                    (() => {
+                      const totalSessions = selectedOnlineSessions.length;
+                      const totalHours = selectedOnlineSessions.reduce(
+                        (sum, s) => sum + Number(s.hours || 0),
+                        0,
+                      );
+                      const totalPrice = selectedOnlineSessions
+                        .reduce((sum, s) => {
+                          const p = Number(s.custom_price);
+                          return sum + (Number.isNaN(p) ? 0 : p);
+                        }, 0)
+                        .toFixed(2);
+                      return (
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm pt-1">
+                          <div className="flex flex-col">
+                            <span className="text-xs text-muted-foreground">
+                              {t("Students.subscribe.totalSessionsLabel")}
+                            </span>
+                            <span className="font-semibold text-foreground">
+                              {totalSessions}
+                            </span>
+                          </div>
+                          <div className="flex flex-col">
+                            <span className="text-xs text-muted-foreground">
+                              {t("Students.subscribe.totalHoursLabel")}
+                            </span>
+                            <span className="font-semibold text-foreground">
+                              {totalHours}
+                            </span>
+                          </div>
+                          <div className="flex flex-col">
+                            <span className="text-xs text-muted-foreground">
+                              {t("Students.subscribe.totalInvoice")}
+                            </span>
+                            <span className="font-bold text-primary text-base">
+                              {totalPrice} {t("Students.subscribe.currencyKwd")}
+                            </span>
+                          </div>
                         </div>
-                        <div className="flex flex-col">
-                          <span className="text-xs text-muted-foreground">
-                            {t("Students.subscribe.totalInvoice")}
-                          </span>
-                          <span className="font-bold text-primary text-base">
-                            {total !== null
-                              ? `${total} ${t("Students.subscribe.currencyKwd")}`
-                              : "---"}
-                          </span>
+                      );
+                    })()
+                  ) : (
+                    (() => {
+                      const hourlyPrice =
+                        selectedOnlineCourse.salary !== null &&
+                        selectedOnlineCourse.salary !== undefined
+                          ? Number(selectedOnlineCourse.salary)
+                          : null;
+                      const hours = selectedSlot?.hours
+                        ? Number(selectedSlot.hours)
+                        : 1;
+                      const total =
+                        hourlyPrice !== null
+                          ? (hourlyPrice * hours).toFixed(2)
+                          : null;
+                      return (
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm pt-1">
+                          <div className="flex flex-col">
+                            <span className="text-xs text-muted-foreground">
+                              {t("Students.subscribe.hourlyPrice")}
+                            </span>
+                            <span className="font-semibold text-foreground">
+                              {hourlyPrice !== null
+                                ? `${hourlyPrice} ${t("Students.subscribe.currencyKwd")}`
+                                : "---"}
+                            </span>
+                          </div>
+                          <div className="flex flex-col">
+                            <span className="text-xs text-muted-foreground">
+                              {t("Students.subscribe.hoursCount")}
+                            </span>
+                            <span className="font-semibold text-foreground">
+                              {hours}
+                            </span>
+                          </div>
+                          <div className="flex flex-col">
+                            <span className="text-xs text-muted-foreground">
+                              {t("Students.subscribe.totalInvoice")}
+                            </span>
+                            <span className="font-bold text-primary text-base">
+                              {total !== null
+                                ? `${total} ${t("Students.subscribe.currencyKwd")}`
+                                : "---"}
+                            </span>
+                          </div>
                         </div>
-                      </div>
-                    );
-                  })()}
+                      );
+                    })()
+                  )}
                 </div>
               )}
             </>
@@ -1108,33 +1475,43 @@ export default function SubscribeStudentForm() {
                           if (!isTwoHours) {
                             // Single hour slot
                             const option = slotOptions[0];
+                            const disableReason = getSlotDisableReason(option);
+
                             const isSelected = selectedSlot?.id === option.id;
+                            const isOverlapping = disableReason !== null;
 
                             return (
                               <div
                                 key={`slot-container-${slotIndex}`}
                                 className={`border rounded-xl p-3 sm:p-4 transition-all bg-white dark:bg-card shadow-sm ${
-                                  isSelected
-                                    ? "border-primary-500 ring-2 ring-primary-500/20 bg-primary-50/20 dark:bg-primary-950/20 dark:border-primary-500"
-                                    : "border-gray-200 dark:border-slate-800 hover:border-primary-300 dark:hover:border-primary-500"
+                                  isOverlapping
+                                    ? "border-gray-200 dark:border-slate-800 opacity-60"
+                                    : isSelected
+                                      ? "border-primary-500 ring-2 ring-primary-500/20 bg-primary-50/20 dark:bg-primary-950/20 dark:border-primary-500"
+                                      : "border-gray-200 dark:border-slate-800 hover:border-primary-300 dark:hover:border-primary-500"
                                 }`}
                               >
                                 <button
                                   type="button"
+                                  disabled={isOverlapping}
                                   onClick={() => setSelectedSlot(option)}
                                   className={`w-full flex items-center justify-between p-3 rounded-lg border transition-all ${
-                                    isSelected
-                                      ? "border-primary-600 bg-primary-600 text-white font-semibold shadow-sm"
-                                      : "border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/60 hover:bg-primary-50 dark:hover:bg-slate-800 hover:border-primary-300 dark:hover:border-primary-500 text-gray-700 dark:text-gray-200"
+                                    isOverlapping
+                                      ? "cursor-not-allowed border-gray-200 dark:border-slate-800 bg-gray-100 dark:bg-slate-900 text-gray-400 dark:text-slate-500"
+                                      : isSelected
+                                        ? "border-primary-600 bg-primary-600 text-white font-semibold shadow-sm"
+                                        : "border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/60 hover:bg-primary-50 dark:hover:bg-slate-800 hover:border-primary-300 dark:hover:border-primary-500 text-gray-700 dark:text-gray-200"
                                   }`}
                                 >
                                   <div className="flex items-center gap-3">
                                     <Icon
                                       icon="lucide:clock"
                                       className={`w-5 h-5 ${
-                                        isSelected
-                                          ? "text-white"
-                                          : "text-primary-600 dark:text-primary-400"
+                                        isOverlapping
+                                          ? "text-gray-400 dark:text-slate-500"
+                                          : isSelected
+                                            ? "text-white"
+                                            : "text-primary-600 dark:text-primary-400"
                                       }`}
                                     />
                                     <div className="text-start">
@@ -1145,9 +1522,21 @@ export default function SubscribeStudentForm() {
                                         {rawSlot.start_time} -{" "}
                                         {rawSlot.end_time}
                                       </span>
+                                      {disableReason === "overlaps" && (
+                                        <span className="text-[11px] text-amber-600 dark:text-amber-400 block">
+                                          {t(
+                                            "Students.subscribe.slotOverlapsSelected",
+                                          )}
+                                        </span>
+                                      )}
                                     </div>
                                   </div>
-                                  {isSelected ? (
+                                  {isOverlapping ? (
+                                    <Icon
+                                      icon="lucide:ban"
+                                      className="w-4 h-4 text-amber-500"
+                                    />
+                                  ) : isSelected ? (
                                     <Icon
                                       icon="lucide:check-circle-2"
                                       className="w-5 h-5 text-white"
@@ -1170,9 +1559,22 @@ export default function SubscribeStudentForm() {
                           const h2Option = slotOptions.find((opt) =>
                             opt.id.endsWith("-h2"),
                           );
+                          const fullDisableReason = fullOption
+                            ? getSlotDisableReason(fullOption)
+                            : null;
+                          const h1DisableReason = h1Option
+                            ? getSlotDisableReason(h1Option)
+                            : null;
+                          const h2DisableReason = h2Option
+                            ? getSlotDisableReason(h2Option)
+                            : null;
+
                           const isAnySelected = slotOptions.some(
                             (opt) => selectedSlot?.id === opt.id,
                           );
+                          const isFullOverlapping = fullDisableReason !== null;
+                          const isH1Overlapping = h1DisableReason !== null;
+                          const isH2Overlapping = h2DisableReason !== null;
 
                           return (
                             <div
@@ -1205,11 +1607,14 @@ export default function SubscribeStudentForm() {
                                 {fullOption && (
                                   <button
                                     type="button"
+                                    disabled={isFullOverlapping}
                                     onClick={() => setSelectedSlot(fullOption)}
                                     className={`p-3 rounded-lg border text-center transition-all flex flex-col items-center justify-center gap-1 ${
-                                      selectedSlot?.id === fullOption.id
-                                        ? "border-primary-600 bg-primary-600 text-white font-semibold shadow-md ring-2 ring-primary-600/30"
-                                        : "border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/60 hover:bg-primary-50 dark:hover:bg-slate-800 hover:border-primary-300 dark:hover:border-primary-500 text-gray-700 dark:text-gray-200"
+                                      isFullOverlapping
+                                        ? "cursor-not-allowed opacity-55 border-gray-200 dark:border-slate-800 bg-gray-100 dark:bg-slate-900 text-gray-400 dark:text-slate-500"
+                                        : selectedSlot?.id === fullOption.id
+                                          ? "border-primary-600 bg-primary-600 text-white font-semibold shadow-md ring-2 ring-primary-600/30"
+                                          : "border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/60 hover:bg-primary-50 dark:hover:bg-slate-800 hover:border-primary-300 dark:hover:border-primary-500 text-gray-700 dark:text-gray-200"
                                     }`}
                                   >
                                     <div className="flex items-center gap-1">
@@ -1223,6 +1628,13 @@ export default function SubscribeStudentForm() {
                                     >
                                       {rawSlot.start_time} - {rawSlot.end_time}
                                     </span>
+                                    {fullDisableReason === "overlaps" && (
+                                      <span className="text-[10px] text-amber-600 dark:text-amber-400">
+                                        {t(
+                                          "Students.subscribe.slotOverlapsSelected",
+                                        )}
+                                      </span>
+                                    )}
                                   </button>
                                 )}
 
@@ -1230,11 +1642,14 @@ export default function SubscribeStudentForm() {
                                 {h1Option && (
                                   <button
                                     type="button"
+                                    disabled={isH1Overlapping}
                                     onClick={() => setSelectedSlot(h1Option)}
                                     className={`p-3 rounded-lg border text-center transition-all flex flex-col items-center justify-center gap-1 ${
-                                      selectedSlot?.id === h1Option.id
-                                        ? "border-primary-600 bg-primary-600 text-white font-semibold shadow-md ring-2 ring-primary-600/30"
-                                        : "border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/60 hover:bg-primary-50 dark:hover:bg-slate-800 hover:border-primary-300 dark:hover:border-primary-500 text-gray-700 dark:text-gray-200"
+                                      isH1Overlapping
+                                        ? "cursor-not-allowed opacity-55 border-gray-200 dark:border-slate-800 bg-gray-100 dark:bg-slate-900 text-gray-400 dark:text-slate-500"
+                                        : selectedSlot?.id === h1Option.id
+                                          ? "border-primary-600 bg-primary-600 text-white font-semibold shadow-md ring-2 ring-primary-600/30"
+                                          : "border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/60 hover:bg-primary-50 dark:hover:bg-slate-800 hover:border-primary-300 dark:hover:border-primary-500 text-gray-700 dark:text-gray-200"
                                     }`}
                                   >
                                     <div className="flex items-center gap-1">
@@ -1248,6 +1663,13 @@ export default function SubscribeStudentForm() {
                                     >
                                       {h1Option.label?.split("(")[0]?.trim()}
                                     </span>
+                                    {h1DisableReason === "overlaps" && (
+                                      <span className="text-[10px] text-amber-600 dark:text-amber-400">
+                                        {t(
+                                          "Students.subscribe.slotOverlapsSelected",
+                                        )}
+                                      </span>
+                                    )}
                                   </button>
                                 )}
 
@@ -1255,11 +1677,14 @@ export default function SubscribeStudentForm() {
                                 {h2Option && (
                                   <button
                                     type="button"
+                                    disabled={isH2Overlapping}
                                     onClick={() => setSelectedSlot(h2Option)}
                                     className={`p-3 rounded-lg border text-center transition-all flex flex-col items-center justify-center gap-1 ${
-                                      selectedSlot?.id === h2Option.id
-                                        ? "border-primary-600 bg-primary-600 text-white font-semibold shadow-md ring-2 ring-primary-600/30"
-                                        : "border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/60 hover:bg-primary-50 dark:hover:bg-slate-800 hover:border-primary-300 dark:hover:border-primary-500 text-gray-700 dark:text-gray-200"
+                                      isH2Overlapping
+                                        ? "cursor-not-allowed opacity-55 border-gray-200 dark:border-slate-800 bg-gray-100 dark:bg-slate-900 text-gray-400 dark:text-slate-500"
+                                        : selectedSlot?.id === h2Option.id
+                                          ? "border-primary-600 bg-primary-600 text-white font-semibold shadow-md ring-2 ring-primary-600/30"
+                                          : "border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800/60 hover:bg-primary-50 dark:hover:bg-slate-800 hover:border-primary-300 dark:hover:border-primary-500 text-gray-700 dark:text-gray-200"
                                     }`}
                                   >
                                     <div className="flex items-center gap-1">
@@ -1273,6 +1698,13 @@ export default function SubscribeStudentForm() {
                                     >
                                       {h2Option.label?.split("(")[0]?.trim()}
                                     </span>
+                                    {h2DisableReason === "overlaps" && (
+                                      <span className="text-[10px] text-amber-600 dark:text-amber-400">
+                                        {t(
+                                          "Students.subscribe.slotOverlapsSelected",
+                                        )}
+                                      </span>
+                                    )}
                                   </button>
                                 )}
                               </div>
@@ -1285,59 +1717,288 @@ export default function SubscribeStudentForm() {
                 </div>
               )}
 
-              {/* Live Price & Invoice Preview */}
-              {selectedOnlineCourse && (
-                <div className="col-span-2 rounded-lg border border-primary/20 bg-primary/5 p-4 flex flex-col gap-2">
-                  <div className="flex items-center gap-2 text-sm font-semibold text-primary">
-                    <Icon icon="lucide:receipt" className="w-4 h-4" />
-                    <span>{t("Students.subscribe.invoicePreview")}</span>
+              {/* Add Session Button */}
+              {selectedOnlineTeacher && selectedDate && (
+                <div className="col-span-2 flex justify-end">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={handleAddOnlineSession}
+                    className="gap-2 border-primary text-primary hover:bg-primary hover:text-white"
+                  >
+                    <Icon icon="lucide:plus-circle" className="w-4 h-4" />
+                    {t("Students.subscribe.addSession")}
+                  </Button>
+                </div>
+              )}
+
+              {/* Selected Sessions Review List */}
+              {selectedOnlineSessions.length > 0 && (
+                <div className="col-span-2 rounded-xl border border-gray-200 dark:border-slate-800 bg-white dark:bg-card p-4 space-y-3 shadow-sm">
+                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-gray-100 dark:border-slate-800">
+                    <div className="flex items-center gap-2">
+                      <Icon
+                        icon="lucide:calendar-check-2"
+                        className="w-5 h-5 text-primary"
+                      />
+                      <span className="font-semibold text-sm">
+                        {t("Students.subscribe.selectedSessions")} (
+                        {selectedOnlineSessions.length})
+                      </span>
+                    </div>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setSelectedOnlineSessions([])}
+                      className="text-xs text-destructive hover:text-destructive h-7 px-2"
+                    >
+                      {t("Students.subscribe.clearAll")}
+                    </Button>
                   </div>
-                  {(() => {
-                    const hourlyPrice =
-                      selectedOnlineCourse.salary !== null &&
-                      selectedOnlineCourse.salary !== undefined
-                        ? Number(selectedOnlineCourse.salary)
-                        : null;
-                    const hours = selectedSlot?.hours
-                      ? Number(selectedSlot.hours)
-                      : 1;
-                    const total =
-                      hourlyPrice !== null
-                        ? (hourlyPrice * hours).toFixed(2)
-                        : null;
-                    return (
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm pt-1">
-                        <div className="flex flex-col">
-                          <span className="text-xs text-muted-foreground">
-                            {t("Students.subscribe.hourlyPrice")}
-                          </span>
-                          <span className="font-semibold text-foreground">
-                            {hourlyPrice !== null
-                              ? `${hourlyPrice} ${t("Students.subscribe.currencyKwd")}`
-                              : "---"}
-                          </span>
+
+                  <div className="space-y-2.5">
+                    {selectedOnlineSessions.map((session) => {
+                      const isModified =
+                        String(session.custom_price) !==
+                        String(session.original_price);
+                      return (
+                        <div
+                          key={session.id}
+                          className="rounded-lg border border-gray-200 dark:border-slate-800 bg-gray-50/70 dark:bg-slate-900/40 p-3 flex flex-col gap-3"
+                        >
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="space-y-1 text-xs sm:text-sm">
+                              <div className="font-semibold text-foreground flex flex-wrap items-center gap-x-2 gap-y-1">
+                                <span>{session.teacher_label}</span>
+                                <span className="text-muted-foreground">•</span>
+                                <span className="text-primary">
+                                  {session.course_label}
+                                </span>
+                                <span className="text-muted-foreground">•</span>
+                                <span className="text-muted-foreground font-normal">
+                                  {session.grade_label}
+                                </span>
+                              </div>
+                              <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+                                <span className="flex items-center gap-1">
+                                  <Icon
+                                    icon="lucide:calendar"
+                                    className="w-3.5 h-3.5"
+                                  />
+                                  {session.date}
+                                </span>
+                                <span
+                                  dir="ltr"
+                                  className="flex items-center gap-1"
+                                >
+                                  <Icon
+                                    icon="lucide:clock"
+                                    className="w-3.5 h-3.5"
+                                  />
+                                  {session.start_time} - {session.end_time}
+                                </span>
+                                <span>
+                                  ({session.hours}{" "}
+                                  {t("Students.subscribe.hoursCount")})
+                                </span>
+                              </div>
+                            </div>
+
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="icon"
+                              onClick={() =>
+                                handleRemoveOnlineSession(session.id)
+                              }
+                              title={t("Students.subscribe.removeSession")}
+                              className="h-8 w-8 text-destructive hover:text-destructive hover:bg-destructive/10 shrink-0"
+                            >
+                              <Icon icon="lucide:trash-2" className="w-4 h-4" />
+                            </Button>
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end pt-2 border-t border-gray-200/70 dark:border-slate-800">
+                            <div className="text-xs text-muted-foreground">
+                              {t("Students.subscribe.originalPrice")}:{" "}
+                              <span className="font-semibold text-foreground">
+                                {session.original_price}{" "}
+                                {t("Students.subscribe.currencyKwd")}
+                              </span>
+                            </div>
+
+                            <div className="flex flex-col gap-1">
+                              <Label
+                                htmlFor={`session-price-${session.id}`}
+                                className="text-xs"
+                              >
+                                {t("Students.subscribe.sessionPrice")} (
+                                {t("Students.subscribe.currencyKwd")})
+                              </Label>
+                              <div className="flex items-center gap-1.5">
+                                <Input
+                                  id={`session-price-${session.id}`}
+                                  type="number"
+                                  min="0"
+                                  step="0.01"
+                                  value={session.custom_price}
+                                  onChange={(e) =>
+                                    handleUpdateSessionPrice(
+                                      session.id,
+                                      e.target.value,
+                                    )
+                                  }
+                                  className="h-8 text-sm"
+                                />
+                                {isModified && (
+                                  <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() =>
+                                      handleResetSessionPrice(session.id)
+                                    }
+                                    className="h-8 px-2 text-xs shrink-0"
+                                  >
+                                    {t("Students.subscribe.resetPrice")}
+                                  </Button>
+                                )}
+                              </div>
+                            </div>
+                          </div>
                         </div>
-                        <div className="flex flex-col">
-                          <span className="text-xs text-muted-foreground">
-                            {t("Students.subscribe.hoursCount")}
-                          </span>
-                          <span className="font-semibold text-foreground">
-                            {hours}
-                          </span>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Global "Book without invoice" toggle */}
+              <div className="col-span-2 rounded-lg border border-gray-200 dark:border-slate-800 bg-gray-50/60 dark:bg-slate-900/30 p-3.5 flex items-center justify-between gap-4">
+                <div className="space-y-0.5">
+                  <Label
+                    htmlFor="online_without_invoice"
+                    className="text-sm font-semibold cursor-pointer"
+                  >
+                    {t("Students.subscribe.withoutInvoice")}
+                  </Label>
+                  <p className="text-xs text-muted-foreground">
+                    {t("Students.subscribe.withoutInvoiceDesc")}
+                  </p>
+                </div>
+                <Switch
+                  id="online_without_invoice"
+                  checked={onlineWithoutInvoice}
+                  onCheckedChange={setOnlineWithoutInvoice}
+                />
+              </div>
+
+              {/* Live Price & Invoice Preview */}
+              {(selectedOnlineSessions.length > 0 || selectedOnlineCourse) && (
+                <div className="col-span-2 rounded-lg border border-primary/20 bg-primary/5 p-4 flex flex-col gap-2">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <div className="flex items-center gap-2 text-sm font-semibold text-primary">
+                      <Icon icon="lucide:receipt" className="w-4 h-4" />
+                      <span>{t("Students.subscribe.invoicePreview")}</span>
+                    </div>
+                    {onlineWithoutInvoice && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 px-2.5 py-0.5 text-xs font-medium">
+                        <Icon icon="lucide:check-circle" className="w-3.5 h-3.5" />
+                        {t("Students.subscribe.withoutInvoiceBadge")}
+                      </span>
+                    )}
+                  </div>
+                  {selectedOnlineSessions.length > 0 ? (
+                    (() => {
+                      const totalSessions = selectedOnlineSessions.length;
+                      const totalHours = selectedOnlineSessions.reduce(
+                        (sum, s) => sum + Number(s.hours || 0),
+                        0,
+                      );
+                      const totalPrice = selectedOnlineSessions
+                        .reduce((sum, s) => {
+                          const p = Number(s.custom_price);
+                          return sum + (Number.isNaN(p) ? 0 : p);
+                        }, 0)
+                        .toFixed(2);
+                      return (
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm pt-1">
+                          <div className="flex flex-col">
+                            <span className="text-xs text-muted-foreground">
+                              {t("Students.subscribe.totalSessionsLabel")}
+                            </span>
+                            <span className="font-semibold text-foreground">
+                              {totalSessions}
+                            </span>
+                          </div>
+                          <div className="flex flex-col">
+                            <span className="text-xs text-muted-foreground">
+                              {t("Students.subscribe.totalHoursLabel")}
+                            </span>
+                            <span className="font-semibold text-foreground">
+                              {totalHours}
+                            </span>
+                          </div>
+                          <div className="flex flex-col">
+                            <span className="text-xs text-muted-foreground">
+                              {t("Students.subscribe.totalInvoice")}
+                            </span>
+                            <span className="font-bold text-primary text-base">
+                              {totalPrice} {t("Students.subscribe.currencyKwd")}
+                            </span>
+                          </div>
                         </div>
-                        <div className="flex flex-col">
-                          <span className="text-xs text-muted-foreground">
-                            {t("Students.subscribe.totalInvoice")}
-                          </span>
-                          <span className="font-bold text-primary text-base">
-                            {total !== null
-                              ? `${total} ${t("Students.subscribe.currencyKwd")}`
-                              : "---"}
-                          </span>
+                      );
+                    })()
+                  ) : (
+                    (() => {
+                      const hourlyPrice =
+                        selectedOnlineCourse.salary !== null &&
+                        selectedOnlineCourse.salary !== undefined
+                          ? Number(selectedOnlineCourse.salary)
+                          : null;
+                      const hours = selectedSlot?.hours
+                        ? Number(selectedSlot.hours)
+                        : 1;
+                      const total =
+                        hourlyPrice !== null
+                          ? (hourlyPrice * hours).toFixed(2)
+                          : null;
+                      return (
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm pt-1">
+                          <div className="flex flex-col">
+                            <span className="text-xs text-muted-foreground">
+                              {t("Students.subscribe.hourlyPrice")}
+                            </span>
+                            <span className="font-semibold text-foreground">
+                              {hourlyPrice !== null
+                                ? `${hourlyPrice} ${t("Students.subscribe.currencyKwd")}`
+                                : "---"}
+                            </span>
+                          </div>
+                          <div className="flex flex-col">
+                            <span className="text-xs text-muted-foreground">
+                              {t("Students.subscribe.hoursCount")}
+                            </span>
+                            <span className="font-semibold text-foreground">
+                              {hours}
+                            </span>
+                          </div>
+                          <div className="flex flex-col">
+                            <span className="text-xs text-muted-foreground">
+                              {t("Students.subscribe.totalInvoice")}
+                            </span>
+                            <span className="font-bold text-primary text-base">
+                              {total !== null
+                                ? `${total} ${t("Students.subscribe.currencyKwd")}`
+                                : "---"}
+                            </span>
+                          </div>
                         </div>
-                      </div>
-                    );
-                  })()}
+                      );
+                    })()
+                  )}
                 </div>
               )}
             </>

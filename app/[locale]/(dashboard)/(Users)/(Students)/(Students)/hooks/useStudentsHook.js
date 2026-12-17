@@ -664,16 +664,28 @@ export const useStudentsHook = () => {
 
   // Book Online Lesson for Student
   async function bookOnlineLesson(values, locale, resetForm) {
+    const authToken =
+      typeof window !== "undefined" ? localStorage.getItem("token") : token;
     try {
       setLoading(true);
+      const withoutInvoice = Boolean(values.without_invoice);
       const payload = {
         user_id: values.user_id,
-        teacher_id: values.teacher_id,
-        grade_id: values.grade_id ? Number(values.grade_id) : null,
-        course_id: values.course_id ? Number(values.course_id) : null,
-        date: values.date,
-        start_time: values.start_time,
-        hours: values.hours,
+        without_invoice: withoutInvoice,
+        lessons: (values.lessons || []).map((item) => ({
+          teacher_id: Number(item.teacher_id),
+          grade_id: item.grade_id ? Number(item.grade_id) : null,
+          course_id: Number(item.course_id),
+          date: item.date,
+          start_time: item.start_time,
+          hours: Number(item.hours),
+          custom_price:
+            item.custom_price !== "" &&
+            item.custom_price !== null &&
+            item.custom_price !== undefined
+              ? Number(item.custom_price)
+              : null,
+        })),
         success_url:
           `${process.env.NEXT_PUBLIC_Main_SITE_URL}/${t("locale")}/profile` ??
           "",
@@ -689,7 +701,7 @@ export const useStudentsHook = () => {
             "Content-Type": "application/json",
             "Accept-Language": locale,
             Accept: "application/json",
-            authorization: `Bearer ${token}`,
+            authorization: `Bearer ${authToken}`,
           },
           body: JSON.stringify(payload),
         },
@@ -709,10 +721,18 @@ export const useStudentsHook = () => {
       });
 
       const invoiceUrl =
-        data?.Data?.InvoiceURL || data?.InvoiceURL || data?.data?.InvoiceURL;
+        data?.Data?.InvoiceURL ||
+        data?.InvoiceURL ||
+        data?.data?.InvoiceURL ||
+        null;
+
+      if (withoutInvoice || !invoiceUrl) {
+        if (resetForm) resetForm(null);
+        return { success: true, invoiceUrl: null, without_invoice: true, data };
+      }
 
       if (resetForm) resetForm(invoiceUrl);
-      return { success: true, invoiceUrl, data };
+      return { success: true, invoiceUrl, without_invoice: false, data };
     } catch (error) {
       console.error("Error booking online lesson:", error);
     } finally {

@@ -60,3 +60,31 @@ export const generateSlotOptions = (slots, t) => {
   });
   return slotOptions;
 };
+
+export const parseTimeToMinutes = (timeStr) => {
+  const time24 = convertTo24Hour(timeStr);
+  const [h, m] = time24.split(":").map(Number);
+  if (Number.isNaN(h) || Number.isNaN(m)) return 0;
+  return h * 60 + m;
+};
+
+export const computeEndTime = (startTime, hours = 1) => {
+  const start24 = convertTo24Hour(startTime);
+  const [h, m] = start24.split(":").map(Number);
+  if (Number.isNaN(h) || Number.isNaN(m)) return start24;
+  const totalMinutes = h * 60 + m + Number(hours || 1) * 60;
+  const endH = Math.floor((totalMinutes / 60) % 24);
+  const endM = totalMinutes % 60;
+  return `${endH.toString().padStart(2, "0")}:${endM.toString().padStart(2, "0")}`;
+};
+
+export const doSessionsOverlap = (sessionA, sessionB) => {
+  if (!sessionA?.date || !sessionB?.date || sessionA.date !== sessionB.date) {
+    return false;
+  }
+  const startA = parseTimeToMinutes(sessionA.start_time);
+  const startB = parseTimeToMinutes(sessionB.start_time);
+  const endA = startA + Number(sessionA.hours || 1) * 60;
+  const endB = startB + Number(sessionB.hours || 1) * 60;
+  return startA < endB && startB < endA;
+};
