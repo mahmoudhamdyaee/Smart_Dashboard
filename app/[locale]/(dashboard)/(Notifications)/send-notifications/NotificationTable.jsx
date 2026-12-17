@@ -98,7 +98,7 @@ export default function NotificationTable({
               />
             ) : (
               notifications?.map((item) => (
-                <TableRow key={item.custom_id}>
+                <TableRow key={item.id}>
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.title}
                   </TableCell>
