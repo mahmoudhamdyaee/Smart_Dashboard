@@ -180,20 +180,36 @@ export default function StudentPackageSubscription({
   ) => {
     if (!createdPkg?.id) return;
 
+    const addCreatedToSelection = () => {
+      setSelectedPackages((prev) => {
+        if (prev.some((item) => String(item.id) === String(createdPkg.id))) {
+          return prev;
+        }
+        return [...prev, createdPkg];
+      });
+    };
+
     if (generatePaymentLink) {
-      if (!validatePackageTeachers()) return;
+      if (!validatePackageTeachers()) {
+        addCreatedToSelection();
+        return;
+      }
       const teachersPayload = buildTeachersPayload();
+      const combinedPackageIds = Array.from(
+        new Set([...selectedPackages.map((pkg) => pkg.id), createdPkg.id]),
+      );
       await subscribeStudentPackage(
         {
           studentId,
           packageType,
           parentPackageId,
-          packageIds: [createdPkg.id],
+          packageIds: combinedPackageIds,
           cityId,
           address,
           ...(teachersPayload.length > 0 ? { teachers: teachersPayload } : {}),
         },
         (paymentUrl) => {
+          setSelectedPackages([]);
           if (onBookingSuccess) {
             onBookingSuccess(paymentUrl);
           }
@@ -202,12 +218,7 @@ export default function StudentPackageSubscription({
       return;
     }
 
-    setSelectedPackages((prev) => {
-      if (prev.some((item) => String(item.id) === String(createdPkg.id))) {
-        return prev;
-      }
-      return [...prev, createdPkg];
-    });
+    addCreatedToSelection();
 
     if (
       selectedSubject?.value &&

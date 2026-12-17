@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { CircularProgress } from "@/components/ui/progress";
+import { Switch } from "@/components/ui/switch";
 
 function deriveStageId(gradeId) {
   const id = Number(gradeId);
@@ -57,7 +58,7 @@ export default function QuickAddPackageModal({
   const [type, setType] = useState("single");
   const [limitedUsers, setLimitedUsers] = useState("10");
   const [gender, setGender] = useState("male");
-  const [numberOfSessions, setNumberOfSessions] = useState("4");
+  const [numberOfSessions, setNumberOfSessions] = useState("");
   const [weekDay, setWeekDay] = useState("saturday");
   const [fromTime, setFromTime] = useState("");
   const [toTime, setToTime] = useState("");
@@ -67,6 +68,7 @@ export default function QuickAddPackageModal({
   const [description, setDescription] = useState("");
   const [specialty, setSpecialty] = useState("Scientific");
   const [email, setEmail] = useState("");
+  const [isActive, setIsActive] = useState(true);
   const [formError, setFormError] = useState("");
 
   const typeOptions = useMemo(
@@ -127,7 +129,7 @@ export default function QuickAddPackageModal({
     setType(defaultLessonType || "single");
     setLimitedUsers("10");
     setGender("male");
-    setNumberOfSessions("4");
+    setNumberOfSessions("");
     setWeekDay(
       defaultWeekDay && defaultWeekDay !== "all" ? defaultWeekDay : "saturday",
     );
@@ -139,6 +141,7 @@ export default function QuickAddPackageModal({
     setDescription("");
     setSpecialty(studentSpecialty || "Scientific");
     setEmail(studentEmail || "");
+    setIsActive(true);
     setFormError("");
   }, [isOpen]);
 
@@ -242,7 +245,7 @@ export default function QuickAddPackageModal({
       number_of_sessions: numberOfSessions,
       specialty,
       email,
-      is_active: true,
+      is_active: isActive,
       ...(type === "multiple"
         ? { limited_users: limitedUsers, gender }
         : {}),
@@ -274,6 +277,7 @@ export default function QuickAddPackageModal({
         <form
           onSubmit={(e) => {
             e.preventDefault();
+            e.stopPropagation();
             submitPackage(false);
           }}
           className="space-y-4 py-2"
@@ -540,6 +544,24 @@ export default function QuickAddPackageModal({
                   "Packages.StoreOnlinePackages.placeholders.descEn",
                 )}
               />
+            </div>
+
+            {/* Status Switch */}
+            <div className="space-y-1.5 md:col-span-2">
+              <Label>{t("Packages.StoreOnlinePackages.status")}</Label>
+              <div className="flex items-center gap-3 pt-1">
+                <Switch
+                  checked={isActive}
+                  onCheckedChange={setIsActive}
+                  color="success"
+                  size="md"
+                />
+                <span className="text-sm font-medium">
+                  {isActive
+                    ? t("Packages.StoreOnlinePackages.active")
+                    : t("Packages.StoreOnlinePackages.inactive")}
+                </span>
+              </div>
             </div>
           </div>
 
