@@ -530,13 +530,14 @@ export const useStudentsHook = () => {
   }
 
   // Fetch Online Teachers
-  async function getOnlineTeachers(searchQuery = "", userId = null) {
+  async function getOnlineTeachers(searchQuery = "", userId = null, gradeId = null) {
     setLoadingOnlineTeachers(true);
     try {
       const userQuery = userId ? `&user_id=${userId}` : "";
+      const gradeQuery = gradeId ? `&grade_id=${gradeId}` : "";
 
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-teachers?search=${searchQuery}${userQuery}&has_availabilities=false&per_page=100`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-teachers?search=${searchQuery}${userQuery}${gradeQuery}&has_availabilities=false&per_page=100`,
         {
           next: { revalidate: 0 },
           headers: {
@@ -725,17 +726,23 @@ export const useStudentsHook = () => {
   const [studentAvailablePackages, setStudentAvailablePackages] = useState([]);
   const [loadingStudentPackages, setLoadingStudentPackages] = useState(false);
   const [subscribingPackage, setSubscribingPackage] = useState(false);
+  const [creatingQuickPackage, setCreatingQuickPackage] = useState(false);
 
   // 1. Get Available Subjects for Student
-  async function getStudentAvailableSubjects(studentId, packageType = "") {
+  async function getStudentAvailableSubjects(
+    studentId,
+    packageType = "",
+    gradeId = null,
+  ) {
     if (!studentId) return;
     setLoadingStudentSubjects(true);
     try {
-      const packageTypeParam = packageType
-        ? `?package_type=${packageType}`
-        : "";
+      const params = new URLSearchParams();
+      if (packageType) params.append("package_type", packageType);
+      if (gradeId) params.append("grade_id", gradeId);
+      const queryStr = params.toString() ? `?${params.toString()}` : "";
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/users/${studentId}/available-subjects${packageTypeParam}`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/users/${studentId}/available-subjects${queryStr}`,
         {
           next: { revalidate: 0 },
           headers: {
@@ -774,6 +781,7 @@ export const useStudentsHook = () => {
     type,
     weekDay = "",
     packageType = "",
+    gradeId = null,
   }) {
     if (!studentId || !courseId || !type) {
       setStudentAvailablePackages([]);
@@ -787,6 +795,7 @@ export const useStudentsHook = () => {
       params.append("type", type);
       if (weekDay && weekDay !== "all") params.append("week_day", weekDay);
       if (packageType) params.append("package_type", packageType);
+      if (gradeId) params.append("grade_id", gradeId);
 
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-packages?${params.toString()}`,
@@ -890,6 +899,65 @@ export const useStudentsHook = () => {
     }
   }
 
+  // 4. Create Quick Online Package in-place without redirecting
+  async function createQuickOnlinePackage(values) {
+    const formData = new FormData();
+    formData.append("type", values.type);
+    formData.append("name", values.name || values.description || "");
+    formData.append("price", values.price);
+    formData.append("price_after_discount", values.price_after_discount);
+    formData.append("description", values.description || values.name || "");
+    formData.append("grade_id", values.grade_id);
+    formData.append("stage_id", values.stage_id);
+    formData.append("term_id", values.term_id);
+    formData.append("course_id", values.course_id);
+    formData.append("from_time", values.from_time);
+    formData.append("to_time", values.to_time);
+    formData.append("week_day", values.week_day);
+    formData.append("number_of_sessions", values.number_of_sessions);
+    formData.append("specialty", values.specialty ?? "Scientific");
+    formData.append("email", values.email);
+    formData.append("is_active", values.is_active === false ? 0 : 1);
+    if (values.type === "multiple") {
+      formData.append("limited_users", values.limited_users);
+      formData.append("gender", values.gender);
+    }
+
+    setCreatingQuickPackage(true);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-packages`,
+        {
+          method: "POST",
+          headers: {
+            "Accept-Language": locale,
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+          },
+          body: formData,
+        },
+      );
+      const data = await res.json();
+      if (!res.ok || data?.success === false || data?.status === 422) {
+        const errMsg =
+          data?.message ||
+          (data?.errors && Object.values(data.errors).flat().join(" ")) ||
+          "Failed to create online package";
+        toast.error(errMsg);
+        return { success: false, message: errMsg };
+      }
+
+      if (data?.message) toast.success(data.message);
+      return { success: true, package: data?.data || data };
+    } catch (error) {
+      console.error("Error creating quick online package:", error);
+      toast.error(error?.message || "Failed to create online package");
+      return { success: false, message: error?.message };
+    } finally {
+      setCreatingQuickPackage(false);
+    }
+  }
+
   return {
     pagination,
     data,
@@ -937,5 +1005,7 @@ export const useStudentsHook = () => {
     getAvailableStudentPackages,
     subscribingPackage,
     subscribeStudentPackage,
+    creatingQuickPackage,
+    createQuickOnlinePackage,
   };
 };

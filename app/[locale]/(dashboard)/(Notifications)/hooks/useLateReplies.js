@@ -144,13 +144,22 @@ export const useLateRepliesHook = () => {
         return false;
       }
 
+      const sanitizeId = (val) =>
+        val !== null &&
+        val !== undefined &&
+        val !== "" &&
+        String(val) !== "null" &&
+        String(val) !== "undefined"
+          ? String(val)
+          : null;
+
       const tokenData = response?.data || {};
       const tempToken = tokenData.temp_token;
-      const lessonId = tokenData.lesson_id || comment.lesson_id;
-      const teacherId = tokenData.teacher_id || comment.teacher_id;
-      const courseId = tokenData.course_id || comment.course_id;
+      const lessonId = sanitizeId(tokenData.lesson_id ?? comment.lesson_id);
+      const teacherId = sanitizeId(tokenData.teacher_id ?? comment.teacher_id);
+      const courseId = sanitizeId(tokenData.course_id ?? comment.course_id);
 
-      if (!tempToken) {
+      if (!tempToken || !lessonId) {
         toast.error("Failed to retrieve temporary token");
         return false;
       }
@@ -161,7 +170,15 @@ export const useLateRepliesHook = () => {
         .trim()
         .replace(/\/+$/, "");
 
-      const targetUrl = `${baseUrl}/${locale || "ar"}/lessons/${lessonId}/${teacherId}?course=${courseId}&temp_token=${tempToken}`;
+      const lessonPath = teacherId
+        ? `/${locale || "ar"}/lessons/${lessonId}/${teacherId}`
+        : `/${locale || "ar"}/lessons/${lessonId}`;
+
+      const query = new URLSearchParams();
+      if (courseId) query.set("course", courseId);
+      query.set("temp_token", tempToken);
+
+      const targetUrl = `${baseUrl}${lessonPath}?${query.toString()}`;
       window.open(targetUrl, "_blank", "noopener,noreferrer");
       return true;
     } catch (error) {
