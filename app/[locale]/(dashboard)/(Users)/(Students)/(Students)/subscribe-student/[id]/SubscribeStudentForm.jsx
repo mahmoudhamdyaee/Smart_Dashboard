@@ -123,9 +123,9 @@ export default function SubscribeStudentForm() {
   // 4. Fetch online teachers & online grades ONLY on-demand when subscriptionType is 3 (Online)
   useEffect(() => {
     if (subscriptionType === 3 && id) {
-      getOnlineTeachers(debouncedTeacherSearch, id);
+      getOnlineTeachers(debouncedTeacherSearch, id, selectedOnlineGradeId);
     }
-  }, [subscriptionType, debouncedTeacherSearch, id]);
+  }, [subscriptionType, debouncedTeacherSearch, id, selectedOnlineGradeId]);
 
   useEffect(() => {
     if (subscriptionType === 3 && (!onlineGradesOptions || onlineGradesOptions.length === 0)) {
@@ -833,6 +833,9 @@ export default function SubscribeStudentForm() {
                   address={watch("address")}
                   packageTeachers={packageTeachers}
                   packageCourses={packageCourses}
+                  studentEmail={currentData?.email}
+                  studentGradeId={currentData?.grade_id}
+                  studentSpecialty={currentData?.specialty}
                   onBookingSuccess={(paymentUrl) => {
                     if (paymentUrl) {
                       setPaymentInvoiceUrl(paymentUrl);
@@ -940,7 +943,9 @@ export default function SubscribeStudentForm() {
                   }
                   onChange={(option) => {
                     setSelectedOnlineGradeId(option ? option.value : null);
+                    setSelectedOnlineTeacher(null);
                     setSelectedOnlineCourse(null);
+                    setSelectedSlot(null);
                   }}
                 />
               </div>
