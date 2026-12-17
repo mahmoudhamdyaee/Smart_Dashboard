@@ -90,6 +90,20 @@ export default function SubscribeStudentForm() {
   const [teacherSearch, setTeacherSearch] = useState("");
   const debouncedTeacherSearch = useDebounce(teacherSearch, 500);
 
+  const getSlotDisableReason = (slotOption) => {
+    if (!slotOption || !selectedDate) return null;
+    const isAlreadyAdded = selectedOnlineSessions.some(
+      (session) =>
+        String(session.teacher_id) === String(selectedOnlineTeacher?.value) &&
+        session.date === selectedDate &&
+        session.start_time === slotOption.start_time &&
+        Number(session.hours) === Number(slotOption.hours),
+    );
+    if (isAlreadyAdded) return "alreadyAdded";
+    if (isSlotOverlappingWithSelected(slotOption)) return "overlaps";
+    return null;
+  };
+
   const isSlotOverlappingWithSelected = (slotOption) => {
     if (!slotOption || !selectedDate) return false;
     return selectedOnlineSessions.some((session) =>
@@ -105,6 +119,10 @@ export default function SubscribeStudentForm() {
   };
 
   const handleAddOnlineSession = () => {
+    if (!selectedOnlineGradeId) {
+      toast.error(t("Students.subscribe.selectGradeFirst"));
+      return;
+    }
     if (!selectedOnlineTeacher) {
       toast.error(t("Students.subscribe.selectTeacherError"));
       return;
@@ -122,7 +140,12 @@ export default function SubscribeStudentForm() {
       return;
     }
 
-    if (isSlotOverlappingWithSelected(selectedSlot)) {
+    const disableReason = getSlotDisableReason(selectedSlot);
+    if (disableReason === "alreadyAdded") {
+      toast.error(t("Students.subscribe.slotAlreadyAdded"));
+      return;
+    }
+    if (disableReason === "overlaps") {
       toast.error(t("Students.subscribe.slotOverlapsSelected"));
       return;
     }
@@ -697,13 +720,6 @@ export default function SubscribeStudentForm() {
                     type="button"
                     variant="outline"
                     onClick={handleAddOnlineSession}
-                    disabled={
-                      !selectedOnlineGradeId ||
-                      !selectedOnlineTeacher ||
-                      !selectedOnlineCourse ||
-                      !selectedDate ||
-                      !selectedSlot
-                    }
                     className="gap-2 border-primary text-primary hover:bg-primary hover:text-white"
                   >
                     <Icon icon="lucide:plus-circle" className="w-4 h-4" />
@@ -1459,9 +1475,10 @@ export default function SubscribeStudentForm() {
                           if (!isTwoHours) {
                             // Single hour slot
                             const option = slotOptions[0];
+                            const disableReason = getSlotDisableReason(option);
+
                             const isSelected = selectedSlot?.id === option.id;
-                            const isOverlapping =
-                              isSlotOverlappingWithSelected(option);
+                            const isOverlapping = disableReason !== null;
 
                             return (
                               <div
@@ -1505,7 +1522,7 @@ export default function SubscribeStudentForm() {
                                         {rawSlot.start_time} -{" "}
                                         {rawSlot.end_time}
                                       </span>
-                                      {isOverlapping && (
+                                      {disableReason === "overlaps" && (
                                         <span className="text-[11px] text-amber-600 dark:text-amber-400 block">
                                           {t(
                                             "Students.subscribe.slotOverlapsSelected",
@@ -1542,18 +1559,22 @@ export default function SubscribeStudentForm() {
                           const h2Option = slotOptions.find((opt) =>
                             opt.id.endsWith("-h2"),
                           );
+                          const fullDisableReason = fullOption
+                            ? getSlotDisableReason(fullOption)
+                            : null;
+                          const h1DisableReason = h1Option
+                            ? getSlotDisableReason(h1Option)
+                            : null;
+                          const h2DisableReason = h2Option
+                            ? getSlotDisableReason(h2Option)
+                            : null;
+
                           const isAnySelected = slotOptions.some(
                             (opt) => selectedSlot?.id === opt.id,
                           );
-                          const isFullOverlapping = fullOption
-                            ? isSlotOverlappingWithSelected(fullOption)
-                            : false;
-                          const isH1Overlapping = h1Option
-                            ? isSlotOverlappingWithSelected(h1Option)
-                            : false;
-                          const isH2Overlapping = h2Option
-                            ? isSlotOverlappingWithSelected(h2Option)
-                            : false;
+                          const isFullOverlapping = fullDisableReason !== null;
+                          const isH1Overlapping = h1DisableReason !== null;
+                          const isH2Overlapping = h2DisableReason !== null;
 
                           return (
                             <div
@@ -1607,7 +1628,7 @@ export default function SubscribeStudentForm() {
                                     >
                                       {rawSlot.start_time} - {rawSlot.end_time}
                                     </span>
-                                    {isFullOverlapping && (
+                                    {fullDisableReason === "overlaps" && (
                                       <span className="text-[10px] text-amber-600 dark:text-amber-400">
                                         {t(
                                           "Students.subscribe.slotOverlapsSelected",
@@ -1642,7 +1663,7 @@ export default function SubscribeStudentForm() {
                                     >
                                       {h1Option.label?.split("(")[0]?.trim()}
                                     </span>
-                                    {isH1Overlapping && (
+                                    {h1DisableReason === "overlaps" && (
                                       <span className="text-[10px] text-amber-600 dark:text-amber-400">
                                         {t(
                                           "Students.subscribe.slotOverlapsSelected",
@@ -1677,7 +1698,7 @@ export default function SubscribeStudentForm() {
                                     >
                                       {h2Option.label?.split("(")[0]?.trim()}
                                     </span>
-                                    {isH2Overlapping && (
+                                    {h2DisableReason === "overlaps" && (
                                       <span className="text-[10px] text-amber-600 dark:text-amber-400">
                                         {t(
                                           "Students.subscribe.slotOverlapsSelected",
@@ -1703,13 +1724,6 @@ export default function SubscribeStudentForm() {
                     type="button"
                     variant="outline"
                     onClick={handleAddOnlineSession}
-                    disabled={
-                      !selectedOnlineGradeId ||
-                      !selectedOnlineTeacher ||
-                      !selectedOnlineCourse ||
-                      !selectedDate ||
-                      !selectedSlot
-                    }
                     className="gap-2 border-primary text-primary hover:bg-primary hover:text-white"
                   >
                     <Icon icon="lucide:plus-circle" className="w-4 h-4" />
