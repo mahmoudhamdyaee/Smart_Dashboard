@@ -12,6 +12,7 @@ import { useAdminsHook } from "../../hooks/useAdminsHook";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Select from "react-select";
+import { Eye, EyeOff } from "lucide-react";
 import Can from "@/components/auth/Can";
 import { permissions } from "@/src/permissions/permissions";
 
@@ -65,6 +66,7 @@ export default function EditAdminForm() {
     useAdminsHook();
 
   const [imagePreview, setImagePreview] = useState(null);
+  const [showPassword, setShowPassword] = useState(false);
 
   const img = watch("image");
 
@@ -98,6 +100,7 @@ export default function EditAdminForm() {
       name: currentData?.name,
       email: currentData?.email,
       phone: currentData?.phone,
+      password: currentData?.password || "",
       roles: currentData?.roles?.map((role) => {
         const roleLabel = isAr
           ? role.translate_display_name_ar || role.display_name_ar || role.display_name || role.name
@@ -184,6 +187,49 @@ export default function EditAdminForm() {
           {errors["phone"]?.type === "minLength" && (
             <Label htmlFor="phone" className="text-red-600 mt-2">
               {t("Admins.StoreAdmins.formErrors.phoneMinL")}
+            </Label>
+          )}
+        </div>
+
+        {/* Password */}
+        <div className="col-span-2 flex flex-col gap-2">
+          <Label
+            htmlFor="password"
+            className={`${errors["password"] && "text-red-600"}`}
+          >
+            {t("Admins.StoreAdmins.password")}
+          </Label>
+          <div className="relative">
+            <Input
+              type={showPassword ? "text" : "password"}
+              placeholder={t("Admins.StoreAdmins.placeholders.password")}
+              id="password"
+              autoComplete="new-password"
+              className="ltr:pr-10 rtl:pl-10"
+              {...register("password", {
+                validate: (value) => {
+                  const trimmed = value?.trim() || "";
+                  if (!trimmed) return true;
+                  return trimmed.length >= 4 || t("formErrors.passwordLength");
+                },
+              })}
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              className="absolute inset-y-0 ltr:right-3 rtl:left-3 flex items-center text-default-500 hover:text-default-700"
+              aria-label={showPassword ? "Hide password" : "Show password"}
+            >
+              {showPassword ? (
+                <EyeOff className="h-4 w-4" />
+              ) : (
+                <Eye className="h-4 w-4" />
+              )}
+            </button>
+          </div>
+          {errors["password"] && (
+            <Label htmlFor="password" className="text-red-600 mt-2">
+              {errors["password"].message}
             </Label>
           )}
         </div>

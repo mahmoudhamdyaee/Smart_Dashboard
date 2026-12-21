@@ -35,7 +35,7 @@ import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 
 export default function AdminsTable() {
   const { data, deleteData, getData, loading, deletingId } = useAdminsHook();
-  const { canAny } = useCan();
+  const { can, canAny } = useCan();
   const t = useTranslations();
   const locale = t("locale");
   const router = useRouter();
@@ -58,6 +58,10 @@ export default function AdminsTable() {
     {
       key: "Phone",
       label: t("Admins.table.phone"),
+    },
+    can(permissions.admins.viewPassword) && {
+      key: "Password",
+      label: t("Admins.StoreAdmins.password"),
     },
     canAny([permissions.admins.update, permissions.admins.delete]) && {
       key: "action",
@@ -132,6 +136,11 @@ export default function AdminsTable() {
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.phone || "-"}
                   </TableCell>
+                  <Can permission={permissions.admins.viewPassword}>
+                    <TableCell className="font-medium text-card-foreground/80">
+                      {item.password || "-"}
+                    </TableCell>
+                  </Can>
                   <Can
                     any={[permissions.admins.update, permissions.admins.delete]}
                   >

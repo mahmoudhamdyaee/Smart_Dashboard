@@ -34,6 +34,11 @@
       "id": "student.whatsapp",
       "name_en": "Message via WhatsApp",
       "name_ar": "مراسلة عبر واتساب"
+    },
+    {
+      "id": "student.view_financials",
+      "name_en": "View Sales & Payment Totals",
+      "name_ar": "عرض إجمالي المبيعات والمدفوعات"
     }
   ],
   "Subscription Management": [
@@ -786,6 +791,11 @@
       "id": "admin.delete",
       "name_en": "Delete",
       "name_ar": "حذف"
+    },
+    {
+      "id": "admin.view_password",
+      "name_en": "View Admin Passwords",
+      "name_ar": "عرض كلمات مرور المديرين"
     }
   ],
   "Roles & RBAC Governance": [

@@ -7,6 +7,7 @@ export const permissions = {
     export: "student.export",
     subscribe: "student.subscribe",
     whatsapp: "student.whatsapp",
+    viewFinancials: "student.view_financials",
   },
   subscriptions: {
     view: "subscription.view",
@@ -256,6 +257,7 @@ export const permissions = {
     create: "admin.create",
     update: "admin.update",
     delete: "admin.delete",
+    viewPassword: "admin.view_password",
   },
   roles: {
     view: "role.view",
