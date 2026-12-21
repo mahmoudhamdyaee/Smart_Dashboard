@@ -41,7 +41,7 @@ import Can, { useCan } from "@/components/auth/Can";
 import { permissions } from "@/src/permissions/permissions";
 
 export default function AllUsersTable({ allUsersHook }) {
-  const { canAny } = useCan();
+  const { can, canAny } = useCan();
   const {
     data,
     loading,
@@ -90,7 +90,10 @@ export default function AllUsersTable({ allUsersHook }) {
     { key: "BranchSubscription", label: "كورسات الحضوري" },
     { key: "homePackage", label: "كورسات المنزلية" },
     { key: "BookSubscription", label: t("Users.table.notes") },
-    { key: "totalPaid", label: t("Users.table.totalPaid") },
+    can(permissions.students.viewFinancials) && {
+      key: "totalPaid",
+      label: t("Users.table.totalPaid"),
+    },
     canAny([
       permissions.students.update,
       permissions.students.subscribe,
@@ -384,9 +387,11 @@ export default function AllUsersTable({ allUsersHook }) {
                       </span>
                     </div>
                   </TableCell>
+                  <Can permission={permissions.students.viewFinancials}>
                     <TableCell className="font-medium text-card-foreground/80">
-                    {item.total_paid}
-                  </TableCell>
+                      {item.total_paid}
+                    </TableCell>
+                  </Can>
                   <Can
                     any={[
                       permissions.students.update,

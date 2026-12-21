@@ -199,8 +199,9 @@ export const useAdminsHook = () => {
     formData.append("email", values["email"] ?? "");
     formData.append("phone", values["phone"] ?? "");
 
-    if (values["password"]) {
-      formData.append("password", values["password"]);
+    const password = values["password"]?.trim();
+    if (password) {
+      formData.append("password", password);
     }
 
     values.roles?.forEach((role) => {
@@ -226,11 +227,15 @@ export const useAdminsHook = () => {
           next: { revalidate: 0 },
         },
       );
+      const data = await res.json().catch(() => null);
       if (!res.ok) {
-        toast.error(t("Admins.toast.error"), {
-          position: "top-right",
-          autoClose: 3000,
-        });
+        toast.error(
+          data?.errors?.password?.[0] || data?.message || t("Admins.toast.error"),
+          {
+            position: "top-right",
+            autoClose: 3000,
+          },
+        );
       } else {
         toast.success(t("Admins.toast.update"), {
           position: "top-right",
@@ -239,7 +244,6 @@ export const useAdminsHook = () => {
         router.push("../show-admins");
       }
 
-      const data = await res.json();
       return data;
     } catch (error) {
       toast.error(error.message || t("Admins.toast.error"), {

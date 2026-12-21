@@ -95,7 +95,8 @@ export default function AllusersTypeTable({ type }) {
         ...(type === "recorded" && can(permissions.subscriptions.view)
           ? [{ key: "subscriptions", label: t("Users.table.recordedCourse") }]
           : []),
-        ...(type === "recorded" || type === "online"
+        ...((type === "recorded" || type === "online") &&
+        can(permissions.students.viewFinancials)
           ? [{ key: "total_paid", label: t("Users.table.totalPaid") }]
           : []),
 
@@ -134,16 +135,18 @@ export default function AllusersTypeTable({ type }) {
                 ? t("Users.allUsers.homeeUsersTitle")
                 : t("Users.allUsers.recordedUsersTitle")}
         </div>
-        <div className="flex  items-center gap-4 flex-wrap">
-          {/* Show total users */}
-          <div className="text-2xl font-medium text-default-800 py-8">
-            {t("Users.total")}: {pagination?.total}
+        <Can permission={permissions.students.viewFinancials}>
+          <div className="flex  items-center gap-4 flex-wrap">
+            {/* Show total users */}
+            <div className="text-2xl font-medium text-default-800 py-8">
+              {t("Users.total")}: {pagination?.total}
+            </div>
+            {/* Show total paid */}
+            <div className="text-2xl font-medium text-default-800 py-8">
+              {t("Users.totalPaid")}: {totalPaid}
+            </div>
           </div>
-          {/* Show total paid */}
-          <div className="text-2xl font-medium text-default-800 py-8">
-            {t("Users.totalPaid")}: {totalPaid}
-          </div>
-        </div>
+        </Can>
       </div>
       <div className="mb-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-4">
         <Popover>
@@ -267,9 +270,10 @@ export default function AllusersTypeTable({ type }) {
                         />
                       </TableCell>
                     )}
-                  {(type === "recorded" || type === "online") && (
-                    <TableCell>{item.total_paid}</TableCell>
-                  )}
+                  {(type === "recorded" || type === "online") &&
+                    can(permissions.students.viewFinancials) && (
+                      <TableCell>{item.total_paid}</TableCell>
+                    )}
                   <Can
                     any={[
                       permissions.students.update,

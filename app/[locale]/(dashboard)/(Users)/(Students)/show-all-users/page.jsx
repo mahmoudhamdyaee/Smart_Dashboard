@@ -30,16 +30,18 @@ export default function ShowAllUsers() {
           <Can permission={permissions.students.delete}>
             <DeleteAllStudentsButton allUsersHook={allUsersHook} />
           </Can>
-          <div className="flex items-center gap-4 flex-wrap">
-            {/* Show total users */}
-            <div className="text-xl font-medium text-default-800 border-s ps-4 border-default-300">
-              {t("Users.total")}: {allUsersHook.pagination?.total}
+          <Can permission={permissions.students.viewFinancials}>
+            <div className="flex items-center gap-4 flex-wrap">
+              {/* Show total users */}
+              <div className="text-xl font-medium text-default-800 border-s ps-4 border-default-300">
+                {t("Users.total")}: {allUsersHook.pagination?.total}
+              </div>
+              {/* Show total paid */}
+              <div className="text-xl font-medium text-default-800 border-s ps-4 border-default-300">
+                {t("Users.totalPaid")}: {allUsersHook.totalPaid}
+              </div>
             </div>
-            {/* Show total paid */}
-            <div className="text-xl font-medium text-default-800 border-s ps-4 border-default-300">
-              {t("Users.totalPaid")}: {allUsersHook.totalPaid}
-            </div>
-          </div>
+          </Can>
         </div>
       </div>
       <AllUsersTable allUsersHook={allUsersHook} />
