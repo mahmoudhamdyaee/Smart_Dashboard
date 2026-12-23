@@ -23,7 +23,7 @@ import { useDebounce } from "@/hooks/useDebounce";
 import PaymentModal from "./PaymentModal";
 import AddTeacherAvailabilityModal from "./components/AddTeacherAvailabilityModal";
 import StudentPackageSubscription from "./components/StudentPackageSubscription";
-import Can from "@/components/auth/Can";
+import Can, { useCan } from "@/components/auth/Can";
 import { permissions } from "@/src/permissions/permissions";
 
 export default function SubscribeStudentForm() {
@@ -38,6 +38,7 @@ export default function SubscribeStudentForm() {
   } = useForm();
   const t = useTranslations();
   const { id } = useParams();
+  const { can } = useCan();
   const studentsHook = useStudentsHook();
   const {
     activateData,
@@ -430,10 +431,14 @@ export default function SubscribeStudentForm() {
     { value: "per_month", label: t("Students.options.perMonth") },
   ];
 
+  const canBookOnlineLesson = can(permissions.bookings.bookLesson);
+
   const subscriptionOptions = [
     { value: 1, label: t("Students.options.course") },
     { value: 2, label: t("Students.options.package") },
-    { value: 3, label: t("Students.options.online") },
+    ...(canBookOnlineLesson
+      ? [{ value: 3, label: t("Students.options.online") }]
+      : []),
   ];
 
   const isInteractivePackage =
@@ -2007,7 +2012,13 @@ export default function SubscribeStudentForm() {
           {/* Submit (only for course, non-interactive package, and online teacher bookings) */}
           {!isInteractivePackage && (
             <div className="col-span-2">
-              <Can permission={permissions.students.subscribe}>
+              <Can
+                permission={
+                  subscriptionType === 3
+                    ? permissions.bookings.bookLesson
+                    : permissions.students.subscribe
+                }
+              >
                 <Button type="submit" className="min-w-[115px] dark:text-white">
                   {loading ? (
                     <div>

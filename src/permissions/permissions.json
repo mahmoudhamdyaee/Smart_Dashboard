@@ -558,6 +558,11 @@
       "name_ar": "عرض"
     },
     {
+      "id": "booking.book_lesson",
+      "name_en": "Book Lesson",
+      "name_ar": "حجز حصة"
+    },
+    {
       "id": "booking.update_time",
       "name_en": "Update Time",
       "name_ar": "تعديل الوقت"
