@@ -37,12 +37,8 @@ function formatDateTime(value, locale) {
 
   try {
     return new Intl.DateTimeFormat(locale === "ar" ? "ar-EG" : "en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
       hour: "2-digit",
       minute: "2-digit",
-      second: "2-digit",
     }).format(date);
   } catch {
     return String(value);
@@ -188,7 +184,9 @@ export default function SessionAttendanceButton({
   const [expandedKeys, setExpandedKeys] = useState(() => new Set());
 
   const { rows, summary } = useMemo(() => {
-    const list = Array.isArray(attendance) ? attendance : [];
+    const list = (Array.isArray(attendance) ? attendance : []).filter(
+      (p) => !String(p?.identity || p?.name || "").startsWith("EG_")
+    );
     let teachers = 0;
     let students = 0;
     let admins = 0;
