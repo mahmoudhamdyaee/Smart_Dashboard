@@ -39,6 +39,7 @@ import UpdateStudentDialog from "./UpdateStudentDialog";
 import ChangeScheduleDialog from "./ChangeScheduleDialog";
 import { useLiveClassToken } from "@/app/[locale]/(dashboard)/(Content)/(OnlinePackage)/hooks/useLiveClassToken";
 import LiveClassActions from "@/components/live-class/LiveClassActions";
+import SessionAttendanceButton from "@/components/live-class/SessionAttendanceButton";
 import { Switch } from "@/components/ui/switch";
 import Can, { useCan } from "@/components/auth/Can";
 import { permissions } from "@/src/permissions/permissions";
@@ -143,6 +144,10 @@ export default function ReservationsTable({ reservationsHook }) {
     {
       key: "hours",
       label: t("Reservations.table.hours"),
+    },
+    {
+      key: "attendance",
+      label: t("attendance.column"),
     },
     // {
     //   key: "platform_profit",
@@ -370,6 +375,14 @@ export default function ReservationsTable({ reservationsHook }) {
                 </TableCell>
                 <TableCell className="font-medium text-card-foreground/80">
                   {item.hours}
+                </TableCell>
+                <TableCell className="font-medium text-card-foreground/80">
+                  <SessionAttendanceButton
+                    attendance={item.attendance}
+                    sessionTitle={[item.course, item.date, item.time]
+                      .filter(Boolean)
+                      .join(" • ")}
+                  />
                 </TableCell>
                 {/* <TableCell className="font-medium text-card-foreground/80">
                   {item.platform_profit ?? 0}

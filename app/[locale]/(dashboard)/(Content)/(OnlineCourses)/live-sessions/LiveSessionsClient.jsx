@@ -23,9 +23,11 @@ import LiveNowSection from "./components/LiveNowSection";
 import LiveSessionsFilters from "./components/LiveSessionsFilters";
 import WhatsAppActionButtons from "./components/WhatsAppActionButtons";
 import SessionJoinActionButtons from "./components/SessionJoinActionButtons";
+import SessionAttendanceButton from "@/components/live-class/SessionAttendanceButton";
 
 export default function LiveSessionsClient() {
   const t = useTranslations("LiveSessions");
+  const tAttendance = useTranslations("attendance");
   const {
     filters,
     updateFilter,
@@ -157,6 +159,7 @@ export default function LiveSessionsClient() {
                 <TableHead>{t("table.teacher")}</TableHead>
                 <TableHead>{t("table.students")}</TableHead>
                 <TableHead>{t("table.dateTime")}</TableHead>
+                <TableHead>{tAttendance("column")}</TableHead>
                 {/* <TableHead>{t("table.status")}</TableHead> */}
                 <TableHead>{t("table.whatsapp")}</TableHead>
                 <TableHead>{t("table.joinLinks")}</TableHead>
@@ -165,7 +168,7 @@ export default function LiveSessionsClient() {
             <TableBody>
               {loading ? (
                 <TableRow>
-                  <TableCell colSpan={7} className="text-center">
+                  <TableCell colSpan={8} className="text-center">
                     <div className="flex justify-center items-center h-[260px]">
                       <CircularProgress
                         value="50"
@@ -178,7 +181,7 @@ export default function LiveSessionsClient() {
                   </TableCell>
                 </TableRow>
               ) : sessions.length === 0 ? (
-                <TableEmptyRow colSpan={7} text={t("table.noData")} />
+                <TableEmptyRow colSpan={8} text={t("table.noData")} />
               ) : (
                 sessions.map((row) => (
                   <TableRow
@@ -294,6 +297,19 @@ export default function LiveSessionsClient() {
                         {row.start_time_formatted} - {row.end_time_formatted}
                         {row.hours ? ` (${row.hours} ${t("table.hours")})` : ""}
                       </div>
+                    </TableCell>
+
+                    {/* Attendance */}
+                    <TableCell>
+                      <SessionAttendanceButton
+                        attendance={row.attendance}
+                        sessionTitle={[
+                          row.subject_name || row.package_name,
+                          row.date_formatted || row.date_value,
+                        ]
+                          .filter(Boolean)
+                          .join(" • ")}
+                      />
                     </TableCell>
 
                     {/* Status & Payment */}

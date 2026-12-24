@@ -18,6 +18,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import TableEmptyRow from "@/components/TableEmptyRow";
+import SessionAttendanceButton from "@/components/live-class/SessionAttendanceButton";
 import PackageSessionsModal from "./PackageSessionsModal";
 
 export default function TeacherBookingsTable({
@@ -293,12 +294,13 @@ export default function TeacherBookingsTable({
                 <TableHead>{t("settlements.table.grade")}</TableHead>
                 <TableHead>{t("settlements.table.course")}</TableHead>
                 <TableHead>{t("settlements.table.salary")}</TableHead>
+                <TableHead>{t("attendance.column")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {loading ? (
                 <TableRow>
-                  <TableCell colSpan={8} className="text-center h-[200px]">
+                  <TableCell colSpan={9} className="text-center h-[200px]">
                     <CircularProgress
                       loading
                       size="xs"
@@ -308,7 +310,7 @@ export default function TeacherBookingsTable({
                 </TableRow>
               ) : singleBookings.length === 0 ? (
                 <TableEmptyRow
-                  colSpan={8}
+                  colSpan={9}
                   text={t("settlements.noBookings")}
                   className="h-[150px] py-0"
                 />
@@ -342,6 +344,17 @@ export default function TeacherBookingsTable({
                             {item.paid_amount_kwd} {t("settlements.currencyKwd")}
                           </span>
                         )}
+                    </TableCell>
+                    <TableCell>
+                      <SessionAttendanceButton
+                        attendance={item.attendance}
+                        sessionTitle={[
+                          item.course_name || item.course || item.subject,
+                          item.date,
+                        ]
+                          .filter(Boolean)
+                          .join(" • ")}
+                      />
                     </TableCell>
                   </TableRow>
                 ))
@@ -543,12 +556,13 @@ export default function TeacherBookingsTable({
                 <TableHead>{t("settlements.table.type")}</TableHead>
                 <TableHead>{t("settlements.table.userName")}</TableHead>
                 <TableHead>{t("settlements.table.salary")}</TableHead>
+                <TableHead>{t("attendance.column")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {loading ? (
                 <TableRow>
-                  <TableCell colSpan={8} className="text-center h-[200px]">
+                  <TableCell colSpan={9} className="text-center h-[200px]">
                     <CircularProgress
                       loading
                       size="xs"
@@ -558,12 +572,20 @@ export default function TeacherBookingsTable({
                 </TableRow>
               ) : bookings?.length === 0 ? (
                 <TableEmptyRow
-                  colSpan={8}
+                  colSpan={9}
                   text={t("settlements.noData")}
                   className="h-[200px] py-0"
                 />
               ) : (
                 bookings.map((item, index) => {
+                  const hasPackageSessions =
+                    (Array.isArray(item.executed_sessions) &&
+                      item.executed_sessions.length > 0) ||
+                    (Array.isArray(item.future_sessions) &&
+                      item.future_sessions.length > 0);
+                  const isPackageRow =
+                    item.booking_type === "package" || hasPackageSessions;
+
                   return (
                     <TableRow key={item.id || index}>
                       <TableCell>{item.date || "---"}</TableCell>
@@ -578,6 +600,27 @@ export default function TeacherBookingsTable({
                       </TableCell>
                       <TableCell className="font-semibold">
                         {item.salary ?? 0} {t("settlements.currencyEgp")}
+                      </TableCell>
+                      <TableCell>
+                        {isPackageRow ? (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setActivePackageModal(item)}
+                          >
+                            {t("settlements.table.viewSessions")}
+                          </Button>
+                        ) : (
+                          <SessionAttendanceButton
+                            attendance={item.attendance}
+                            sessionTitle={[
+                              item.course_name || item.course,
+                              item.date,
+                            ]
+                              .filter(Boolean)
+                              .join(" • ")}
+                          />
+                        )}
                       </TableCell>
                     </TableRow>
                   );

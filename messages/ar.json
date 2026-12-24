@@ -5399,5 +5399,32 @@
     "sendButton": "إرسال واتساب",
     "noPhone": "لا يوجد رقم",
     "emptyState": "لا يوجد طلاب مطابقون للبحث أو الصف المحدد"
+  },
+  "attendance": {
+    "column": "الحضور",
+    "title": "حضور الحصة",
+    "noAttendance": "لا يوجد حضور",
+    "total": "الإجمالي",
+    "teachers": "المعلمون",
+    "students": "الطلاب",
+    "admins": "المشرفون",
+    "active": "متصل الآن",
+    "guest": "ضيف",
+    "stillInSession": "لا يزال داخل الحصة",
+    "showIntervals": "عرض الفترات ({count})",
+    "hideIntervals": "إخفاء الفترات",
+    "intervalNumber": "فترة #{number}",
+    "roles": {
+      "teacher": "مدرس",
+      "student": "طالب",
+      "admin": "أدمن"
+    },
+    "table": {
+      "participant": "المشارك",
+      "role": "الدور",
+      "joinTime": "وقت الدخول",
+      "leaveTime": "وقت الخروج",
+      "duration": "المدة"
+    }
   }
 }

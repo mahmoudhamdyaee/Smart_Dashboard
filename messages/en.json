@@ -5400,5 +5400,32 @@
     "sendButton": "Send WhatsApp",
     "noPhone": "No phone",
     "emptyState": "No students match the selected grade or search"
+  },
+  "attendance": {
+    "column": "Attendance",
+    "title": "Session Attendance",
+    "noAttendance": "No attendance",
+    "total": "Total",
+    "teachers": "Teachers",
+    "students": "Students",
+    "admins": "Admins",
+    "active": "Active",
+    "guest": "Guest",
+    "stillInSession": "Still in session",
+    "showIntervals": "Show intervals ({count})",
+    "hideIntervals": "Hide intervals",
+    "intervalNumber": "Interval #{number}",
+    "roles": {
+      "teacher": "Teacher",
+      "student": "Student",
+      "admin": "Admin"
+    },
+    "table": {
+      "participant": "Participant",
+      "role": "Role",
+      "joinTime": "Join time",
+      "leaveTime": "Leave time",
+      "duration": "Duration"
+    }
   }
 }
