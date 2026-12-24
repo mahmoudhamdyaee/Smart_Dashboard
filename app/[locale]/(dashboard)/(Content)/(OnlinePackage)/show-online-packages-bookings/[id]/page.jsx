@@ -30,6 +30,7 @@ import { CircularProgress } from "@/components/ui/progress";
 import UpdatingTeacher from "./UpdatingTeacher";
 import { useLiveClassToken } from "../../hooks/useLiveClassToken";
 import LiveClassActions from "@/components/live-class/LiveClassActions";
+import SessionAttendanceButton from "@/components/live-class/SessionAttendanceButton";
 import { Switch } from "@/components/ui/switch";
 import Can, { useCan } from "@/components/auth/Can";
 import { permissions } from "@/src/permissions/permissions";
@@ -116,6 +117,7 @@ export default function ShowOnlinePackageBooking({ params }) {
     { key: "teacher", label: t("OnlinePackageBookings.view.TeacherName") },
     { key: "from_time", label: t("OnlinePackageBookings.view.fromTime") },
     { key: "to_time", label: t("OnlinePackageBookings.view.toTime") },
+    { key: "attendance", label: t("attendance.column") },
     can(permissions.meetings.generateToken) && {
       key: "url",
       label: t("OnlinePackageBookings.view.url"),
@@ -260,6 +262,20 @@ export default function ShowOnlinePackageBooking({ params }) {
                   </TableCell>
                   <TableCell className="font-medium text-card-foreground/80">
                     {item.to_time}
+                  </TableCell>
+                  <TableCell className="font-medium text-card-foreground/80">
+                    <SessionAttendanceButton
+                      attendance={item.attendance}
+                      sessionTitle={[
+                        currentData?.package_name || currentData?.course_name,
+                        item.day_date,
+                        item.from_time && item.to_time
+                          ? `${item.from_time} - ${item.to_time}`
+                          : null,
+                      ]
+                        .filter(Boolean)
+                        .join(" • ")}
+                    />
                   </TableCell>
                   <Can permission={permissions.meetings.generateToken}>
                     <TableCell className="font-medium text-card-foreground/80">

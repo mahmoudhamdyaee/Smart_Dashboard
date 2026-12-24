@@ -16,6 +16,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import SessionAttendanceButton from "@/components/live-class/SessionAttendanceButton";
 
 export default function PackageSessionsModal({ isOpen, onClose, packageData }) {
   const t = useTranslations();
@@ -29,7 +30,7 @@ export default function PackageSessionsModal({ isOpen, onClose, packageData }) {
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent
         dir={locale === "ar" ? "rtl" : "ltr"}
-        size="xl"
+        size="3xl"
         className="max-h-[85vh] overflow-y-auto"
       >
         <DialogHeader className="border-b pb-3">
@@ -64,6 +65,7 @@ export default function PackageSessionsModal({ isOpen, onClose, packageData }) {
                     <TableHead>{t("settlements.table.hours")}</TableHead>
                     <TableHead>{t("settlements.table.salary")}</TableHead>
                     <TableHead>{t("settlements.table.status")}</TableHead>
+                    <TableHead>{t("attendance.column")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -82,6 +84,17 @@ export default function PackageSessionsModal({ isOpen, onClose, packageData }) {
                       </TableCell>
                       <TableCell>
                         {t("settlements.table.executedStatus")}
+                      </TableCell>
+                      <TableCell>
+                        <SessionAttendanceButton
+                          attendance={s.attendance}
+                          sessionTitle={[
+                            packageData.course || packageData.subject,
+                            s.date,
+                          ]
+                            .filter(Boolean)
+                            .join(" • ")}
+                        />
                       </TableCell>
                     </TableRow>
                   ))}
@@ -109,6 +122,7 @@ export default function PackageSessionsModal({ isOpen, onClose, packageData }) {
                     <TableHead>{t("settlements.table.hours")}</TableHead>
                     <TableHead>{t("settlements.table.salary")}</TableHead>
                     <TableHead>{t("settlements.table.status")}</TableHead>
+                    <TableHead>{t("attendance.column")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -129,6 +143,17 @@ export default function PackageSessionsModal({ isOpen, onClose, packageData }) {
                       </TableCell>
                       <TableCell>
                         {t("settlements.table.futureStatus")}
+                      </TableCell>
+                      <TableCell>
+                        <SessionAttendanceButton
+                          attendance={s.attendance}
+                          sessionTitle={[
+                            packageData.course || packageData.subject,
+                            s.date,
+                          ]
+                            .filter(Boolean)
+                            .join(" • ")}
+                        />
                       </TableCell>
                     </TableRow>
                   ))}

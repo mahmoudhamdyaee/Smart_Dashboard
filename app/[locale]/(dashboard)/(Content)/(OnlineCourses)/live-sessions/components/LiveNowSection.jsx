@@ -8,6 +8,7 @@ import { CircularProgress } from "@/components/ui/progress";
 import { Icon } from "@iconify/react";
 import WhatsAppActionButtons from "./WhatsAppActionButtons";
 import SessionJoinActionButtons from "./SessionJoinActionButtons";
+import SessionAttendanceButton from "@/components/live-class/SessionAttendanceButton";
 
 export default function LiveNowSection({
   liveSessions = [],
@@ -15,6 +16,7 @@ export default function LiveNowSection({
   loading = false,
 }) {
   const t = useTranslations("LiveSessions");
+  const tAttendance = useTranslations("attendance");
 
   return (
     <Card className="border-emerald-500/30 bg-emerald-500/[0.02] shadow-sm">
@@ -108,6 +110,22 @@ export default function LiveNowSection({
                           ? ` (${row.students_count})`
                           : ""}
                       </span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2 pt-0.5">
+                      <span className="text-muted-foreground">
+                        {tAttendance("column")}:
+                      </span>
+                      <SessionAttendanceButton
+                        attendance={row.attendance}
+                        sessionTitle={[
+                          row.subject_name || row.package_name,
+                          row.start_time_formatted && row.end_time_formatted
+                            ? `${row.start_time_formatted} - ${row.end_time_formatted}`
+                            : null,
+                        ]
+                          .filter(Boolean)
+                          .join(" • ")}
+                      />
                     </div>
                   </div>
                 </div>

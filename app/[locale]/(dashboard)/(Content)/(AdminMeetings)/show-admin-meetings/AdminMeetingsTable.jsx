@@ -39,6 +39,7 @@ import { useRouter } from "next/navigation";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
+import SessionAttendanceButton from "@/components/live-class/SessionAttendanceButton";
 import Can, { useCan } from "@/components/auth/Can";
 import { permissions } from "@/src/permissions/permissions";
 
@@ -76,6 +77,7 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
     { key: "start_time", label: t("AdminMeetings.table.startTime") },
     { key: "end_time", label: t("AdminMeetings.table.endTime") },
     { key: "status", label: t("AdminMeetings.table.status") },
+    { key: "attendance", label: t("attendance.column") },
     can(permissions.meetings.recordVideo) && {
       key: "is_record",
       label: t("AdminMeetings.table.isRecord"),
@@ -260,6 +262,14 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
                     {item.end_time || item.to_time}
                   </TableCell>
                   <TableCell>{renderStatusBadge(item.status)}</TableCell>
+                  <TableCell>
+                    <SessionAttendanceButton
+                      attendance={item.attendance}
+                      sessionTitle={[item.title, item.date]
+                        .filter(Boolean)
+                        .join(" • ")}
+                    />
+                  </TableCell>
                   {can(permissions.meetings.recordVideo) && (
                     <TableCell className="font-medium text-card-foreground/80">
                       <div className="flex items-center gap-2">
