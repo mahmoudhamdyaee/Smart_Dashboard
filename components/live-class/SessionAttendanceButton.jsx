@@ -26,23 +26,70 @@ function getRoleBadgeClass(role) {
   );
 }
 
-function formatDateTime(value, locale) {
-  if (!value) return "---";
+function formatDateTimeParts(value, locale) {
+  if (!value) return null;
   const normalized =
     typeof value === "string" && value.includes(" ") && !value.includes("T")
       ? value.replace(" ", "T")
       : value;
   const date = new Date(normalized);
-  if (Number.isNaN(date.getTime())) return String(value);
+  if (Number.isNaN(date.getTime())) return { time: String(value), date: null };
 
+  const lang = locale === "ar" ? "ar-EG" : "en-US";
   try {
-    return new Intl.DateTimeFormat(locale === "ar" ? "ar-EG" : "en-US", {
+    const time = new Intl.DateTimeFormat(lang, {
       hour: "2-digit",
       minute: "2-digit",
     }).format(date);
+    const dateLabel = new Intl.DateTimeFormat(lang, {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    }).format(date);
+    return { time, date: dateLabel };
   } catch {
-    return String(value);
+    return { time: String(value), date: null };
   }
+}
+
+function DateTimeDisplay({
+  value,
+  locale,
+  showDate = false,
+  alignEnd = false,
+}) {
+  const parts = formatDateTimeParts(value, locale);
+  if (!parts) return <span className="text-default-700">---</span>;
+
+  if (!showDate || !parts.date) {
+    return (
+      <span className="text-default-700 tabular-nums">{parts.time}</span>
+    );
+  }
+
+  return (
+    <div
+      className={cn(
+        "inline-flex flex-col gap-0.5 tabular-nums",
+        alignEnd ? "items-end" : "items-start"
+      )}
+    >
+      <span className="inline-flex items-center gap-1 font-semibold text-default-800 leading-tight whitespace-nowrap">
+        <Icon
+          icon="heroicons:clock"
+          className="h-3 w-3 text-muted-foreground/80 shrink-0"
+        />
+        <span>{parts.time}</span>
+      </span>
+      <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground leading-tight whitespace-nowrap">
+        <Icon
+          icon="heroicons:calendar"
+          className="h-3 w-3 opacity-70 shrink-0"
+        />
+        <span>{parts.date}</span>
+      </span>
+    </div>
+  );
 }
 
 function formatFallbackDuration(seconds, locale) {
@@ -91,13 +138,25 @@ function ParticipantBadges({ name, isGuest, isActive, t, nameClassName }) {
   );
 }
 
-function LeaveTimeCell({ isActive, formattedLeave, t }) {
+function LeaveTimeCell({
+  isActive,
+  value,
+  locale,
+  showDate = false,
+  alignEnd = false,
+  t,
+}) {
   return isActive ? (
     <span className="font-medium text-emerald-600 dark:text-emerald-400">
       {t("stillInSession")}
     </span>
   ) : (
-    <span className="text-default-700 tabular-nums">{formattedLeave}</span>
+    <DateTimeDisplay
+      value={value}
+      locale={locale}
+      showDate={showDate}
+      alignEnd={alignEnd}
+    />
   );
 }
 
@@ -122,7 +181,14 @@ function ExpandIntervalsButton({ isExpanded, count, onToggle, t, className }) {
   );
 }
 
-function IntervalsList({ intervals, rowKey, locale, t, compact = false }) {
+function IntervalsList({
+  intervals,
+  rowKey,
+  locale,
+  showDate = false,
+  t,
+  compact = false,
+}) {
   return (
     <div className="space-y-1.5 border-s-2 border-primary/30 ps-3">
       {intervals.map((interval, iIdx) => {
@@ -135,8 +201,8 @@ function IntervalsList({ intervals, rowKey, locale, t, compact = false }) {
             className={cn(
               "text-muted-foreground tabular-nums",
               compact
-                ? "rounded bg-muted/40 p-2 text-[11px] space-y-0.5"
-                : "flex flex-wrap items-center justify-between gap-2 text-xs"
+                ? "rounded bg-muted/40 p-2 text-[11px] space-y-1.5"
+                : "flex flex-wrap items-start justify-between gap-2 text-xs py-1"
             )}
           >
             <span className="font-semibold text-default-800">
@@ -145,21 +211,37 @@ function IntervalsList({ intervals, rowKey, locale, t, compact = false }) {
             <div
               className={cn(
                 compact
-                  ? "space-y-0.5"
-                  : "flex flex-wrap items-center gap-3"
+                  ? "space-y-1"
+                  : "flex flex-wrap items-start gap-4"
               )}
             >
-              <div>
-                {t("table.joinTime")}:{" "}
-                <span className="text-default-800">
-                  {formatDateTime(interval?.joined_at, locale)}
-                </span>
+              <div
+                className={cn(
+                  showDate && "flex items-start gap-1.5",
+                  compact && showDate && "justify-between"
+                )}
+              >
+                <span>{t("table.joinTime")}: </span>
+                <DateTimeDisplay
+                  value={interval?.joined_at}
+                  locale={locale}
+                  showDate={showDate}
+                  alignEnd={compact && showDate}
+                />
               </div>
-              <div>
-                {t("table.leaveTime")}:{" "}
+              <div
+                className={cn(
+                  showDate && "flex items-start gap-1.5",
+                  compact && showDate && "justify-between"
+                )}
+              >
+                <span>{t("table.leaveTime")}: </span>
                 <LeaveTimeCell
                   isActive={Boolean(interval?.is_active)}
-                  formattedLeave={formatDateTime(interval?.left_at, locale)}
+                  value={interval?.left_at}
+                  locale={locale}
+                  showDate={showDate}
+                  alignEnd={compact && showDate}
                   t={t}
                 />
               </div>
@@ -175,6 +257,7 @@ function IntervalsList({ intervals, rowKey, locale, t, compact = false }) {
 export default function SessionAttendanceButton({
   attendance = [],
   sessionTitle = "",
+  showDate = false,
   className = "",
 }) {
   const t = useTranslations("attendance");
@@ -213,8 +296,8 @@ export default function SessionAttendanceButton({
         isActive: Boolean(p?.is_active),
         roleLabel,
         roleBadgeClass: getRoleBadgeClass(role),
-        joinTime: formatDateTime(p?.first_joined_at, locale),
-        leaveTime: formatDateTime(p?.last_left_at, locale),
+        firstJoinedAt: p?.first_joined_at,
+        lastLeftAt: p?.last_left_at,
         duration:
           p?.duration_human ||
           formatFallbackDuration(p?.total_duration_seconds, locale),
@@ -383,13 +466,19 @@ export default function SessionAttendanceButton({
                               {r.roleLabel}
                             </Badge>
                           </td>
-                          <td className="py-2.5 px-3 align-top text-xs text-default-700 whitespace-nowrap tabular-nums">
-                            {r.joinTime}
+                          <td className="py-2.5 px-3 align-top text-xs whitespace-nowrap">
+                            <DateTimeDisplay
+                              value={r.firstJoinedAt}
+                              locale={locale}
+                              showDate={showDate}
+                            />
                           </td>
                           <td className="py-2.5 px-3 align-top text-xs whitespace-nowrap">
                             <LeaveTimeCell
                               isActive={r.isActive}
-                              formattedLeave={r.leaveTime}
+                              value={r.lastLeftAt}
+                              locale={locale}
+                              showDate={showDate}
                               t={t}
                             />
                           </td>
@@ -405,6 +494,7 @@ export default function SessionAttendanceButton({
                                 intervals={r.intervals}
                                 rowKey={r.rowKey}
                                 locale={locale}
+                                showDate={showDate}
                                 t={t}
                               />
                             </td>
@@ -442,18 +532,24 @@ export default function SessionAttendanceButton({
                       </Badge>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-1 text-xs text-muted-foreground border-t border-border/60 pt-2">
-                      <div className="flex items-center justify-between gap-2">
+                    <div className="grid grid-cols-1 gap-1.5 text-xs text-muted-foreground border-t border-border/60 pt-2">
+                      <div className="flex items-start justify-between gap-2">
                         <span>{t("table.joinTime")}:</span>
-                        <span className="text-default-800 tabular-nums">
-                          {r.joinTime}
-                        </span>
+                        <DateTimeDisplay
+                          value={r.firstJoinedAt}
+                          locale={locale}
+                          showDate={showDate}
+                          alignEnd
+                        />
                       </div>
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-start justify-between gap-2">
                         <span>{t("table.leaveTime")}:</span>
                         <LeaveTimeCell
                           isActive={r.isActive}
-                          formattedLeave={r.leaveTime}
+                          value={r.lastLeftAt}
+                          locale={locale}
+                          showDate={showDate}
+                          alignEnd
                           t={t}
                         />
                       </div>
@@ -479,6 +575,7 @@ export default function SessionAttendanceButton({
                             intervals={r.intervals}
                             rowKey={`${r.rowKey}_m`}
                             locale={locale}
+                            showDate={showDate}
                             t={t}
                             compact
                           />
