@@ -12,14 +12,83 @@ export const useAllUsersHook = () => {
   const [page, setPage] = useState(1);
   const [typeValue, setTypeValue] = useState(null);
   const [totalPaid ,setTotalPaid] = useState(null);
+  const [grades, setGrades] = useState([]);
+  const [courses, setCourses] = useState([]);
+  const [gradesLoading, setGradesLoading] = useState(false);
+  const [coursesLoading, setCoursesLoading] = useState(false);
 
-  const token = localStorage.getItem("token");
+  const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
 
   const t = useTranslations();
   const locale = t("locale");
 
   const [deletingAll, setDeletingAll] = useState(false);
   const [exportingExcel, setExportingExcel] = useState(false);
+
+  // Fetch Grades
+  async function fetchGrades() {
+    setGradesLoading(true);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/grades`,
+        {
+          next: { revalidate: 0 },
+          headers: {
+            "Accept-Language": locale,
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+          },
+        },
+      );
+
+      if (!res.ok) {
+        throw new Error("Failed to fetch grades");
+      }
+
+      const response = await res.json();
+      setGrades(Array.isArray(response.data) ? response.data : []);
+    } catch (error) {
+      console.log(error);
+      setGrades([]);
+    } finally {
+      setGradesLoading(false);
+    }
+  }
+
+  // Fetch Courses by Grade
+  async function fetchCoursesByGrade(gradeId) {
+    if (!gradeId) {
+      setCourses([]);
+      return;
+    }
+
+    setCoursesLoading(true);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/grades/${gradeId}/courses`,
+        {
+          next: { revalidate: 0 },
+          headers: {
+            "Accept-Language": locale,
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+          },
+        },
+      );
+
+      if (!res.ok) {
+        throw new Error("Failed to fetch courses");
+      }
+
+      const response = await res.json();
+      setCourses(Array.isArray(response.data) ? response.data : []);
+    } catch (error) {
+      console.log(error);
+      setCourses([]);
+    } finally {
+      setCoursesLoading(false);
+    }
+  }
 
   // Get Data
   async function getData(
@@ -28,11 +97,22 @@ export const useAllUsersHook = () => {
     fromDate,
     toDate,
     typeValue,
+    gradeId = null,
+    courseId = null,
   ) {
     setLoading(true);
     try {
+      const params = new URLSearchParams();
+      params.set("search", searchQuery || "");
+      params.set("page", String(page));
+      if (fromDate) params.set("from", fromDate);
+      if (toDate) params.set("to", toDate);
+      if (typeValue) params.set("type", typeValue);
+      if (gradeId) params.set("grade_id", String(gradeId));
+      if (courseId) params.set("course_id", String(courseId));
+
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/all-users?search=${searchQuery}&page=${page}${fromDate ? `&from=${fromDate}` : ""}${toDate ? `&to=${toDate}` : ""}${typeValue ? `&type=${typeValue}` : ""}`,
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/all-users?${params.toString()}`,
         {
           next: { revalidate: 0 },
           headers: {
@@ -73,6 +153,8 @@ export const useAllUsersHook = () => {
     fromDate = null,
     toDate = null,
     typeValue = null,
+    gradeId = null,
+    courseId = null,
   ) {
     setDeletingId(id);
     try {
@@ -90,7 +172,7 @@ export const useAllUsersHook = () => {
 
       if (res.ok) {
         const response = await res.json();
-        getData(searchQuery, page, fromDate, toDate, typeValue);
+        getData(searchQuery, page, fromDate, toDate, typeValue, gradeId, courseId);
         toast.success(response.message || t("Users.toast.delete"), {
           position: "top-right",
           autoClose: 3000,
@@ -256,5 +338,11 @@ export const useAllUsersHook = () => {
     exportingExcel,
     deleteAllStudents,
     exportExcel,
+    grades,
+    courses,
+    gradesLoading,
+    coursesLoading,
+    fetchGrades,
+    fetchCoursesByGrade,
   };
 };

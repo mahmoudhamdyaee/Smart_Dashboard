@@ -22,6 +22,7 @@ import { useTranslations } from "next-intl";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useState, useEffect, useMemo } from "react";
+import Select from "react-select";
 import { Calendar } from "@/components/ui/calendar";
 import {
   Popover,
@@ -56,10 +57,18 @@ export default function AllusersTypeTable({ type }) {
     deleteData,
     removeSubscription,
     deleteSubscriptionId,
+    grades,
+    courses,
+    gradesLoading,
+    coursesLoading,
+    fetchGrades,
+    fetchCoursesByGrade,
   } = useAllUsersHook();
   const [searchQuery, setSearchQuery] = useState("");
   const [fromDate, setFromDate] = useState(null);
   const [toDate, setToDate] = useState(null);
+  const [gradeId, setGradeId] = useState(null);
+  const [courseId, setCourseId] = useState(null);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [deletedData, setDeletedData] = useState(null);
   const locale = useLocale();
@@ -77,6 +86,8 @@ export default function AllusersTypeTable({ type }) {
       formattedFromDate,
       formattedToDate,
       type,
+      gradeId,
+      courseId,
     );
     setIsDeleteDialogOpen(false);
     setDeletedData(null);
@@ -111,17 +122,55 @@ export default function AllusersTypeTable({ type }) {
 
   const debouncedSearch = useDebounce(searchQuery, 500);
 
-  // Reset page to 1 on search
+  const gradeOptions = useMemo(
+    () =>
+      (grades || []).map((grade) => ({
+        value: grade.id,
+        label: grade.name,
+      })),
+    [grades],
+  );
+
+  const courseOptions = useMemo(
+    () =>
+      (courses || []).map((course) => ({
+        value: course.id,
+        label: course.name,
+      })),
+    [courses],
+  );
+
+  useEffect(() => {
+    if (type === "recorded") {
+      fetchGrades();
+    }
+  }, [type]);
+
+  useEffect(() => {
+    if (type === "recorded") {
+      fetchCoursesByGrade(gradeId);
+    }
+  }, [type, gradeId]);
+
+  // Reset page to 1 on search or filter change
   useEffect(() => {
     setPage(1);
-  }, [debouncedSearch, fromDate, toDate]);
+  }, [debouncedSearch, fromDate, toDate, gradeId, courseId]);
 
   useEffect(() => {
     const formattedFromDate = fromDate ? format(fromDate, "yyyy-MM-dd") : null;
     const formattedToDate = toDate ? format(toDate, "yyyy-MM-dd") : null;
 
-    getData(debouncedSearch, page, formattedFromDate, formattedToDate, type);
-  }, [debouncedSearch, page, fromDate, toDate, type]);
+    getData(
+      debouncedSearch,
+      page,
+      formattedFromDate,
+      formattedToDate,
+      type,
+      type === "recorded" ? gradeId : null,
+      type === "recorded" ? courseId : null,
+    );
+  }, [debouncedSearch, page, fromDate, toDate, type, gradeId, courseId]);
 
   return (
     <>
@@ -148,7 +197,55 @@ export default function AllusersTypeTable({ type }) {
           </div>
         </Can>
       </div>
-      <div className="mb-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-4">
+      <div
+        className={cn(
+          "mb-10 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-4",
+          type === "recorded" ? "lg:grid-cols-4" : "lg:grid-cols-3",
+        )}
+      >
+        {type === "recorded" && (
+          <>
+            <Select
+              isClearable
+              isSearchable
+              isLoading={gradesLoading}
+              name="grade_id"
+              className="react-select"
+              placeholder={t("Users.table.selectGrade")}
+              classNamePrefix="select"
+              options={gradeOptions}
+              onChange={(selectedOption) => {
+                setGradeId(selectedOption ? selectedOption.value : null);
+                setCourseId(null);
+              }}
+              value={
+                gradeOptions.find((option) => option.value === gradeId) || null
+              }
+            />
+            <Select
+              isClearable
+              isSearchable
+              isDisabled={!gradeId}
+              isLoading={coursesLoading}
+              name="course_id"
+              className="react-select"
+              placeholder={
+                gradeId
+                  ? t("Users.table.selectCourse")
+                  : t("Users.table.selectGradeFirst")
+              }
+              classNamePrefix="select"
+              options={courseOptions}
+              onChange={(selectedOption) => {
+                setCourseId(selectedOption ? selectedOption.value : null);
+              }}
+              value={
+                courseOptions.find((option) => option.value === courseId) ||
+                null
+              }
+            />
+          </>
+        )}
         <Popover>
           <PopoverTrigger asChild>
             <Button
