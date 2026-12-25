@@ -268,6 +268,7 @@ export default function AdminMeetingsTable({ adminMeetingsHook }) {
                       sessionTitle={[item.title, item.date]
                         .filter(Boolean)
                         .join(" • ")}
+                      showDate
                     />
                   </TableCell>
                   {can(permissions.meetings.recordVideo) && (
