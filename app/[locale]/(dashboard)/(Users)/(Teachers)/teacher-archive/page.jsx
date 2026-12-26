@@ -183,7 +183,6 @@ export default function TeacherArchivePage() {
       {/* Header */}
       <div className="border-b border-border pb-4">
         <h1 className="text-2xl font-bold text-default-900">{t("title")}</h1>
-        <p className="text-sm text-muted-foreground mt-1">{t("subtitle")}</p>
       </div>
 
       {/* Filters */}
