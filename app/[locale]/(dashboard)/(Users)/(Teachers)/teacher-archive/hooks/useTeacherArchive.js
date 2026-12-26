@@ -38,6 +38,7 @@ export function useTeacherArchive() {
   const [filterOptions, setFilterOptions] = useState({
     grades: [],
     subjects: [],
+    teachers: [],
   });
   const [filterOptionsLoading, setFilterOptionsLoading] = useState(false);
 
@@ -50,16 +51,17 @@ export function useTeacherArchive() {
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || json.success === false) {
-        return { grades: [], subjects: [] };
+        return { grades: [], subjects: [], teachers: [] };
       }
       const next = {
         grades: Array.isArray(json?.data?.grades) ? json.data.grades : [],
         subjects: Array.isArray(json?.data?.subjects) ? json.data.subjects : [],
+        teachers: Array.isArray(json?.data?.teachers) ? json.data.teachers : [],
       };
       setFilterOptions(next);
       return next;
     } catch {
-      return { grades: [], subjects: [] };
+      return { grades: [], subjects: [], teachers: [] };
     } finally {
       setFilterOptionsLoading(false);
     }
@@ -141,6 +143,53 @@ export function useTeacherArchive() {
         return null;
       } finally {
         setCompareLoading(false);
+      }
+    },
+    [baseUrl, locale, t]
+  );
+
+  const fetchAggregateTimeline = useCallback(
+    async ({
+      teacherType = "all",
+      gradeId = "",
+      subject = "",
+      academicYear = "",
+    } = {}) => {
+      setTimelineLoading(true);
+      setTimelineError(null);
+      try {
+        const params = new URLSearchParams();
+        if (teacherType && teacherType !== "all") {
+          params.set("teacher_type", teacherType);
+        }
+        if (gradeId !== "" && gradeId !== null && gradeId !== undefined) {
+          params.set("grade_id", String(gradeId));
+        }
+        if (subject && String(subject).trim()) {
+          params.set("subject", String(subject).trim());
+        }
+        if (academicYear && String(academicYear).trim()) {
+          params.set("academic_year", String(academicYear).trim());
+        }
+        const qs = params.toString();
+        const url = `${baseUrl}${BASE_PATH}/timeline${qs ? `?${qs}` : ""}`;
+        const res = await fetch(url, {
+          headers: getAuthHeaders(locale),
+          cache: "no-store",
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.success === false) {
+          throw new Error(json.message || t("errors.timeline"));
+        }
+        setTimelineData(json.data || null);
+        return json.data || null;
+      } catch (err) {
+        const message = err?.message || t("errors.timeline");
+        setTimelineError(message);
+        setTimelineData(null);
+        return null;
+      } finally {
+        setTimelineLoading(false);
       }
     },
     [baseUrl, locale, t]
@@ -247,6 +296,7 @@ export function useTeacherArchive() {
     timelineLoading,
     timelineError,
     fetchTimeline,
+    fetchAggregateTimeline,
     setTimelineData,
     savingSnapshot,
     saveSnapshot,

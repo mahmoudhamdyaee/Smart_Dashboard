@@ -3238,6 +3238,11 @@
       "cancel": "Cancel"
     },
     "filters": {
+      "teacher": "Teacher",
+      "allTeachers": "All Teachers",
+      "selectTeacher": "Search or select a teacher...",
+      "academicYear": "Academic Year",
+      "allYears": "All Years",
       "periodA": "Period A (Baseline)",
       "periodB": "Period B (Comparison)",
       "selectPeriod": "Select period",
@@ -3271,8 +3276,35 @@
     "units": {
       "hour": "hr",
       "book": "book",
+      "booking": "booking",
       "hoursShort": "Hours",
-      "booksShort": "Books"
+      "booksShort": "Books",
+      "bookingsShort": "Bookings"
+    },
+    "chart": {
+      "title": "First vs Second Term — {subject}",
+      "allTeachers": "All Teachers",
+      "term1": "First Term",
+      "term2": "Second Term",
+      "yearTotal": "Year Total",
+      "vsPrevYear": "vs Previous Year",
+      "courses": "Courses",
+      "books": "Books",
+      "teaching": "Teaching",
+      "supervisor": "Supervisor",
+      "empty": "No chart data matches the current filters",
+      "tabs": {
+        "kwd": "KWD (د.ك)",
+        "egp": "EGP (ج.م)",
+        "hours": "Hours",
+        "books": "Books",
+        "bookings": "Bookings"
+      }
+    },
+    "teacherDetail": {
+      "backToAll": "Back to All Teachers",
+      "title": "Year & Term Breakdown — {name}",
+      "totalLabel": "Total across shown periods"
     },
     "terms": {
       "term1": "First Term",
