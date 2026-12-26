@@ -97,6 +97,7 @@
     "ShowSuperTeachers": "Show Super Teachers",
     "AddSuperTeacher": "Add Super Teacher",
     "ProfitArchive": "Profit Archive",
+    "TeacherArchive": "Teacher Archive & Compare",
     "PrivateTeachers": "Private Teachers",
     "ShowPrivateTeachers": "Show Private Teachers",
     "AddPrivateTeacher": "Add Private Teacher",
@@ -3225,6 +3226,149 @@
       "total": "Total Profit",
       "cleared_at": "Cleared At",
       "noArchives": "No archive"
+    }
+  },
+  "TeacherArchive": {
+    "title": "Teacher Archive & Comparison",
+    "subtitle": "Compare profits, teaching hours, and book quantities across academic periods with strict EGP/KWD separation",
+    "common": {
+      "loading": "Loading data...",
+      "refresh": "Refresh",
+      "retry": "Retry",
+      "cancel": "Cancel"
+    },
+    "filters": {
+      "periodA": "Period A (Baseline)",
+      "periodB": "Period B (Comparison)",
+      "selectPeriod": "Select period",
+      "teacherType": "Teacher Type",
+      "grade": "Grade",
+      "allGrades": "All Grades",
+      "subject": "Subject",
+      "allSubjects": "All Subjects",
+      "search": "Search by name",
+      "searchPlaceholder": "Search teacher name...",
+      "clearSearch": "Clear search",
+      "reset": "Reset"
+    },
+    "types": {
+      "all": "All Teachers",
+      "recorded_course": "Recorded",
+      "online_course": "Online",
+      "book_teacher": "Books",
+      "home_teacher": "Home Tutoring",
+      "branch_teacher": "In-Person / Branch"
+    },
+    "sources": {
+      "explicit": "Explicit",
+      "derived": "Derived",
+      "mixed": "Verified + Derived",
+      "none": "No archived payout"
+    },
+    "trends": {
+      "no_baseline": "No baseline"
+    },
+    "units": {
+      "hour": "hr",
+      "book": "book",
+      "hoursShort": "Hours",
+      "booksShort": "Books"
+    },
+    "terms": {
+      "term1": "First Term",
+      "term2": "Second Term"
+    },
+    "kpi": {
+      "egpTitle": "Total EGP (ج.م)",
+      "kwdTitle": "Total KWD (د.ك)",
+      "hoursTitle": "Teaching Hours",
+      "booksTitle": "Books Quantity",
+      "periodA": "Period A",
+      "periodB": "Period B",
+      "diff": "Diff"
+    },
+    "table": {
+      "title": "Teachers Comparison Table",
+      "totalCount": "Total: {count} teachers",
+      "teacher": "Teacher",
+      "type": "Type",
+      "periodA": "Period A",
+      "periodB": "Period B",
+      "change": "Change",
+      "source": "Source",
+      "details": "Details",
+      "viewDetails": "Details",
+      "empty": "No data matches the selected filters",
+      "pageInfo": "Page {page} of {total}",
+      "summaryPageInfo": "Total: {count} teachers · Page {page} of {total}",
+      "prev": "Previous",
+      "next": "Next"
+    },
+    "sort": {
+      "label": "Sort by",
+      "egp_b_desc": "Highest EGP — Period B",
+      "egp_diff_desc": "Highest Increase (EGP)",
+      "egp_diff_asc": "Biggest Drop (EGP)",
+      "kwd_b_desc": "Highest KWD — Period B",
+      "hours_b_desc": "Most Hours",
+      "books_b_desc": "Most Books",
+      "name_asc": "Name A - Z"
+    },
+    "drawer": {
+      "subtitle": "Full teacher timeline across all archived academic periods",
+      "chartTitle": "Trend Across Periods — {metric}",
+      "breakdownTitle": "Archived Period Breakdown",
+      "empty": "No archived periods found for this teacher yet",
+      "tabs": {
+        "hours": "Hours",
+        "books": "Books"
+      },
+      "col": {
+        "period": "Period",
+        "source": "Source",
+        "coursesEgp": "Courses (EGP)",
+        "booksEgp": "Books (EGP)",
+        "teachingEgp": "Teaching (EGP)",
+        "supervisorEgp": "Supervisor (EGP)",
+        "totalEgp": "Total (EGP)",
+        "coursesKwd": "Courses (KWD)",
+        "booksKwd": "Books (KWD)",
+        "totalKwd": "Total (KWD)",
+        "hours": "Hours",
+        "booksQty": "Books Qty",
+        "notes": "Notes"
+      }
+    },
+    "snapshot": {
+      "openButton": "Save Current Period Snapshot",
+      "title": "Save Current Period Snapshot",
+      "description": "Saves a snapshot of current teacher balances without clearing any balance.",
+      "academicYear": "Academic Year",
+      "term": "Term",
+      "periodLabel": "Period Label (optional)",
+      "periodLabelPlaceholder": "e.g. 2026/2027 - First Term",
+      "notes": "Notes (optional)",
+      "notesPlaceholder": "Add any reference note for this snapshot...",
+      "submit": "Save Snapshot",
+      "saving": "Saving...",
+      "successToast": "Period snapshot saved ({count} teachers)"
+    },
+    "clearDialog": {
+      "optionalHeading": "Archive metadata (optional)",
+      "academicYearPlaceholder": "Academic year (e.g. 2026/2027)",
+      "termPlaceholder": "Select term (optional)",
+      "periodLabelPlaceholder": "Period label (optional)",
+      "notesPlaceholder": "Archive notes (optional)"
+    },
+    "empty": {
+      "noPeriodsTitle": "No archived periods yet",
+      "noPeriodsDesc": "Save a snapshot of current teacher balances to start comparing academic periods."
+    },
+    "errors": {
+      "periods": "Failed to load academic periods",
+      "compare": "Failed to load comparison data",
+      "timeline": "Failed to load teacher timeline",
+      "snapshot": "Failed to save current period snapshot"
     }
   },
   "TeacherAvailabilities": {

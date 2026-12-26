@@ -65,7 +65,19 @@ export const menusConfig = {
       {
         title: "Dashboard",
         icon: DashBoard,
-        href: "/",
+        child: [
+          {
+            title: "Dashboard",
+            href: "/",
+            icon: DashBoard,
+          },
+          {
+            title: "TeacherArchive",
+            href: "/teacher-archive",
+            icon: ChartArea,
+            permission: permissions.teachersSettlement.viewProfitArchive,
+          },
+        ],
       },
       {
         title: "Students",

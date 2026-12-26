@@ -83,19 +83,20 @@ export default function TeachersTable({ superTeacherHook }) {
     setDeletedData(null);
   };
 
-  const handleClearSingleConfirmed = async (password) => {
+  const handleClearSingleConfirmed = async (password, metadata) => {
     if (clearSingleTeacherBalance && clearSingleData?.id) {
       const result = await clearSingleTeacherBalance(
         clearSingleData.id,
         password,
+        metadata,
       );
       return result;
     }
   };
 
-  const handleClearAllConfirmed = async (password) => {
+  const handleClearAllConfirmed = async (password, metadata) => {
     if (clearAllRecordedBalances) {
-      const result = await clearAllRecordedBalances(password);
+      const result = await clearAllRecordedBalances(password, metadata);
       return result;
     }
   };

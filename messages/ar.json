@@ -94,6 +94,7 @@
     "ShowSuperTeachers": "عرض  معلمين الكورسات المسجله",
     "AddSuperTeacher": "اضافة معلم متميز",
     "ProfitArchive": "أرشيف الأرباح",
+    "TeacherArchive": "أرشيف ومقارنة المعلمين",
     "PrivateTeachers": "المعلمين الحضوري",
     "ShowPrivateTeachers": "عرض المعلمين الحضوري",
     "AddPrivateTeacher": "اضافة معلم حضوري",
@@ -3223,6 +3224,149 @@
       "total": "إجمالي الأرباح",
       "cleared_at": "تاريخ التصفير",
       "noArchives": "لا يوجد أرشيف"
+    }
+  },
+  "TeacherArchive": {
+    "title": "أرشيف ومقارنة المعلمين",
+    "subtitle": "مقارنة الأرباح وساعات التدريس وكميات الكتب بين الفترات الدراسية مع فصل تام بين الجنيه المصري والدينار الكويتي",
+    "common": {
+      "loading": "جاري تحميل البيانات...",
+      "refresh": "تحديث",
+      "retry": "إعادة المحاولة",
+      "cancel": "إلغاء"
+    },
+    "filters": {
+      "periodA": "الفترة أ (الأساس)",
+      "periodB": "الفترة ب (المقارنة)",
+      "selectPeriod": "اختر الفترة",
+      "teacherType": "نوع المعلم",
+      "grade": "الصف",
+      "allGrades": "جميع الصفوف",
+      "subject": "المادة",
+      "allSubjects": "جميع المواد",
+      "search": "بحث بالاسم",
+      "searchPlaceholder": "ابحث عن اسم المعلم...",
+      "clearSearch": "مسح البحث",
+      "reset": "إعادة تعيين"
+    },
+    "types": {
+      "all": "جميع المعلمين",
+      "recorded_course": "مسجل",
+      "online_course": "أونلاين",
+      "book_teacher": "كتب",
+      "home_teacher": "تدريس منزلي",
+      "branch_teacher": "حضوري / فروع"
+    },
+    "sources": {
+      "explicit": "موثّق",
+      "derived": "تقديري",
+      "mixed": "موثّق + تقديري",
+      "none": "لا يوجد صرف مالي مؤرشف"
+    },
+    "trends": {
+      "no_baseline": "لا يوجد أساس"
+    },
+    "units": {
+      "hour": "ساعة",
+      "book": "كتاب",
+      "hoursShort": "ساعات",
+      "booksShort": "كتب"
+    },
+    "terms": {
+      "term1": "الترم الأول",
+      "term2": "الترم الثاني"
+    },
+    "kpi": {
+      "egpTitle": "إجمالي الجنيه المصري (ج.م)",
+      "kwdTitle": "إجمالي الدينار الكويتي (د.ك)",
+      "hoursTitle": "ساعات التدريس",
+      "booksTitle": "كمية الكتب",
+      "periodA": "الفترة أ",
+      "periodB": "الفترة ب",
+      "diff": "الفرق"
+    },
+    "table": {
+      "title": "جدول مقارنة المعلمين",
+      "totalCount": "إجمالي: {count} معلم",
+      "teacher": "المدرس",
+      "type": "النوع",
+      "periodA": "الفترة أ",
+      "periodB": "الفترة ب",
+      "change": "التغير",
+      "source": "المصدر",
+      "details": "عرض التفاصيل",
+      "viewDetails": "التفاصيل",
+      "empty": "لا توجد بيانات مطابقة للفلاتر المحددة",
+      "pageInfo": "صفحة {page} من {total}",
+      "summaryPageInfo": "إجمالي: {count} معلم · صفحة {page} من {total}",
+      "prev": "السابق",
+      "next": "التالي"
+    },
+    "sort": {
+      "label": "الترتيب",
+      "egp_b_desc": "الأعلى ج.م — الفترة ب",
+      "egp_diff_desc": "الأعلى زيادة ج.م",
+      "egp_diff_asc": "الأكثر انخفاضاً ج.م",
+      "kwd_b_desc": "الأعلى د.ك — الفترة ب",
+      "hours_b_desc": "الأكثر ساعات",
+      "books_b_desc": "الأكثر كتباً",
+      "name_asc": "الاسم أ - ي"
+    },
+    "drawer": {
+      "subtitle": "السجل الزمني الكامل للمعلم عبر جميع الفترات الدراسية المؤرشفة",
+      "chartTitle": "مسار التغير عبر الفترات — {metric}",
+      "breakdownTitle": "تفاصيل الفترات المؤرشفة",
+      "empty": "لا توجد فترات مؤرشفة لهذا المعلم حتى الآن",
+      "tabs": {
+        "hours": "الساعات",
+        "books": "الكتب"
+      },
+      "col": {
+        "period": "الفترة",
+        "source": "المصدر",
+        "coursesEgp": "أرباح الكورسات (ج.م)",
+        "booksEgp": "أرباح الكتب (ج.م)",
+        "teachingEgp": "التدريس (ج.م)",
+        "supervisorEgp": "الإشراف (ج.م)",
+        "totalEgp": "الإجمالي (ج.م)",
+        "coursesKwd": "أرباح الكورسات (د.ك)",
+        "booksKwd": "أرباح الكتب (د.ك)",
+        "totalKwd": "الإجمالي (د.ك)",
+        "hours": "الساعات",
+        "booksQty": "الكتب",
+        "notes": "ملاحظات"
+      }
+    },
+    "snapshot": {
+      "openButton": "حفظ أرشيف الفترة الحالية",
+      "title": "حفظ أرشيف الفترة الحالية",
+      "description": "سيتم حفظ لقطة (Snapshot) للأرصدة الحالية للمعلمين دون تصفير أي رصيد.",
+      "academicYear": "السنة الدراسية",
+      "term": "الفصل الدراسي",
+      "periodLabel": "اسم الفترة (اختياري)",
+      "periodLabelPlaceholder": "مثال: 2026/2027 - الترم الأول",
+      "notes": "ملاحظات (اختياري)",
+      "notesPlaceholder": "أضف أي ملاحظة مرجعية لهذه اللقطة...",
+      "submit": "حفظ الأرشيف",
+      "saving": "جاري الحفظ...",
+      "successToast": "تم حفظ أرشيف الفترة بنجاح ({count} معلم)"
+    },
+    "clearDialog": {
+      "optionalHeading": "بيانات الأرشيف (اختياري)",
+      "academicYearPlaceholder": "السنة الدراسية (مثال: 2026/2027)",
+      "termPlaceholder": "اختر الترم (اختياري)",
+      "periodLabelPlaceholder": "عنوان الفترة (اختياري)",
+      "notesPlaceholder": "ملاحظات الأرشيف (اختياري)"
+    },
+    "empty": {
+      "noPeriodsTitle": "لا توجد فترات مؤرشفة بعد",
+      "noPeriodsDesc": "يمكنك حفظ لقطة لأرصدة المعلمين الحالية للبدء في مقارنة الفترات الدراسية."
+    },
+    "errors": {
+      "periods": "تعذر تحميل قائمة الفترات الدراسية",
+      "compare": "تعذر تحميل بيانات المقارنة",
+      "timeline": "تعذر تحميل السجل الزمني للمعلم",
+      "snapshot": "تعذر حفظ أرشيف الفترة الحالية"
     }
   },
   "TeacherAvailabilities": {

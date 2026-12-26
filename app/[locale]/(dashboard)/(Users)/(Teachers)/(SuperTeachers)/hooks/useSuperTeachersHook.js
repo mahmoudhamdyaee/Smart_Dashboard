@@ -366,9 +366,15 @@ export const useSuperTeachersHook = () => {
   const [clearingBalance, setClearingBalance] = useState(false);
 
   // Clear Single Teacher Balance
-  async function clearSingleTeacherBalance(id, password) {
+  async function clearSingleTeacherBalance(id, password, metadata = {}) {
     setClearingBalance(true);
     try {
+      const payload = { password };
+      if (metadata?.academic_year) payload.academic_year = metadata.academic_year;
+      if (metadata?.term_id) payload.term_id = metadata.term_id;
+      if (metadata?.period_label) payload.period_label = metadata.period_label;
+      if (metadata?.notes) payload.notes = metadata.notes;
+
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/${id}/clear-balance`,
         {
@@ -379,7 +385,7 @@ export const useSuperTeachersHook = () => {
             "Accept-Language": locale,
             Accept: "application/json",
           },
-          body: JSON.stringify({ password }),
+          body: JSON.stringify(payload),
         },
       );
       const result = await res.json();
@@ -401,9 +407,15 @@ export const useSuperTeachersHook = () => {
   }
 
   // Clear All Recorded Teachers Balances
-  async function clearAllRecordedBalances(password) {
+  async function clearAllRecordedBalances(password, metadata = {}) {
     setClearingBalance(true);
     try {
+      const payload = { password };
+      if (metadata?.academic_year) payload.academic_year = metadata.academic_year;
+      if (metadata?.term_id) payload.term_id = metadata.term_id;
+      if (metadata?.period_label) payload.period_label = metadata.period_label;
+      if (metadata?.notes) payload.notes = metadata.notes;
+
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/clear-recorded-balances`,
         {
@@ -414,7 +426,7 @@ export const useSuperTeachersHook = () => {
             "Accept-Language": locale,
             Accept: "application/json",
           },
-          body: JSON.stringify({ password }),
+          body: JSON.stringify(payload),
         },
       );
       const result = await res.json();
