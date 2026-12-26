@@ -3236,6 +3236,11 @@
       "cancel": "إلغاء"
     },
     "filters": {
+      "teacher": "المعلم",
+      "allTeachers": "كل المعلمين",
+      "selectTeacher": "ابحث أو اختر معلماً...",
+      "academicYear": "السنة الدراسية",
+      "allYears": "كل السنوات",
       "periodA": "الفترة أ (الأساس)",
       "periodB": "الفترة ب (المقارنة)",
       "selectPeriod": "اختر الفترة",
@@ -3269,8 +3274,35 @@
     "units": {
       "hour": "ساعة",
       "book": "كتاب",
+      "booking": "حجز",
       "hoursShort": "ساعات",
-      "booksShort": "كتب"
+      "booksShort": "كتب",
+      "bookingsShort": "حجوزات"
+    },
+    "chart": {
+      "title": "مقارنة الترم الأول والثاني — {subject}",
+      "allTeachers": "كل المعلمين",
+      "term1": "الترم الأول",
+      "term2": "الترم الثاني",
+      "yearTotal": "إجمالي السنة",
+      "vsPrevYear": "التغير عن السنة السابقة",
+      "courses": "كورسات",
+      "books": "كتب",
+      "teaching": "تدريس",
+      "supervisor": "إشراف",
+      "empty": "لا توجد بيانات لعرضها في الرسم البياني وفق الفلاتر الحالية",
+      "tabs": {
+        "kwd": "KWD (د.ك)",
+        "egp": "EGP (ج.م)",
+        "hours": "الساعات",
+        "books": "الكتب",
+        "bookings": "الحجوزات"
+      }
+    },
+    "teacherDetail": {
+      "backToAll": "العودة لكل المعلمين",
+      "title": "تفاصيل السنوات والترمات — {name}",
+      "totalLabel": "الإجمالي عبر الفترات المعروضة"
     },
     "terms": {
       "term1": "الترم الأول",

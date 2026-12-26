@@ -77,11 +77,15 @@ function CurrencyDiffChip({ metric, currency, locale, t }) {
       ) : (
         <Minus className="w-3 h-3 shrink-0" />
       )}
-      <span dir="ltr">
-        {formatSignedDiff(diff, decimals)} {unit}
-        {percent !== null && percent !== undefined && trend !== "stable"
-          ? ` (${percent > 0 ? "+" : ""}${Number(percent).toFixed(1)}%)`
-          : ""}
+      <span className="inline-flex items-center gap-1">
+        <span dir="ltr">{formatSignedDiff(diff, decimals)}</span>
+        <span>{unit}</span>
+        {percent !== null && percent !== undefined && trend !== "stable" ? (
+          <span dir="ltr" className="opacity-90">
+            ({percent > 0 ? "+" : ""}
+            {Number(percent).toFixed(1)}%)
+          </span>
+        ) : null}
       </span>
     </span>
   );
