@@ -3257,7 +3257,7 @@
       "online_course": "Online",
       "book_teacher": "Books",
       "home_teacher": "Home Tutoring",
-      "branch_teacher": "In-Person / Branch"
+      "branch_teacher": "In-Person"
     },
     "sources": {
       "explicit": "Explicit",
