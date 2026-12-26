@@ -41,6 +41,10 @@ export const ROUTE_PERMISSIONS = {
   "/archived-settlements/[id]": p.teachersSettlement.view,
   "/online-settlement-teacher": p.teachersSettlement.settleSystem,
   "/profit-archive": p.teachersSettlement.viewProfitArchive,
+  "/teacher-archive": [
+    p.teachersSettlement.viewProfitArchive,
+    p.teachersSettlement.view,
+  ],
   "/show-teacher-statistics": p.teachersStat.view,
 
   // Platform Packages (Standard Bundles)
