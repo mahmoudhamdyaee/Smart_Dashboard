@@ -675,6 +675,52 @@ export default function TeacherArchivePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <div>
               <label className="text-xs font-semibold text-muted-foreground mb-1.5 block">
+                {t("filters.teacherType")}
+              </label>
+              <Select
+                isSearchable={false}
+                className="react-select"
+                classNamePrefix="select"
+                options={teacherTypeOptions}
+                value={
+                  teacherTypeOptions.find((opt) => opt.value === teacherType) ||
+                  teacherTypeOptions[0]
+                }
+                onChange={(opt) => {
+                  const nextType = opt ? opt.value : "all";
+                  setTeacherType(nextType);
+                  if (
+                    nextType !== "all" &&
+                    selectedTeacher?.type &&
+                    selectedTeacher.type !== nextType
+                  ) {
+                    updateTeacherInUrl("", null);
+                  }
+                }}
+              />
+            </div>
+
+            <div>
+              <label className="text-xs font-semibold text-muted-foreground mb-1.5 block">
+                {t("filters.academicYear")}
+              </label>
+              <Select
+                isClearable
+                isSearchable={false}
+                isLoading={periodsLoading}
+                className="react-select"
+                classNamePrefix="select"
+                placeholder={t("filters.allYears")}
+                options={yearOptions}
+                value={
+                  yearOptions.find((opt) => opt.value === academicYear) || null
+                }
+                onChange={(opt) => setAcademicYear(opt ? opt.value : "")}
+              />
+            </div>
+
+            <div>
+              <label className="text-xs font-semibold text-muted-foreground mb-1.5 block">
                 {t("filters.teacher")}
               </label>
               <Select
@@ -701,52 +747,6 @@ export default function TeacherArchivePage() {
                     opt ? opt.value : "",
                     opt ? { name: opt.name, type: opt.type } : null
                   );
-                }}
-              />
-            </div>
-
-            <div>
-              <label className="text-xs font-semibold text-muted-foreground mb-1.5 block">
-                {t("filters.academicYear")}
-              </label>
-              <Select
-                isClearable
-                isSearchable={false}
-                isLoading={periodsLoading}
-                className="react-select"
-                classNamePrefix="select"
-                placeholder={t("filters.allYears")}
-                options={yearOptions}
-                value={
-                  yearOptions.find((opt) => opt.value === academicYear) || null
-                }
-                onChange={(opt) => setAcademicYear(opt ? opt.value : "")}
-              />
-            </div>
-
-            <div>
-              <label className="text-xs font-semibold text-muted-foreground mb-1.5 block">
-                {t("filters.teacherType")}
-              </label>
-              <Select
-                isSearchable={false}
-                className="react-select"
-                classNamePrefix="select"
-                options={teacherTypeOptions}
-                value={
-                  teacherTypeOptions.find((opt) => opt.value === teacherType) ||
-                  teacherTypeOptions[0]
-                }
-                onChange={(opt) => {
-                  const nextType = opt ? opt.value : "all";
-                  setTeacherType(nextType);
-                  if (
-                    nextType !== "all" &&
-                    selectedTeacher?.type &&
-                    selectedTeacher.type !== nextType
-                  ) {
-                    updateTeacherInUrl("", null);
-                  }
                 }}
               />
             </div>
