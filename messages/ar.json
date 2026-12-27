@@ -2525,6 +2525,7 @@
       "completed": "تم وضع علامة على الحجز كمكتمل.",
       "error": "حدث خطأ.",
       "cancel": "تم إلغاء الحجز بنجاح.",
+      "cancelError": "فشل في إلغاء الحجز.",
       "updateSuccess": "تم تحديث الحجز بنجاح.",
       "updateError": "فشل في تحديث الحجز.",
       "recordVideoSuccess": "تم تحديث وضع تسجيل الفيديو بنجاح.",
@@ -2540,6 +2541,10 @@
       "course": "المادة",
       "date": "التاريخ",
       "hours": "الساعات",
+      "invoiceStatus": "حالة الفاتورة",
+      "invoiceWithInvoice": "بفاتورة",
+      "invoiceWithoutInvoice": "بدون فاتورة",
+      "invoiceUnspecified": "غير محدد",
       "platformProfit": "ربح المنصة",
       "meeting": "الاجتماع",
       "joinMeeting": "انضم للاجتماع",
@@ -2573,6 +2578,18 @@
         "updateStudent": "تحديث الطالب",
         "changeSchedule": "تغيير الميعاد"
       }
+    },
+    "cancelDialog": {
+      "title": "تأكيد إلغاء الحجز",
+      "description": "سيتم إلغاء هذا الحجز وإزالته من جدول الحجوزات وجدول المعلم والتسويات.",
+      "student": "الطالب",
+      "date": "التاريخ",
+      "time": "الوقت",
+      "typeWithoutInvoice": "بدون فاتورة",
+      "typeLegacyUnspecified": "غير محدد (حجز قديم)",
+      "confirm": "تأكيد الإلغاء",
+      "cancelling": "جاري الإلغاء...",
+      "cancel": "تراجع"
     },
     "scheduleDialog": {
       "title": "تغيير الميعاد",

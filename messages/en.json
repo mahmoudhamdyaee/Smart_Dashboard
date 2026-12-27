@@ -2527,6 +2527,7 @@
       "completed": "Reservation marked as completed.",
       "error": "An error occurred.",
       "cancel": "Reservation canceled successfully.",
+      "cancelError": "Failed to cancel reservation.",
       "updateSuccess": "Booking updated successfully.",
       "updateError": "Failed to update booking.",
       "recordVideoSuccess": "Video recording mode updated successfully.",
@@ -2542,6 +2543,10 @@
       "course": "Course",
       "date": "Date",
       "hours": "Hours",
+      "invoiceStatus": "Invoice Status",
+      "invoiceWithInvoice": "With Invoice",
+      "invoiceWithoutInvoice": "Without Invoice",
+      "invoiceUnspecified": "Unspecified",
       "platformProfit": "Platform Profit",
       "meeting": "Meeting",
       "joinMeeting": "Join Meeting",
@@ -2575,6 +2580,18 @@
         "updateStudent": "Update Student",
         "changeSchedule": "Change Schedule"
       }
+    },
+    "cancelDialog": {
+      "title": "Confirm Cancel Booking",
+      "description": "This will cancel the booking and remove it from the reservations list, teacher schedule, and settlements.",
+      "student": "Student",
+      "date": "Date",
+      "time": "Time",
+      "typeWithoutInvoice": "Without Invoice",
+      "typeLegacyUnspecified": "Unspecified (legacy booking)",
+      "confirm": "Confirm Cancel",
+      "cancelling": "Cancelling...",
+      "cancel": "Back"
     },
     "scheduleDialog": {
       "title": "Change Schedule",
