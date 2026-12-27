@@ -325,6 +325,43 @@ export const useOnlineReservationsHook = () => {
     }
   }
 
+  async function cancelBooking(bookingId) {
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/bookings/${bookingId}`,
+        {
+          method: "DELETE",
+          headers: {
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+            "Accept-Language": locale,
+          },
+        },
+      );
+
+      let response = {};
+      try {
+        response = await res.json();
+      } catch {
+        response = {};
+      }
+
+      if (!res.ok) {
+        const message =
+          response.message || t("Reservations.toast.cancelError");
+        toast.error(message);
+        return { success: false, error: message };
+      }
+
+      toast.success(response.message || t("Reservations.toast.cancel"));
+      return { success: true, data: response };
+    } catch (error) {
+      console.log(error);
+      toast.error(error.message || t("Reservations.toast.cancelError"));
+      return { success: false, error };
+    }
+  }
+
   return {
     pagination,
     data,
@@ -333,6 +370,7 @@ export const useOnlineReservationsHook = () => {
     page,
     setPage,
     updateBooking,
+    cancelBooking,
     changeSchedule,
     rescheduleAdminBooking,
     toggleRecordVideo,

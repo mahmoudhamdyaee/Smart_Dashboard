@@ -27,13 +27,24 @@ import {
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
-import { CalendarIcon, ExternalLink } from "lucide-react";
+import { CalendarIcon, ExternalLink, AlertCircle, CheckCircle2, HelpCircle } from "lucide-react";
 import { Icon } from "@iconify/react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { useDebounce } from "@/hooks/useDebounce";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { Badge } from "@/components/ui/badge";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import UpdateBookingDialog from "./UpdateBookingDialog";
 import UpdateStudentDialog from "./UpdateStudentDialog";
 import ChangeScheduleDialog from "./ChangeScheduleDialog";
@@ -53,6 +64,7 @@ export default function ReservationsTable({ reservationsHook }) {
     page,
     setPage,
     updateBooking,
+    cancelBooking,
     changeSchedule,
     toggleRecordVideo,
     toggleRecord,
@@ -76,6 +88,9 @@ export default function ReservationsTable({ reservationsHook }) {
 
   const [isScheduleDialogOpen, setIsScheduleDialogOpen] = useState(false);
   const [selectedScheduleBooking, setSelectedScheduleBooking] = useState(null);
+
+  const [cancelTarget, setCancelTarget] = useState(null);
+  const [cancellingId, setCancellingId] = useState(null);
 
   const [loadingItemId, setLoadingItemId] = useState(null);
 
@@ -146,6 +161,10 @@ export default function ReservationsTable({ reservationsHook }) {
       label: t("Reservations.table.hours"),
     },
     {
+      key: "invoice_status",
+      label: t("Reservations.table.invoiceStatus"),
+    },
+    {
       key: "attendance",
       label: t("attendance.column"),
     },
@@ -171,6 +190,7 @@ export default function ReservationsTable({ reservationsHook }) {
       permissions.recordings.view,
       permissions.bookings.updateTime,
       permissions.bookings.updateUrls,
+      permissions.bookings.bookLesson,
       permissions.meetings.generateToken,
     ]) && {
       key: "actions",
@@ -223,6 +243,63 @@ export default function ReservationsTable({ reservationsHook }) {
   const handleCloseScheduleDialog = () => {
     setIsScheduleDialogOpen(false);
     setSelectedScheduleBooking(null);
+  };
+
+  const handleConfirmCancel = async (e) => {
+    e.preventDefault();
+    if (!cancelTarget || cancellingId === cancelTarget.id) return;
+    setCancellingId(cancelTarget.id);
+    const result = await cancelBooking(cancelTarget.id);
+    setCancellingId(null);
+    if (result?.success) {
+      setCancelTarget(null);
+      getData(
+        locale,
+        debouncedSearch,
+        page,
+        startDate ? format(startDate, "yyyy-MM-dd") : null,
+        endDate ? format(endDate, "yyyy-MM-dd") : null,
+      );
+    }
+  };
+
+  const renderInvoiceStatusBadge = (isWithoutInvoice) => {
+    if (isWithoutInvoice === true) {
+      return (
+        <Badge
+          color="warning"
+          variant="soft"
+          className="gap-1 whitespace-nowrap font-medium border-amber-500/30 bg-amber-50 text-amber-700 hover:text-amber-700 dark:bg-amber-500/10 dark:text-amber-300"
+        >
+          <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+          {t("Reservations.table.invoiceWithoutInvoice")}
+        </Badge>
+      );
+    }
+
+    if (isWithoutInvoice === false) {
+      return (
+        <Badge
+          color="success"
+          variant="soft"
+          className="gap-1 whitespace-nowrap font-medium border-emerald-500/30 bg-emerald-50 text-emerald-700 hover:text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300"
+        >
+          <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+          {t("Reservations.table.invoiceWithInvoice")}
+        </Badge>
+      );
+    }
+
+    return (
+      <Badge
+        color="secondary"
+        variant="soft"
+        className="gap-1 whitespace-nowrap font-medium border-slate-300/60 bg-slate-100 text-slate-600 hover:text-slate-600 dark:border-slate-600/40 dark:bg-slate-800 dark:text-slate-300"
+      >
+        <HelpCircle className="h-3.5 w-3.5 shrink-0" />
+        {t("Reservations.table.invoiceUnspecified")}
+      </Badge>
+    );
   };
 
   const handleSuccess = () => {
@@ -377,6 +454,9 @@ export default function ReservationsTable({ reservationsHook }) {
                   {item.hours}
                 </TableCell>
                 <TableCell className="font-medium text-card-foreground/80">
+                  {renderInvoiceStatusBadge(item.is_without_invoice)}
+                </TableCell>
+                <TableCell className="font-medium text-card-foreground/80">
                   <SessionAttendanceButton
                     attendance={item.attendance}
                     sessionTitle={[item.course, item.date, item.time]
@@ -467,6 +547,7 @@ export default function ReservationsTable({ reservationsHook }) {
                     permissions.recordings.view,
                     permissions.bookings.updateTime,
                     permissions.bookings.updateUrls,
+                    permissions.bookings.bookLesson,
                     permissions.meetings.generateToken,
                   ]}
                 >
@@ -553,6 +634,21 @@ export default function ReservationsTable({ reservationsHook }) {
                             isGroupPackage={false}
                           />
                         </Can>
+                        {item.can_cancel && (
+                          <Can permission={permissions.bookings.bookLesson}>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem
+                              className="cursor-pointer text-destructive focus:text-destructive focus:bg-destructive/10"
+                              onClick={() => setCancelTarget(item)}
+                            >
+                              <Icon
+                                icon="heroicons:trash"
+                                className="h-4 w-4 mx-2"
+                              />
+                              {t("Reservations.table.ActionCenter.cancel")}
+                            </DropdownMenuItem>
+                          </Can>
+                        )}
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>
@@ -595,6 +691,92 @@ export default function ReservationsTable({ reservationsHook }) {
         changeSchedule={changeSchedule}
         onSuccess={handleSuccess}
       />
+
+      {/* Cancel Booking Confirmation Dialog */}
+      <AlertDialog
+        open={Boolean(cancelTarget)}
+        onOpenChange={(open) => {
+          if (!open && !cancellingId) {
+            setCancelTarget(null);
+          }
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              {t("Reservations.cancelDialog.title")}
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              {t("Reservations.cancelDialog.description")}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+
+          {cancelTarget && (
+            <div className="space-y-2 rounded-lg border bg-muted/40 p-3 text-sm">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-muted-foreground">
+                  {t("Reservations.cancelDialog.student")}:
+                </span>
+                <span className="font-medium text-foreground">
+                  {cancelTarget.user_name}
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-muted-foreground">
+                  {t("Reservations.cancelDialog.date")}:
+                </span>
+                <span className="font-medium text-foreground">
+                  {cancelTarget.date}
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-muted-foreground">
+                  {t("Reservations.cancelDialog.time")}:
+                </span>
+                <span className="font-medium text-foreground">
+                  {cancelTarget.time}
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-2 pt-1 border-t">
+                <span className="text-muted-foreground">
+                  {t("Reservations.table.invoiceStatus")}:
+                </span>
+                <span
+                  className={cn(
+                    "font-medium",
+                    cancelTarget.is_without_invoice === true
+                      ? "text-amber-700 dark:text-amber-300"
+                      : "text-slate-600 dark:text-slate-300",
+                  )}
+                >
+                  {cancelTarget.is_without_invoice === true
+                    ? t("Reservations.cancelDialog.typeWithoutInvoice")
+                    : t("Reservations.cancelDialog.typeLegacyUnspecified")}
+                </span>
+              </div>
+            </div>
+          )}
+
+          <AlertDialogFooter>
+            <AlertDialogCancel
+              variant="outline"
+              color="secondary"
+              disabled={Boolean(cancellingId)}
+            >
+              {t("Reservations.cancelDialog.cancel")}
+            </AlertDialogCancel>
+            <AlertDialogAction
+              color="destructive"
+              onClick={handleConfirmCancel}
+              disabled={Boolean(cancellingId)}
+            >
+              {cancellingId
+                ? t("Reservations.cancelDialog.cancelling")
+                : t("Reservations.cancelDialog.confirm")}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       <ToastContainer />
     </Card>
   );
