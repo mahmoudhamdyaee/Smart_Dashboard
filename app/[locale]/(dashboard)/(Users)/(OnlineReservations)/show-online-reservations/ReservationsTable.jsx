@@ -48,6 +48,7 @@ import {
 import UpdateBookingDialog from "./UpdateBookingDialog";
 import UpdateStudentDialog from "./UpdateStudentDialog";
 import ChangeScheduleDialog from "./ChangeScheduleDialog";
+import BookingDetailsDialog from "./BookingDetailsDialog";
 import { useLiveClassToken } from "@/app/[locale]/(dashboard)/(Content)/(OnlinePackage)/hooks/useLiveClassToken";
 import LiveClassActions from "@/components/live-class/LiveClassActions";
 import SessionAttendanceButton from "@/components/live-class/SessionAttendanceButton";
@@ -89,6 +90,7 @@ export default function ReservationsTable({ reservationsHook }) {
   const [isScheduleDialogOpen, setIsScheduleDialogOpen] = useState(false);
   const [selectedScheduleBooking, setSelectedScheduleBooking] = useState(null);
 
+  const [detailsBooking, setDetailsBooking] = useState(null);
   const [cancelTarget, setCancelTarget] = useState(null);
   const [cancellingId, setCancellingId] = useState(null);
 
@@ -149,20 +151,8 @@ export default function ReservationsTable({ reservationsHook }) {
       label: t("Reservations.table.course"),
     },
     {
-      key: "date",
-      label: t("Reservations.table.date"),
-    },
-    {
-      key: "time",
-      label: t("Reservations.table.time"),
-    },
-    {
-      key: "hours",
-      label: t("Reservations.table.hours"),
-    },
-    {
-      key: "invoice_status",
-      label: t("Reservations.table.invoiceStatus"),
+      key: "date_time",
+      label: t("Reservations.table.dateTime"),
     },
     {
       key: "attendance",
@@ -186,13 +176,7 @@ export default function ReservationsTable({ reservationsHook }) {
       key: "record_video",
       label: t("Reservations.table.recordVideo"),
     },
-    canAny([
-      permissions.recordings.view,
-      permissions.bookings.updateTime,
-      permissions.bookings.updateUrls,
-      permissions.bookings.bookLesson,
-      permissions.meetings.generateToken,
-    ]) && {
+    {
       key: "actions",
       label: t("Reservations.table.actions"),
     },
@@ -425,9 +409,22 @@ export default function ReservationsTable({ reservationsHook }) {
             </TableRow>
           ) : (
             data?.map((item) => (
-              <TableRow key={item.id}>
+              <TableRow
+                key={item.id}
+                onClick={() => setDetailsBooking(item)}
+                className="cursor-pointer hover:bg-muted/50 transition-colors"
+              >
                 <TableCell className="font-medium text-card-foreground/80">
-                  {item.user_name}
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setDetailsBooking(item);
+                    }}
+                    className="cursor-pointer text-start font-medium hover:underline hover:text-primary transition-colors"
+                  >
+                    {item.user_name}
+                  </button>
                 </TableCell>
                 <TableCell className="font-medium text-card-foreground/80">
                   {item.user_phone}
@@ -445,18 +442,29 @@ export default function ReservationsTable({ reservationsHook }) {
                   {item.course}
                 </TableCell>
                 <TableCell className="font-medium text-card-foreground/80">
-                  {item.date}
+                  <div className="flex flex-col gap-1 whitespace-nowrap">
+                    <span className="text-sm font-medium text-foreground">
+                      {item.date}
+                    </span>
+                    <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                      <span>{item.time}</span>
+                      {item.hours != null && (
+                        <Badge
+                          variant="outline"
+                          className="px-1.5 py-0 text-[10px] font-medium leading-4"
+                        >
+                          {t("Reservations.table.hoursShort", {
+                            count: item.hours,
+                          })}
+                        </Badge>
+                      )}
+                    </div>
+                  </div>
                 </TableCell>
-                <TableCell className="font-medium text-card-foreground/80">
-                  {item.time}
-                </TableCell>
-                <TableCell className="font-medium text-card-foreground/80">
-                  {item.hours}
-                </TableCell>
-                <TableCell className="font-medium text-card-foreground/80">
-                  {renderInvoiceStatusBadge(item.is_without_invoice)}
-                </TableCell>
-                <TableCell className="font-medium text-card-foreground/80">
+                <TableCell
+                  className="font-medium text-card-foreground/80"
+                  onClick={(e) => e.stopPropagation()}
+                >
                   <SessionAttendanceButton
                     attendance={item.attendance}
                     sessionTitle={[item.course, item.date, item.time]
@@ -468,7 +476,10 @@ export default function ReservationsTable({ reservationsHook }) {
                   {item.platform_profit ?? 0}
                 </TableCell> */}
                 <Can permission={permissions.meetings.generateToken}>
-                  <TableCell className="font-medium text-card-foreground/80">
+                  <TableCell
+                    className="font-medium text-card-foreground/80"
+                    onClick={(e) => e.stopPropagation()}
+                  >
                     <Button
                       variant="outline"
                       size="sm"
@@ -493,7 +504,10 @@ export default function ReservationsTable({ reservationsHook }) {
                 </Can>
 
                 <Can permission={permissions.bookings.recordVideo}>
-                  <TableCell className="font-medium text-card-foreground/80">
+                  <TableCell
+                    className="font-medium text-card-foreground/80"
+                    onClick={(e) => e.stopPropagation()}
+                  >
                     <div className="flex items-center gap-2">
                       <Switch
                         size="sm"
@@ -514,7 +528,10 @@ export default function ReservationsTable({ reservationsHook }) {
                 </Can>
 
                 <Can permission={permissions.bookings.recordVideo}>
-                  <TableCell className="font-medium text-card-foreground/80">
+                  <TableCell
+                    className="font-medium text-card-foreground/80"
+                    onClick={(e) => e.stopPropagation()}
+                  >
                     <div className="flex items-center gap-2">
                       <Switch
                         size="sm"
@@ -542,16 +559,10 @@ export default function ReservationsTable({ reservationsHook }) {
                   </TableCell>
                 </Can>
 
-                <Can
-                  any={[
-                    permissions.recordings.view,
-                    permissions.bookings.updateTime,
-                    permissions.bookings.updateUrls,
-                    permissions.bookings.bookLesson,
-                    permissions.meetings.generateToken,
-                  ]}
+                <TableCell
+                  className="text-card-foreground/80"
+                  onClick={(e) => e.stopPropagation()}
                 >
-                  <TableCell className="text-card-foreground/80">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button
@@ -570,6 +581,16 @@ export default function ReservationsTable({ reservationsHook }) {
                           {t("Reservations.table.ActionCenter.title")}
                         </DropdownMenuLabel>
                         <DropdownMenuSeparator />
+                        <DropdownMenuItem
+                          className="cursor-pointer"
+                          onClick={() => setDetailsBooking(item)}
+                        >
+                          <Icon
+                            icon="heroicons:eye"
+                            className="h-4 w-4 mx-2"
+                          />
+                          {t("Reservations.table.ActionCenter.show")}
+                        </DropdownMenuItem>
                         <Can permission={permissions.recordings.view}>
                           <DropdownMenuItem
                             className="cursor-pointer"
@@ -652,7 +673,6 @@ export default function ReservationsTable({ reservationsHook }) {
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </TableCell>
-                </Can>
               </TableRow>
             ))
           )}
@@ -692,6 +712,17 @@ export default function ReservationsTable({ reservationsHook }) {
         onSuccess={handleSuccess}
       />
 
+      {/* Booking Details Dialog */}
+      <BookingDetailsDialog
+        isOpen={Boolean(detailsBooking)}
+        onClose={() => setDetailsBooking(null)}
+        booking={detailsBooking}
+        onCancelRequest={(booking) => {
+          setDetailsBooking(null);
+          setCancelTarget(booking);
+        }}
+      />
+
       {/* Cancel Booking Confirmation Dialog */}
       <AlertDialog
         open={Boolean(cancelTarget)}
@@ -701,8 +732,8 @@ export default function ReservationsTable({ reservationsHook }) {
           }
         }}
       >
-        <AlertDialogContent>
-          <AlertDialogHeader>
+        <AlertDialogContent dir={isAr ? "rtl" : "ltr"} className="text-start">
+          <AlertDialogHeader className="text-start sm:text-start">
             <AlertDialogTitle>
               {t("Reservations.cancelDialog.title")}
             </AlertDialogTitle>
@@ -733,7 +764,7 @@ export default function ReservationsTable({ reservationsHook }) {
                 <span className="text-muted-foreground">
                   {t("Reservations.cancelDialog.time")}:
                 </span>
-                <span className="font-medium text-foreground">
+                <span dir="ltr" className="font-medium text-foreground">
                   {cancelTarget.time}
                 </span>
               </div>
