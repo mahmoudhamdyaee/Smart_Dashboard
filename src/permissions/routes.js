@@ -163,8 +163,9 @@ export const ROUTE_PERMISSIONS = {
   "/edit-city/[id]": p.cities.update,
 
   // Communication & Moderation
+  "/notifications": null,
   "/send-notifications": p.notifications.view,
-  "/late-replies": p.comments.view,
+  "/late-replies": null,
   "/contact-us": p.contactUs.view,
   "/show-reviews": p.reviews.view,
 

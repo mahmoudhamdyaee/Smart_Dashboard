@@ -433,7 +433,42 @@
       "nextSessionDate": "ميعاد الحصة القادمة",
       "type": "النوع",
       "numberOfSessions": "عدد الحصص",
+      "invoiceStatus": "حالة الفاتورة",
       "action": "العمليات"
+    },
+    "toast": {
+      "cancel": "تم إلغاء حجز الباقة بنجاح.",
+      "cancelError": "فشل في إلغاء حجز الباقة."
+    },
+    "invoiceStatus": {
+      "withInvoice": "بفاتورة",
+      "withoutInvoice": "بدون فاتورة",
+      "unspecified": "غير محدد"
+    },
+    "metadata": {
+      "title": "معلومات الحجز",
+      "invoiceStatus": "حالة الفاتورة",
+      "settlementStatus": "حالة التصفية",
+      "settled": "تمت التصفية",
+      "notSettled": "لم يُصفَّ",
+      "bookingSource": "مصدر الحجز",
+      "sourceStudent": "طالب",
+      "sourceAdmin": "أدمن",
+      "sourceUnspecified": "غير محدد",
+      "bookedAt": "تاريخ الحجز",
+      "paidAt": "تاريخ الدفع",
+      "notRecorded": "غير مسجل",
+      "cancelBooking": "إلغاء الحجز"
+    },
+    "cancelDialog": {
+      "title": "تأكيد إلغاء حجز الباقة",
+      "description": "سيتم إلغاء حجز هذه الباقة وإزالته من جدول الحجوزات وجدول المعلم والتسويات.",
+      "package": "الباقة",
+      "typeWithoutInvoice": "بدون فاتورة",
+      "typeLegacyUnspecified": "غير محدد (حجز قديم)",
+      "confirm": "تأكيد الإلغاء",
+      "cancelling": "جاري الإلغاء...",
+      "cancel": "تراجع"
     },
     "view": {
       "title": "تفاصيل الحجز",
@@ -1099,6 +1134,53 @@
         "lesson": "الدرس",
         "content": "التعليق",
         "date": "التاريخ"
+      }
+    },
+    "inbox": {
+      "title": "الإشعارات",
+      "subtitle": "تابع أحدث الحجوزات والردود المتأخرة في مكان واحد",
+      "unreadBadge": "{count} غير مقروء",
+      "markAllRead": "تحديد الكل كمقروء",
+      "refresh": "تحديث",
+      "unreadOnly": "غير المقروء فقط",
+      "delete": "حذف الإشعار",
+      "retry": "إعادة المحاولة",
+      "open": "عرض التفاصيل",
+      "openLesson": "الدخول للدرس",
+      "empty": "لا توجد إشعارات حالياً",
+      "emptyFiltered": "لا توجد إشعارات مطابقة للتصفية الحالية",
+      "errorTitle": "تعذر تحميل الإشعارات",
+      "errorMessage": "حدث خطأ أثناء تحميل الإشعارات، يرجى المحاولة مرة أخرى.",
+      "studentLabel": "الطالب",
+      "pageInfo": "صفحة {current} من {total}",
+      "totalItems": "إجمالي {count} إشعار",
+      "previous": "السابق",
+      "next": "التالي",
+      "tabs": {
+        "all": "الكل",
+        "lateReply": "الردود المتأخرة",
+        "bookings": "الحجوزات"
+      },
+      "bookingCategories": {
+        "all": "كل الحجوزات",
+        "online_single": "أونلاين",
+        "online_package": "باقات أونلاين",
+        "recorded_course": "كورسات مسجلة",
+        "recorded_package": "باقات مسجلة",
+        "branch": "حضوري",
+        "home": "منزلي"
+      },
+      "types": {
+        "late_reply": "رد متأخر",
+        "booking_paid": "حجز مدفوع"
+      },
+      "toasts": {
+        "markAllSuccess": "تم تحديد الإشعارات كمقروءة",
+        "markAllError": "تعذر تحديد الإشعارات كمقروءة",
+        "markReadError": "تعذر تحديد الإشعار كمقروء",
+        "deleteSuccess": "تم حذف الإشعار بنجاح",
+        "deleteError": "تعذر حذف الإشعار",
+        "tokenError": "تعذر إنشاء رابط الدخول للدرس"
       }
     },
     "toast": {
@@ -2540,7 +2622,9 @@
       "teacherName": "اسم المعلم",
       "course": "المادة",
       "date": "التاريخ",
+      "dateTime": "التاريخ والوقت",
       "hours": "الساعات",
+      "hoursShort": "{count} س",
       "invoiceStatus": "حالة الفاتورة",
       "invoiceWithInvoice": "بفاتورة",
       "invoiceWithoutInvoice": "بدون فاتورة",
@@ -2590,6 +2674,36 @@
       "confirm": "تأكيد الإلغاء",
       "cancelling": "جاري الإلغاء...",
       "cancel": "تراجع"
+    },
+    "detailsDialog": {
+      "title": "تفاصيل الحجز",
+      "bookingInfo": "بيانات الحجز",
+      "participants": "الطالب والمدرس",
+      "scheduleAndRecording": "الموعد والحالة",
+      "bookingId": "رقم الحجز",
+      "invoiceStatus": "حالة الفاتورة",
+      "settlementStatus": "حالة التصفية",
+      "settled": "تمت التصفية",
+      "notSettled": "لم يُصفَّ",
+      "bookingSource": "مصدر الحجز",
+      "sourceStudent": "طالب",
+      "sourceAdmin": "أدمن",
+      "sourceUnspecified": "غير محدد",
+      "bookedAt": "تاريخ الحجز",
+      "paidAt": "تاريخ الدفع",
+      "notRecorded": "غير مسجل",
+      "student": "الطالب",
+      "teacher": "المعلم",
+      "course": "المادة",
+      "grade": "الصف",
+      "date": "التاريخ",
+      "time": "الوقت",
+      "duration": "المدة",
+      "hoursLabel": "{count} ساعة",
+      "recordingStatus": "تسجيل الحصة",
+      "recordingMode": "وضع التسجيل",
+      "close": "إغلاق",
+      "cancelBooking": "إلغاء الحجز"
     },
     "scheduleDialog": {
       "title": "تغيير الميعاد",
@@ -3052,7 +3166,12 @@
       "online_course": "مادة عبر الإنترنت",
       "recorded_course": "مادة مسجلة",
       "private_teacher": "معلم خاص"
-    }
+    },
+    "deletedBadge": "محذوف",
+    "restore": "استرجاع",
+    "restoreSuccess": "تم استرجاع المعلم بنجاح",
+    "restoreError": "حدث خطأ أثناء استرجاع المعلم",
+    "showDeleted": "عرض المحذوفين"
   },
   "SuperTeachers": {
     "total": "اجمالي عدد المدرسين المتميزين",
@@ -3217,7 +3336,7 @@
     },
     "DeleteConfirmationDialog": {
       "title": "حذف معلم متميز",
-      "description": "هل أنت متأكد أنك تريد حذف المعلم المتميز {name}؟ لا يمكن التراجع عن هذا الإجراء.",
+      "description": "هل أنت متأكد أنك تريد أرشفة المعلم المتميز {name}؟ يمكنك استرجاعه لاحقًا وستبقى حصصه وسجلاته المحاسبية محفوظة.",
       "cancelButtonText": "إلغاء",
       "confirmButtonText": "حذف",
       "loadingText": "جاري الحذف ..."
@@ -3426,6 +3545,10 @@
     "filterCourse": "اختر المادة",
     "filterDate": "التاريخ",
     "clearFilters": "إعادة ضبط الفلاتر",
+    "add": "إضافة موعد",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "bookedSlotLocked": "لا يمكن تعديل أو حذف موعد محجوز",
     "table": {
       "teacher": "المعلم",
       "student": "الطالب",
@@ -3436,7 +3559,43 @@
       "to": "إلى",
       "bookingType": "نوع الحجز",
       "status": "الحالة",
+      "actions": "الإجراءات",
       "noData": "لا توجد مواعيد متاحة"
+    },
+    "form": {
+      "createTitle": "إضافة موعد جديد",
+      "editTitle": "تعديل الموعد",
+      "teacher": "المعلم",
+      "date": "التاريخ",
+      "startTime": "وقت البداية",
+      "endTime": "وقت النهاية",
+      "duration": "المدة",
+      "oneHour": "ساعة واحدة",
+      "twoHours": "ساعتان",
+      "weeklyRecurrence": "تكرار أسبوعي",
+      "nextDay": "(اليوم التالي)",
+      "save": "حفظ",
+      "saving": "جاري الحفظ...",
+      "cancel": "إلغاء",
+      "teacherRequired": "يرجى اختيار المعلم",
+      "dateRequired": "يرجى اختيار التاريخ",
+      "datePastError": "يجب أن يكون التاريخ اليوم أو لاحقاً",
+      "timeRequired": "يرجى تحديد وقت البداية"
+    },
+    "deleteDialog": {
+      "title": "حذف الموعد",
+      "description": "هل أنت متأكد من حذف موعد المعلم ({teacher}) بتاريخ {date} الساعة {time}؟ لا يمكن التراجع عن هذه العملية.",
+      "cancel": "إلغاء",
+      "confirm": "تأكيد الحذف",
+      "loading": "جاري الحذف..."
+    },
+    "messages": {
+      "createSuccess": "تم إضافة الموعد بنجاح",
+      "createError": "فشل إضافة الموعد",
+      "updateSuccess": "تم تحديث الموعد بنجاح",
+      "updateError": "فشل تحديث الموعد",
+      "deleteSuccess": "تم حذف الموعد بنجاح",
+      "deleteError": "فشل حذف الموعد"
     },
     "status": {
       "booked": "محجوز",
@@ -3562,7 +3721,7 @@
     },
     "DeleteConfirmationDialog": {
       "title": "حذف معلم أونلاين",
-      "description": "هل أنت متأكد أنك تريد حذف معلم الأونلاين {name}؟ لا يمكن التراجع عن هذا الإجراء.",
+      "description": "هل أنت متأكد أنك تريد أرشفة معلم الأونلاين {name}؟ يمكنك استرجاعه لاحقًا وستبقى حصصه وسجلاته المحاسبية محفوظة.",
       "cancelButtonText": "إلغاء",
       "confirmButtonText": "حذف",
       "loadingText": "جاري الحذف ..."
@@ -3622,7 +3781,7 @@
       "twoHours": "ساعتين",
       "duration": "المدة",
       "selectTeacherError": "يرجى اختيار المدرس الأونلاين",
-      "selectSubject": "المادة",
+      "selectSubject": "اختر المادة الدراسية",
       "placeholderSubject": "اختر المادة...",
       "selectTeacherFirst": "اختر المدرس أولاً",
       "selectGradeFirst": "اختر الصف أولاً",
@@ -3643,8 +3802,6 @@
       "selectLessonType": "نوع الحصة",
       "singleLesson": "برايفت",
       "multipleLesson": "مجموعات",
-      "selectSubject": "اختر المادة الدراسية",
-      "placeholderSubject": "اختر المادة...",
       "loadingSubjects": "جاري تحميل المواد المتاحة...",
       "noSubjectsFound": "لا توجد مواد متاحة لهذا الطالب.",
       "dayFilter": "فلترة بالأيام",
@@ -4257,7 +4414,7 @@
     },
     "DeleteConfirmationDialog": {
       "title": "حذف معلم مذكرات",
-      "description": "هل أنت متأكد أنك تريد حذف معلم المذكرات {name}؟ لا يمكن التراجع عن هذا الإجراء.",
+      "description": "هل أنت متأكد أنك تريد أرشفة معلم المذكرات {name}؟ يمكنك استرجاعه لاحقًا وستبقى حصصه وسجلاته المحاسبية محفوظة.",
       "cancelButtonText": "إلغاء",
       "confirmButtonText": "حذف",
       "loadingText": "جاري الحذف ..."
@@ -4822,19 +4979,19 @@
       "netDue": "صافي المستحق",
       "addAdvance": "سلفة",
       "paymentLink": "رابط الدفع",
-    "pricing": {
-      "sessionPriceKwd": "سعر الحصة",
-      "teacherWageEgp": "أجر المعلم",
-      "currencyKwd": "د.ك",
-      "currencyEgp": "ج.م",
-      "customizePerSubject": "تخصيص للمواد",
-      "customized": "مخصص",
-      "resetToDefault": "إعادة للسعر الافتراضي",
-      "selectSubjectsFirst": "يرجى اختيار المواد أولاً لتخصيص أسعارها",
-      "loadingSubjects": "جاري تحميل المواد...",
-      "notInGrade": "غير متاحة لهذا الصف",
-      "removeGrade": "حذف الصف"
-    },
+      "pricing": {
+        "sessionPriceKwd": "سعر الحصة",
+        "teacherWageEgp": "أجر المعلم",
+        "currencyKwd": "د.ك",
+        "currencyEgp": "ج.م",
+        "customizePerSubject": "تخصيص للمواد",
+        "customized": "مخصص",
+        "resetToDefault": "إعادة للسعر الافتراضي",
+        "selectSubjectsFirst": "يرجى اختيار المواد أولاً لتخصيص أسعارها",
+        "loadingSubjects": "جاري تحميل المواد...",
+        "notInGrade": "غير متاحة لهذا الصف",
+        "removeGrade": "حذف الصف"
+      },
       "executedSessions": "الحصص المنفذة",
       "futureSessions": "الحصص المستقبلية",
       "viewSessions": "عرض الحصص",

@@ -17,6 +17,7 @@ export default function LiveNowSection({
 }) {
   const t = useTranslations("LiveSessions");
   const tAttendance = useTranslations("attendance");
+  const tTeachers = useTranslations("Teachers");
 
   return (
     <Card className="border-emerald-500/30 bg-emerald-500/[0.02] shadow-sm">
@@ -96,8 +97,19 @@ export default function LiveNowSection({
                       <span className="text-muted-foreground">
                         {t("table.teacher")}:
                       </span>
-                      <span className="font-medium text-default-800 truncate">
-                        {row.teacher_name || t("table.noTeacher")}
+                      <span className="flex items-center gap-1.5 font-medium text-default-800 min-w-0">
+                        <span className="truncate">
+                          {row.teacher_name || t("table.noTeacher")}
+                        </span>
+                        {(row.is_deleted || row.teacher_is_deleted || row.deleted_at) && (
+                          <Badge
+                            color="destructive"
+                            variant="soft"
+                            className="text-[10px] shrink-0 whitespace-nowrap"
+                          >
+                            {tTeachers("deletedBadge")}
+                          </Badge>
+                        )}
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-2">

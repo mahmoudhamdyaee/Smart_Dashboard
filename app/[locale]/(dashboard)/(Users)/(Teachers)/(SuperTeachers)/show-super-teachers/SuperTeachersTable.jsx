@@ -19,6 +19,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
 import { CircularProgress } from "@/components/ui/progress";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -36,6 +38,7 @@ export default function TeachersTable({ superTeacherHook }) {
   const {
     data,
     deleteData,
+    restoreData,
     loading,
     clearingBalance,
     deletingId,
@@ -50,6 +53,7 @@ export default function TeachersTable({ superTeacherHook }) {
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [deletedData, setDeletedData] = useState(null);
+  const [showDeleted, setShowDeleted] = useState(false);
 
   const [isClearSingleOpen, setIsClearSingleOpen] = useState(false);
   const [clearSingleData, setClearSingleData] = useState(null);
@@ -83,6 +87,13 @@ export default function TeachersTable({ superTeacherHook }) {
     setDeletedData(null);
   };
 
+  const handleRestore = async (id) => {
+    const ok = await restoreData(id);
+    if (ok) {
+      getData(locale, debouncedSearch, page, showDeleted ? "only" : null);
+    }
+  };
+
   const handleClearSingleConfirmed = async (password, metadata) => {
     if (clearSingleTeacherBalance && clearSingleData?.id) {
       const result = await clearSingleTeacherBalance(
@@ -109,16 +120,14 @@ export default function TeachersTable({ superTeacherHook }) {
     return () => clearTimeout(timer);
   }, [searchQuery]);
 
-  // reset page to 1 on search
+  // reset page to 1 on search or trashed filter change
   useEffect(() => {
-    if (debouncedSearch !== "") {
-      setPage(1);
-    }
-  }, [debouncedSearch, setPage]);
+    setPage(1);
+  }, [debouncedSearch, showDeleted, setPage]);
 
   useEffect(() => {
-    getData(locale, debouncedSearch, page);
-  }, [locale, debouncedSearch, page]);
+    getData(locale, debouncedSearch, page, showDeleted ? "only" : null);
+  }, [locale, debouncedSearch, page, showDeleted]);
   const router = useRouter();
   return (
     <>
@@ -137,7 +146,7 @@ export default function TeachersTable({ superTeacherHook }) {
 
       <Card>
         {/*  Search Input */}
-        <div className="p-4">
+        <div className="p-4 flex flex-col sm:flex-row sm:items-center gap-4">
           <input
             dir="rtl"
             type="text"
@@ -146,6 +155,14 @@ export default function TeachersTable({ superTeacherHook }) {
             placeholder={t("SuperTeachers.searchPlaceholder")}
             className="w-full p-2 border rounded outline-none"
           />
+          <label className="flex items-center gap-2 text-sm font-medium cursor-pointer select-none whitespace-nowrap">
+            <Switch
+              size="sm"
+              checked={showDeleted}
+              onCheckedChange={setShowDeleted}
+            />
+            <span>{t("Teachers.showDeleted")}</span>
+          </label>
         </div>
         <Table>
           <TableHeader>
@@ -181,7 +198,20 @@ export default function TeachersTable({ superTeacherHook }) {
                       <AvatarFallback>NA</AvatarFallback>
                     </Avatar>
                   </TableCell>
-                  <TableCell className="font-medium">{item.name}</TableCell>
+                  <TableCell className="font-medium">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span>{item.name}</span>
+                      {(item.is_deleted || item.deleted_at) && (
+                        <Badge
+                          color="destructive"
+                          variant="soft"
+                          className="text-[11px] whitespace-nowrap"
+                        >
+                          {t("Teachers.deletedBadge")}
+                        </Badge>
+                      )}
+                    </div>
+                  </TableCell>
                   <TableCell className="font-medium">{item.phone}</TableCell>
                   <TableCell>
                     {item.courses && item.courses.length > 0 ? (
@@ -263,6 +293,23 @@ export default function TeachersTable({ superTeacherHook }) {
                               {t("Teachers.table.ActionCenter.title")}
                             </DropdownMenuLabel>
                             <DropdownMenuSeparator />
+                            {item.is_deleted || item.deleted_at ? (
+                              <Can
+                                permission={permissions.teachersRecorded.delete}
+                              >
+                                <DropdownMenuItem
+                                  className="cursor-pointer"
+                                  onClick={() => handleRestore(item.id)}
+                                >
+                                  <Icon
+                                    icon="heroicons:arrow-uturn-left"
+                                    className="h-4 w-4 mx-2"
+                                  />
+                                  {t("Teachers.restore")}
+                                </DropdownMenuItem>
+                              </Can>
+                            ) : (
+                              <>
                             <Can permission={permissions.teachersRecorded.view}>
                               <DropdownMenuItem
                                 className="cursor-pointer"
@@ -347,6 +394,8 @@ export default function TeachersTable({ superTeacherHook }) {
                                 {t("Teachers.loginAsTeacher")}
                               </DropdownMenuItem>
                             </Can>
+                              </>
+                            )}
                           </DropdownMenuContent>
                         </DropdownMenu>
                       )}

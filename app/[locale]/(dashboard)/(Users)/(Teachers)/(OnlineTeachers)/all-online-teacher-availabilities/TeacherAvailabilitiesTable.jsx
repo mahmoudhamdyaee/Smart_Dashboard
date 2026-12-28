@@ -6,6 +6,8 @@ import Select from "react-select";
 import DebouncedSelect from "@/components/ui/debounced-select";
 import { format } from "date-fns";
 import { CalendarIcon, X } from "lucide-react";
+import { Icon } from "@iconify/react";
+import { ToastContainer } from "react-toastify";
 
 import { Card } from "@/components/ui/card";
 import {
@@ -16,7 +18,18 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import TableEmptyRow from "@/components/TableEmptyRow";
+import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
+import Can from "@/components/auth/Can";
+import { permissions } from "@/src/permissions/permissions";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -29,15 +42,22 @@ import { CircularProgress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import PaginationSection from "@/components/CommonPagination";
 import { useTeacherAvailabilitiesHook } from "../hooks/useTeacherAvailabilitiesHook";
+import AvailabilityFormModal from "./AvailabilityFormModal";
 
 export default function TeacherAvailabilitiesTable() {
   const {
     data,
     loading,
+    submitting,
+    deletingId,
     page,
     setPage,
     pagination,
     getData,
+    refetch,
+    createAvailability,
+    updateAvailability,
+    deleteAvailability,
 
     teachersOptions,
     loadingTeachers,
@@ -53,10 +73,43 @@ export default function TeacherAvailabilitiesTable() {
   } = useTeacherAvailabilitiesHook();
 
   const t = useTranslations();
+  const locale = t("locale");
   const [selectedTeacher, setSelectedTeacher] = useState(null);
   const [selectedGrade, setSelectedGrade] = useState(null);
   const [selectedCourse, setSelectedCourse] = useState(null);
   const [selectedDate, setSelectedDate] = useState(null);
+
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [editingItem, setEditingItem] = useState(null);
+  const [deleteTarget, setDeleteTarget] = useState(null);
+
+  const handleOpenCreate = () => {
+    setEditingItem(null);
+    setIsFormOpen(true);
+  };
+
+  const handleOpenEdit = (item) => {
+    setEditingItem(item);
+    setIsFormOpen(true);
+  };
+
+  const handleFormSubmit = async (payload) => {
+    const result = editingItem
+      ? await updateAvailability(editingItem.id, payload)
+      : await createAvailability(payload);
+    if (result?.success) {
+      await refetch();
+    }
+    return result;
+  };
+
+  const handleDeleteConfirmed = async () => {
+    if (!deleteTarget) return;
+    const result = await deleteAvailability(deleteTarget.id);
+    if (result?.success) {
+      await refetch();
+    }
+  };
 
   // Load initial dropdown options
   useEffect(() => {
@@ -97,6 +150,16 @@ export default function TeacherAvailabilitiesTable() {
 
   return (
     <>
+      {/* Action Header */}
+      <Can permission={permissions.teachersOnline.create}>
+        <div className="mb-4 flex justify-end">
+          <Button onClick={handleOpenCreate} className="gap-2">
+            <Icon icon="heroicons:plus" className="h-4 w-4" />
+            {t("TeacherAvailabilities.add")}
+          </Button>
+        </div>
+      </Can>
+
       {/* Filter Section */}
       <div className="mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-center">
         {/* Teacher Select with Debounced Backend Search */}
@@ -222,12 +285,20 @@ export default function TeacherAvailabilitiesTable() {
               {columns.map((column) => (
                 <TableHead key={column.key}>{column.label}</TableHead>
               ))}
+              <Can
+                any={[
+                  permissions.teachersOnline.update,
+                  permissions.teachersOnline.delete,
+                ]}
+              >
+                <TableHead>{t("TeacherAvailabilities.table.actions")}</TableHead>
+              </Can>
             </TableRow>
           </TableHeader>
           <TableBody>
             {loading ? (
               <TableRow>
-                <TableCell colSpan={columns.length} className="text-center">
+                <TableCell colSpan={columns.length + 1} className="text-center">
                   <div className="flex justify-center items-center h-[280px]">
                     <CircularProgress
                       value="50"
@@ -240,7 +311,9 @@ export default function TeacherAvailabilitiesTable() {
                 </TableCell>
               </TableRow>
             ) : data && data.length > 0 ? (
-              data.map((item, index) => (
+              data.map((item, index) => {
+                const isBooked = item.status === "Paid";
+                return (
                 <TableRow key={item.id || index}>
                   {/* Teacher info */}
                   <TableCell>
@@ -305,15 +378,102 @@ export default function TeacherAvailabilitiesTable() {
 
                   {/* Status */}
                   <TableCell>
-                    {item.status === "Paid"
+                    {isBooked
                       ? t("TeacherAvailabilities.status.booked")
                       : t("TeacherAvailabilities.status.notBooked")}
                   </TableCell>
+
+                  {/* Actions */}
+                  <Can
+                    any={[
+                      permissions.teachersOnline.update,
+                      permissions.teachersOnline.delete,
+                    ]}
+                  >
+                    <TableCell className="ltr:pr-5 rtl:pl-5">
+                      {deletingId === item.id ? (
+                        <CircularProgress
+                          value="50"
+                          color="primary"
+                          loading
+                          size="xs"
+                          className="w-7 h-7"
+                        />
+                      ) : (
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button
+                              size="icon"
+                              color="secondary"
+                              className="h-7 rounded-full bg-transparent w-7 data-[state=open]:bg-primary data-[state=open]:text-primary-foreground"
+                            >
+                              <Icon
+                                icon="heroicons:ellipsis-horizontal"
+                                className="h-6 w-6"
+                              />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" avoidCollisions>
+                            <DropdownMenuLabel>
+                              {t("TeacherAvailabilities.table.actions")}
+                            </DropdownMenuLabel>
+                            <DropdownMenuSeparator />
+                            <Can permission={permissions.teachersOnline.update}>
+                              <DropdownMenuItem
+                                className={isBooked ? "opacity-50" : "cursor-pointer"}
+                                disabled={isBooked}
+                                title={
+                                  isBooked
+                                    ? t("TeacherAvailabilities.bookedSlotLocked")
+                                    : undefined
+                                }
+                                onClick={() => !isBooked && handleOpenEdit(item)}
+                              >
+                                <Icon
+                                  icon="heroicons:pencil"
+                                  className="h-4 w-4 mx-2"
+                                />
+                                {t("TeacherAvailabilities.edit")}
+                              </DropdownMenuItem>
+                            </Can>
+                            <Can permission={permissions.teachersOnline.delete}>
+                              <DropdownMenuItem
+                                className={
+                                  isBooked
+                                    ? "opacity-50"
+                                    : "cursor-pointer text-destructive focus:text-destructive"
+                                }
+                                disabled={isBooked}
+                                title={
+                                  isBooked
+                                    ? t("TeacherAvailabilities.bookedSlotLocked")
+                                    : undefined
+                                }
+                                onClick={() => !isBooked && setDeleteTarget(item)}
+                              >
+                                <Icon
+                                  icon="heroicons:trash"
+                                  className="h-4 w-4 mx-2"
+                                />
+                                {t("TeacherAvailabilities.delete")}
+                              </DropdownMenuItem>
+                            </Can>
+                            {isBooked && (
+                              <div className="px-2 py-1 text-xs text-muted-foreground max-w-[200px]">
+                                {t("TeacherAvailabilities.bookedSlotLocked")}
+                              </div>
+                            )}
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      )}
+                    </TableCell>
+                  </Can>
                 </TableRow>
-              ))
+                );
+              })
             ) : (
               <TableEmptyRow
-                colSpan={columns.length}
+                colSpan={columns.length + 1}
                 text={t("TeacherAvailabilities.table.noData")}
                 className="font-medium"
               />
@@ -328,6 +488,40 @@ export default function TeacherAvailabilitiesTable() {
           setPage={setPage}
         />
       </div>
+
+      <AvailabilityFormModal
+        isOpen={isFormOpen}
+        onClose={() => {
+          setIsFormOpen(false);
+          setEditingItem(null);
+        }}
+        editingItem={editingItem}
+        defaultTeacherId={selectedTeacher}
+        teachersOptions={teachersOptions}
+        loadingTeachers={loadingTeachers}
+        onSearchTeachers={fetchTeachers}
+        onSubmit={handleFormSubmit}
+        submitting={submitting}
+      />
+
+      <DeleteConfirmationDialog
+        open={Boolean(deleteTarget)}
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={handleDeleteConfirmed}
+        title={t("TeacherAvailabilities.deleteDialog.title")}
+        description={t("TeacherAvailabilities.deleteDialog.description", {
+          teacher: deleteTarget?.teacher_name || "-",
+          date: deleteTarget?.date_formatted || deleteTarget?.date || "-",
+          time: deleteTarget?.start_time || "-",
+        })}
+        cancelText={t("TeacherAvailabilities.deleteDialog.cancel")}
+        actionText={t("TeacherAvailabilities.deleteDialog.confirm")}
+        loadingText={t("TeacherAvailabilities.deleteDialog.loading")}
+        defaultToast={false}
+        dir={locale === "ar" ? "rtl" : "ltr"}
+      />
+
+      <ToastContainer />
     </>
   );
 }

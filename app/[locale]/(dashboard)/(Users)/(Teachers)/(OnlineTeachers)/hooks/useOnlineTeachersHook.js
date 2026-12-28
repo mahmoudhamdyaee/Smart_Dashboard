@@ -45,7 +45,8 @@ export const useOnlineTeachersHook = () => {
     per_page = 15,
     grade_id = null,
     course_id = null,
-    course_names = []
+    course_names = [],
+    trashed = null
   ) {
     setLoading(true);
     try {
@@ -67,6 +68,9 @@ export const useOnlineTeachersHook = () => {
         });
       } else if (typeof course_names === "string" && course_names.trim()) {
         url += `&course_names[]=${encodeURIComponent(course_names.trim())}`;
+      }
+      if (trashed) {
+        url += `&trashed=${encodeURIComponent(trashed)}`;
       }
 
       const res = await fetch(url, {
@@ -595,6 +599,46 @@ export const useOnlineTeachersHook = () => {
     }
   }
 
+  // Restore Data
+  async function restoreData(id) {
+    setDeletingId(id);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/${id}/restore`,
+        {
+          method: "POST",
+          headers: {
+            authorization: `Bearer ${token}`,
+            "Accept-Language": locale,
+            Accept: "application/json",
+          },
+        },
+      );
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        toast.error(result?.message || t("Teachers.restoreError"), {
+          position: "top-right",
+          autoClose: 3000,
+        });
+        return false;
+      }
+      toast.success(result?.message || t("Teachers.restoreSuccess"), {
+        position: "top-right",
+        autoClose: 3000,
+      });
+      return true;
+    } catch (error) {
+      console.error("Restore failed:", error);
+      toast.error(t("Teachers.restoreError"), {
+        position: "top-right",
+        autoClose: 3000,
+      });
+      return false;
+    } finally {
+      setDeletingId(null);
+    }
+  }
+
   // login Data
   async function loginAsTeacher(phone, password) {
     const redirectUrl = `${process.env.NEXT_PUBLIC_Main_SITE_URL}/${locale}/profile?phone=${phone}&password=${password}`;
@@ -799,6 +843,7 @@ export const useOnlineTeachersHook = () => {
     storeData,
     EditData,
     deleteData,
+    restoreData,
     currentData,
     getCurrentData,
     gradesOptions,

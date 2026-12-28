@@ -17,11 +17,15 @@ export const useBookTeachersHook = () => {
   const router = useRouter();
 
   //   Get Data
-  async function getData(locale) {
+  async function getData(locale, trashed = null) {
     setLoading(true);
     try {
+      let url = `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/book_teacher/type`;
+      if (trashed) {
+        url += `?trashed=${encodeURIComponent(trashed)}`;
+      }
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/book_teacher/type`,
+        url,
         {
           next: { revalidate: 0 },
           headers: {
@@ -188,6 +192,46 @@ export const useBookTeachersHook = () => {
     }
   }
 
+  // Restore Data
+  async function restoreData(id) {
+    setDeletingId(id);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/${id}/restore`,
+        {
+          method: "POST",
+          headers: {
+            authorization: `Bearer ${token}`,
+            "Accept-Language": locale,
+            Accept: "application/json",
+          },
+        }
+      );
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        toast.error(result?.message || t("Teachers.restoreError"), {
+          position: "top-right",
+          autoClose: 3000,
+        });
+        return false;
+      }
+      toast.success(result?.message || t("Teachers.restoreSuccess"), {
+        position: "top-right",
+        autoClose: 3000,
+      });
+      return true;
+    } catch (error) {
+      console.error("Restore failed:", error);
+      toast.error(t("Teachers.restoreError"), {
+        position: "top-right",
+        autoClose: 3000,
+      });
+      return false;
+    } finally {
+      setDeletingId(null);
+    }
+  }
+
   useEffect(() => {
     getData(locale);
   }, [locale]);
@@ -199,6 +243,8 @@ export const useBookTeachersHook = () => {
     storeData,
     EditData,
     deleteData,
+    restoreData,
+    getData,
     currentData,
     getCurrentData,
   };

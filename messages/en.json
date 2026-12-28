@@ -439,7 +439,42 @@
       "numberOfSessions": "Number of Sessions",
       "nextSessionDate": "Next Session Date",
       "type": "Type",
+      "invoiceStatus": "Invoice Status",
       "action": "Actions"
+    },
+    "toast": {
+      "cancel": "Package booking cancelled successfully.",
+      "cancelError": "Failed to cancel package booking."
+    },
+    "invoiceStatus": {
+      "withInvoice": "With Invoice",
+      "withoutInvoice": "Without Invoice",
+      "unspecified": "Unspecified"
+    },
+    "metadata": {
+      "title": "Booking Information",
+      "invoiceStatus": "Invoice Status",
+      "settlementStatus": "Settlement Status",
+      "settled": "Settled",
+      "notSettled": "Not Settled",
+      "bookingSource": "Booking Source",
+      "sourceStudent": "Student",
+      "sourceAdmin": "Admin",
+      "sourceUnspecified": "Unspecified",
+      "bookedAt": "Booked At",
+      "paidAt": "Paid At",
+      "notRecorded": "Not recorded",
+      "cancelBooking": "Cancel Booking"
+    },
+    "cancelDialog": {
+      "title": "Confirm Cancel Package Booking",
+      "description": "This will cancel the package booking and remove it from the bookings list, teacher schedule, and settlements.",
+      "package": "Package",
+      "typeWithoutInvoice": "Without Invoice",
+      "typeLegacyUnspecified": "Unspecified (legacy booking)",
+      "confirm": "Confirm Cancel",
+      "cancelling": "Cancelling...",
+      "cancel": "Back"
     },
     "view": {
       "title": "Booking Details",
@@ -1343,6 +1378,53 @@
         "lesson": "Lesson",
         "content": "Content",
         "date": "Date"
+      }
+    },
+    "inbox": {
+      "title": "Notifications",
+      "subtitle": "Track the latest paid bookings and late replies in one place",
+      "unreadBadge": "{count} unread",
+      "markAllRead": "Mark all as read",
+      "refresh": "Refresh",
+      "unreadOnly": "Unread only",
+      "delete": "Delete notification",
+      "retry": "Retry",
+      "open": "View details",
+      "openLesson": "Open lesson",
+      "empty": "No notifications yet",
+      "emptyFiltered": "No notifications match the current filters",
+      "errorTitle": "Failed to load notifications",
+      "errorMessage": "Something went wrong while loading notifications. Please try again.",
+      "studentLabel": "Student",
+      "pageInfo": "Page {current} of {total}",
+      "totalItems": "{count} total",
+      "previous": "Previous",
+      "next": "Next",
+      "tabs": {
+        "all": "All",
+        "lateReply": "Late Replies",
+        "bookings": "Bookings"
+      },
+      "bookingCategories": {
+        "all": "All Bookings",
+        "online_single": "Online",
+        "online_package": "Online Packages",
+        "recorded_course": "Recorded Courses",
+        "recorded_package": "Recorded Packages",
+        "branch": "In-Branch",
+        "home": "Home Tutoring"
+      },
+      "types": {
+        "late_reply": "Late Reply",
+        "booking_paid": "Paid Booking"
+      },
+      "toasts": {
+        "markAllSuccess": "Notifications marked as read",
+        "markAllError": "Failed to mark notifications as read",
+        "markReadError": "Failed to mark notification as read",
+        "deleteSuccess": "Notification deleted successfully",
+        "deleteError": "Failed to delete notification",
+        "tokenError": "Failed to generate lesson access token"
       }
     },
     "toast": {
@@ -2542,7 +2624,9 @@
       "teacherName": "Teacher Name",
       "course": "Course",
       "date": "Date",
+      "dateTime": "Date & Time",
       "hours": "Hours",
+      "hoursShort": "{count}h",
       "invoiceStatus": "Invoice Status",
       "invoiceWithInvoice": "With Invoice",
       "invoiceWithoutInvoice": "Without Invoice",
@@ -2592,6 +2676,36 @@
       "confirm": "Confirm Cancel",
       "cancelling": "Cancelling...",
       "cancel": "Back"
+    },
+    "detailsDialog": {
+      "title": "Booking Details",
+      "bookingInfo": "Booking Information",
+      "participants": "Student & Teacher",
+      "scheduleAndRecording": "Schedule & Recording",
+      "bookingId": "Booking ID",
+      "invoiceStatus": "Invoice Status",
+      "settlementStatus": "Settlement Status",
+      "settled": "Settled",
+      "notSettled": "Not Settled",
+      "bookingSource": "Booking Source",
+      "sourceStudent": "Student",
+      "sourceAdmin": "Admin",
+      "sourceUnspecified": "Unspecified",
+      "bookedAt": "Booked At",
+      "paidAt": "Paid At",
+      "notRecorded": "Not recorded",
+      "student": "Student",
+      "teacher": "Teacher",
+      "course": "Course",
+      "grade": "Grade",
+      "date": "Date",
+      "time": "Time",
+      "duration": "Duration",
+      "hoursLabel": "{count} hr",
+      "recordingStatus": "Session Recording",
+      "recordingMode": "Recording Mode",
+      "close": "Close",
+      "cancelBooking": "Cancel Booking"
     },
     "scheduleDialog": {
       "title": "Change Schedule",
@@ -3054,7 +3168,12 @@
       "online_course": "Online Course",
       "recorded_course": "Recorded Course",
       "private_teacher": "Private Teacher"
-    }
+    },
+    "deletedBadge": "Deleted",
+    "restore": "Restore",
+    "restoreSuccess": "Teacher restored successfully",
+    "restoreError": "Failed to restore teacher",
+    "showDeleted": "Show Deleted"
   },
   "SuperTeachers": {
     "total": "Total Number of Super Teachers",
@@ -3219,7 +3338,7 @@
     },
     "DeleteConfirmationDialog": {
       "title": "Delete Super Teacher",
-      "description": "Are you sure you want to delete super teacher {name}? This action cannot be undone.",
+      "description": "Are you sure you want to archive super teacher {name}? You can restore them later, and their sessions and accounting records will remain preserved.",
       "cancelButtonText": "Cancel",
       "confirmButtonText": "Delete",
       "loadingText": "Deleting..."
@@ -3428,6 +3547,10 @@
     "filterCourse": "Select Course",
     "filterDate": "Date",
     "clearFilters": "Reset Filters",
+    "add": "Add Availability",
+    "edit": "Edit",
+    "delete": "Delete",
+    "bookedSlotLocked": "Booked slots cannot be edited or deleted",
     "table": {
       "index": "#",
       "teacher": "Teacher",
@@ -3439,7 +3562,43 @@
       "to": "To",
       "bookingType": "Booking Type",
       "status": "Status",
+      "actions": "Actions",
       "noData": "No availabilities found"
+    },
+    "form": {
+      "createTitle": "Add New Availability",
+      "editTitle": "Edit Availability",
+      "teacher": "Teacher",
+      "date": "Date",
+      "startTime": "Start Time",
+      "endTime": "End Time",
+      "duration": "Duration",
+      "oneHour": "1 Hour",
+      "twoHours": "2 Hours",
+      "weeklyRecurrence": "Weekly Recurrence",
+      "nextDay": "(Next day)",
+      "save": "Save",
+      "saving": "Saving...",
+      "cancel": "Cancel",
+      "teacherRequired": "Please select a teacher",
+      "dateRequired": "Please select a date",
+      "datePastError": "Date must be today or later",
+      "timeRequired": "Please select a start time"
+    },
+    "deleteDialog": {
+      "title": "Delete Availability",
+      "description": "Are you sure you want to delete {teacher}'s slot on {date} at {time}? This action cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Confirm Delete",
+      "loading": "Deleting..."
+    },
+    "messages": {
+      "createSuccess": "Availability added successfully",
+      "createError": "Failed to add availability",
+      "updateSuccess": "Availability updated successfully",
+      "updateError": "Failed to update availability",
+      "deleteSuccess": "Availability deleted successfully",
+      "deleteError": "Failed to delete availability"
     },
     "status": {
       "booked": "Booked",
@@ -3565,7 +3724,7 @@
     },
     "DeleteConfirmationDialog": {
       "title": "Delete Online Teacher",
-      "description": "Are you sure you want to delete online teacher {name}? This action cannot be undone.",
+      "description": "Are you sure you want to archive online teacher {name}? You can restore them later, and their sessions and accounting records will remain preserved.",
       "cancelButtonText": "Cancel",
       "confirmButtonText": "Delete",
       "loadingText": "Deleting..."
@@ -3625,7 +3784,7 @@
       "twoHours": "2 Hours",
       "duration": "Duration",
       "selectTeacherError": "Please select an online teacher",
-      "selectSubject": "Subject",
+      "selectSubject": "Select Subject",
       "placeholderSubject": "Select subject...",
       "selectTeacherFirst": "Select teacher first",
       "selectGradeFirst": "Select grade first",
@@ -3646,8 +3805,6 @@
       "selectLessonType": "Session Type",
       "singleLesson": "Individual (Private)",
       "multipleLesson": "Group (Multiple)",
-      "selectSubject": "Select Subject",
-      "placeholderSubject": "Select subject...",
       "loadingSubjects": "Loading available subjects...",
       "noSubjectsFound": "No available subjects for this student.",
       "dayFilter": "Filter by Day",
@@ -4258,7 +4415,7 @@
     },
     "DeleteConfirmationDialog": {
       "title": "Delete Book Teacher",
-      "description": "Are you sure you want to delete book teacher {name}? This action cannot be undone.",
+      "description": "Are you sure you want to archive book teacher {name}? You can restore them later, and their sessions and accounting records will remain preserved.",
       "cancelButtonText": "Cancel",
       "confirmButtonText": "Delete",
       "loadingText": "Deleting..."
@@ -4814,19 +4971,19 @@
       "netDue": "Net Due",
       "addAdvance": "Advance",
       "paymentLink": "Payment Link",
-    "pricing": {
-      "sessionPriceKwd": "Session Price",
-      "teacherWageEgp": "Teacher Wage",
-      "currencyKwd": "KWD",
-      "currencyEgp": "EGP",
-      "customizePerSubject": "Customize per subject",
-      "customized": "Customized",
-      "resetToDefault": "Reset to default",
-      "selectSubjectsFirst": "Please select subjects first to customize their pricing",
-      "loadingSubjects": "Loading subjects...",
-      "notInGrade": "Not in this grade",
-      "removeGrade": "Remove grade"
-    },
+      "pricing": {
+        "sessionPriceKwd": "Session Price",
+        "teacherWageEgp": "Teacher Wage",
+        "currencyKwd": "KWD",
+        "currencyEgp": "EGP",
+        "customizePerSubject": "Customize per subject",
+        "customized": "Customized",
+        "resetToDefault": "Reset to default",
+        "selectSubjectsFirst": "Please select subjects first to customize their pricing",
+        "loadingSubjects": "Loading subjects...",
+        "notInGrade": "Not in this grade",
+        "removeGrade": "Remove grade"
+      },
       "executedSessions": "Executed Sessions",
       "futureSessions": "Future Sessions",
       "viewSessions": "View Sessions",

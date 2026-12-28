@@ -14,8 +14,6 @@ import MobileMenuHandler from "./mobile-menu-handler";
 import ClassicHeader from "./layout/classic-header";
 import FullScreen from "./full-screen";
 import LateRepliesNotification from "./late-replies-notification";
-import Can from "@/components/auth/Can";
-import permissions from "@/src/permissions/permissions";
 
 const NavTools = ({ isDesktop, isMobile, sidebarType, locale }) => {
   return (
@@ -28,10 +26,7 @@ const NavTools = ({ isDesktop, isMobile, sidebarType, locale }) => {
       <ThemeButton />
       {/* <Inbox />
       <NotificationMessage /> */}
-      <Can permission={permissions.comments.view}>
-
       <LateRepliesNotification locale={locale} />
-      </Can>
       <div className="ltr:pl-2 rtl:pr-2">
         <ProfileInfo locale={locale} />
       </div>

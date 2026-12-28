@@ -89,9 +89,20 @@ export default function TeacherBookingsTable({
               <span className="font-semibold text-muted-foreground block mb-1">
                 {t("settlements.table.teacherName")}
               </span>
-              <span className="font-medium text-black dark:text-white">
-                {teacher.name || "---"}
-              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="font-medium text-black dark:text-white">
+                  {teacher.name || "---"}
+                </span>
+                {(teacher.is_deleted || teacher.teacher_is_deleted || teacher.deleted_at) && (
+                  <Badge
+                    color="destructive"
+                    variant="soft"
+                    className="text-[11px] whitespace-nowrap"
+                  >
+                    {t("Teachers.deletedBadge")}
+                  </Badge>
+                )}
+              </div>
             </div>
             {teacher.payment_link && (
               <div>
@@ -493,7 +504,18 @@ export default function TeacherBookingsTable({
                   return (
                     <TableRow key={item.id || index}>
                       <TableCell className="font-medium">
-                        {item.teacher || "---"}
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span>{item.teacher || "---"}</span>
+                          {(item.is_deleted || item.teacher_is_deleted || item.deleted_at) && (
+                            <Badge
+                              color="destructive"
+                              variant="soft"
+                              className="text-[11px] whitespace-nowrap"
+                            >
+                              {t("Teachers.deletedBadge")}
+                            </Badge>
+                          )}
+                        </div>
                       </TableCell>
                       <TableCell>
                         {item.student_name || item.user || "---"}

@@ -27,11 +27,15 @@ export const useSuperTeachersHook = () => {
   const router = useRouter();
 
   //   Get Data
-  async function getData(locale, searchQuery = "", page = 1) {
+  async function getData(locale, searchQuery = "", page = 1, trashed = null) {
     setLoading(true);
     try {
+      let url = `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers?search=${encodeURIComponent(searchQuery)}&page=${page}`;
+      if (trashed) {
+        url += `&trashed=${encodeURIComponent(trashed)}`;
+      }
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers?search=${searchQuery}&page=${page}`,
+        url,
         {
           next: { revalidate: 0 },
           headers: {
@@ -356,6 +360,37 @@ export const useSuperTeachersHook = () => {
       setDeletingId(null);
     }
   }
+
+  // Restore Data
+  async function restoreData(id) {
+    setDeletingId(id);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/${id}/restore`,
+        {
+          method: "POST",
+          headers: {
+            authorization: `Bearer ${token}`,
+            "Accept-Language": locale,
+            Accept: "application/json",
+          },
+        },
+      );
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        toast.error(result?.message || t("Teachers.restoreError"));
+        return false;
+      }
+      toast.success(result?.message || t("Teachers.restoreSuccess"));
+      return true;
+    } catch (error) {
+      console.error("Restore failed:", error);
+      toast.error(t("Teachers.restoreError"));
+      return false;
+    } finally {
+      setDeletingId(null);
+    }
+  }
   // login Data
   async function loginAsTeacher(phone, password) {
     const redirectUrl = `${process.env.NEXT_PUBLIC_Main_SITE_URL}/${locale}/profile?phone=${phone}&password=${password}`;
@@ -456,6 +491,7 @@ export const useSuperTeachersHook = () => {
     storeData,
     EditData,
     deleteData,
+    restoreData,
     currentData,
     getCurrentData,
     gradesOptions,

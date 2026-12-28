@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/table";
 import TableEmptyRow from "@/components/TableEmptyRow";
 import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { CircularProgress } from "@/components/ui/progress";
 import { useTranslations } from "next-intl";
 import { ToastContainer } from "react-toastify";
@@ -73,7 +74,20 @@ export default function ProfitArchiveTable({ profitArchiveHook }) {
           ) : (
             data.map((item) => (
               <TableRow key={item.teacher_id}>
-                <TableCell className="font-medium">{item.name}</TableCell>
+                <TableCell className="font-medium">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span>{item.name}</span>
+                    {(item.is_deleted || item.teacher_is_deleted || item.deleted_at) && (
+                      <Badge
+                        color="destructive"
+                        variant="soft"
+                        className="text-[11px] whitespace-nowrap"
+                      >
+                        {t("Teachers.deletedBadge")}
+                      </Badge>
+                    )}
+                  </div>
+                </TableCell>
 
                 <TableCell>
                   {item.archives && item.archives.length > 0 ? (

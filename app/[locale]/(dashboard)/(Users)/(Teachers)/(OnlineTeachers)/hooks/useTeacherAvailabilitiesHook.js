@@ -1,14 +1,26 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { toast } from "react-toastify";
+
+const extractErrorMessage = (payload, fallback) => {
+  if (payload?.message) return payload.message;
+  if (payload?.errors && typeof payload.errors === "object") {
+    const first = Object.values(payload.errors).flat()[0];
+    if (first) return first;
+  }
+  return fallback;
+};
 
 export const useTeacherAvailabilitiesHook = () => {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [deletingId, setDeletingId] = useState(null);
   const [pagination, setPagination] = useState(null);
   const [page, setPage] = useState(1);
+  const lastParamsRef = useRef({});
 
   // Filter options states
   const [teachersOptions, setTeachersOptions] = useState([]);
@@ -23,11 +35,13 @@ export const useTeacherAvailabilitiesHook = () => {
   const t = useTranslations();
   const locale = t("locale");
 
-  const token = localStorage.getItem("token");
+  const getToken = () =>
+    typeof window !== "undefined" ? localStorage.getItem("token") : null;
 
 
   // Fetch online teachers for filter
   const fetchTeachers = async (searchQuery = "") => {
+    const token = getToken();
     if (!token) return;
     setLoadingTeachers(true);
     try {
@@ -65,6 +79,7 @@ export const useTeacherAvailabilitiesHook = () => {
 
   // Fetch grades for filter
   const fetchGrades = async () => {
+    const token = getToken();
     if (!token) return;
     setLoadingGrades(true);
     try {
@@ -108,6 +123,11 @@ export const useTeacherAvailabilitiesHook = () => {
 
       setLoadingCourses(true);
       setCoursesOptions([]);
+      const token = getToken();
+      if (!token) {
+        setLoadingCourses(false);
+        return;
+      }
       try {
         const res = await fetch(
           `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-grades/${gradeId}/courses`,
@@ -140,14 +160,18 @@ export const useTeacherAvailabilitiesHook = () => {
     };
 
   // Fetch availabilities / bookings
-  const getData = async ({
-      page = 1,
-      per_page = 15,
-      teacher_id = null,
-      grade_id = null,
-      course_id = null,
-      date = null,
-    } = {}) => {
+  const getData = async (paramsObj = {}) => {
+      const {
+        page = 1,
+        per_page = 15,
+        teacher_id = null,
+        grade_id = null,
+        course_id = null,
+        date = null,
+      } = paramsObj;
+      lastParamsRef.current = { page, per_page, teacher_id, grade_id, course_id, date };
+
+      const token = getToken();
       if (!token) return;
       setLoading(true);
 
@@ -198,13 +222,76 @@ export const useTeacherAvailabilitiesHook = () => {
       }
     };
 
+  const refetch = () => getData(lastParamsRef.current);
+
+  const mutateAvailability = async ({ path = "", method, action, payload, deleteId = null }) => {
+    const token = getToken();
+    if (!token) return { success: false };
+    const isDelete = deleteId !== null;
+    if (isDelete) setDeletingId(deleteId);
+    else setSubmitting(true);
+
+    const errorKey = `TeacherAvailabilities.messages.${action}Error`;
+    const successKey = `TeacherAvailabilities.messages.${action}Success`;
+
+    try {
+      const headers = {
+        Accept: "application/json",
+        authorization: `Bearer ${token}`,
+        "Accept-Language": locale,
+      };
+      if (payload !== undefined) headers["Content-Type"] = "application/json";
+
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-teacher-availabilities${path}`,
+        {
+          method,
+          headers,
+          ...(payload !== undefined ? { body: JSON.stringify(payload) } : {}),
+        }
+      );
+
+      const response = await res.json().catch(() => ({}));
+      if (!res.ok || response?.success === false || (response?.status && response.status >= 400)) {
+        const message = extractErrorMessage(response, t(errorKey));
+        toast.error(message);
+        return { success: false, message };
+      }
+
+      toast.success(response?.message || t(successKey));
+      return { success: true, data: response?.data };
+    } catch (error) {
+      const message = error.message || t(errorKey);
+      toast.error(message);
+      return { success: false, message };
+    } finally {
+      if (isDelete) setDeletingId(null);
+      else setSubmitting(false);
+    }
+  };
+
+  const createAvailability = (payload) =>
+    mutateAvailability({ method: "POST", action: "create", payload });
+
+  const updateAvailability = (id, payload) =>
+    mutateAvailability({ path: `/${id}`, method: "PUT", action: "update", payload });
+
+  const deleteAvailability = (id) =>
+    mutateAvailability({ path: `/${id}`, method: "DELETE", action: "delete", deleteId: id });
+
   return {
     data,
     loading,
+    submitting,
+    deletingId,
     pagination,
     page,
     setPage,
     getData,
+    refetch,
+    createAvailability,
+    updateAvailability,
+    deleteAvailability,
 
     teachersOptions,
     loadingTeachers,

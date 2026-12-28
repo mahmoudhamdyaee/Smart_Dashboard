@@ -358,6 +358,42 @@ export const useOnlinePackageBookingsHook = () => {
     }
   }
 
+  async function cancelPackageBooking(bookingId) {
+    setIsPending(true);
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/bookings-online-packages/${bookingId}`,
+        {
+          method: "DELETE",
+          headers: {
+            "Accept-Language": locale,
+            Accept: "application/json",
+            authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      const response = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const message =
+          response?.message || t("OnlinePackageBookings.toast.cancelError");
+        toast.error(message);
+        return { success: false, message };
+      }
+
+      toast.success(
+        response?.message || t("OnlinePackageBookings.toast.cancel")
+      );
+      return { success: true, data: response?.data };
+    } catch (error) {
+      console.log(error);
+      toast.error(t("OnlinePackageBookings.toast.cancelError"));
+      return { success: false, error };
+    } finally {
+      setIsPending(false);
+    }
+  }
+
   return {
     data,
     loading,
@@ -372,6 +408,7 @@ export const useOnlinePackageBookingsHook = () => {
     togglePackageItemRecordVideo,
     togglePackageItemRecord,
     togglePackageRecord,
+    cancelPackageBooking,
     bookingItem,
   };
 };
