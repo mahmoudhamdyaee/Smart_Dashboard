@@ -1380,6 +1380,53 @@
         "date": "Date"
       }
     },
+    "inbox": {
+      "title": "Notifications",
+      "subtitle": "Track the latest paid bookings and late replies in one place",
+      "unreadBadge": "{count} unread",
+      "markAllRead": "Mark all as read",
+      "refresh": "Refresh",
+      "unreadOnly": "Unread only",
+      "delete": "Delete notification",
+      "retry": "Retry",
+      "open": "View details",
+      "openLesson": "Open lesson",
+      "empty": "No notifications yet",
+      "emptyFiltered": "No notifications match the current filters",
+      "errorTitle": "Failed to load notifications",
+      "errorMessage": "Something went wrong while loading notifications. Please try again.",
+      "studentLabel": "Student",
+      "pageInfo": "Page {current} of {total}",
+      "totalItems": "{count} total",
+      "previous": "Previous",
+      "next": "Next",
+      "tabs": {
+        "all": "All",
+        "lateReply": "Late Replies",
+        "bookings": "Bookings"
+      },
+      "bookingCategories": {
+        "all": "All Bookings",
+        "online_single": "Online",
+        "online_package": "Online Packages",
+        "recorded_course": "Recorded Courses",
+        "recorded_package": "Recorded Packages",
+        "branch": "In-Branch",
+        "home": "Home Tutoring"
+      },
+      "types": {
+        "late_reply": "Late Reply",
+        "booking_paid": "Paid Booking"
+      },
+      "toasts": {
+        "markAllSuccess": "Notifications marked as read",
+        "markAllError": "Failed to mark notifications as read",
+        "markReadError": "Failed to mark notification as read",
+        "deleteSuccess": "Notification deleted successfully",
+        "deleteError": "Failed to delete notification",
+        "tokenError": "Failed to generate lesson access token"
+      }
+    },
     "toast": {
       "create": "Notification Created Successfully",
       "update": "Notification Updated Successfully!",
@@ -3500,6 +3547,10 @@
     "filterCourse": "Select Course",
     "filterDate": "Date",
     "clearFilters": "Reset Filters",
+    "add": "Add Availability",
+    "edit": "Edit",
+    "delete": "Delete",
+    "bookedSlotLocked": "Booked slots cannot be edited or deleted",
     "table": {
       "index": "#",
       "teacher": "Teacher",
@@ -3511,7 +3562,43 @@
       "to": "To",
       "bookingType": "Booking Type",
       "status": "Status",
+      "actions": "Actions",
       "noData": "No availabilities found"
+    },
+    "form": {
+      "createTitle": "Add New Availability",
+      "editTitle": "Edit Availability",
+      "teacher": "Teacher",
+      "date": "Date",
+      "startTime": "Start Time",
+      "endTime": "End Time",
+      "duration": "Duration",
+      "oneHour": "1 Hour",
+      "twoHours": "2 Hours",
+      "weeklyRecurrence": "Weekly Recurrence",
+      "nextDay": "(Next day)",
+      "save": "Save",
+      "saving": "Saving...",
+      "cancel": "Cancel",
+      "teacherRequired": "Please select a teacher",
+      "dateRequired": "Please select a date",
+      "datePastError": "Date must be today or later",
+      "timeRequired": "Please select a start time"
+    },
+    "deleteDialog": {
+      "title": "Delete Availability",
+      "description": "Are you sure you want to delete {teacher}'s slot on {date} at {time}? This action cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Confirm Delete",
+      "loading": "Deleting..."
+    },
+    "messages": {
+      "createSuccess": "Availability added successfully",
+      "createError": "Failed to add availability",
+      "updateSuccess": "Availability updated successfully",
+      "updateError": "Failed to update availability",
+      "deleteSuccess": "Availability deleted successfully",
+      "deleteError": "Failed to delete availability"
     },
     "status": {
       "booked": "Booked",

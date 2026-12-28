@@ -1136,6 +1136,53 @@
         "date": "التاريخ"
       }
     },
+    "inbox": {
+      "title": "الإشعارات",
+      "subtitle": "تابع أحدث الحجوزات والردود المتأخرة في مكان واحد",
+      "unreadBadge": "{count} غير مقروء",
+      "markAllRead": "تحديد الكل كمقروء",
+      "refresh": "تحديث",
+      "unreadOnly": "غير المقروء فقط",
+      "delete": "حذف الإشعار",
+      "retry": "إعادة المحاولة",
+      "open": "عرض التفاصيل",
+      "openLesson": "الدخول للدرس",
+      "empty": "لا توجد إشعارات حالياً",
+      "emptyFiltered": "لا توجد إشعارات مطابقة للتصفية الحالية",
+      "errorTitle": "تعذر تحميل الإشعارات",
+      "errorMessage": "حدث خطأ أثناء تحميل الإشعارات، يرجى المحاولة مرة أخرى.",
+      "studentLabel": "الطالب",
+      "pageInfo": "صفحة {current} من {total}",
+      "totalItems": "إجمالي {count} إشعار",
+      "previous": "السابق",
+      "next": "التالي",
+      "tabs": {
+        "all": "الكل",
+        "lateReply": "الردود المتأخرة",
+        "bookings": "الحجوزات"
+      },
+      "bookingCategories": {
+        "all": "كل الحجوزات",
+        "online_single": "أونلاين",
+        "online_package": "باقات أونلاين",
+        "recorded_course": "كورسات مسجلة",
+        "recorded_package": "باقات مسجلة",
+        "branch": "حضوري",
+        "home": "منزلي"
+      },
+      "types": {
+        "late_reply": "رد متأخر",
+        "booking_paid": "حجز مدفوع"
+      },
+      "toasts": {
+        "markAllSuccess": "تم تحديد الإشعارات كمقروءة",
+        "markAllError": "تعذر تحديد الإشعارات كمقروءة",
+        "markReadError": "تعذر تحديد الإشعار كمقروء",
+        "deleteSuccess": "تم حذف الإشعار بنجاح",
+        "deleteError": "تعذر حذف الإشعار",
+        "tokenError": "تعذر إنشاء رابط الدخول للدرس"
+      }
+    },
     "toast": {
       "create": "تم إنشاء الإشعار بنجاح",
       "update": "تم تحديث الإشعار بنجاح!",
@@ -3498,6 +3545,10 @@
     "filterCourse": "اختر المادة",
     "filterDate": "التاريخ",
     "clearFilters": "إعادة ضبط الفلاتر",
+    "add": "إضافة موعد",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "bookedSlotLocked": "لا يمكن تعديل أو حذف موعد محجوز",
     "table": {
       "teacher": "المعلم",
       "student": "الطالب",
@@ -3508,7 +3559,43 @@
       "to": "إلى",
       "bookingType": "نوع الحجز",
       "status": "الحالة",
+      "actions": "الإجراءات",
       "noData": "لا توجد مواعيد متاحة"
+    },
+    "form": {
+      "createTitle": "إضافة موعد جديد",
+      "editTitle": "تعديل الموعد",
+      "teacher": "المعلم",
+      "date": "التاريخ",
+      "startTime": "وقت البداية",
+      "endTime": "وقت النهاية",
+      "duration": "المدة",
+      "oneHour": "ساعة واحدة",
+      "twoHours": "ساعتان",
+      "weeklyRecurrence": "تكرار أسبوعي",
+      "nextDay": "(اليوم التالي)",
+      "save": "حفظ",
+      "saving": "جاري الحفظ...",
+      "cancel": "إلغاء",
+      "teacherRequired": "يرجى اختيار المعلم",
+      "dateRequired": "يرجى اختيار التاريخ",
+      "datePastError": "يجب أن يكون التاريخ اليوم أو لاحقاً",
+      "timeRequired": "يرجى تحديد وقت البداية"
+    },
+    "deleteDialog": {
+      "title": "حذف الموعد",
+      "description": "هل أنت متأكد من حذف موعد المعلم ({teacher}) بتاريخ {date} الساعة {time}؟ لا يمكن التراجع عن هذه العملية.",
+      "cancel": "إلغاء",
+      "confirm": "تأكيد الحذف",
+      "loading": "جاري الحذف..."
+    },
+    "messages": {
+      "createSuccess": "تم إضافة الموعد بنجاح",
+      "createError": "فشل إضافة الموعد",
+      "updateSuccess": "تم تحديث الموعد بنجاح",
+      "updateError": "فشل تحديث الموعد",
+      "deleteSuccess": "تم حذف الموعد بنجاح",
+      "deleteError": "فشل حذف الموعد"
     },
     "status": {
       "booked": "محجوز",
