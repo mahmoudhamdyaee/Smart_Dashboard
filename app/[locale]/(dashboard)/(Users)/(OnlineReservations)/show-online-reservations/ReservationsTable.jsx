@@ -433,7 +433,18 @@ export default function ReservationsTable({ reservationsHook }) {
                   {item.user_grade}
                 </TableCell>
                 <TableCell className="font-medium text-card-foreground/80">
-                  {item.teacher_name}
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span>{item.teacher_name}</span>
+                    {(item.is_deleted || item.teacher_is_deleted || item.deleted_at) && (
+                      <Badge
+                        color="destructive"
+                        variant="soft"
+                        className="text-[11px] whitespace-nowrap"
+                      >
+                        {t("Teachers.deletedBadge")}
+                      </Badge>
+                    )}
+                  </div>
                 </TableCell>
                 <TableCell className="font-medium text-card-foreground/80">
                   {item.teacher_phone}

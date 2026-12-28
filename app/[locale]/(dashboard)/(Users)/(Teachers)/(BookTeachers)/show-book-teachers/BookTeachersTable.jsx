@@ -19,8 +19,10 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Card } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Switch } from '@/components/ui/switch';
 import { CircularProgress } from '@/components/ui/progress';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { ToastContainer } from 'react-toastify';
@@ -32,17 +34,34 @@ import { permissions } from "@/src/permissions/permissions";
 
 export default function BookTeachersTable() {
   const { canAny } = useCan();
-  const { data, deleteData, loading, deletingId } = useBookTeachersHook();
+  const { data, deleteData, restoreData, getData, loading, deletingId } = useBookTeachersHook();
   const t = useTranslations();
   const locale = useLocale();
 
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [deletedData, setDeletedData] = useState(null);
+  const [showDeleted, setShowDeleted] = useState(false);
+  const isFirstRender = useRef(true);
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    getData(locale, showDeleted ? 'only' : null);
+  }, [showDeleted, locale]);
 
   const handleDeleteConfirmed = async (id) => {
     await deleteData(id);
     setIsDeleteDialogOpen(false);
     setDeletedData(null);
+  };
+
+  const handleRestore = async (id) => {
+    const ok = await restoreData(id);
+    if (ok) {
+      getData(locale, showDeleted ? 'only' : null);
+    }
   };
   const columns = [
     { key: 'Name', label: t('BookTeachers.table.name') },
@@ -59,6 +78,16 @@ export default function BookTeachersTable() {
   return (
     <>
       <Card>
+      <div className='p-4 flex justify-end'>
+        <label className='flex items-center gap-2 text-sm font-medium cursor-pointer select-none whitespace-nowrap'>
+          <Switch
+            size='sm'
+            checked={showDeleted}
+            onCheckedChange={setShowDeleted}
+          />
+          <span>{t('Teachers.showDeleted')}</span>
+        </label>
+      </div>
       <Table>
         <TableHeader>
           <TableRow>
@@ -85,7 +114,20 @@ export default function BookTeachersTable() {
           ) : (
             data?.map((item) => (
               <TableRow key={item.id}>
-                <TableCell className='font-medium'>{item.name}</TableCell>
+                <TableCell className='font-medium'>
+                  <div className='flex flex-wrap items-center gap-1.5'>
+                    <span>{item.name}</span>
+                    {(item.is_deleted || item.deleted_at) && (
+                      <Badge
+                        color='destructive'
+                        variant='soft'
+                        className='text-[11px] whitespace-nowrap'
+                      >
+                        {t('Teachers.deletedBadge')}
+                      </Badge>
+                    )}
+                  </div>
+                </TableCell>
                 <TableCell>
                   {item.books && item.books.length > 0 ? (
                     item.books.map((book, index) => (
@@ -140,6 +182,21 @@ export default function BookTeachersTable() {
                             {t('BookTeachers.table.ActionCenter.title')}
                           </DropdownMenuLabel>
                           <DropdownMenuSeparator />
+                          {item.is_deleted || item.deleted_at ? (
+                            <Can permission={permissions.teachersBook.delete}>
+                              <DropdownMenuItem
+                                className='cursor-pointer'
+                                onClick={() => handleRestore(item.id)}
+                              >
+                                <Icon
+                                  icon='heroicons:arrow-uturn-left'
+                                  className='h-4 w-4 mx-2'
+                                />
+                                {t('Teachers.restore')}
+                              </DropdownMenuItem>
+                            </Can>
+                          ) : (
+                            <>
                           <Can permission={permissions.teachersBook.update}>
                             <DropdownMenuItem
                               onClick={() =>
@@ -167,6 +224,8 @@ export default function BookTeachersTable() {
                               {t('BookTeachers.table.ActionCenter.delete')}
                             </DropdownMenuItem>
                           </Can>
+                            </>
+                          )}
                         </DropdownMenuContent>
                       </DropdownMenu>
                     )}

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 import { CircularProgress } from "@/components/ui/progress";
 import { Card } from "@/components/ui/card";
@@ -146,7 +147,9 @@ export default function OnlineSettlementsPage({ hook, session }) {
   // Options for Teacher Select Dropdown
   const teacherOptions = (teachersList || []).map((teacher) => ({
     value: teacher.id,
-    label: teacher.name,
+    label: teacher.is_deleted
+      ? `${teacher.name} (${t("Teachers.deletedBadge")})`
+      : teacher.name,
   }));
 
   const selectedTeacherObj = teacherOptions.find(
@@ -519,7 +522,20 @@ export default function OnlineSettlementsPage({ hook, session }) {
                     <TableCell>{item.grade}</TableCell>
                     <TableCell>{item.course}</TableCell>
                     <TableCell>{item.type}</TableCell>
-                    <TableCell>{item.teacher}</TableCell>
+                    <TableCell>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span>{item.teacher}</span>
+                        {(item.is_deleted || item.teacher_is_deleted || item.deleted_at) && (
+                          <Badge
+                            color="destructive"
+                            variant="soft"
+                            className="text-[11px] whitespace-nowrap"
+                          >
+                            {t("Teachers.deletedBadge")}
+                          </Badge>
+                        )}
+                      </div>
+                    </TableCell>
                     <TableCell>{item.user}</TableCell>
                     <TableCell>{item.salary}</TableCell>
                     {hasSettleAction && (

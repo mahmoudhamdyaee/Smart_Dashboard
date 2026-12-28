@@ -28,6 +28,7 @@ import SessionAttendanceButton from "@/components/live-class/SessionAttendanceBu
 export default function LiveSessionsClient() {
   const t = useTranslations("LiveSessions");
   const tAttendance = useTranslations("attendance");
+  const tTeachers = useTranslations("Teachers");
   const {
     filters,
     updateFilter,
@@ -257,8 +258,17 @@ export default function LiveSessionsClient() {
                     <TableCell>
                       {row.teacher_name ? (
                         <div>
-                          <div className="font-medium text-default-800">
-                            {row.teacher_name}
+                          <div className="flex flex-wrap items-center gap-1.5 font-medium text-default-800">
+                            <span>{row.teacher_name}</span>
+                            {(row.is_deleted || row.teacher_is_deleted || row.deleted_at) && (
+                              <Badge
+                                color="destructive"
+                                variant="soft"
+                                className="text-[11px] whitespace-nowrap"
+                              >
+                                {tTeachers("deletedBadge")}
+                              </Badge>
+                            )}
                           </div>
                           {row.teacher_phone && (
                             <div className="text-xs text-muted-foreground">

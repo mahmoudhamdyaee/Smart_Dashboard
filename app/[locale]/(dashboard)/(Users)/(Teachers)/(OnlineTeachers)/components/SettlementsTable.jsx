@@ -5,6 +5,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useDebounce } from "@/hooks/useDebounce";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
 import { CircularProgress } from "@/components/ui/progress";
 import { Card } from "@/components/ui/card";
@@ -517,8 +518,17 @@ export default function SettlementsTable({
                   >
                     {/* Teacher Name & Badge */}
                     <TableCell className="text-center table-group-divider">
-                      <div className="flex items-center justify-center gap-2">
+                      <div className="flex flex-wrap items-center justify-center gap-2">
                         <span>{item.teacher_name}</span>
+                        {(item.is_deleted || item.teacher_is_deleted || item.deleted_at) && (
+                          <Badge
+                            color="destructive"
+                            variant="soft"
+                            className="text-[11px] whitespace-nowrap"
+                          >
+                            {t("Teachers.deletedBadge")}
+                          </Badge>
+                        )}
                         {isSupervisor && (
                           <span className="bg-primary/10 text-primary text-xs font-semibold px-2 py-0.5 rounded-full">
                             {t("settlements.supervisorBadge") || "مشرف"}

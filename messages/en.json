@@ -3121,7 +3121,12 @@
       "online_course": "Online Course",
       "recorded_course": "Recorded Course",
       "private_teacher": "Private Teacher"
-    }
+    },
+    "deletedBadge": "Deleted",
+    "restore": "Restore",
+    "restoreSuccess": "Teacher restored successfully",
+    "restoreError": "Failed to restore teacher",
+    "showDeleted": "Show Deleted"
   },
   "SuperTeachers": {
     "total": "Total Number of Super Teachers",
@@ -3286,7 +3291,7 @@
     },
     "DeleteConfirmationDialog": {
       "title": "Delete Super Teacher",
-      "description": "Are you sure you want to delete super teacher {name}? This action cannot be undone.",
+      "description": "Are you sure you want to archive super teacher {name}? You can restore them later, and their sessions and accounting records will remain preserved.",
       "cancelButtonText": "Cancel",
       "confirmButtonText": "Delete",
       "loadingText": "Deleting..."
@@ -3632,7 +3637,7 @@
     },
     "DeleteConfirmationDialog": {
       "title": "Delete Online Teacher",
-      "description": "Are you sure you want to delete online teacher {name}? This action cannot be undone.",
+      "description": "Are you sure you want to archive online teacher {name}? You can restore them later, and their sessions and accounting records will remain preserved.",
       "cancelButtonText": "Cancel",
       "confirmButtonText": "Delete",
       "loadingText": "Deleting..."
@@ -3692,7 +3697,7 @@
       "twoHours": "2 Hours",
       "duration": "Duration",
       "selectTeacherError": "Please select an online teacher",
-      "selectSubject": "Subject",
+      "selectSubject": "Select Subject",
       "placeholderSubject": "Select subject...",
       "selectTeacherFirst": "Select teacher first",
       "selectGradeFirst": "Select grade first",
@@ -3713,8 +3718,6 @@
       "selectLessonType": "Session Type",
       "singleLesson": "Individual (Private)",
       "multipleLesson": "Group (Multiple)",
-      "selectSubject": "Select Subject",
-      "placeholderSubject": "Select subject...",
       "loadingSubjects": "Loading available subjects...",
       "noSubjectsFound": "No available subjects for this student.",
       "dayFilter": "Filter by Day",
@@ -4325,7 +4328,7 @@
     },
     "DeleteConfirmationDialog": {
       "title": "Delete Book Teacher",
-      "description": "Are you sure you want to delete book teacher {name}? This action cannot be undone.",
+      "description": "Are you sure you want to archive book teacher {name}? You can restore them later, and their sessions and accounting records will remain preserved.",
       "cancelButtonText": "Cancel",
       "confirmButtonText": "Delete",
       "loadingText": "Deleting..."
@@ -4881,19 +4884,19 @@
       "netDue": "Net Due",
       "addAdvance": "Advance",
       "paymentLink": "Payment Link",
-    "pricing": {
-      "sessionPriceKwd": "Session Price",
-      "teacherWageEgp": "Teacher Wage",
-      "currencyKwd": "KWD",
-      "currencyEgp": "EGP",
-      "customizePerSubject": "Customize per subject",
-      "customized": "Customized",
-      "resetToDefault": "Reset to default",
-      "selectSubjectsFirst": "Please select subjects first to customize their pricing",
-      "loadingSubjects": "Loading subjects...",
-      "notInGrade": "Not in this grade",
-      "removeGrade": "Remove grade"
-    },
+      "pricing": {
+        "sessionPriceKwd": "Session Price",
+        "teacherWageEgp": "Teacher Wage",
+        "currencyKwd": "KWD",
+        "currencyEgp": "EGP",
+        "customizePerSubject": "Customize per subject",
+        "customized": "Customized",
+        "resetToDefault": "Reset to default",
+        "selectSubjectsFirst": "Please select subjects first to customize their pricing",
+        "loadingSubjects": "Loading subjects...",
+        "notInGrade": "Not in this grade",
+        "removeGrade": "Remove grade"
+      },
       "executedSessions": "Executed Sessions",
       "futureSessions": "Future Sessions",
       "viewSessions": "View Sessions",

@@ -3119,7 +3119,12 @@
       "online_course": "مادة عبر الإنترنت",
       "recorded_course": "مادة مسجلة",
       "private_teacher": "معلم خاص"
-    }
+    },
+    "deletedBadge": "محذوف",
+    "restore": "استرجاع",
+    "restoreSuccess": "تم استرجاع المعلم بنجاح",
+    "restoreError": "حدث خطأ أثناء استرجاع المعلم",
+    "showDeleted": "عرض المحذوفين"
   },
   "SuperTeachers": {
     "total": "اجمالي عدد المدرسين المتميزين",
@@ -3284,7 +3289,7 @@
     },
     "DeleteConfirmationDialog": {
       "title": "حذف معلم متميز",
-      "description": "هل أنت متأكد أنك تريد حذف المعلم المتميز {name}؟ لا يمكن التراجع عن هذا الإجراء.",
+      "description": "هل أنت متأكد أنك تريد أرشفة المعلم المتميز {name}؟ يمكنك استرجاعه لاحقًا وستبقى حصصه وسجلاته المحاسبية محفوظة.",
       "cancelButtonText": "إلغاء",
       "confirmButtonText": "حذف",
       "loadingText": "جاري الحذف ..."
@@ -3629,7 +3634,7 @@
     },
     "DeleteConfirmationDialog": {
       "title": "حذف معلم أونلاين",
-      "description": "هل أنت متأكد أنك تريد حذف معلم الأونلاين {name}؟ لا يمكن التراجع عن هذا الإجراء.",
+      "description": "هل أنت متأكد أنك تريد أرشفة معلم الأونلاين {name}؟ يمكنك استرجاعه لاحقًا وستبقى حصصه وسجلاته المحاسبية محفوظة.",
       "cancelButtonText": "إلغاء",
       "confirmButtonText": "حذف",
       "loadingText": "جاري الحذف ..."
@@ -3689,7 +3694,7 @@
       "twoHours": "ساعتين",
       "duration": "المدة",
       "selectTeacherError": "يرجى اختيار المدرس الأونلاين",
-      "selectSubject": "المادة",
+      "selectSubject": "اختر المادة الدراسية",
       "placeholderSubject": "اختر المادة...",
       "selectTeacherFirst": "اختر المدرس أولاً",
       "selectGradeFirst": "اختر الصف أولاً",
@@ -3710,8 +3715,6 @@
       "selectLessonType": "نوع الحصة",
       "singleLesson": "برايفت",
       "multipleLesson": "مجموعات",
-      "selectSubject": "اختر المادة الدراسية",
-      "placeholderSubject": "اختر المادة...",
       "loadingSubjects": "جاري تحميل المواد المتاحة...",
       "noSubjectsFound": "لا توجد مواد متاحة لهذا الطالب.",
       "dayFilter": "فلترة بالأيام",
@@ -4324,7 +4327,7 @@
     },
     "DeleteConfirmationDialog": {
       "title": "حذف معلم مذكرات",
-      "description": "هل أنت متأكد أنك تريد حذف معلم المذكرات {name}؟ لا يمكن التراجع عن هذا الإجراء.",
+      "description": "هل أنت متأكد أنك تريد أرشفة معلم المذكرات {name}؟ يمكنك استرجاعه لاحقًا وستبقى حصصه وسجلاته المحاسبية محفوظة.",
       "cancelButtonText": "إلغاء",
       "confirmButtonText": "حذف",
       "loadingText": "جاري الحذف ..."
@@ -4889,19 +4892,19 @@
       "netDue": "صافي المستحق",
       "addAdvance": "سلفة",
       "paymentLink": "رابط الدفع",
-    "pricing": {
-      "sessionPriceKwd": "سعر الحصة",
-      "teacherWageEgp": "أجر المعلم",
-      "currencyKwd": "د.ك",
-      "currencyEgp": "ج.م",
-      "customizePerSubject": "تخصيص للمواد",
-      "customized": "مخصص",
-      "resetToDefault": "إعادة للسعر الافتراضي",
-      "selectSubjectsFirst": "يرجى اختيار المواد أولاً لتخصيص أسعارها",
-      "loadingSubjects": "جاري تحميل المواد...",
-      "notInGrade": "غير متاحة لهذا الصف",
-      "removeGrade": "حذف الصف"
-    },
+      "pricing": {
+        "sessionPriceKwd": "سعر الحصة",
+        "teacherWageEgp": "أجر المعلم",
+        "currencyKwd": "د.ك",
+        "currencyEgp": "ج.م",
+        "customizePerSubject": "تخصيص للمواد",
+        "customized": "مخصص",
+        "resetToDefault": "إعادة للسعر الافتراضي",
+        "selectSubjectsFirst": "يرجى اختيار المواد أولاً لتخصيص أسعارها",
+        "loadingSubjects": "جاري تحميل المواد...",
+        "notInGrade": "غير متاحة لهذا الصف",
+        "removeGrade": "حذف الصف"
+      },
       "executedSessions": "الحصص المنفذة",
       "futureSessions": "الحصص المستقبلية",
       "viewSessions": "عرض الحصص",

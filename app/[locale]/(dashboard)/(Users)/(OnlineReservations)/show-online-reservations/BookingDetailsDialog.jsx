@@ -213,9 +213,20 @@ export default function BookingDetailsDialog({
                   <UserCheck className="h-3.5 w-3.5 shrink-0" />
                   {t("Reservations.detailsDialog.teacher")}
                 </div>
-                <p className="text-sm font-semibold text-foreground">
-                  {booking.teacher_name || "—"}
-                </p>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <p className="text-sm font-semibold text-foreground">
+                    {booking.teacher_name || "—"}
+                  </p>
+                  {(booking.is_deleted || booking.teacher_is_deleted || booking.deleted_at) && (
+                    <Badge
+                      color="destructive"
+                      variant="soft"
+                      className="text-[11px] whitespace-nowrap"
+                    >
+                      {t("Teachers.deletedBadge")}
+                    </Badge>
+                  )}
+                </div>
                 <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                   <Phone className="h-3.5 w-3.5 shrink-0" />
                   <span dir="ltr">{booking.teacher_phone || "—"}</span>

@@ -19,6 +19,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
 import { CircularProgress } from "@/components/ui/progress";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -36,6 +38,7 @@ export default function TeachersTable({ superTeacherHook }) {
   const {
     data,
     deleteData,
+    restoreData,
     loading,
     deletingId,
     getData,
@@ -57,6 +60,7 @@ export default function TeachersTable({ superTeacherHook }) {
   const [selectedCourse, setSelectedCourse] = useState(null);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [deletedData, setDeletedData] = useState(null);
+  const [showDeleted, setShowDeleted] = useState(false);
 
   // const [isClearAllOpen, setIsClearAllOpen] = useState(false);
   // const [isClearSingleOpen, setIsClearSingleOpen] = useState(false);
@@ -84,6 +88,22 @@ export default function TeachersTable({ superTeacherHook }) {
     setDeletedData(null);
   };
 
+  const handleRestore = async (id) => {
+    const ok = await restoreData(id);
+    if (ok) {
+      getData(
+        locale,
+        debouncedSearch,
+        page,
+        15,
+        selectedGrade,
+        selectedCourse,
+        [],
+        showDeleted ? "only" : null,
+      );
+    }
+  };
+
   // const handleClearSingleConfirmed = async (id) => {
   //   await clearSingleTeacherBalance(id);
   //   setIsClearSingleOpen(false);
@@ -106,7 +126,7 @@ export default function TeachersTable({ superTeacherHook }) {
   // reset page to 1 on search or filter change
   useEffect(() => {
     setPage(1);
-  }, [debouncedSearch, selectedGrade, selectedCourse]);
+  }, [debouncedSearch, selectedGrade, selectedCourse, showDeleted]);
 
   useEffect(() => {
     if (fetchGrades) {
@@ -115,8 +135,17 @@ export default function TeachersTable({ superTeacherHook }) {
   }, []);
 
   useEffect(() => {
-    getData(locale, debouncedSearch, page, 15, selectedGrade, selectedCourse);
-  }, [locale, debouncedSearch, page, selectedGrade, selectedCourse]);
+    getData(
+      locale,
+      debouncedSearch,
+      page,
+      15,
+      selectedGrade,
+      selectedCourse,
+      [],
+      showDeleted ? "only" : null,
+    );
+  }, [locale, debouncedSearch, page, selectedGrade, selectedCourse, showDeleted]);
   const router = useRouter();
   return (
     <>
@@ -133,7 +162,7 @@ export default function TeachersTable({ superTeacherHook }) {
 
       <Card>
         {/*  Search & Filters */}
-        <div className="p-4 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+        <div className="p-4 grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
           <div>
             <input
               dir="rtl"
@@ -199,6 +228,15 @@ export default function TeachersTable({ superTeacherHook }) {
               }
             />
           </div>
+
+          <label className="flex items-center gap-2 text-sm font-medium cursor-pointer select-none whitespace-nowrap">
+            <Switch
+              size="sm"
+              checked={showDeleted}
+              onCheckedChange={setShowDeleted}
+            />
+            <span>{t("Teachers.showDeleted")}</span>
+          </label>
         </div>
         <Table>
           <TableHeader>
@@ -237,7 +275,20 @@ export default function TeachersTable({ superTeacherHook }) {
                       <AvatarFallback>NA</AvatarFallback>
                     </Avatar>
                   </TableCell>
-                  <TableCell className="font-medium">{item.name}</TableCell>
+                  <TableCell className="font-medium">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span>{item.name}</span>
+                      {(item.is_deleted || item.deleted_at) && (
+                        <Badge
+                          color="destructive"
+                          variant="soft"
+                          className="text-[11px] whitespace-nowrap"
+                        >
+                          {t("Teachers.deletedBadge")}
+                        </Badge>
+                      )}
+                    </div>
+                  </TableCell>
                   <TableCell className="font-medium">{item.phone}</TableCell>
                   <TableCell>
                     {item.courses && item.courses.length > 0 ? (
@@ -297,6 +348,21 @@ export default function TeachersTable({ superTeacherHook }) {
                               {t("Teachers.table.ActionCenter.title")}
                             </DropdownMenuLabel>
                             <DropdownMenuSeparator />
+                            {item.is_deleted || item.deleted_at ? (
+                              <Can permission={permissions.teachersOnline.delete}>
+                                <DropdownMenuItem
+                                  className="cursor-pointer"
+                                  onClick={() => handleRestore(item.id)}
+                                >
+                                  <Icon
+                                    icon="heroicons:arrow-uturn-left"
+                                    className="h-4 w-4 mx-2"
+                                  />
+                                  {t("Teachers.restore")}
+                                </DropdownMenuItem>
+                              </Can>
+                            ) : (
+                              <>
                             <Can permission={permissions.teachersOnline.update}>
                               <DropdownMenuItem
                                 className="cursor-pointer"
@@ -357,6 +423,8 @@ export default function TeachersTable({ superTeacherHook }) {
                                 {t("Teachers.loginAsTeacher")}
                               </DropdownMenuItem>
                             </Can>
+                              </>
+                            )}
                           </DropdownMenuContent>
                         </DropdownMenu>
                       )}
