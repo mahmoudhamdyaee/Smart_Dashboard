@@ -2,7 +2,6 @@
 
 import { useState, useCallback } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { toast } from "react-toastify";
 
 const BASE_PATH = "/api/admin/teacher-archive";
 
@@ -32,8 +31,6 @@ export function useTeacherArchive() {
   const [timelineData, setTimelineData] = useState(null);
   const [timelineLoading, setTimelineLoading] = useState(false);
   const [timelineError, setTimelineError] = useState(null);
-
-  const [savingSnapshot, setSavingSnapshot] = useState(false);
 
   const [filterOptions, setFilterOptions] = useState({
     grades: [],
@@ -231,58 +228,6 @@ export function useTeacherArchive() {
     [baseUrl, locale, t]
   );
 
-  const saveSnapshot = useCallback(
-    async (payload) => {
-      setSavingSnapshot(true);
-      try {
-        const body = {};
-        if (payload?.academic_year?.trim()) {
-          body.academic_year = payload.academic_year.trim();
-        }
-        if (payload?.term_id !== undefined && payload?.term_id !== "" && payload?.term_id !== null) {
-          body.term_id = Number(payload.term_id);
-        }
-        if (payload?.period_label?.trim()) {
-          body.period_label = payload.period_label.trim();
-        }
-        if (payload?.notes?.trim()) {
-          body.notes = payload.notes.trim();
-        }
-        if (payload?.teacher_id) {
-          body.teacher_id = Number(payload.teacher_id);
-        }
-
-        const res = await fetch(`${baseUrl}${BASE_PATH}/snapshots`, {
-          method: "POST",
-          headers: {
-            ...getAuthHeaders(locale),
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(body),
-        });
-        const json = await res.json().catch(() => ({}));
-        if (!res.ok || json.success === false) {
-          const message = json.message || t("errors.snapshot");
-          toast.error(message);
-          return { success: false, message };
-        }
-        const savedCount =
-          json?.data?.snapshots_created ?? json?.data?.saved_count ?? 0;
-        toast.success(
-          json.message || t("snapshot.successToast", { count: savedCount })
-        );
-        return { success: true, data: json.data };
-      } catch (err) {
-        const message = err?.message || t("errors.snapshot");
-        toast.error(message);
-        return { success: false, message };
-      } finally {
-        setSavingSnapshot(false);
-      }
-    },
-    [baseUrl, locale, t]
-  );
-
   return {
     periods,
     periodsLoading,
@@ -298,8 +243,6 @@ export function useTeacherArchive() {
     fetchTimeline,
     fetchAggregateTimeline,
     setTimelineData,
-    savingSnapshot,
-    saveSnapshot,
     filterOptions,
     filterOptionsLoading,
     fetchFilterOptions,
