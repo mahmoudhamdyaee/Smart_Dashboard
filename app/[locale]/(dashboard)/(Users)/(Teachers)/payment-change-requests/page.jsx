@@ -383,26 +383,30 @@ export default function PaymentChangeRequestsPage() {
           if (!open) closeRejectDialog();
         }}
       >
-        <DialogContent>
-          <DialogHeader>
+        <DialogContent
+          dir={isRtl ? "rtl" : "ltr"}
+          className={isRtl ? "text-right" : "text-left"}
+        >
+          <DialogHeader className={isRtl ? "text-right sm:text-right" : "text-left"}>
             <DialogTitle>{t("rejectDialog.title")}</DialogTitle>
             <DialogDescription>
               {t("rejectDialog.description")}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-2 py-2">
-            <Label htmlFor="rejection_reason">
+            <Label htmlFor="rejection_reason" className="block">
               {t("rejectDialog.reasonLabel")}
             </Label>
             <Textarea
               id="rejection_reason"
+              dir={isRtl ? "rtl" : "ltr"}
               value={rejectionReason}
               onChange={(e) => setRejectionReason(e.target.value)}
               placeholder={t("rejectDialog.reasonPlaceholder")}
               rows={3}
             />
           </div>
-          <DialogFooter className="gap-2">
+          <DialogFooter className={`gap-2 sm:space-x-0 ${isRtl ? "sm:justify-end" : ""}`}>
             <Button
               type="button"
               variant="outline"
