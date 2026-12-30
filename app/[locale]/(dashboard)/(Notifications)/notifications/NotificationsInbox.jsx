@@ -214,10 +214,16 @@ export default function NotificationsInbox() {
     }
 
     if (item.action_url) {
-      const normalizedUrl = item.action_url.startsWith("/")
+      let targetPath = item.action_url.startsWith("/")
         ? item.action_url
         : `/${item.action_url}`;
-      router.push(`/${locale}${normalizedUrl}`);
+      if (targetPath === "/teachers/payment-change-requests") {
+        targetPath =
+          item.meta?.teacher_type === "recorded_course"
+            ? "/recorded-payment-change-requests"
+            : "/payment-change-requests";
+      }
+      router.push(`/${locale}${targetPath}`);
     }
   };
 

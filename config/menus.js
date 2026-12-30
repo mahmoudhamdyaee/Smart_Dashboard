@@ -128,7 +128,7 @@ export const menusConfig = {
               },
               {
                 title: "PaymentChangeRequests",
-                href: "/payment-change-requests",
+                href: "/recorded-payment-change-requests",
                 permission: permissions.teachersRecorded.view,
               },
             ],
