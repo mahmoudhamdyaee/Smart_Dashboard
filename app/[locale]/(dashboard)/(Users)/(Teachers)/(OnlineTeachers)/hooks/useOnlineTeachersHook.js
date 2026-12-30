@@ -1,7 +1,6 @@
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
@@ -12,6 +11,7 @@ export const useOnlineTeachersHook = () => {
 
   const [coursesOptions, setCoursesOptions] = useState([]);
   const [loadingCourses, setLoadingCourses] = useState(false);
+  const coursesRequestRef = useRef(0);
   const [gradeCoursesMap, setGradeCoursesMap] = useState({});
   const [loadingGradeCourses, setLoadingGradeCourses] = useState({});
 
@@ -133,9 +133,11 @@ export const useOnlineTeachersHook = () => {
 
   // Fetch courses by grade
   const fetchCoursesByGrade = async (gradeId) => {
+    const requestId = ++coursesRequestRef.current;
     if (!gradeId) {
       setCoursesOptions([]);
-      return;
+      setLoadingCourses(false);
+      return [];
     }
     try {
       setLoadingCourses(true);
@@ -159,16 +161,24 @@ export const useOnlineTeachersHook = () => {
       const response = await res.json();
       const resData = response.data || [];
 
-      setCoursesOptions(
-        resData.map((course) => ({
-          value: course.id,
-          label: course.name,
-        }))
-      );
+      const options = resData.map((course) => ({
+        value: course.id,
+        label: course.name,
+      }));
+      if (requestId === coursesRequestRef.current) {
+        setCoursesOptions(options);
+      }
+      return options;
     } catch (error) {
       console.error("Error fetching courses by grade:", error);
+      if (requestId === coursesRequestRef.current) {
+        setCoursesOptions([]);
+      }
+      return [];
     } finally {
-      setLoadingCourses(false);
+      if (requestId === coursesRequestRef.current) {
+        setLoadingCourses(false);
+      }
     }
   };
 
@@ -204,8 +214,10 @@ export const useOnlineTeachersHook = () => {
 
   // Fetch unique course names
   const fetchUniqueCourses = async () => {
+    const requestId = ++coursesRequestRef.current;
     try {
       setLoadingCourses(true);
+      setCoursesOptions([]);
       const url = `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/online-courses/unique-names`;
       const res = await fetch(url, {
         headers: {
@@ -222,16 +234,24 @@ export const useOnlineTeachersHook = () => {
       const response = await res.json();
       const resData = response.data || [];
 
-      setCoursesOptions(
-        resData.map((item) => ({
-          value: item.name,
-          label: item.name,
-        })),
-      );
+      const options = resData.map((item) => ({
+        value: item.name,
+        label: item.name,
+      }));
+      if (requestId === coursesRequestRef.current) {
+        setCoursesOptions(options);
+      }
+      return options;
     } catch (error) {
       console.error("Error fetching unique course names:", error);
+      if (requestId === coursesRequestRef.current) {
+        setCoursesOptions([]);
+      }
+      return [];
     } finally {
-      setLoadingCourses(false);
+      if (requestId === coursesRequestRef.current) {
+        setLoadingCourses(false);
+      }
     }
   };
 
