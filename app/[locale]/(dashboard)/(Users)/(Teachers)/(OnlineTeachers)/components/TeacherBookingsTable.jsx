@@ -104,47 +104,48 @@ export default function TeacherBookingsTable({
                 )}
               </div>
             </div>
-            {teacher.payment_link && (
-              <div>
-                <span className="font-semibold text-muted-foreground block mb-1">
-                  {t("settlements.table.paymentLink")}
-                </span>
-                {/^https?:\/\//i.test(teacher.payment_link) ||
-                /^[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(teacher.payment_link) ? (
-                  <a
-                    href={
-                      /^https?:\/\//i.test(teacher.payment_link)
-                        ? teacher.payment_link
-                        : `https://${teacher.payment_link}`
-                    }
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium hover:underline inline-flex items-center gap-1 break-all"
-                  >
-                    <span>{teacher.payment_link}</span>
-                  </a>
-                ) : (
-                  <span className="font-medium text-black dark:text-white">
-                    {teacher.payment_link}
-                  </span>
-                )}
-              </div>
-            )}
             <div>
               <span className="font-semibold text-muted-foreground block mb-1">
                 {t("Teachers.table.phone")}
               </span>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-medium text-black dark:text-white">
-                  {teacher.phone || "---"}
-                </span>
-                {teacher.payment_method && (
-                  <Badge variant="soft" color="info" className="text-xs">
-                    {teacher.payment_method}
-                  </Badge>
-                )}
-              </div>
+              <span className="font-medium text-black dark:text-white">
+                {teacher.phone || "---"}
+              </span>
             </div>
+            {(teacher.payment_link || teacher.payment_method) && (
+              <div>
+                <span className="font-semibold text-muted-foreground block mb-1">
+                  {t("settlements.table.paymentLink")}
+                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  {teacher.payment_link &&
+                    (/^https?:\/\//i.test(teacher.payment_link) ||
+                    /^[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(teacher.payment_link) ? (
+                      <a
+                        href={
+                          /^https?:\/\//i.test(teacher.payment_link)
+                            ? teacher.payment_link
+                            : `https://${teacher.payment_link}`
+                        }
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium hover:underline inline-flex items-center gap-1 break-all"
+                      >
+                        <span>{teacher.payment_link}</span>
+                      </a>
+                    ) : (
+                      <span className="font-medium text-black dark:text-white">
+                        {teacher.payment_link}
+                      </span>
+                    ))}
+                  {teacher.payment_method && (
+                    <Badge variant="soft" color="info" className="text-xs">
+                      {teacher.payment_method}
+                    </Badge>
+                  )}
+                </div>
+              </div>
+            )}
             <div>
               <span className="font-semibold text-muted-foreground block mb-1">
                 {t("settlements.bookings.gender")}

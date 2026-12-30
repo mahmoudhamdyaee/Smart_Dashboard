@@ -126,6 +126,11 @@ export const menusConfig = {
                 href: "/profit-archive",
                 permission: permissions.teachersSettlement.viewProfitArchive,
               },
+              {
+                title: "PaymentChangeRequests",
+                href: "/payment-change-requests",
+                permission: permissions.teachersRecorded.view,
+              },
             ],
           },
           {
@@ -343,6 +348,11 @@ export const menusConfig = {
                 title: "archived_settlements",
                 href: "/archived-settlements",
                 permission: permissions.teachersSettlement.view,
+              },
+              {
+                title: "PaymentChangeRequests",
+                href: "/payment-change-requests",
+                permission: permissions.teachersOnline.view,
               },
             ],
           },
