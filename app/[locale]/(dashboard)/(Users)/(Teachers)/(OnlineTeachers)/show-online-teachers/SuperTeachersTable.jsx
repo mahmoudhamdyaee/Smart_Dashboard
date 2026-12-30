@@ -26,7 +26,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Select from "react-select";
 
 import DeleteConfirmationDialog from "@/components/delete-confirmation-dialog";
@@ -50,6 +50,7 @@ export default function TeachersTable({ superTeacherHook }) {
     loadingGrades,
     loadingCourses,
     fetchGrades,
+    fetchUniqueCourses,
     fetchCoursesByGrade,
     // clearAllOnlineBalances,
     // clearSingleTeacherBalance,
@@ -61,6 +62,7 @@ export default function TeachersTable({ superTeacherHook }) {
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [deletedData, setDeletedData] = useState(null);
   const [showDeleted, setShowDeleted] = useState(false);
+  const gradeRequestRef = useRef(0);
 
   // const [isClearAllOpen, setIsClearAllOpen] = useState(false);
   // const [isClearSingleOpen, setIsClearSingleOpen] = useState(false);
@@ -88,19 +90,52 @@ export default function TeachersTable({ superTeacherHook }) {
     setDeletedData(null);
   };
 
+  const fetchTeachers = (targetPage = page) => {
+    const courseId = selectedGrade ? selectedCourse : null;
+    const courseNames = !selectedGrade && selectedCourse ? [selectedCourse] : [];
+    return getData(
+      locale,
+      debouncedSearch,
+      targetPage,
+      15,
+      selectedGrade,
+      courseId,
+      courseNames,
+      showDeleted ? "only" : null,
+    );
+  };
+
+  const handleGradeChange = async (selectedOption) => {
+    const val = selectedOption ? selectedOption.value : null;
+    const previousCourseOption = coursesOptions?.find(
+      (option) => option.value === selectedCourse,
+    );
+    const previousLabel = previousCourseOption?.label?.trim() || null;
+    const requestId = ++gradeRequestRef.current;
+
+    setSelectedGrade(val);
+    setSelectedCourse(null);
+
+    const nextOptions = val
+      ? await fetchCoursesByGrade?.(val)
+      : await fetchUniqueCourses?.();
+
+    if (requestId !== gradeRequestRef.current || !previousLabel) {
+      return;
+    }
+
+    const matched = nextOptions?.find(
+      (option) => option.label?.trim() === previousLabel,
+    );
+    if (matched) {
+      setSelectedCourse(matched.value);
+    }
+  };
+
   const handleRestore = async (id) => {
     const ok = await restoreData(id);
     if (ok) {
-      getData(
-        locale,
-        debouncedSearch,
-        page,
-        15,
-        selectedGrade,
-        selectedCourse,
-        [],
-        showDeleted ? "only" : null,
-      );
+      fetchTeachers(page);
     }
   };
 
@@ -135,16 +170,7 @@ export default function TeachersTable({ superTeacherHook }) {
   }, []);
 
   useEffect(() => {
-    getData(
-      locale,
-      debouncedSearch,
-      page,
-      15,
-      selectedGrade,
-      selectedCourse,
-      [],
-      showDeleted ? "only" : null,
-    );
+    fetchTeachers(page);
   }, [locale, debouncedSearch, page, selectedGrade, selectedCourse, showDeleted]);
   const router = useRouter();
   return (
@@ -186,14 +212,7 @@ export default function TeachersTable({ superTeacherHook }) {
                 t("Packages.StoreOnlinePackages.placeholders.selectGrade")
               }
               options={gradesOptions}
-              onChange={(selectedOption) => {
-                const val = selectedOption ? selectedOption.value : null;
-                setSelectedGrade(val);
-                setSelectedCourse(null);
-                if (fetchCoursesByGrade) {
-                  fetchCoursesByGrade(val);
-                }
-              }}
+              onChange={handleGradeChange}
               value={
                 gradesOptions?.find(
                   (option) => option.value === selectedGrade,
@@ -219,7 +238,7 @@ export default function TeachersTable({ superTeacherHook }) {
                   (option) => option.value === selectedCourse,
                 ) || null
               }
-              isDisabled={loadingCourses || !selectedGrade}
+              isDisabled={loadingCourses}
               placeholder={
                 t("TeacherAvailabilities.filterCourse") ||
                 t(

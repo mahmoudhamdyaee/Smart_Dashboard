@@ -206,6 +206,7 @@
     "ShowTotalCopies": "Statistics",
     "settlements": "Settlements",
     "archived_settlements": "Archived Settlements",
+    "PaymentChangeRequests": "Payment Change Requests",
     "Governance": "Governance & Roles",
     "AddRole": "Add Role",
     "PlatformSettings": "Platform Settings",
@@ -4970,7 +4971,7 @@
       "advancePaid": "Advance Paid",
       "netDue": "Net Due",
       "addAdvance": "Advance",
-      "paymentLink": "Payment Link",
+      "paymentLink": "Payment Number / Payment Link",
       "pricing": {
         "sessionPriceKwd": "Session Price",
         "teacherWageEgp": "Teacher Wage",
@@ -5779,6 +5780,58 @@
       "joinTime": "Join time",
       "leaveTime": "Leave time",
       "duration": "Duration"
+    }
+  },
+  "PaymentChangeRequests": {
+    "title": "Payment Change Requests",
+    "subtitle": "Review, approve, or reject teacher requests to update payment number, link, or method",
+    "pendingCount": "{count} pending",
+    "searchPlaceholder": "Search by teacher name or phone...",
+    "tabs": {
+      "all": "All",
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "status": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "columns": {
+      "teacher": "Teacher",
+      "currentPayment": "Current Payment",
+      "requestedPayment": "Requested Payment",
+      "status": "Status",
+      "date": "Date",
+      "actions": "Actions"
+    },
+    "actions": {
+      "approve": "Approve",
+      "reject": "Reject",
+      "cancel": "Cancel",
+      "confirmReject": "Confirm Reject",
+      "refresh": "Refresh"
+    },
+    "rejectDialog": {
+      "title": "Reject Payment Change Request",
+      "description": "You may provide an optional reason for rejecting this request.",
+      "reasonLabel": "Rejection reason (optional)",
+      "reasonPlaceholder": "e.g. Invalid number or mismatched account owner"
+    },
+    "rejectionReason": "Reason:",
+    "reviewedBy": "By:",
+    "empty": "No matching payment change requests found",
+    "noData": "—",
+    "pagination": {
+      "showing": "Page {current} of {last} ({total} total)",
+      "prev": "Previous",
+      "next": "Next"
+    },
+    "toast": {
+      "approved": "Request approved and teacher payment details updated",
+      "rejected": "Request rejected",
+      "error": "Something went wrong while processing the request"
     }
   }
 }

@@ -202,6 +202,7 @@
     "ShowTotalCopies": "الإحصائيات",
     "settlements": "تصفية حساب المعلمين",
     "archived_settlements": "أرشيف التصفيات",
+    "PaymentChangeRequests": "طلبات تعديل الدفع",
     "Governance": "ادارة الحسابات والصلاحيات",
     "AddRole": "إضافة دور",
     "PlatformSettings": "إعدادات المنصة",
@@ -4978,7 +4979,7 @@
       "advancePaid": "السلفة",
       "netDue": "صافي المستحق",
       "addAdvance": "سلفة",
-      "paymentLink": "رابط الدفع",
+      "paymentLink": "رقم الدفع / رابط الدفع",
       "pricing": {
         "sessionPriceKwd": "سعر الحصة",
         "teacherWageEgp": "أجر المعلم",
@@ -5778,6 +5779,58 @@
       "joinTime": "وقت الدخول",
       "leaveTime": "وقت الخروج",
       "duration": "المدة"
+    }
+  },
+  "PaymentChangeRequests": {
+    "title": "طلبات تعديل بيانات الدفع",
+    "subtitle": "مراجعة والموافقة على أو رفض طلبات المعلمين لتغيير رقم أو رابط أو وسيلة الدفع",
+    "pendingCount": "{count} قيد المراجعة",
+    "searchPlaceholder": "ابحث باسم المعلم أو رقم الهاتف...",
+    "tabs": {
+      "all": "الكل",
+      "pending": "قيد المراجعة",
+      "approved": "تمت الموافقة",
+      "rejected": "مرفوض"
+    },
+    "status": {
+      "pending": "قيد المراجعة",
+      "approved": "تمت الموافقة",
+      "rejected": "مرفوض"
+    },
+    "columns": {
+      "teacher": "المعلم",
+      "currentPayment": "بيانات الدفع الحالية",
+      "requestedPayment": "بيانات الدفع المطلوبة",
+      "status": "الحالة",
+      "date": "التاريخ",
+      "actions": "الإجراءات"
+    },
+    "actions": {
+      "approve": "موافقة",
+      "reject": "رفض",
+      "cancel": "إلغاء",
+      "confirmReject": "تأكيد الرفض",
+      "refresh": "تحديث"
+    },
+    "rejectDialog": {
+      "title": "رفض طلب تعديل بيانات الدفع",
+      "description": "يمكنك كتابة سبب الرفض ليظهر للمعلم أو الإدارة (اختياري).",
+      "reasonLabel": "سبب الرفض (اختياري)",
+      "reasonPlaceholder": "مثال: الرقم غير صحيح أو لا يخص المعلم"
+    },
+    "rejectionReason": "السبب:",
+    "reviewedBy": "بواسطة:",
+    "empty": "لا توجد طلبات تعديل مطابقة",
+    "noData": "—",
+    "pagination": {
+      "showing": "صفحة {current} من {last} (إجمالي {total})",
+      "prev": "السابق",
+      "next": "التالي"
+    },
+    "toast": {
+      "approved": "تمت الموافقة على الطلب وتحديث بيانات الدفع",
+      "rejected": "تم رفض الطلب",
+      "error": "حدث خطأ أثناء تنفيذ العملية"
     }
   }
 }
