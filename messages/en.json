@@ -4900,6 +4900,8 @@
   },
   "settlements": {
     "archive_title": "Archived Teacher Settlements",
+    "monthlyArchive": "Monthly Archive",
+    "hoursShort": "h",
     "subtitle": "Manage online teachers monthly settlements and balances",
     "teachingProfit": "Teaching Profit",
     "supervisorProfit": "Supervision Profit",

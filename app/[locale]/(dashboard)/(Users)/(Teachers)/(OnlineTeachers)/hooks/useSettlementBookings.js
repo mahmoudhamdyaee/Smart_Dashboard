@@ -15,17 +15,27 @@ export const useSettlementBookingsHook = () => {
   const t = useTranslations();
   const locale = t("locale");
 
-  async function fetchBookings(teacherId, isArchive = false) {
+  async function fetchBookings(
+    teacherId,
+    isArchive = false,
+    monthOverride = undefined,
+  ) {
     if (!teacherId) return;
     setLoading(true);
     try {
-      let queryParams = [];
-      if (month) queryParams.push(`month=${month}`);
-      if (type) queryParams.push(`type=${type}`);
+      const effectiveMonth =
+        monthOverride !== undefined ? monthOverride : month;
+      const queryParams = [];
+      if (effectiveMonth) {
+        queryParams.push(`month=${encodeURIComponent(effectiveMonth)}`);
+      }
+      if (!isArchive && type) {
+        queryParams.push(`type=${encodeURIComponent(type)}`);
+      }
       const queryString = queryParams.length ? `?${queryParams.join("&")}` : "";
 
       const endpoint = isArchive
-        ? `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/settlement-archive/${teacherId}/bookings`
+        ? `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/settlement-archive/${teacherId}/bookings${queryString}`
         : `${process.env.NEXT_PUBLIC_BACKEND_BASE_URL}/api/admin/teachers/second-settlement-account/${teacherId}/bookings${queryString}`;
 
       const res = await fetch(endpoint, {

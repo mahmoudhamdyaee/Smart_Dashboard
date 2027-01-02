@@ -38,6 +38,7 @@ export default function SettlementsTable({
   loading,
   settlements,
   settlementOptions,
+  availableMonths = [],
   pagination,
   fetchSettlementAccounts,
   settleAllAccounts,
@@ -273,21 +274,19 @@ export default function SettlementsTable({
             )}
 
             {/* Month Filter */}
-            {!isArchive && (
-              <div>
-                <label className="text-sm font-medium mb-2 block">
-                  {t("settlements.filters.month")}
-                </label>
-                <div className="relative flex items-center">
-                  <Input
-                    type="month"
-                    value={selectedMonth}
-                    onChange={(e) => updateParams({ month: e.target.value })}
-                    className="w-full min-w-[200px]"
-                  />
-                </div>
+            <div>
+              <label className="text-sm font-medium mb-2 block">
+                {t("settlements.filters.month")}
+              </label>
+              <div className="relative flex items-center">
+                <Input
+                  type="month"
+                  value={selectedMonth}
+                  onChange={(e) => updateParams({ month: e.target.value })}
+                  className="w-full min-w-[200px]"
+                />
               </div>
-            )}
+            </div>
 
             {/* From Date Picker */}
             {/* <div>
@@ -355,6 +354,30 @@ export default function SettlementsTable({
               </Popover>
             </div> */}
           </div>
+
+          {isArchive && availableMonths?.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <Button
+                type="button"
+                size="sm"
+                variant={!selectedMonth ? "default" : "outline"}
+                onClick={() => updateParams({ month: "" })}
+              >
+                {t("settlements.filters.allTypes")}
+              </Button>
+              {availableMonths.map((m) => (
+                <Button
+                  key={m}
+                  type="button"
+                  size="sm"
+                  variant={selectedMonth === m ? "default" : "outline"}
+                  onClick={() => updateParams({ month: m })}
+                >
+                  {m}
+                </Button>
+              ))}
+            </div>
+          )}
         </div>
 
         <Table>
@@ -509,8 +532,8 @@ export default function SettlementsTable({
                       router.push(
                         `${
                           isArchive
-                            ? `/${locale}/archived-settlements/${item.teacher_id}`
-                            : `/${locale}/online-settlements/${item.teacher_id}${selectedMonth ? `?month=${selectedMonth}` : ""}`
+                            ? `/${locale}/archived-settlements/${item.teacher_id}${selectedMonth ? `?month=${encodeURIComponent(selectedMonth)}` : ""}`
+                            : `/${locale}/online-settlements/${item.teacher_id}${selectedMonth ? `?month=${encodeURIComponent(selectedMonth)}` : ""}`
                         }`,
                       )
                     }

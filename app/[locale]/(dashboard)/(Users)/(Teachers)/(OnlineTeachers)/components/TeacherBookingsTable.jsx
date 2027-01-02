@@ -47,7 +47,20 @@ export default function TeacherBookingsTable({
   const packageBookings = data?.package_bookings || [];
   const supervisedBookings = data?.supervised_bookings || [];
   const bookings = data?.bookings || [];
-  const stages = data?.stages || {};
+  const stages = data?.stages;
+  const hasStages = Boolean(
+    stages && (stages.elementary || stages.middle || stages.high),
+  );
+  const monthlySummary = Array.isArray(data?.monthly_summary)
+    ? data.monthly_summary
+    : [];
+  const summaryTotals = monthlySummary.reduce(
+    (acc, item) => ({
+      hours: acc.hours + Number(item.hours || 0),
+      netDue: acc.netDue + Number(item.net_due || 0),
+    }),
+    { hours: 0, netDue: 0 },
+  );
 
   // const typeOptions = [
   //   { value: "", label: t("settlements.filters.allTypes") },
@@ -160,6 +173,64 @@ export default function TeacherBookingsTable({
         </Card>
       ) : null}
 
+      {/* Monthly Archive Strip */}
+      {isArchive && monthlySummary.length > 0 && (
+        <div className="space-y-2">
+          <h3 className="text-sm font-semibold text-default-700">
+            {t("settlements.monthlyArchive")}
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => updateParams({ month: "" })}
+              className={`min-w-[140px] rounded-lg border px-4 py-2.5 text-start transition-colors ${
+                !selectedMonth
+                  ? "border-primary bg-primary/10 text-primary"
+                  : "border-default-200 dark:border-default-800 bg-card hover:bg-default-50 dark:hover:bg-default-900/40"
+              }`}
+            >
+              <div className="text-sm font-bold">
+                {t("settlements.filters.allTypes")}
+              </div>
+              <div className="mt-1 flex items-center justify-between gap-3 text-xs text-muted-foreground">
+                <span>
+                  {summaryTotals.hours} {t("settlements.hoursShort")}
+                </span>
+                <span className="font-semibold text-foreground">
+                  {summaryTotals.netDue} {t("settlements.currencyEgp")}
+                </span>
+              </div>
+            </button>
+
+            {monthlySummary.map((item) => {
+              const isActive = selectedMonth === item.month;
+              return (
+                <button
+                  key={item.month}
+                  type="button"
+                  onClick={() => updateParams({ month: item.month })}
+                  className={`min-w-[140px] rounded-lg border px-4 py-2.5 text-start transition-colors ${
+                    isActive
+                      ? "border-primary bg-primary/10 text-primary"
+                      : "border-default-200 dark:border-default-800 bg-card hover:bg-default-50 dark:hover:bg-default-900/40"
+                  }`}
+                >
+                  <div className="text-sm font-bold">{item.month}</div>
+                  <div className="mt-1 flex items-center justify-between gap-3 text-xs text-muted-foreground">
+                    <span>
+                      {item.hours ?? 0} {t("settlements.hoursShort")}
+                    </span>
+                    <span className="font-semibold text-foreground">
+                      {item.net_due ?? 0} {t("settlements.currencyEgp")}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {/* Financial Summary */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Total Price / Teaching Profit */}
@@ -224,7 +295,7 @@ export default function TeacherBookingsTable({
       </div>
 
       {/* Stage Profits Summary (أرباح المراحل الدراسية) */}
-      {stages && (
+      {hasStages && (
         <div className="flex flex-wrap items-center justify-around gap-4 py-3 rounded-lg border border-default-200 dark:border-default-800 bg-default-50/60 dark:bg-default-900/30 text-sm">
           <div className="flex items-center gap-2">
             <span className="font-medium text-muted-foreground">
@@ -568,6 +639,14 @@ export default function TeacherBookingsTable({
             <h3 className="text-xl font-medium text-default-800">
               {t("settlements.bookings.title")}
             </h3>
+            <div className="relative flex items-center">
+              <Input
+                type="month"
+                value={selectedMonth}
+                onChange={(e) => updateParams({ month: e.target.value })}
+                className="w-auto min-w-[180px]"
+              />
+            </div>
           </div>
           <Table>
             <TableHeader>
