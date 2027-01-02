@@ -10,6 +10,7 @@ export const useSettlementArchiveHook = () => {
     percentage_45: 0,
     total_price: 0,
   });
+  const [availableMonths, setAvailableMonths] = useState([]);
 
   const token = localStorage.getItem("token");
 
@@ -19,8 +20,8 @@ export const useSettlementArchiveHook = () => {
   async function fetchSettlementAccounts(
     page = 1,
     searchQuery = "",
-    fromDateQuery = "",
-    toDateQuery = "",
+    monthQuery = "",
+    typeQuery = "",
   ) {
     setLoading(true);
     try {
@@ -31,12 +32,8 @@ export const useSettlementArchiveHook = () => {
         queryParams += `&name=${encodeURIComponent(searchQuery)}`;
       }
 
-      if (fromDateQuery) {
-        queryParams += `&from_date=${fromDateQuery}`;
-      }
-
-      if (toDateQuery) {
-        queryParams += `&to_date=${toDateQuery}`;
+      if (monthQuery) {
+        queryParams += `&month=${encodeURIComponent(monthQuery)}`;
       }
 
       const res = await fetch(
@@ -53,6 +50,9 @@ export const useSettlementArchiveHook = () => {
       if (res.ok) {
         setSettlements(result.data);
         setPagination(result.meta);
+        setAvailableMonths(
+          Array.isArray(result.available_months) ? result.available_months : [],
+        );
         setSettlementOptions({ ...(result.options || {}), elementary: result.elementary || result.options?.elementary, middle: result.middle || result.options?.middle, high: result.high || result.options?.high });
       }
     } catch (err) {
@@ -65,6 +65,7 @@ export const useSettlementArchiveHook = () => {
   return {
     fetchSettlementAccounts,
     settlementOptions,
+    availableMonths,
     settlements,
     pagination,
     loading,

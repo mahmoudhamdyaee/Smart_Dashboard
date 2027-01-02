@@ -4907,6 +4907,8 @@
   },
   "settlements": {
     "archive_title": "أرشيف تسويات المعلمين",
+    "monthlyArchive": "أرشيف الشهور",
+    "hoursShort": "س",
     "subtitle": "إدارة تسويات وأرصدة المدرسين الأونلاين شهرياً",
     "teachingProfit": "ربح التدريس",
     "supervisorProfit": "أرباح الإشراف",
